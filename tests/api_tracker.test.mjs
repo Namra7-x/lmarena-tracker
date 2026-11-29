@@ -8,7 +8,20 @@ import {
   buildPriceChangeEmbed,
   buildContextChangeEmbed,
   buildRemovedModelEmbed,
+  buildPreleakEmbeds,
 } from '../api-tracker/discord.mjs';
+import {
+  parseOpenAiStatsig,
+  parseAnthropicFlags,
+  extractAiStudioBundleUrls,
+  extractAiStudioModelsFromBundle,
+  parseGeminiDiscovery,
+  parseAiStudioOpenApi,
+  parseLlmsTxtUrls,
+  extractHiggsfieldEnUrl,
+  extractHiggsfieldKeys,
+  diffPreleakState,
+} from '../api-tracker/preleak.mjs';
 
 describe('Qwen Cloud Markdown Parser', () => {
   it('should parse pricing and rate limits from standard model markdown', () => {
@@ -210,5 +223,101 @@ describe('Qwen Cloud Discord Embed Formatter', () => {
     const embed = buildPriceChangeEmbed({ model, diffs });
     assert.ok(embed.title.includes('Pricing Updated'));
     assert.ok(embed.description.includes('~$0.20~ ➔ **`$0.15`**') || embed.description.includes('0.15'));
+  });
+});
+
+describe('1st-Party Pre-Leak Extractors & Diffing', () => {
+  it('parses OpenAI StatSig plaintext metadata without exposing raw hashes', () => {
+    const sample = {
+      feature_gates: {
+        'hash123==': { group_name: 'V4 GPT-6 prompt', value: true },
+      },
+      dynamic_configs: {
+        'hash456==': {
+          explicit_parameters: ['generation_key', 'rollout'],
+          value: { generation_key: 'luna', cohort: 'orion_200k' },
+        },
+      },
+      layer_configs: {},
+    };
+    const parsed = parseOpenAiStatsig(sample);
+    assert.deepEqual(parsed.groupNames, ['V4 GPT-6 prompt']);
+    assert.deepEqual(parsed.explicitParams, ['generation_key', 'rollout']);
+    assert.ok(parsed.valueKeys.includes('generation_key'));
+    assert.ok(parsed.modelRefs.includes('generation_key=luna'));
+  });
+
+  it('parses Anthropic hydration flags from escaped Next.js RSC HTML', () => {
+    const html = '<script>self.__next_f.push([1,"\\"flags\\":{\\"projectAriel\\":false,\\"irisOverlay\\":true}"])</script>';
+    const flags = parseAnthropicFlags(html);
+    assert.deepEqual(flags, { irisOverlay: true, projectAriel: false });
+  });
+
+  it('extracts AI Studio gstatic bundle URL and models/*', () => {
+    const html = '<script src="https://www.gstatic.com/_/mss/boq-makersuite/_/js/k=boq-makersuite.MakerSuite.en_US.abc.2018.O/m=_b"></script>';
+    const urls = extractAiStudioBundleUrls(html);
+    assert.equal(urls.length, 1);
+    const models = extractAiStudioModelsFromBundle('const a="models/gemini-4-hydrogen";const b="models/model";');
+    assert.deepEqual(models, ['models/gemini-4-hydrogen']);
+  });
+
+  it('parses Gemini v1alpha Discovery and AI Studio OpenAPI specs', () => {
+    const disc = parseGeminiDiscovery({
+      revision: '20261129',
+      resources: {
+        models: {
+          methods: {
+            generateContent: {
+              id: 'generativelanguage.models.generateContent',
+              parameters: { thinkingLevel: { enum: ['HIGH', 'MAX'] } },
+            },
+          },
+        },
+      },
+      schemas: {
+        GenerateContentRequest: { properties: { safetySettings: {} } },
+      },
+    });
+    assert.deepEqual(disc.methods, ['generativelanguage.models.generateContent']);
+    assert.ok(disc.schemas.includes('GenerateContentRequest'));
+    assert.ok(disc.enums.includes('thinkingLevel=MAX'));
+
+    const openapi = parseAiStudioOpenApi({
+      paths: { '/v1beta/models/{model}:generateContent': { post: {} } },
+      components: { schemas: { ModelId: { enum: ['gemini-4-carbon'] } } },
+    });
+    assert.deepEqual(openapi.paths, ['POST /v1beta/models/{model}:generateContent']);
+    assert.deepEqual(openapi.enums, ['ModelId=gemini-4-carbon']);
+  });
+
+  it('parses llms.txt URLs and Higgsfield __HF_I18N__ model keys', () => {
+    const urls = parseLlmsTxtUrls('- [Models](https://docs.x.ai/docs/models)\n- [Guide](/docs/new-agent)', 'https://docs.x.ai');
+    assert.deepEqual(urls, ['https://docs.x.ai/docs/models', 'https://docs.x.ai/docs/new-agent']);
+
+    const hfHtml = '<script>window.__HF_I18N__={"assets":{"en":"https://l10n.higgsfield.ai/l10n/production/r/abc123/en.deadbeef.json"}};</script>';
+    assert.equal(
+      extractHiggsfieldEnUrl(hfHtml),
+      'https://l10n.higgsfield.ai/l10n/production/r/abc123/en.deadbeef.json'
+    );
+    const keys = extractHiggsfieldKeys({ KLING_4: 'Kling 4', common: { save: 'Save' }, models: { fable: 'Fable 5.2' } });
+    assert.deepEqual(keys, ['KLING_4', 'models.fable']);
+  });
+
+  it('diffs only genuine deltas and builds clean Discord embeds', () => {
+    const prev = {
+      anthropicFlags: { flags: { projectAriel: false } },
+      aiStudioBundle: { models: ['models/gemini-3-pro'] },
+      higgsfield: { keys: ['KLING_3'] },
+    };
+    const curr = {
+      anthropicFlags: { flags: { projectAriel: true, projectQuill: false } },
+      aiStudioBundle: { models: ['models/gemini-3-pro', 'models/gemini-4-hydrogen'] },
+      higgsfield: { keys: ['KLING_3', 'KLING_4'] },
+    };
+    const events = diffPreleakState(curr, prev);
+    assert.equal(events.length, 3);
+    const embeds = buildPreleakEmbeds(events);
+    assert.equal(embeds.length, 3);
+    assert.ok(embeds[0].title.includes('Anthropic'));
   });
 });

@@ -250,3 +250,34 @@ export async function sendDiscordEmbeds(embeds, webhookUrl = null) {
 
   return { sent: sentCount, total: embeds.length };
 }
+
+/**
+ * Builds clean Discord embeds for 1st-party pre-announcement leak events.
+ */
+export function buildPreleakEmbeds(events = []) {
+  return events.map((ev) => {
+    const fields = [];
+    for (const [key, items] of Object.entries(ev.details || {})) {
+      if (!Array.isArray(items) || items.length === 0) continue;
+      const shown = items.slice(0, 15).map((v) => `• \`${String(v).slice(0, 120)}\``);
+      if (items.length > 15) {
+        shown.push(`_… +${items.length - 15} more_`);
+      }
+      const value = shown.join('\n').slice(0, 1020) || '_none_';
+      fields.push({
+        name: `${key} (${items.length})`,
+        value,
+        inline: false,
+      });
+    }
+
+    return {
+      title: `🚨 ${ev.title}`,
+      url: ev.url,
+      color: ev.color || QWEN_CONFIG.colors.info,
+      fields: fields.slice(0, 25),
+      footer: { text: `Pre-Leak Tracker • ${ev.source}` },
+      timestamp: new Date().toISOString(),
+    };
+  });
+}

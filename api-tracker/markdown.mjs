@@ -107,7 +107,8 @@ export async function enrichModels(modelsMap, previousSnapshot = null, concurren
   // Identify which models can be served from cache vs need fetching
   const tasks = entries.map(([modelId, modelSpec]) => {
     const prev = prevModels[modelId];
-    const isUnchanged = prev && prev.updateAt && prev.updateAt === modelSpec.updateAt && prev.pricing;
+    const isUnchanged =
+      prev && prev.updateAt && prev.updateAt === modelSpec.updateAt && prev.pricing && !prev._mdError;
 
     if (isUnchanged) {
       cacheHits++;
@@ -124,8 +125,12 @@ export async function enrichModels(modelsMap, previousSnapshot = null, concurren
       const details = await fetchModelMarkdown(modelSpec.markdownUrl);
       modelSpec.pricing = details.pricing || {};
       modelSpec.limits = details.limits || {};
+      if (details.error) {
+        modelSpec._mdError = details.error;
+      }
       if (details.overview) {
         modelSpec.markdownOverview = details.overview;
+        modelSpec.overview = details.overview;
       }
     };
   }).filter(Boolean);
