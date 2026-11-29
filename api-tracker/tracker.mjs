@@ -113,7 +113,7 @@ async function runQwenTrack(isForceAlert, cliWebhook) {
 async function runPreleakTrack(cliWebhook) {
   const startTime = Date.now();
   const previous = loadJsonFile(PRELEAK_SNAPSHOT_FILE, 'preleak_snapshot.json') || {};
-  const { state: fetched, errors } = await collectAllPreleakSources();
+  const { state: fetched, errors } = await collectAllPreleakSources(previous);
 
   if (errors.length > 0) {
     console.warn(`[Pre-Leak Tracker] Source warnings: ${errors.join(' | ')}`);
@@ -121,17 +121,21 @@ async function runPreleakTrack(cliWebhook) {
 
   // Merge fetched sources onto previous so transient source failures never erase baselines
   const merged = { ...previous };
+  delete merged.llmsTxt;
+  delete merged.anthropicFlags;
+  delete merged.geminiV1Alpha;
+
   let newlyBaselined = 0;
 
   for (const [key, val] of Object.entries(fetched)) {
-    if (key === 'llmsTxt') {
-      const prevLlms = previous.llmsTxt || {};
-      const nextLlms = { ...prevLlms };
-      for (const [id, doc] of Object.entries(val || {})) {
-        if (!prevLlms[id]) newlyBaselined++;
-        nextLlms[id] = doc;
+    if (key === 'statusComponents' || key === 'discovery' || key === 'chineseLabs') {
+      const prevSub = previous[key] || {};
+      const nextSub = { ...prevSub };
+      for (const [subKey, subVal] of Object.entries(val || {})) {
+        if (!prevSub[subKey]) newlyBaselined++;
+        nextSub[subKey] = subVal;
       }
-      merged.llmsTxt = nextLlms;
+      merged[key] = nextSub;
     } else {
       if (!previous[key]) newlyBaselined++;
       merged[key] = val;
@@ -145,7 +149,7 @@ async function runPreleakTrack(cliWebhook) {
     const embeds = buildPreleakEmbeds(events);
     await sendDiscordEmbeds(embeds, cliWebhook);
     saveJsonFile(PRELEAK_SNAPSHOT_FILE, merged);
-  } else if (newlyBaselined > 0 || !fs.existsSync(PRELEAK_SNAPSHOT_FILE)) {
+  } else if (newlyBaselined > 0 || !fs.existsSync(PRELEAK_SNAPSHOT_FILE) || 'llmsTxt' in previous) {
     saveJsonFile(PRELEAK_SNAPSHOT_FILE, merged);
     console.log(
       `[Pre-Leak Tracker] Baseline saved (${newlyBaselined} new source(s), took ${((Date.now() - startTime) / 1000).toFixed(2)}s).`

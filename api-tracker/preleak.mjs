@@ -1,13 +1,17 @@
 /**
- * 1st-Party Pre-Announcement Leak Monitors (No-Auth, Zero Post-Announcement Slop)
+ * 1st-Party Pre-Announcement Leak Monitors (No-Auth, Zero Slop, Zero llms.txt)
  * Tracks:
  *  1. OpenAI StatSig feature gates / dynamic configs (ab.chatgpt.com)
- *  2. Anthropic homepage hydration flags (www.anthropic.com)
- *  3. Google AI Studio 2-step boq-makersuite JS bundle (aistudio.google.com)
- *  4. Google Gemini v1alpha REST Discovery spec (generativelanguage.googleapis.com)
- *  5. Google AI Studio GenerateContent OpenAPI spec
- *  6. 1st-party llms.txt doc indexes (cursor.com, docs.x.ai, developers.openai.com)
- *  7. Higgsfield 2-step l10n model/capability catalog (higgsfield.ai)
+ *  2. ChatGPT web chunks (CODEX_* & unreleased model/feature enums)
+ *  3. OpenAI & Claude Statuspage components (pre-launch component provisioning)
+ *  4. Anthropic homepage hydration flags (www.anthropic.com)
+ *  5. Anthropic codename -> slug routing map (www.anthropic.com Next.js chunks)
+ *  6. platform.claude.com JS feature keys
+ *  7. Google AI Studio 2-step boq-makersuite JS bundle (aistudio.google.com)
+ *  8. Google Gemini v1alpha + v1beta + Vertex AI v1beta1 REST Discovery specs
+ *  9. Google AI Studio GenerateContent OpenAPI spec
+ * 10. Higgsfield 2-step l10n model/capability catalog (higgsfield.ai)
+ * 11. Chinese Big Labs JS bundles: Moonshot/Kimi, Zhipu/GLM (z.ai), MiniMax
  */
 
 const USER_AGENT =
@@ -16,16 +20,21 @@ const USER_AGENT =
 export const PRELEAK_ENDPOINTS = {
   openaiStatsig:
     'https://ab.chatgpt.com/v1/initialize?k=client-TkMBNbA46IALRLvxaXzViDknf0Zwj24gHWFC8PedoNI&st=javascript-client&sv=3.33.1',
+  chatgptHome: 'https://chatgpt.com/',
+  openaiStatus: 'https://status.openai.com/api/v2/components.json',
+  claudeStatus: 'https://status.claude.com/api/v2/components.json',
   anthropicHome: 'https://www.anthropic.com/',
+  platformClaudeHome: 'https://platform.claude.com/',
   aiStudioHome: 'https://aistudio.google.com/',
   geminiV1Alpha: 'https://generativelanguage.googleapis.com/$discovery/rest?version=v1alpha',
+  geminiV1Beta: 'https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta',
+  vertexV1Beta1: 'https://us-central1-aiplatform.googleapis.com/$discovery/rest?version=v1beta1',
   aiStudioOpenApi: 'https://aistudio.google.com/api-reference/generate-content.openapi.json',
-  llmsTxt: [
-    { id: 'cursor', label: 'Cursor', url: 'https://cursor.com/llms.txt' },
-    { id: 'xai', label: 'xAI Docs', url: 'https://docs.x.ai/llms.txt' },
-    { id: 'openai-devs', label: 'OpenAI Devs', url: 'https://developers.openai.com/llms.txt' },
-  ],
   higgsfieldHome: 'https://higgsfield.ai/',
+  kimiHome: 'https://www.kimi.com/',
+  moonshotPlatform: 'https://platform.moonshot.ai/',
+  zaiHome: 'https://z.ai/',
+  minimaxHome: 'https://www.minimax.io/',
 };
 
 async function fetchText(url, options = {}, timeoutMs = 15000) {
@@ -53,6 +62,29 @@ function uniqueSorted(arr) {
   return Array.from(new Set(arr.filter((v) => typeof v === 'string' && v.trim()))).sort();
 }
 
+function resolveScriptUrls(html, baseOrigin, pathRegex) {
+  const raw = html.match(pathRegex) || [];
+  const full = raw.map((s) => (s.startsWith('http') ? s : `${baseOrigin}${s.startsWith('/') ? '' : '/'}${s}`));
+  return uniqueSorted(full);
+}
+
+async function mapBounded(items, concurrency, fn) {
+  const out = new Array(items.length);
+  let idx = 0;
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (idx < items.length) {
+      const i = idx++;
+      try {
+        out[i] = await fn(items[i], i);
+      } catch {
+        out[i] = null;
+      }
+    }
+  });
+  await Promise.all(workers);
+  return out.filter((x) => x !== null);
+}
+
 // ---------------------------------------------------------------------------
 // 1. OpenAI StatSig Extractor
 // ---------------------------------------------------------------------------
@@ -77,7 +109,7 @@ export function parseOpenAiStatsig(payload) {
     if (depth > 4 || val == null) return;
     if (typeof val === 'string') {
       const s = val.trim();
-      if (!s || s.length > 100 || s.includes(' ') && !CODENAME_KEY_RE.test(parentKey)) return;
+      if (!s || s.length > 100 || (s.includes(' ') && !CODENAME_KEY_RE.test(parentKey))) return;
       if (CODENAME_KEY_RE.test(parentKey) && s.length >= 2 && s.length <= 80 && !/^https?:\/\//i.test(s)) {
         modelRefs.add(`${parentKey}=${s}`);
       } else if (CODENAME_VAL_RE.test(s)) {
@@ -139,20 +171,84 @@ export async function fetchOpenAiStatsig() {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Anthropic Homepage Hydration Flags Extractor
+// 2. ChatGPT Web Chunks (CODEX_* & unreleased model/feature enums)
+// ---------------------------------------------------------------------------
+export function extractChatGptChunkSignals(js) {
+  const codexEnums = js.match(/CODEX_[A-Z0-9_]{3,64}/g) || [];
+  const modelSlugs =
+    js.match(/["']((?:gpt|codex|sora|o[3-9])[-_a-z0-9.]{2,40})["']/gi)?.map((s) => s.slice(1, -1)) || [];
+  const filteredModels = modelSlugs.filter(
+    (s) =>
+      !s.startsWith('CODEX_') &&
+      !/\.(png|jpg|jpeg|webp|svg|css|js|route)$/i.test(s) &&
+      !s.startsWith('gpt-4o-mini-2024')
+  );
+  return {
+    codexEnums: uniqueSorted(codexEnums),
+    modelSlugs: uniqueSorted(filteredModels),
+  };
+}
+
+export async function fetchChatGptChunks(previous = null) {
+  const html = await fetchText(PRELEAK_ENDPOINTS.chatgptHome);
+  const chunkUrls = resolveScriptUrls(
+    html,
+    'https://chatgpt.com',
+    /(?:https:\/\/[^"'\s<>\\]+)?\/assets\/[^"'\s<>\\]+\.js/g
+  ).slice(0, 20);
+
+  if (
+    previous?.chunkUrls &&
+    JSON.stringify(previous.chunkUrls) === JSON.stringify(chunkUrls) &&
+    previous.codexEnums
+  ) {
+    return previous;
+  }
+
+  const contents = await mapBounded(chunkUrls, 6, (u) => fetchText(u, {}, 15000));
+  const codexEnums = new Set();
+  const modelSlugs = new Set();
+  for (const js of contents) {
+    const sig = extractChatGptChunkSignals(js);
+    for (const e of sig.codexEnums) codexEnums.add(e);
+    for (const m of sig.modelSlugs) modelSlugs.add(m);
+  }
+  return {
+    chunkUrls,
+    codexEnums: uniqueSorted([...codexEnums]),
+    modelSlugs: uniqueSorted([...modelSlugs]),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 3. Statuspage Components (OpenAI & Claude)
+// ---------------------------------------------------------------------------
+export function parseStatusComponents(json) {
+  const comps = Array.isArray(json?.components) ? json.components : [];
+  return uniqueSorted(comps.map((c) => c?.name).filter(Boolean));
+}
+
+export async function fetchStatusComponents() {
+  const [openaiJson, claudeJson] = await Promise.all([
+    fetchJson(PRELEAK_ENDPOINTS.openaiStatus),
+    fetchJson(PRELEAK_ENDPOINTS.claudeStatus),
+  ]);
+  return {
+    openai: parseStatusComponents(openaiJson),
+    claude: parseStatusComponents(claudeJson),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 4. Anthropic Homepage Flags & Codename->Slug Routing Map
 // ---------------------------------------------------------------------------
 export function parseAnthropicFlags(html) {
-  const patterns = [
-    /\\"flags\\":(\{[^}]+\})/,
-    /"flags":(\{[^}]+\})/,
-  ];
+  const patterns = [/\\"flags\\":(\{[^}]+\})/, /"flags":(\{[^}]+\})/];
   for (const re of patterns) {
     const m = html.match(re);
     if (!m) continue;
     let raw = m[1];
-    if (raw.includes('\\"')) {
-      raw = raw.replace(/\\"/g, '"');
-    }
+    if (raw.includes('\\"')) raw = raw.replace(/\\"/g, '"');
     try {
       const obj = JSON.parse(raw);
       const sorted = {};
@@ -170,15 +266,99 @@ export function parseAnthropicFlags(html) {
   return null;
 }
 
-export async function fetchAnthropicFlags() {
+export function extractAnthropicCodenameMap(js) {
+  const mappings = [];
+  const re = /["']?([A-Za-z0-9_-]{3,50})["']?\s*:\s*\{\s*type\s*:\s*["']([^"']{2,50})["']\s*,\s*slug\s*:\s*["']([^"']{2,100})["']/g;
+  let m;
+  while ((m = re.exec(js)) !== null) {
+    mappings.push(`${m[1]} -> ${m[3]}`);
+  }
+  const slugs =
+    js.match(/["']((?:claude|project|feature)[-_a-z0-9/]{3,60})["']/gi)?.map((s) => s.slice(1, -1)) || [];
+  return {
+    mappings: uniqueSorted(mappings),
+    slugs: uniqueSorted(slugs.filter((s) => !/\.(png|jpg|svg|css|js|woff)$/i.test(s))),
+  };
+}
+
+export async function fetchAnthropicDeep(previous = null) {
   const html = await fetchText(PRELEAK_ENDPOINTS.anthropicHome);
   const flags = parseAnthropicFlags(html);
   if (!flags) throw new Error('Could not locate hydration flags in anthropic.com HTML');
-  return { flags };
+
+  const chunkUrls = resolveScriptUrls(
+    html,
+    'https://www.anthropic.com',
+    /(?:https:\/\/[^"'\s<>\\]+)?\/_next\/static\/chunks\/[^"'\s<>\\]+\.js/g
+  );
+
+  if (
+    previous?.chunkUrls &&
+    JSON.stringify(previous.chunkUrls) === JSON.stringify(chunkUrls) &&
+    previous.mappings
+  ) {
+    return { flags, chunkUrls, mappings: previous.mappings, slugs: previous.slugs };
+  }
+
+  const contents = await mapBounded(chunkUrls, 8, (u) => fetchText(u, {}, 12000));
+  const mappings = new Set();
+  const slugs = new Set();
+  for (const js of contents) {
+    const ext = extractAnthropicCodenameMap(js);
+    for (const mp of ext.mappings) mappings.add(mp);
+    for (const sl of ext.slugs) slugs.add(sl);
+  }
+
+  return {
+    flags,
+    chunkUrls,
+    mappings: uniqueSorted([...mappings]),
+    slugs: uniqueSorted([...slugs]),
+  };
 }
 
 // ---------------------------------------------------------------------------
-// 3. Google AI Studio 2-Step Bundle Model Extractor
+// 5. platform.claude.com JS Feature Keys
+// ---------------------------------------------------------------------------
+export function extractPlatformClaudeKeys(js) {
+  const keys =
+    js.match(/["']((?:claude|cowork|anthropic)[-_a-z0-9.]{4,60})["']/gi)?.map((s) => s.slice(1, -1)) || [];
+  return uniqueSorted(
+    keys.filter(
+      (k) =>
+        !/\.(png|jpg|svg|css|js|woff|ico)$/i.test(k) &&
+        !k.startsWith('claude.ai') &&
+        !k.startsWith('claude.com')
+    )
+  );
+}
+
+export async function fetchPlatformClaudeKeys(previous = null) {
+  const html = await fetchText(PRELEAK_ENDPOINTS.platformClaudeHome);
+  const chunkUrls = resolveScriptUrls(
+    html,
+    'https://platform.claude.com',
+    /(?:https:\/\/[^"'\s<>\\]+)?\/_next\/static\/(?:immutable\/)?chunks\/[^"'\s<>\\]+\.js/g
+  ).slice(0, 25);
+
+  if (
+    previous?.chunkUrls &&
+    JSON.stringify(previous.chunkUrls) === JSON.stringify(chunkUrls) &&
+    previous.keys
+  ) {
+    return previous;
+  }
+
+  const contents = await mapBounded(chunkUrls, 8, (u) => fetchText(u, {}, 12000));
+  const keys = new Set();
+  for (const js of contents) {
+    for (const k of extractPlatformClaudeKeys(js)) keys.add(k);
+  }
+  return { chunkUrls, keys: uniqueSorted([...keys]) };
+}
+
+// ---------------------------------------------------------------------------
+// 6. Google AI Studio 2-Step Bundle Model Extractor
 // ---------------------------------------------------------------------------
 export function extractAiStudioBundleUrls(html) {
   const matches = html.match(/https:\/\/www\.gstatic\.com\/_\/mss\/boq-makersuite\/[^"'\s<>\\]+/g) || [];
@@ -193,14 +373,16 @@ export function extractAiStudioModelsFromBundle(js) {
   );
 }
 
-export async function fetchAiStudioBundleModels() {
+export async function fetchAiStudioBundleModels(previous = null) {
   const html = await fetchText(PRELEAK_ENDPOINTS.aiStudioHome);
   const bundleUrls = extractAiStudioBundleUrls(html);
   if (bundleUrls.length === 0) {
     throw new Error('No boq-makersuite gstatic bundle URL found on aistudio.google.com');
   }
-  // Prioritize the main _b bundle if present
   const primary = bundleUrls.find((u) => u.includes('/m=_b')) || bundleUrls[0];
+  if (previous?.bundleUrl === primary && previous.models) {
+    return previous;
+  }
   const js = await fetchText(primary, {}, 20000);
   return {
     bundleUrl: primary,
@@ -209,7 +391,7 @@ export async function fetchAiStudioBundleModels() {
 }
 
 // ---------------------------------------------------------------------------
-// 4. Google Gemini v1alpha Discovery Spec Extractor
+// 7. Google Discovery (Gemini v1alpha, Gemini v1beta, Vertex v1beta1)
 // ---------------------------------------------------------------------------
 export function parseGeminiDiscovery(doc) {
   const methods = new Set();
@@ -261,13 +443,17 @@ export function parseGeminiDiscovery(doc) {
   };
 }
 
-export async function fetchGeminiV1AlphaDiscovery() {
-  const doc = await fetchJson(PRELEAK_ENDPOINTS.geminiV1Alpha);
-  return parseGeminiDiscovery(doc);
+export async function fetchDiscoveryAll() {
+  const [v1alpha, v1beta, vertexBeta] = await Promise.all([
+    fetchJson(PRELEAK_ENDPOINTS.geminiV1Alpha, {}, 20000).then(parseGeminiDiscovery),
+    fetchJson(PRELEAK_ENDPOINTS.geminiV1Beta, {}, 20000).then(parseGeminiDiscovery),
+    fetchJson(PRELEAK_ENDPOINTS.vertexV1Beta1, {}, 25000).then(parseGeminiDiscovery),
+  ]);
+  return { v1alpha, v1beta, vertexBeta };
 }
 
 // ---------------------------------------------------------------------------
-// 5. Google AI Studio OpenAPI Spec Extractor
+// 8. Google AI Studio OpenAPI Spec
 // ---------------------------------------------------------------------------
 export function parseAiStudioOpenApi(spec) {
   const paths = [];
@@ -310,44 +496,7 @@ export async function fetchAiStudioOpenApi() {
 }
 
 // ---------------------------------------------------------------------------
-// 6. 1st-Party llms.txt Doc Index Extractor
-// ---------------------------------------------------------------------------
-export function parseLlmsTxtUrls(text, baseOrigin = '') {
-  const urls = new Set();
-  for (const line of String(text || '').split(/\r?\n/)) {
-    const absMatches = line.match(/https?:\/\/[^\s)>\]"'`]+/g) || [];
-    for (const u of absMatches) urls.add(u.replace(/[.,;]+$/, ''));
-    const relMatches = line.match(/\]\((\/[^)\s]+)\)/g) || [];
-    for (const m of relMatches) {
-      const p = m.slice(2, -1);
-      urls.add(baseOrigin ? `${baseOrigin}${p}` : p);
-    }
-  }
-  return uniqueSorted([...urls]);
-}
-
-export async function fetchLlmsTxtIndexes() {
-  const results = {};
-  await Promise.all(
-    PRELEAK_ENDPOINTS.llmsTxt.map(async (item) => {
-      try {
-        const txt = await fetchText(item.url);
-        const origin = new URL(item.url).origin;
-        results[item.id] = {
-          label: item.label,
-          url: item.url,
-          urls: parseLlmsTxtUrls(txt, origin),
-        };
-      } catch (err) {
-        console.warn(`[PreLeak llms.txt] ${item.id} failed: ${err.message}`);
-      }
-    })
-  );
-  return results;
-}
-
-// ---------------------------------------------------------------------------
-// 7. Higgsfield 2-Step l10n Model/Capability Extractor
+// 9. Higgsfield 2-Step l10n Model/Capability Extractor
 // ---------------------------------------------------------------------------
 const HF_MODEL_KEY_RE =
   /^(?:KLING|MINIMAX|VEO|SORA|WAN|RUNWAY|SEEDANCE|FLUX|GPT|FABLE|MYTHOS|HAILUO|LUMA|PIKA|MIDJOURNEY|IMAGEN|GROK|CLAUDE|GEMINI)[A-Z0-9_.-]*$/;
@@ -359,7 +508,7 @@ export function extractHiggsfieldEnUrl(html) {
       const parsed = JSON.parse(m[1]);
       if (parsed?.assets?.en) return parsed.assets.en;
     } catch {
-      // fall through to direct regex
+      // fall through
     }
   }
   const direct = html.match(/https:\/\/l10n\.higgsfield\.ai\/l10n\/production\/r\/[^"'\s]+\/en\.[a-f0-9]+\.json/);
@@ -372,29 +521,121 @@ export function extractHiggsfieldKeys(obj, prefix = '', out = new Set(), depth =
     const pathKey = prefix ? `${prefix}.${k}` : k;
     if (HF_MODEL_KEY_RE.test(k)) {
       out.add(k);
-    } else if (/model|models|generator|preset|capability|capabilities/i.test(prefix) && typeof v === 'string' && k.length <= 64) {
+    } else if (
+      /model|models|generator|preset|capability|capabilities/i.test(prefix) &&
+      typeof v === 'string' &&
+      k.length <= 64
+    ) {
       out.add(pathKey);
     }
     if (v && typeof v === 'object' && !Array.isArray(v)) {
-      extractHiggsfieldEnKeysSafe(v, pathKey, out, depth + 1);
+      extractHiggsfieldKeys(v, pathKey, out, depth + 1);
     }
   }
   return uniqueSorted([...out]);
 }
 
-function extractHiggsfieldEnKeysSafe(v, pathKey, out, depth) {
-  extractHiggsfieldKeys(v, pathKey, out, depth);
-}
-
-export async function fetchHiggsfieldCatalog() {
+export async function fetchHiggsfieldCatalog(previous = null) {
   const html = await fetchText(PRELEAK_ENDPOINTS.higgsfieldHome);
   const enUrl = extractHiggsfieldEnUrl(html);
   if (!enUrl) throw new Error('Could not find __HF_I18N__ en.json URL on higgsfield.ai');
+  if (previous?.enUrl === enUrl && previous.keys) return previous;
   const json = await fetchJson(enUrl);
   return {
     enUrl,
     keys: extractHiggsfieldKeys(json),
   };
+}
+
+// ---------------------------------------------------------------------------
+// 10. Chinese Big Labs JS Bundle Monitors (Kimi/Moonshot, Zhipu/GLM, MiniMax)
+// ---------------------------------------------------------------------------
+export function extractChineseLabSignals(js, lab) {
+  const patterns = {
+    kimi: [
+      /["']((?:kimi|moonshot|k2|k3)[-_a-z0-9.]{1,35})["']/gi,
+      /\b(k3[a-zA-Z0-9_]{2,35}|kimi[A-Z][a-zA-Z0-9_]{2,35})\b/g,
+      /\b(K2\.[0-9]+|K3\.[0-9]+)\b/g,
+    ],
+    zai: [
+      /["']((?:glm|zcode|autoclaw|cogvideo|cogview)[-_a-z0-9.]{1,35})["']/gi,
+      /\b(GLM-[0-9][A-Za-z0-9.-]{1,25})\b/g,
+    ],
+    minimax: [
+      /["']((?:minimax|abab|hailuo)[-_a-z0-9.]{1,35})["']/gi,
+      /minimax-home-[a-z0-9-]{4,50}/gi,
+    ],
+  };
+
+  const out = new Set();
+  for (const re of patterns[lab] || []) {
+    let m;
+    while ((m = re.exec(js)) !== null) {
+      const val = (m[1] || m[0] || '').trim();
+      if (val && !/\.(png|jpg|jpeg|svg|css|js|woff|ico)$/i.test(val)) {
+        out.add(val);
+      }
+    }
+  }
+  return uniqueSorted([...out]);
+}
+
+async function scanLabChunks(lab, htmlUrl, baseOrigin, scriptRe, previous = null) {
+  const html = await fetchText(htmlUrl);
+  const chunkUrls = resolveScriptUrls(html, baseOrigin, scriptRe).slice(0, 18);
+  if (
+    previous?.chunkUrls &&
+    JSON.stringify(previous.chunkUrls) === JSON.stringify(chunkUrls) &&
+    previous.tokens
+  ) {
+    return previous;
+  }
+  const contents = await mapBounded(chunkUrls, 8, (u) => fetchText(u, {}, 12000));
+  const tokens = new Set();
+  for (const js of contents) {
+    for (const t of extractChineseLabSignals(js, lab)) tokens.add(t);
+  }
+  return { chunkUrls, tokens: uniqueSorted([...tokens]) };
+}
+
+export async function fetchChineseLabs(previous = {}) {
+  const [kimiWeb, moonshotPlatform, zai, minimax] = await Promise.all([
+    scanLabChunks(
+      'kimi',
+      PRELEAK_ENDPOINTS.kimiHome,
+      'https://www.kimi.com',
+      /https:\/\/statics\.moonshot\.cn\/kimi-web\/assets\/[^"'\s<>\\]+\.js/g,
+      previous.kimiWeb
+    ).catch(() => previous.kimiWeb || null),
+    scanLabChunks(
+      'kimi',
+      PRELEAK_ENDPOINTS.moonshotPlatform,
+      'https://platform.moonshot.ai',
+      /(?:https:\/\/[^"'\s<>\\]+)?\/_next\/static\/chunks\/[^"'\s<>\\]+\.js/g,
+      previous.moonshotPlatform
+    ).catch(() => previous.moonshotPlatform || null),
+    scanLabChunks(
+      'zai',
+      PRELEAK_ENDPOINTS.zaiHome,
+      'https://z.ai',
+      /https:\/\/z-cdn\.chatglm\.cn\/z-ai\/frontend\/[^"'\s<>\\]+\.js/g,
+      previous.zai
+    ).catch(() => previous.zai || null),
+    scanLabChunks(
+      'minimax',
+      PRELEAK_ENDPOINTS.minimaxHome,
+      'https://www.minimax.io',
+      /https:\/\/file\.cdn\.minimax\.io\/open_platform_web\/[^"'\s<>\\]+\.js/g,
+      previous.minimax
+    ).catch(() => previous.minimax || null),
+  ]);
+
+  const out = {};
+  if (kimiWeb) out.kimiWeb = kimiWeb;
+  if (moonshotPlatform) out.moonshotPlatform = moonshotPlatform;
+  if (zai) out.zai = zai;
+  if (minimax) out.minimax = minimax;
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -412,51 +653,97 @@ export function diffPreleakState(current = {}, previous = {}) {
   if (current.openaiStatsig && previous.openaiStatsig) {
     const c = current.openaiStatsig;
     const p = previous.openaiStatsig;
+    const newModelRefs = addedItems(c.modelRefs, p.modelRefs);
     const newGroups = addedItems(c.groupNames, p.groupNames);
     const newParams = addedItems(c.explicitParams, p.explicitParams);
-    const newRefs = addedItems(c.modelRefs, p.modelRefs);
-    const newValKeys = addedItems(c.valueKeys, p.valueKeys);
-    if (newGroups.length || newParams.length || newRefs.length || newValKeys.length) {
+    const newValueKeys = addedItems(c.valueKeys, p.valueKeys);
+    if (newModelRefs.length || newGroups.length || newParams.length || newValueKeys.length) {
       events.push({
         source: 'openaiStatsig',
         title: 'OpenAI StatSig Config Delta (ab.chatgpt.com)',
         url: 'https://chatgpt.com/',
         color: 0x10a37f,
-        details: {
-          newModelRefs: newRefs,
-          newGroups,
-          newParams,
-          newValueKeys: newValKeys,
-        },
+        details: { newModelRefs, newGroups, newParams, newValueKeys },
       });
     }
   }
 
-  // 2. Anthropic Flags
-  if (current.anthropicFlags?.flags && previous.anthropicFlags?.flags) {
-    const cFlags = current.anthropicFlags.flags;
-    const pFlags = previous.anthropicFlags.flags;
+  // 2. ChatGPT Web Chunks
+  if (current.chatgptChunks && previous.chatgptChunks) {
+    const newCodexEnums = addedItems(current.chatgptChunks.codexEnums, previous.chatgptChunks.codexEnums);
+    const newModelSlugs = addedItems(current.chatgptChunks.modelSlugs, previous.chatgptChunks.modelSlugs);
+    if (newCodexEnums.length || newModelSlugs.length) {
+      events.push({
+        source: 'chatgptChunks',
+        title: 'ChatGPT JS Chunks — New Codex / Model Enums',
+        url: PRELEAK_ENDPOINTS.chatgptHome,
+        color: 0x10a37f,
+        details: { newCodexEnums, newModelSlugs },
+      });
+    }
+  }
+
+  // 3. Statuspage Components
+  if (current.statusComponents && previous.statusComponents) {
+    for (const [provider, label, url, color] of [
+      ['openai', 'OpenAI Statuspage', 'https://status.openai.com/', 0x10a37f],
+      ['claude', 'Claude Statuspage', 'https://status.claude.com/', 0xd97706],
+    ]) {
+      const currArr = current.statusComponents[provider];
+      const prevArr = previous.statusComponents[provider];
+      if (currArr && prevArr) {
+        const newComponents = addedItems(currArr, prevArr);
+        if (newComponents.length) {
+          events.push({
+            source: `status:${provider}`,
+            title: `${label} — New Components Provisioned`,
+            url,
+            color,
+            details: { newComponents },
+          });
+        }
+      }
+    }
+  }
+
+  // 4. Anthropic Flags & Codename Map
+  if (current.anthropicDeep && previous.anthropicDeep) {
+    const cFlags = current.anthropicDeep.flags || {};
+    const pFlags = previous.anthropicDeep.flags || {};
     const addedFlags = [];
     const flippedFlags = [];
     for (const [k, v] of Object.entries(cFlags)) {
-      if (!(k in pFlags)) {
-        addedFlags.push(`${k}: ${JSON.stringify(v)}`);
-      } else if (pFlags[k] !== v) {
-        flippedFlags.push(`${k}: ${JSON.stringify(pFlags[k])} -> ${JSON.stringify(v)}`);
-      }
+      if (!(k in pFlags)) addedFlags.push(`${k}: ${JSON.stringify(v)}`);
+      else if (pFlags[k] !== v) flippedFlags.push(`${k}: ${JSON.stringify(pFlags[k])} -> ${JSON.stringify(v)}`);
     }
-    if (addedFlags.length || flippedFlags.length) {
+    const newCodenameMappings = addedItems(current.anthropicDeep.mappings, previous.anthropicDeep.mappings);
+    const newRouteSlugs = addedItems(current.anthropicDeep.slugs, previous.anthropicDeep.slugs);
+    if (addedFlags.length || flippedFlags.length || newCodenameMappings.length || newRouteSlugs.length) {
       events.push({
-        source: 'anthropicFlags',
-        title: 'Anthropic Homepage Hydration Flags Changed',
+        source: 'anthropicDeep',
+        title: 'Anthropic Flags & Codename Routing Updated',
         url: PRELEAK_ENDPOINTS.anthropicHome,
         color: 0xd97706,
-        details: { addedFlags, flippedFlags },
+        details: { addedFlags, flippedFlags, newCodenameMappings, newRouteSlugs },
       });
     }
   }
 
-  // 3. Google AI Studio 2-Step Bundle
+  // 5. platform.claude.com Keys
+  if (current.platformClaude?.keys && previous.platformClaude?.keys) {
+    const newKeys = addedItems(current.platformClaude.keys, previous.platformClaude.keys);
+    if (newKeys.length) {
+      events.push({
+        source: 'platformClaude',
+        title: 'Claude Platform JS — New Feature Keys',
+        url: PRELEAK_ENDPOINTS.platformClaudeHome,
+        color: 0xd97706,
+        details: { newKeys },
+      });
+    }
+  }
+
+  // 6. Google AI Studio 2-Step Bundle
   if (current.aiStudioBundle?.models && previous.aiStudioBundle?.models) {
     const newModels = addedItems(current.aiStudioBundle.models, previous.aiStudioBundle.models);
     if (newModels.length) {
@@ -470,26 +757,33 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
-  // 4. Gemini v1alpha Discovery
-  if (current.geminiV1Alpha && previous.geminiV1Alpha) {
-    const c = current.geminiV1Alpha;
-    const p = previous.geminiV1Alpha;
-    const newMethods = addedItems(c.methods, p.methods);
-    const newSchemas = addedItems(c.schemas, p.schemas);
-    const newFields = addedItems(c.schemaFields, p.schemaFields);
-    const newEnums = addedItems(c.enums, p.enums);
-    if (newMethods.length || newSchemas.length || newFields.length || newEnums.length) {
-      events.push({
-        source: 'geminiV1Alpha',
-        title: 'Gemini v1alpha Discovery Schema Updated',
-        url: PRELEAK_ENDPOINTS.geminiV1Alpha,
-        color: 0x4285f4,
-        details: { newMethods, newSchemas, newFields, newEnums },
-      });
+  // 7. Google Discovery (Gemini v1alpha, v1beta, Vertex v1beta1)
+  if (current.discovery && previous.discovery) {
+    for (const [key, label, url] of [
+      ['v1alpha', 'Gemini v1alpha Discovery', PRELEAK_ENDPOINTS.geminiV1Alpha],
+      ['v1beta', 'Gemini v1beta Discovery', PRELEAK_ENDPOINTS.geminiV1Beta],
+      ['vertexBeta', 'Vertex AI v1beta1 Discovery', PRELEAK_ENDPOINTS.vertexV1Beta1],
+    ]) {
+      const c = current.discovery[key];
+      const p = previous.discovery[key];
+      if (!c || !p) continue;
+      const newMethods = addedItems(c.methods, p.methods);
+      const newSchemas = addedItems(c.schemas, p.schemas);
+      const newFields = addedItems(c.schemaFields, p.schemaFields);
+      const newEnums = addedItems(c.enums, p.enums);
+      if (newMethods.length || newSchemas.length || newFields.length || newEnums.length) {
+        events.push({
+          source: `discovery:${key}`,
+          title: `${label} Schema Updated`,
+          url,
+          color: 0x4285f4,
+          details: { newMethods, newSchemas, newFields, newEnums },
+        });
+      }
     }
   }
 
-  // 5. AI Studio OpenAPI
+  // 8. AI Studio OpenAPI
   if (current.aiStudioOpenApi && previous.aiStudioOpenApi) {
     const c = current.aiStudioOpenApi;
     const p = previous.aiStudioOpenApi;
@@ -507,25 +801,7 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
-  // 6. 1st-Party llms.txt Feeds
-  if (current.llmsTxt && previous.llmsTxt) {
-    for (const [id, item] of Object.entries(current.llmsTxt)) {
-      const prevItem = previous.llmsTxt[id];
-      if (!prevItem?.urls) continue;
-      const newUrls = addedItems(item.urls, prevItem.urls);
-      if (newUrls.length) {
-        events.push({
-          source: `llmsTxt:${id}`,
-          title: `${item.label} llms.txt — New Doc Pages`,
-          url: item.url,
-          color: 0x8b5cf6,
-          details: { newUrls },
-        });
-      }
-    }
-  }
-
-  // 7. Higgsfield l10n
+  // 9. Higgsfield l10n
   if (current.higgsfield?.keys && previous.higgsfield?.keys) {
     const newKeys = addedItems(current.higgsfield.keys, previous.higgsfield.keys);
     if (newKeys.length) {
@@ -539,18 +815,45 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
+  // 10. Chinese Big Labs JS Bundles
+  if (current.chineseLabs && previous.chineseLabs) {
+    for (const [key, label, url] of [
+      ['kimiWeb', 'Kimi Web JS Chunks', PRELEAK_ENDPOINTS.kimiHome],
+      ['moonshotPlatform', 'Moonshot Platform JS Chunks', PRELEAK_ENDPOINTS.moonshotPlatform],
+      ['zai', 'Z.ai (GLM) JS Chunks', PRELEAK_ENDPOINTS.zaiHome],
+      ['minimax', 'MiniMax JS Chunks', PRELEAK_ENDPOINTS.minimaxHome],
+    ]) {
+      const c = current.chineseLabs[key];
+      const p = previous.chineseLabs[key];
+      if (!c?.tokens || !p?.tokens) continue;
+      const newTokens = addedItems(c.tokens, p.tokens);
+      if (newTokens.length) {
+        events.push({
+          source: `chinese:${key}`,
+          title: `${label} — New Model / Feature Tokens`,
+          url,
+          color: 0xf59e0b,
+          details: { newTokens },
+        });
+      }
+    }
+  }
+
   return events;
 }
 
-export async function collectAllPreleakSources() {
+export async function collectAllPreleakSources(previous = {}) {
   const tasks = [
-    ['openaiStatsig', fetchOpenAiStatsig],
-    ['anthropicFlags', fetchAnthropicFlags],
-    ['aiStudioBundle', fetchAiStudioBundleModels],
-    ['geminiV1Alpha', fetchGeminiV1AlphaDiscovery],
-    ['aiStudioOpenApi', fetchAiStudioOpenApi],
-    ['llmsTxt', fetchLlmsTxtIndexes],
-    ['higgsfield', fetchHiggsfieldCatalog],
+    ['openaiStatsig', () => fetchOpenAiStatsig()],
+    ['chatgptChunks', () => fetchChatGptChunks(previous.chatgptChunks)],
+    ['statusComponents', () => fetchStatusComponents()],
+    ['anthropicDeep', () => fetchAnthropicDeep(previous.anthropicDeep)],
+    ['platformClaude', () => fetchPlatformClaudeKeys(previous.platformClaude)],
+    ['aiStudioBundle', () => fetchAiStudioBundleModels(previous.aiStudioBundle)],
+    ['discovery', () => fetchDiscoveryAll()],
+    ['aiStudioOpenApi', () => fetchAiStudioOpenApi()],
+    ['higgsfield', () => fetchHiggsfieldCatalog(previous.higgsfield)],
+    ['chineseLabs', () => fetchChineseLabs(previous.chineseLabs || {})],
   ];
 
   const settled = await Promise.allSettled(tasks.map(([, fn]) => fn()));

@@ -12,14 +12,18 @@ import {
 } from '../api-tracker/discord.mjs';
 import {
   parseOpenAiStatsig,
+  extractChatGptChunkSignals,
+  parseStatusComponents,
   parseAnthropicFlags,
+  extractAnthropicCodenameMap,
+  extractPlatformClaudeKeys,
   extractAiStudioBundleUrls,
   extractAiStudioModelsFromBundle,
   parseGeminiDiscovery,
   parseAiStudioOpenApi,
-  parseLlmsTxtUrls,
   extractHiggsfieldEnUrl,
   extractHiggsfieldKeys,
+  extractChineseLabSignals,
   diffPreleakState,
 } from '../api-tracker/preleak.mjs';
 
@@ -290,9 +294,26 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     assert.deepEqual(openapi.enums, ['ModelId=gemini-4-carbon']);
   });
 
-  it('parses llms.txt URLs and Higgsfield __HF_I18N__ model keys', () => {
-    const urls = parseLlmsTxtUrls('- [Models](https://docs.x.ai/docs/models)\n- [Guide](/docs/new-agent)', 'https://docs.x.ai');
-    assert.deepEqual(urls, ['https://docs.x.ai/docs/models', 'https://docs.x.ai/docs/new-agent']);
+  it('extracts ChatGPT Codex enums, Statuspage components, Anthropic codename maps, and Chinese lab JS tokens', () => {
+    const cg = extractChatGptChunkSignals('const e="CODEX_APPGEN_LOCAL_OPERATION_BUILD",m="gpt-5.6-luna";');
+    assert.deepEqual(cg.codexEnums, ['CODEX_APPGEN_LOCAL_OPERATION_BUILD']);
+    assert.deepEqual(cg.modelSlugs, ['gpt-5.6-luna']);
+
+    const st = parseStatusComponents({ components: [{ name: 'dots' }, { name: 'Codex API' }] });
+    assert.deepEqual(st, ['Codex API', 'dots']);
+
+    const antMap = extractAnthropicCodenameMap(
+      'const r={featureProjectTusk:{type:"featureProjectTusk",slug:"claude-opus-5-5"}};'
+    );
+    assert.deepEqual(antMap.mappings, ['featureProjectTusk -> claude-opus-5-5']);
+    assert.ok(antMap.slugs.includes('claude-opus-5-5'));
+
+    const pc = extractPlatformClaudeKeys('const k="claude_code_cowork_switch_unavailable";');
+    assert.deepEqual(pc, ['claude_code_cowork_switch_unavailable']);
+
+    assert.ok(extractChineseLabSignals('const x="k31ProPurchase",y="K2.6";', 'kimi').includes('K2.6'));
+    assert.ok(extractChineseLabSignals('const x="GLM-5.3-Flash";', 'zai').includes('GLM-5.3-Flash'));
+    assert.ok(extractChineseLabSignals('const x="MiniMax-M2.5";', 'minimax').includes('MiniMax-M2.5'));
 
     const hfHtml = '<script>window.__HF_I18N__={"assets":{"en":"https://l10n.higgsfield.ai/l10n/production/r/abc123/en.deadbeef.json"}};</script>';
     assert.equal(
@@ -305,14 +326,18 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
 
   it('diffs only genuine deltas and builds clean Discord embeds', () => {
     const prev = {
-      anthropicFlags: { flags: { projectAriel: false } },
+      anthropicDeep: { flags: { projectAriel: false }, mappings: [], slugs: [] },
       aiStudioBundle: { models: ['models/gemini-3-pro'] },
-      higgsfield: { keys: ['KLING_3'] },
+      chineseLabs: { zai: { chunkUrls: ['a.js'], tokens: ['GLM-5.2'] } },
     };
     const curr = {
-      anthropicFlags: { flags: { projectAriel: true, projectQuill: false } },
+      anthropicDeep: {
+        flags: { projectAriel: true, projectQuill: false },
+        mappings: ['featureProjectTusk -> claude-opus-5-5'],
+        slugs: ['claude-opus-5-5'],
+      },
       aiStudioBundle: { models: ['models/gemini-3-pro', 'models/gemini-4-hydrogen'] },
-      higgsfield: { keys: ['KLING_3', 'KLING_4'] },
+      chineseLabs: { zai: { chunkUrls: ['b.js'], tokens: ['GLM-5.2', 'GLM-5.3'] } },
     };
     const events = diffPreleakState(curr, prev);
     assert.equal(events.length, 3);
