@@ -3,7 +3,7 @@
   "componentId": "opencode-cli",
   "version": "2.4.2",
   "observedVersion": "2.4.3",
-  "scannedVersion": "2.4.2",
+  "scannedVersion": "2.4.3",
   "deliveredVersion": "2.4.2",
   "alertedVersion": "2.4.3",
   "releaseId": "@opencode/cli@2.4.2",
@@ -12,36 +12,53 @@
   "versionScheme": "semver",
   "identityFingerprint": "b289d423cca1302f83a7fc5b95b5c4f97e480c55aa5db53561e0dd26b604ed76",
   "diagnosticFingerprint": null,
-  "scanId": "OC-20261126-001",
-  "coverageState": "COMPLETE",
+  "scanId": "OC-20261129-001",
+  "coverageState": "FAILED",
   "lastSuccessfulScan": "2026-11-26T00:51:28.816Z",
-  "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastFailureTime": "2026-11-29T19:35:10.005Z",
+  "lastDeliveryStatus": "PARTIAL",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
-    "acornAst": "completed",
+    "acornAst": "skipped",
     "goReSym": "skipped",
     "sourceMap": "skipped",
     "sevenZip": "skipped",
     "asar": "skipped",
-    "tar": "completed",
+    "tar": "skipped",
     "zip": "skipped",
-    "multiEncodingScanner": "completed"
+    "multiEncodingScanner": "skipped"
   },
   "pendingDelivery": {
     "scanId": "OC-20261129-001",
     "version": "2.4.3",
     "releaseKey": "82a7cc9eeb34e78dc72a43fb1ca1901b",
-    "status": "ALERTED",
+    "status": "PARTIAL",
     "alertSent": true,
     "alertMessageId": 708,
-    "expectedFiles": [],
+    "expectedFiles": [
+      "leaks.txt",
+      "diff.txt",
+      "strings.txt",
+      "urls.txt",
+      "models-and-pricing.txt",
+      "scan-summary.txt"
+    ],
     "deliveredFiles": [],
     "failedFiles": [],
-    "createdAt": "2026-11-29T19:35:04.851Z",
-    "updatedAt": "2026-11-29T19:35:04.851Z"
+    "coverageState": "FAILED",
+    "createdAt": "2026-11-29T19:35:10.005Z",
+    "updatedAt": "2026-11-29T19:35:10.005Z"
   },
   "deliveryLedger": [
+    {
+      "scanId": "OC-20261129-001",
+      "version": "2.4.3",
+      "status": "PARTIAL",
+      "coverageState": "FAILED",
+      "deliveredFiles": [],
+      "failedFiles": [],
+      "at": "2026-11-29T19:35:10.005Z"
+    },
     {
       "scanId": "OC-20261126-001",
       "version": "2.4.2",
@@ -178,35 +195,17 @@
   "recentSignals": [],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "lastCoverageGaps": [],
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
+  "lastCoverageGaps": [
+    "all: Failed to download https://registry.npmjs.org/@opencode/cli/-/cli-2.4.3.tgz: HTTP 404 transient npm CDN error downloading https://registry.npmjs.org/@opencode/cli/-/cli-2.4.3.tgz"
+  ],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 192,
-    "peakMemoryMb": 265
+    "executionTimeMs": 6387,
+    "peakMemoryMb": 171
   },
   "knownSignals": {}
 }
