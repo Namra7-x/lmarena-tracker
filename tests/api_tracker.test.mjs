@@ -345,4 +345,30 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     assert.equal(embeds.length, 3);
     assert.ok(embeds[0].title.includes('Anthropic'));
   });
+
+  it('paginates large pre-leak payloads across fields/embeds with zero "+N more" truncation', () => {
+    const manyKeys = Array.from({ length: 65 }, (_, i) => `claude_feature_key_${String(i + 1).padStart(2, '0')}_preview`);
+    const embeds = buildPreleakEmbeds([
+      {
+        source: 'platformClaude',
+        title: 'Claude Platform JS — New Feature Keys',
+        url: 'https://platform.claude.com/',
+        color: 0xd97706,
+        details: { newKeys: manyKeys },
+      },
+    ]);
+
+    assert.ok(embeds.length >= 1);
+    const combinedText = embeds.flatMap((e) => e.fields.map((f) => f.value)).join('\n');
+    assert.ok(!combinedText.includes('more_'), 'Must never drop items with +N more');
+    for (const k of manyKeys) {
+      assert.ok(combinedText.includes(k), `Missing item ${k}`);
+    }
+    for (const e of embeds) {
+      assert.ok(e.fields.length <= 25);
+      for (const f of e.fields) {
+        assert.ok(f.value.length <= 1024);
+      }
+    }
+  });
 });

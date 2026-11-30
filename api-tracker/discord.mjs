@@ -252,32 +252,88 @@ export async function sendDiscordEmbeds(embeds, webhookUrl = null) {
 }
 
 /**
- * Builds clean Discord embeds for 1st-party pre-announcement leak events.
+ * Splits a list of lines into chunks that fit safely inside a single Discord embed field (<= 1024 chars).
+ */
+function packLinesIntoFields(key, items, maxFieldChars = 950) {
+  const chunks = [];
+  let currentLines = [];
+  let currentLen = 0;
+
+  for (const raw of items) {
+    const line = `• \`${String(raw).slice(0, 180)}\``;
+    const addLen = (currentLines.length > 0 ? 1 : 0) + line.length;
+    if (currentLines.length > 0 && currentLen + addLen > maxFieldChars) {
+      chunks.push(currentLines.join('\n'));
+      currentLines = [line];
+      currentLen = line.length;
+    } else {
+      currentLines.push(line);
+      currentLen += addLen;
+    }
+  }
+  if (currentLines.length > 0) {
+    chunks.push(currentLines.join('\n'));
+  }
+
+  return chunks.map((value, idx) => ({
+    name: chunks.length > 1 ? `${key} (${items.length}) [${idx + 1}/${chunks.length}]` : `${key} (${items.length})`,
+    value,
+    inline: false,
+  }));
+}
+
+/**
+ * Builds clean, zero-truncation Discord embeds for 1st-party pre-announcement leak events.
+ * Automatically pages across multiple fields and embeds so nothing is ever cut off with "+N more".
  */
 export function buildPreleakEmbeds(events = []) {
-  return events.map((ev) => {
-    const fields = [];
+  const embeds = [];
+  const MAX_FIELDS_PER_EMBED = 20;
+  const MAX_CHARS_PER_EMBED = 5000;
+
+  for (const ev of events) {
+    const allFields = [];
     for (const [key, items] of Object.entries(ev.details || {})) {
       if (!Array.isArray(items) || items.length === 0) continue;
-      const shown = items.slice(0, 15).map((v) => `• \`${String(v).slice(0, 120)}\``);
-      if (items.length > 15) {
-        shown.push(`_… +${items.length - 15} more_`);
-      }
-      const value = shown.join('\n').slice(0, 1020) || '_none_';
-      fields.push({
-        name: `${key} (${items.length})`,
-        value,
-        inline: false,
-      });
+      allFields.push(...packLinesIntoFields(key, items));
     }
 
-    return {
-      title: `🚨 ${ev.title}`,
-      url: ev.url,
-      color: ev.color || QWEN_CONFIG.colors.info,
-      fields: fields.slice(0, 25),
-      footer: { text: `Pre-Leak Tracker • ${ev.source}` },
-      timestamp: new Date().toISOString(),
-    };
-  });
+    if (allFields.length === 0) continue;
+
+    // Group fields into 1 or more embeds staying strictly under Discord's 25-field / 6000-char limits
+    const pages = [];
+    let pageFields = [];
+    let pageChars = (ev.title?.length || 0) + 120;
+
+    for (const f of allFields) {
+      const fChars = f.name.length + f.value.length;
+      if (
+        pageFields.length > 0 &&
+        (pageFields.length >= MAX_FIELDS_PER_EMBED || pageChars + fChars > MAX_CHARS_PER_EMBED)
+      ) {
+        pages.push(pageFields);
+        pageFields = [f];
+        pageChars = (ev.title?.length || 0) + 120 + fChars;
+      } else {
+        pageFields.push(f);
+        pageChars += fChars;
+      }
+    }
+    if (pageFields.length > 0) pages.push(pageFields);
+
+    const totalPages = pages.length;
+    pages.forEach((fields, idx) => {
+      const suffix = totalPages > 1 ? ` (${idx + 1}/${totalPages})` : '';
+      embeds.push({
+        title: `🚨 ${ev.title}${suffix}`,
+        url: ev.url,
+        color: ev.color || QWEN_CONFIG.colors.info,
+        fields,
+        footer: { text: `Pre-Leak Tracker • ${ev.source}` },
+        timestamp: new Date().toISOString(),
+      });
+    });
+  }
+
+  return embeds;
 }
