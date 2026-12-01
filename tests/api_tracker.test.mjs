@@ -23,6 +23,7 @@ import {
   parseAiStudioOpenApi,
   extractHiggsfieldEnUrl,
   extractHiggsfieldKeys,
+  extractHiggsfieldMediaAndModels,
   extractChineseLabSignals,
   diffPreleakState,
 } from '../api-tracker/preleak.mjs';
@@ -308,8 +309,16 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     assert.deepEqual(antMap.mappings, ['featureProjectTusk -> claude-opus-5-5']);
     assert.ok(antMap.slugs.includes('claude-opus-5-5'));
 
-    const pc = extractPlatformClaudeKeys('const k="claude_code_cowork_switch_unavailable";');
-    assert.deepEqual(pc, ['claude_code_cowork_switch_unavailable']);
+    const pc = extractPlatformClaudeKeys(
+      'const a="Claude-ERROR",b="anthropic-client-build",c="claude_code_cowork_switch_unavailable",d="cowork-vm-service";'
+    );
+    assert.deepEqual(pc, ['claude_code_cowork_switch_unavailable', 'cowork-vm-service']);
+
+    const hfMedia = extractHiggsfieldMediaAndModels(
+      'const u="https://static.higgsfield.ai/wan-4.0/wan-4.0.mp4",m="wan-4.0";'
+    );
+    assert.deepEqual(hfMedia.staticMedia, ['https://static.higgsfield.ai/wan-4.0/wan-4.0.mp4']);
+    assert.deepEqual(hfMedia.modelTokens, ['wan-4.0']);
 
     assert.ok(extractChineseLabSignals('const x="k31ProPurchase",y="K2.6";', 'kimi').includes('K2.6'));
     assert.ok(extractChineseLabSignals('const x="GLM-5.3-Flash";', 'zai').includes('GLM-5.3-Flash'));

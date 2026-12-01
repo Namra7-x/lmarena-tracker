@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { computeLeakDiff } from '../leak-tracker/diff.mjs';
-import { isGenuineAiModelSku } from '../leak-tracker/fetcher.mjs';
+import { isGenuineAiModelSku, isMajorLabAzureModel } from '../leak-tracker/fetcher.mjs';
 import {
   buildGcpSkuEmbed,
   buildAzureFoundryEmbed,
@@ -226,5 +226,12 @@ describe('Leak Tracker — Notifier & Embed Formatter Verification', () => {
     assert.ok(embeds.title.includes('(28) [Part 1/2]'));
     assert.strictEqual(embeds.color, LEAK_CONFIG.colors.azure);
     assert.strictEqual(embeds.fields.length, 15);
+  });
+
+  it('filters Azure AI Foundry strictly to Big Labs & Chinese Labs', () => {
+    assert.strictEqual(isMajorLabAzureModel({ name: 'deepseek-ai--deepseek-v4.1-flash-1017', publisher: 'deepseek-ai' }), true);
+    assert.strictEqual(isMajorLabAzureModel({ name: 'Qwen3-235B', publisher: 'Alibaba' }), true);
+    assert.strictEqual(isMajorLabAzureModel({ name: 'gpt-5-5-mini', publisher: 'OpenAI' }), true);
+    assert.strictEqual(isMajorLabAzureModel({ name: 'random-user--bert-tiny-fine-tuned', publisher: 'HuggingFace' }), false);
   });
 });

@@ -59,6 +59,14 @@ async function runQwenTrack(isForceAlert, cliWebhook) {
   const { models, totalGroups, totalModels } = gatewayResult;
   console.log(`[Qwen Gateway] Discovered ${totalModels} models across ${totalGroups} model groups.`);
 
+  const prevCount = previousSnapshot?.models ? Object.keys(previousSnapshot.models).length : 0;
+  if (!isFirstRun && !isForceAlert && prevCount > 50 && models.size < Math.floor(prevCount * 0.5)) {
+    console.warn(
+      `[Qwen Tracker] Partial/degraded gateway response (${models.size} vs ${prevCount} baseline). Skipping diff to prevent false alerts.`
+    );
+    return { ok: false, degraded: true, count: models.size };
+  }
+
   await enrichModels(models, previousSnapshot, 10);
 
   const currentSnapshotData = {
@@ -110,6 +118,22 @@ async function runQwenTrack(isForceAlert, cliWebhook) {
   return { ok: true, eventsCount: embedsToSend.length, events };
 }
 
+function unionSorted(prevArr = [], currArr = []) {
+  return Array.from(new Set([...(prevArr || []), ...(currArr || [])])).sort();
+}
+
+function mergeMonotonicSection(prev, curr, arrayFields) {
+  if (!prev) return curr;
+  if (!curr) return prev;
+  const out = { ...curr };
+  for (const f of arrayFields) {
+    if (Array.isArray(prev[f]) || Array.isArray(curr[f])) {
+      out[f] = unionSorted(prev[f], curr[f]);
+    }
+  }
+  return out;
+}
+
 async function runPreleakTrack(cliWebhook) {
   const startTime = Date.now();
   const previous = loadJsonFile(PRELEAK_SNAPSHOT_FILE, 'preleak_snapshot.json') || {};
@@ -119,7 +143,8 @@ async function runPreleakTrack(cliWebhook) {
     console.warn(`[Pre-Leak Tracker] Source warnings: ${errors.join(' | ')}`);
   }
 
-  // Merge fetched sources onto previous so transient source failures never erase baselines
+  // Merge fetched sources monotonically onto previous so transient chunk timeouts
+  // or CDN replica shifts can NEVER shrink seen sets or trigger repeat spam.
   const merged = { ...previous };
   delete merged.llmsTxt;
   delete merged.anthropicFlags;
@@ -133,12 +158,49 @@ async function runPreleakTrack(cliWebhook) {
       const nextSub = { ...prevSub };
       for (const [subKey, subVal] of Object.entries(val || {})) {
         if (!prevSub[subKey]) newlyBaselined++;
-        nextSub[subKey] = subVal;
+        if (key === 'chineseLabs') {
+          nextSub[subKey] = mergeMonotonicSection(prevSub[subKey], subVal, ['tokens']);
+        } else if (key === 'discovery') {
+          nextSub[subKey] = mergeMonotonicSection(prevSub[subKey], subVal, [
+            'methods',
+            'schemas',
+            'schemaFields',
+            'enums',
+          ]);
+        } else {
+          nextSub[subKey] = unionSorted(prevSub[subKey], subVal);
+        }
       }
       merged[key] = nextSub;
     } else {
       if (!previous[key]) newlyBaselined++;
-      merged[key] = val;
+      if (key === 'openaiStatsig') {
+        merged[key] = mergeMonotonicSection(previous[key], val, [
+          'groupNames',
+          'explicitParams',
+          'valueKeys',
+          'modelRefs',
+        ]);
+      } else if (key === 'chatgptChunks') {
+        merged[key] = mergeMonotonicSection(previous[key], val, ['codexEnums', 'modelSlugs']);
+      } else if (key === 'anthropicDeep') {
+        merged[key] = {
+          ...(val || {}),
+          flags: { ...(previous[key]?.flags || {}), ...(val?.flags || {}) },
+          mappings: unionSorted(previous[key]?.mappings, val?.mappings),
+          slugs: unionSorted(previous[key]?.slugs, val?.slugs),
+        };
+      } else if (key === 'platformClaude') {
+        merged[key] = mergeMonotonicSection(previous[key], val, ['keys']);
+      } else if (key === 'aiStudioBundle') {
+        merged[key] = mergeMonotonicSection(previous[key], val, ['models']);
+      } else if (key === 'aiStudioOpenApi') {
+        merged[key] = mergeMonotonicSection(previous[key], val, ['paths', 'schemas', 'enums']);
+      } else if (key === 'higgsfield') {
+        merged[key] = mergeMonotonicSection(previous[key], val, ['keys', 'staticMedia', 'modelTokens']);
+      } else {
+        merged[key] = val;
+      }
     }
   }
 

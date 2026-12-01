@@ -73,7 +73,16 @@ export async function fetchGcpSkus() {
 
 /**
  * 2. Azure AI Foundry Asset Catalog Fetcher
+ * Filtered strictly to Big Labs & Chinese Labs so community AzureML re-uploads don't spam.
  */
+const AZURE_MAJOR_LAB_RE =
+  /\b(?:openai|gpt|o[1-9]-|codex|sora|anthropic|claude|google|gemini|gemma|veo|imagen|xai|grok|meta|llama|mistral|codestral|cohere|command|deepseek|qwen|qwq|alibaba|zhipu|glm|chatglm|minimax|moonshot|kimi|bytedance|seed|doubao|stepfun|baichun|yi-|hunyuan|ernie|nvidia|nemotron|microsoft|phi-)\b/i;
+
+export function isMajorLabAzureModel(model) {
+  const hay = `${model?.name || ''} ${model?.displayName || ''} ${model?.publisher || ''}`;
+  return AZURE_MAJOR_LAB_RE.test(hay);
+}
+
 export async function fetchAzureFoundryModels() {
   const body = JSON.stringify({
     order: [{ field: 'createdTime', direction: 'desc' }],
@@ -89,15 +98,17 @@ export async function fetchAzureFoundryModels() {
   const data = await res.json();
   const summaries = data.summaries || [];
 
-  return summaries.map((m) => ({
-    name: m.name || m.displayName,
-    version: m.version || 'latest',
-    publisher: m.publisher || 'Unknown',
-    lifecycleStatus: m.lifecycleStatus || 'Active',
-    createdTime: m.createdTime || null,
-    displayName: m.displayName || m.name,
-    registry: m.registry || 'azureml',
-  }));
+  return summaries
+    .map((m) => ({
+      name: m.name || m.displayName,
+      version: m.version || 'latest',
+      publisher: m.publisher || 'Unknown',
+      lifecycleStatus: m.lifecycleStatus || 'Active',
+      createdTime: m.createdTime || null,
+      displayName: m.displayName || m.name,
+      registry: m.registry || 'azureml',
+    }))
+    .filter(isMajorLabAzureModel);
 }
 
 /**

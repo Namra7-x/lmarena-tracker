@@ -143,7 +143,62 @@ export async function runLeakTracker(options = {}) {
   };
 
   const baseline = loadSnapshot();
+
+  // Preserve prior baseline data on transient fetch failures/empty responses
+  // and keep a monotonic union for Azure Foundry so #50/#51 rotation never ping-pongs.
+  if (baseline) {
+    if (gcpRes.status !== 'fulfilled' || current.gcpSkus.length === 0) {
+      current.gcpSkus = baseline.gcpSkus || [];
+    }
+    if (azureRetailRes.status !== 'fulfilled' || current.azureRetailPrices.length === 0) {
+      current.azureRetailPrices = baseline.azureRetailPrices || [];
+    }
+    if (vertexHtmlRes.status !== 'fulfilled' || current.googleVertexPricingModels.length === 0) {
+      current.googleVertexPricingModels = baseline.googleVertexPricingModels || [];
+    }
+    if (awsBedrockRes.status !== 'fulfilled' || current.awsBedrockMaster.products.length === 0) {
+      current.awsBedrockMaster = baseline.awsBedrockMaster || current.awsBedrockMaster;
+    }
+    if (awsOffersRes.status !== 'fulfilled' || current.awsOffersIndex.offerCodes.length === 0) {
+      current.awsOffersIndex = baseline.awsOffersIndex || current.awsOffersIndex;
+    }
+    if (jumpstartRes.status !== 'fulfilled' || current.jumpstartProprietary.length === 0) {
+      current.jumpstartProprietary = baseline.jumpstartProprietary || [];
+    }
+    if (anthropicPyRes.status !== 'fulfilled' || current.anthropicPythonSdkModels.length === 0) {
+      current.anthropicPythonSdkModels = baseline.anthropicPythonSdkModels || [];
+    }
+    if (googleGenaiPyRes.status !== 'fulfilled' || current.googleGenaiPythonModels.length === 0) {
+      current.googleGenaiPythonModels = baseline.googleGenaiPythonModels || [];
+    }
+    if (codexRes.status !== 'fulfilled' || current.openaiCodexModels.length === 0) {
+      current.openaiCodexModels = baseline.openaiCodexModels || [];
+    }
+    if (commitsRes.status !== 'fulfilled' || current.openaiCommits.length === 0) {
+      current.openaiCommits = baseline.openaiCommits || [];
+    }
+    if (openapiYamlRes.status !== 'fulfilled' || current.openaiOpenapiYaml.modelEnums.length === 0) {
+      current.openaiOpenapiYaml = baseline.openaiOpenapiYaml || current.openaiOpenapiYaml;
+    }
+  }
+
   let diff = computeLeakDiff(current, baseline);
+
+  // Merge Azure Foundry seen models monotonically (after computing diff) so items
+  // rotating past slot #50 remain in baseline and never re-trigger.
+  if (baseline?.azureFoundryModels) {
+    const seenMap = new Map();
+    for (const m of current.azureFoundryModels) {
+      seenMap.set(`${m.name}::${m.version}`, m);
+    }
+    for (const m of baseline.azureFoundryModels) {
+      const k = `${m.name}::${m.version}`;
+      if (!seenMap.has(k) && seenMap.size < 400) {
+        seenMap.set(k, m);
+      }
+    }
+    current.azureFoundryModels = Array.from(seenMap.values());
+  }
 
   // 1. Initial Baseline Run
   if (diff.isFirstRun && !isForceAlert) {

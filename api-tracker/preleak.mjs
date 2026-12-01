@@ -318,17 +318,19 @@ export async function fetchAnthropicDeep(previous = null) {
 }
 
 // ---------------------------------------------------------------------------
-// 5. platform.claude.com JS Feature Keys
+// 5. platform.claude.com JS Feature Keys (filtered against header/domain noise)
 // ---------------------------------------------------------------------------
+const PLATFORM_CLAUDE_NOISE_RE =
+  /^(?:claude-error|anthropic-client-|anthropic-device-id|anthropic-anonymous-id|anthropic\.com|anthropicclaude|anthropicpbc\.|claudeai\.v1|claudeusercontent\.com|claude_ai_web|claude\.ai|claude\.com|claude_pzs8)/i;
+
 export function extractPlatformClaudeKeys(js) {
   const keys =
     js.match(/["']((?:claude|cowork|anthropic)[-_a-z0-9.]{4,60})["']/gi)?.map((s) => s.slice(1, -1)) || [];
   return uniqueSorted(
     keys.filter(
       (k) =>
-        !/\.(png|jpg|svg|css|js|woff|ico)$/i.test(k) &&
-        !k.startsWith('claude.ai') &&
-        !k.startsWith('claude.com')
+        !/\.(png|jpg|jpeg|svg|css|js|woff|ico)$/i.test(k) &&
+        !PLATFORM_CLAUDE_NOISE_RE.test(k)
     )
   );
 }
@@ -506,13 +508,17 @@ export function extractHiggsfieldEnUrl(html) {
   if (m) {
     try {
       const parsed = JSON.parse(m[1]);
-      if (parsed?.assets?.en) return parsed.assets.en;
+      if (parsed?.assets?.en) {
+        return new URL(parsed.assets.en, 'https://higgsfield.ai').toString();
+      }
     } catch {
       // fall through
     }
   }
-  const direct = html.match(/https:\/\/l10n\.higgsfield\.ai\/l10n\/production\/r\/[^"'\s]+\/en\.[a-f0-9]+\.json/);
-  return direct ? direct[0] : null;
+  const direct = html.match(
+    /(?:https:\/\/l10n\.higgsfield\.ai\/l10n\/production\/r\/[^"'\s]+\/en\.[a-f0-9]+\.json|\/_i18n\/en\.[a-f0-9]+\.json)/
+  );
+  return direct ? new URL(direct[0], 'https://higgsfield.ai').toString() : null;
 }
 
 export function extractHiggsfieldKeys(obj, prefix = '', out = new Set(), depth = 0) {
@@ -535,15 +541,84 @@ export function extractHiggsfieldKeys(obj, prefix = '', out = new Set(), depth =
   return uniqueSorted([...out]);
 }
 
+export function extractHiggsfieldMediaAndModels(text) {
+  const staticMedia = [];
+  const rawStatic = text.match(/https:\/\/static\.higgsfield\.ai\/[^"'\s<>\\`]+/g) || [];
+  for (const u of rawStatic) {
+    if (
+      u.endsWith('.mp4') ||
+      /\/(?:promotions|skill-drafts|supercomputer|wan|kling|seedance|veo|sora|minimax|fable)/i.test(u)
+    ) {
+      staticMedia.push(u);
+    }
+  }
+  const modelTokens =
+    text
+      .match(
+        /["']((?:wan|kling|veo|sora|minimax|seedance|runway|flux|luma|pika|hailuo)[-_a-z0-9.]{2,35})["']/gi
+      )
+      ?.map((s) => s.slice(1, -1))
+      .filter((s) => !/\.(png|jpg|jpeg|webp|svg|css|js|woff)$/i.test(s)) || [];
+  return {
+    staticMedia: uniqueSorted(staticMedia),
+    modelTokens: uniqueSorted(modelTokens),
+  };
+}
+
 export async function fetchHiggsfieldCatalog(previous = null) {
-  const html = await fetchText(PRELEAK_ENDPOINTS.higgsfieldHome);
-  const enUrl = extractHiggsfieldEnUrl(html);
+  const [homeHtml, videoHtml, exploreHtml] = await Promise.all([
+    fetchText(PRELEAK_ENDPOINTS.higgsfieldHome),
+    fetchText('https://higgsfield.ai/video').catch(() => ''),
+    fetchText('https://higgsfield.ai/explore').catch(() => ''),
+  ]);
+
+  const enUrl = extractHiggsfieldEnUrl(homeHtml);
   if (!enUrl) throw new Error('Could not find __HF_I18N__ en.json URL on higgsfield.ai');
-  if (previous?.enUrl === enUrl && previous.keys) return previous;
-  const json = await fetchJson(enUrl);
+
+  const chunkUrls = resolveScriptUrls(
+    homeHtml + '\n' + videoHtml + '\n' + exploreHtml,
+    'https://higgsfield.ai',
+    /(?:https:\/\/[^"'\s<>\\]+)?\/(?:_next\/static|assets)\/[^"'\s<>\\]+\.js/g
+  ).slice(0, 45);
+
+  const enUnchanged = previous?.enUrl === enUrl && previous?.keys;
+  const chunksUnchanged =
+    previous?.chunkUrls &&
+    JSON.stringify(previous.chunkUrls) === JSON.stringify(chunkUrls) &&
+    previous?.staticMedia &&
+    previous?.modelTokens;
+
+  if (enUnchanged && chunksUnchanged) {
+    return previous;
+  }
+
+  const [json, chunkTexts] = await Promise.all([
+    enUnchanged ? Promise.resolve(null) : fetchJson(enUrl),
+    chunksUnchanged ? Promise.resolve([]) : mapBounded(chunkUrls, 10, (u) => fetchText(u, {}, 12000)),
+  ]);
+
+  const keys = enUnchanged ? previous.keys : extractHiggsfieldKeys(json);
+
+  let staticMedia = previous?.staticMedia || [];
+  let modelTokens = previous?.modelTokens || [];
+  if (!chunksUnchanged) {
+    const mediaSet = new Set();
+    const tokenSet = new Set();
+    for (const txt of [homeHtml, videoHtml, exploreHtml, ...chunkTexts]) {
+      const ext = extractHiggsfieldMediaAndModels(txt);
+      for (const m of ext.staticMedia) mediaSet.add(m);
+      for (const t of ext.modelTokens) tokenSet.add(t);
+    }
+    staticMedia = uniqueSorted([...mediaSet]);
+    modelTokens = uniqueSorted([...tokenSet]);
+  }
+
   return {
     enUrl,
-    keys: extractHiggsfieldKeys(json),
+    chunkUrls,
+    keys,
+    staticMedia,
+    modelTokens,
   };
 }
 
@@ -801,16 +876,18 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
-  // 9. Higgsfield l10n
-  if (current.higgsfield?.keys && previous.higgsfield?.keys) {
+  // 9. Higgsfield l10n + static.higgsfield.ai media & model tokens
+  if (current.higgsfield && previous.higgsfield) {
     const newKeys = addedItems(current.higgsfield.keys, previous.higgsfield.keys);
-    if (newKeys.length) {
+    const newStaticMedia = addedItems(current.higgsfield.staticMedia, previous.higgsfield.staticMedia);
+    const newModelTokens = addedItems(current.higgsfield.modelTokens, previous.higgsfield.modelTokens);
+    if (newKeys.length || newStaticMedia.length || newModelTokens.length) {
       events.push({
         source: 'higgsfield',
-        title: 'Higgsfield l10n — New Model / Capability Keys',
+        title: 'Higgsfield — New Media / Model / l10n Leaks',
         url: PRELEAK_ENDPOINTS.higgsfieldHome,
         color: 0xec4899,
-        details: { newKeys },
+        details: { newStaticMedia, newModelTokens, newKeys },
       });
     }
   }
