@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "cursor-cli",
-  "version": "2026.11.30-6facbbb",
+  "version": "2026.12.01-2cce722",
   "observedVersion": "2026.12.01-2cce722",
-  "scannedVersion": "2026.11.30-6facbbb",
-  "deliveredVersion": "2026.11.30-6facbbb",
+  "scannedVersion": "2026.12.01-2cce722",
+  "deliveredVersion": "2026.12.01-2cce722",
   "alertedVersion": "2026.12.01-2cce722",
-  "releaseId": "cursor-cli@2026.11.30-6facbbb",
-  "releaseKey": "07da31ee1e349e81d77e281104b56f5c",
+  "releaseId": "cursor-cli@2026.12.01-2cce722",
+  "releaseKey": "2f9acde388796fd1e4731c106ac1b3ca",
   "channel": "stable",
   "versionScheme": "build",
-  "identityFingerprint": "104b04462690387a1de3fe1b41252949d5a1d3a27425dd6ff9ab4a2ecbe724fb",
+  "identityFingerprint": "78884f15601fab89f0efeeb01ade5858b86984098937a04e41dc560f3a94f62d",
   "diagnosticFingerprint": null,
-  "scanId": "CL-20261130-001",
+  "scanId": "CL-20261201-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-11-30T23:14:10.899Z",
+  "lastSuccessfulScan": "2026-12-01T03:55:57.361Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "CL-20261201-001",
-    "version": "2026.12.01-2cce722",
-    "releaseKey": "2f9acde388796fd1e4731c106ac1b3ca",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 750,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-01T03:55:35.553Z",
-    "updatedAt": "2026-12-01T03:55:35.553Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CL-20261201-001",
+      "version": "2026.12.01-2cce722",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-01T03:55:57.361Z"
+    },
     {
       "scanId": "CL-20261130-001",
       "version": "2026.11.30-6facbbb",
@@ -77,6 +81,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "2026.12.01-2cce722",
+      "releaseKey": "2f9acde388796fd1e4731c106ac1b3ca",
+      "scanId": "CL-20261201-001",
+      "scannedAt": "2026-12-01T03:55:57.361Z",
+      "deliveredAt": "2026-12-01T03:55:57.361Z",
+      "artifactSha256": "8a92450520d22f8126df110b972a8343d2ee5848774d732ffd38e6fc81a06582",
+      "stringCount": 31548,
+      "urlCount": 111
+    },
+    {
       "version": "2026.11.30-6facbbb",
       "releaseKey": "07da31ee1e349e81d77e281104b56f5c",
       "scanId": "CL-20261130-001",
@@ -102,13 +116,13 @@
     {
       "category": "model_id",
       "value": "claude-4.5-haiku",
-      "score": 50,
+      "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "dist-package/3178.index.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "dist-package/9093.index.js",
       "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
@@ -116,13 +130,13 @@
     {
       "category": "model_id",
       "value": "claude-4.5-haiku-thinking",
-      "score": 50,
+      "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "dist-package/3178.index.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "dist-package/9093.index.js",
       "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
@@ -130,13 +144,13 @@
     {
       "category": "model_id",
       "value": "gemini-2.5-flash",
-      "score": 50,
+      "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "dist-package/3178.index.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "dist-package/9093.index.js",
       "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
@@ -144,13 +158,13 @@
     {
       "category": "model_id",
       "value": "gemini-2.5-pro",
-      "score": 50,
+      "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "dist-package/3178.index.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "dist-package/9093.index.js",
       "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
@@ -158,13 +172,13 @@
     {
       "category": "model_id",
       "value": "grok-bot-setup-fetch.mjs",
-      "score": 50,
+      "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "dist-package/4670.index.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "dist-package/579.index.js",
       "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
@@ -172,13 +186,13 @@
     {
       "category": "model_id",
       "value": "grok-bot-setup-pass.mjs",
-      "score": 50,
+      "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "dist-package/4670.index.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "dist-package/579.index.js",
       "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
@@ -186,13 +200,13 @@
     {
       "category": "model_id",
       "value": "grok-bot-setup-workload",
-      "score": 50,
+      "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "dist-package/4670.index.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "dist-package/579.index.js",
       "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
@@ -246,50 +260,8 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/4670.index.js",
+      "filePath": "dist-package/579.index.js",
       "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_time",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "dist-package/merkle-tree-napi.darwin-arm64.node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-5",
-      "score": 35,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "dist-package/1589.index.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "x-money",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "dist-package/index.js",
-      "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -820,7 +792,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/3154.index.js",
+      "filePath": "dist-package/8511.index.js",
       "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -829,27 +801,13 @@
     },
     {
       "category": "model_id",
-      "value": "chrome-pro",
+      "value": "gpt-5",
       "score": 25,
       "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
+      "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/file_service.darwin-arm64.node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "grok-plugins",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/index.js",
-      "discoveryMethod": null,
+      "filePath": "dist-package/9269.index.js",
+      "discoveryMethod": "ast_property_model",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -871,20 +829,6 @@
     },
     {
       "category": "model_id",
-      "value": "regctrl-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/file_service.darwin-arm64.node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
       "value": "unix-pro",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -898,13 +842,27 @@
       ]
     },
     {
+      "category": "model_id",
+      "value": "x-money",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "dist-package/index.js",
+      "discoveryMethod": "ast_binary_equality_model",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
       "category": "pricing",
       "value": "unknown | input $0/1M | output $?/1M",
       "score": 18,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/1684.index.js",
+      "filePath": "dist-package/126.index.js",
       "discoveryMethod": "ast_pricing_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -988,7 +946,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/5874.index.js",
+      "filePath": "dist-package/5989.index.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1016,7 +974,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/3265.index.js",
+      "filePath": "dist-package/5930.index.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1044,7 +1002,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/3039.index.js",
+      "filePath": "dist-package/1123.index.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1058,7 +1016,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/4586.index.js",
+      "filePath": "dist-package/3821.index.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1072,7 +1030,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/4586.index.js",
+      "filePath": "dist-package/3821.index.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1100,7 +1058,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/966.index.js",
+      "filePath": "dist-package/4982.index.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1114,7 +1072,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/3731.index.js",
+      "filePath": "dist-package/6496.index.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1142,7 +1100,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/4670.index.js",
+      "filePath": "dist-package/579.index.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1389,34 +1347,6 @@
     },
     {
       "category": "feature_flag",
-      "value": "enableFileWatcher",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/file_service.darwin-arm64.node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isFocusEnabled",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/index.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
       "value": "unknown",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1424,48 +1354,6 @@
       "diffStatus": "PERSISTENT",
       "filePath": "dist-package/9991.index.js",
       "discoveryMethod": "ast_binary_equality_flag",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "useCanvasState",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/7486.index.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "useCursorPageTheme",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/7486.index.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "useHostTheme",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/7486.index.js",
-      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -1652,53 +1540,19 @@
       "platforms": [
         "darwin"
       ]
-    },
-    {
-      "category": "ui_string",
-      "value": "Powered by WebAssembly",
-      "score": 7,
-      "tier": "HIDDEN",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "dist-package/node_modules/@jsquash/webp/README.md",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
     }
   ],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 20912,
-    "peakMemoryMb": 232
+    "executionTimeMs": 15649,
+    "peakMemoryMb": 210
   },
   "knownSignals": {}
 }
