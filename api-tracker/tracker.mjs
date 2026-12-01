@@ -197,7 +197,17 @@ async function runPreleakTrack(cliWebhook) {
       } else if (key === 'aiStudioOpenApi') {
         merged[key] = mergeMonotonicSection(previous[key], val, ['paths', 'schemas', 'enums']);
       } else if (key === 'higgsfield') {
-        merged[key] = mergeMonotonicSection(previous[key], val, ['keys', 'staticMedia', 'modelTokens']);
+        if (!previous[key]?.enumModels || !previous[key]?.featureFlags) newlyBaselined++;
+        merged[key] = {
+          ...mergeMonotonicSection(previous[key], val, [
+            'keys',
+            'staticMedia',
+            'modelTokens',
+            'enumModels',
+            'modelTitles',
+          ]),
+          featureFlags: { ...(previous[key]?.featureFlags || {}), ...(val?.featureFlags || {}) },
+        };
       } else {
         merged[key] = val;
       }

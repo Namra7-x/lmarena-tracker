@@ -24,6 +24,7 @@ import {
   extractHiggsfieldEnUrl,
   extractHiggsfieldKeys,
   extractHiggsfieldMediaAndModels,
+  parseHiggsfieldPosthogFlags,
   extractChineseLabSignals,
   diffPreleakState,
 } from '../api-tracker/preleak.mjs';
@@ -315,10 +316,18 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     assert.deepEqual(pc, ['claude_code_cowork_switch_unavailable', 'cowork-vm-service']);
 
     const hfMedia = extractHiggsfieldMediaAndModels(
-      'const u="https://static.higgsfield.ai/wan-4.0/wan-4.0.mp4",m="wan-4.0";'
+      'const p=y("wan-4.0/wan-4.0","mp4"),t=y("wan-4.0/wan-4.0-poster","webp");const m=`wan2_6.wan2_7.wan3_0.wan3_0_prime.wan4_0.kling4_0.seedance_2_5.veo3_1.sora2_video.minimax_h3.flux_3_video`.split(`.`);const c={title:"Wan 4.0",model:"wan-4.0"};'
     );
-    assert.deepEqual(hfMedia.staticMedia, ['https://static.higgsfield.ai/wan-4.0/wan-4.0.mp4']);
-    assert.deepEqual(hfMedia.modelTokens, ['wan-4.0']);
+    assert.ok(hfMedia.staticMedia.includes('https://static.higgsfield.ai/wan-4.0/wan-4.0.mp4'));
+    assert.ok(hfMedia.staticMedia.includes('https://static.higgsfield.ai/wan-4.0/wan-4.0-poster.webp'));
+    assert.ok(hfMedia.enumModels.includes('wan4_0'));
+    assert.ok(hfMedia.modelTitles.includes('Wan 4.0'));
+    assert.ok(hfMedia.modelTokens.includes('wan-4.0'));
+
+    const ph = parseHiggsfieldPosthogFlags({
+      featureFlags: { 'video-seedance-2-5-4k': true, 'short-drama-studio': false },
+    });
+    assert.deepEqual(ph, { 'short-drama-studio': false, 'video-seedance-2-5-4k': true });
 
     assert.ok(extractChineseLabSignals('const x="k31ProPurchase",y="K2.6";', 'kimi').includes('K2.6'));
     assert.ok(extractChineseLabSignals('const x="GLM-5.3-Flash";', 'zai').includes('GLM-5.3-Flash'));

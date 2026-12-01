@@ -31,6 +31,8 @@ export const PRELEAK_ENDPOINTS = {
   vertexV1Beta1: 'https://us-central1-aiplatform.googleapis.com/$discovery/rest?version=v1beta1',
   aiStudioOpenApi: 'https://aistudio.google.com/api-reference/generate-content.openapi.json',
   higgsfieldHome: 'https://higgsfield.ai/',
+  higgsfieldPosthog: 'https://e.higgsfield.ai/decide?v=3',
+  higgsfieldPosthogKey: 'phc_nAcCHDBUspNpjMXoEt7RUffSwfjsVsYAPVwEeHAfsWEd',
   kimiHome: 'https://www.kimi.com/',
   moonshotPlatform: 'https://platform.moonshot.ai/',
   zaiHome: 'https://z.ai/',
@@ -541,6 +543,18 @@ export function extractHiggsfieldKeys(obj, prefix = '', out = new Set(), depth =
   return uniqueSorted([...out]);
 }
 
+export function parseHiggsfieldPosthogFlags(json) {
+  const raw = json?.featureFlags && typeof json.featureFlags === 'object' ? json.featureFlags : {};
+  const sorted = {};
+  for (const k of Object.keys(raw).sort()) {
+    const v = raw[k];
+    if (typeof v === 'boolean' || typeof v === 'string' || typeof v === 'number') {
+      sorted[k] = v;
+    }
+  }
+  return sorted;
+}
+
 export function extractHiggsfieldMediaAndModels(text) {
   const staticMedia = [];
   const rawStatic = text.match(/https:\/\/static\.higgsfield\.ai\/[^"'\s<>\\`]+/g) || [];
@@ -552,6 +566,34 @@ export function extractHiggsfieldMediaAndModels(text) {
       staticMedia.push(u);
     }
   }
+
+  // Resolve y("path/to/file", "mp4"|"webp") shortcut -> https://static.higgsfield.ai/<path>.<ext>
+  const yRe = /\by\(\s*["'`]([^"'`]{3,120})["'`]\s*,\s*["'`](mp4|webp|jpg|jpeg|png|webm)["'`]\s*\)/g;
+  let ym;
+  while ((ym = yRe.exec(text)) !== null) {
+    const cleanPath = ym[1].replace(/^\/+/, '');
+    staticMedia.push(`https://static.higgsfield.ai/${cleanPath}.${ym[2]}`);
+  }
+
+  // Extract dot-separated model enum strings (`...wan4_0...`.split(`.`))
+  const enumModels = [];
+  const dotRe = /[`"']([a-z0-9_]+(?:\.[a-z0-9_]+){10,})[`"']\.split\([`"']\.[`"']\)/g;
+  let dm;
+  while ((dm = dotRe.exec(text)) !== null) {
+    if (/(?:wan|kling|veo|sora|seedance|minimax|flux)/i.test(dm[1])) {
+      enumModels.push(...dm[1].split('.'));
+    }
+  }
+
+  // Extract explicit model card titles
+  const modelTitles = [];
+  const titleRe =
+    /title\s*:\s*["'`]((?:Wan|Kling|Seedance|Veo|Sora|MiniMax|Flux|Nano|Gemini|Grok|Hailuo|Magi|Hazel|Z-Image)[^"'`]{0,50})["'`]/gi;
+  let tm;
+  while ((tm = titleRe.exec(text)) !== null) {
+    modelTitles.push(tm[1].trim());
+  }
+
   const modelTokens =
     text
       .match(
@@ -559,66 +601,105 @@ export function extractHiggsfieldMediaAndModels(text) {
       )
       ?.map((s) => s.slice(1, -1))
       .filter((s) => !/\.(png|jpg|jpeg|webp|svg|css|js|woff)$/i.test(s)) || [];
+
   return {
     staticMedia: uniqueSorted(staticMedia),
     modelTokens: uniqueSorted(modelTokens),
+    enumModels: uniqueSorted(enumModels),
+    modelTitles: uniqueSorted(modelTitles),
   };
 }
 
 export async function fetchHiggsfieldCatalog(previous = null) {
-  const [homeHtml, videoHtml, exploreHtml] = await Promise.all([
+  const [homeHtml, videoHtml, aiImageHtml, exploreHtml, pricingHtml, posthogJson] = await Promise.all([
     fetchText(PRELEAK_ENDPOINTS.higgsfieldHome),
     fetchText('https://higgsfield.ai/video').catch(() => ''),
+    fetchText('https://higgsfield.ai/ai-image').catch(() => ''),
     fetchText('https://higgsfield.ai/explore').catch(() => ''),
+    fetchText('https://higgsfield.ai/pricing').catch(() => ''),
+    fetchJson(
+      PRELEAK_ENDPOINTS.higgsfieldPosthog,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          api_key: PRELEAK_ENDPOINTS.higgsfieldPosthogKey,
+          distinct_id: 'preleak-tracker-anon',
+        }),
+      },
+      10000
+    ).catch(() => null),
   ]);
 
   const enUrl = extractHiggsfieldEnUrl(homeHtml);
   if (!enUrl) throw new Error('Could not find __HF_I18N__ en.json URL on higgsfield.ai');
 
-  const chunkUrls = resolveScriptUrls(
-    homeHtml + '\n' + videoHtml + '\n' + exploreHtml,
-    'https://higgsfield.ai',
-    /(?:https:\/\/[^"'\s<>\\]+)?\/(?:_next\/static|assets)\/[^"'\s<>\\]+\.js/g
-  ).slice(0, 45);
+  const combinedHtml = [homeHtml, videoHtml, aiImageHtml, exploreHtml, pricingHtml].join('\n');
+  const chunkUrls = uniqueSorted([
+    ...resolveScriptUrls(
+      combinedHtml,
+      'https://higgsfield.ai',
+      /(?:https:\/\/[^"'\s<>\\]+)?\/(?:_next\/static|assets)\/[^"'\s<>\\]+\.js/g
+    ),
+    ...resolveScriptUrls(
+      combinedHtml,
+      'https://assets.higgsfield.ai',
+      /https:\/\/assets\.higgsfield\.ai\/tanstack\/assets\/[^"'\s<>\\]+\.js/g
+    ),
+  ]);
 
+  const featureFlags = posthogJson ? parseHiggsfieldPosthogFlags(posthogJson) : previous?.featureFlags || {};
   const enUnchanged = previous?.enUrl === enUrl && previous?.keys;
   const chunksUnchanged =
     previous?.chunkUrls &&
     JSON.stringify(previous.chunkUrls) === JSON.stringify(chunkUrls) &&
     previous?.staticMedia &&
-    previous?.modelTokens;
+    previous?.enumModels &&
+    previous?.modelTitles;
 
   if (enUnchanged && chunksUnchanged) {
-    return previous;
+    return { ...previous, featureFlags };
   }
 
   const [json, chunkTexts] = await Promise.all([
     enUnchanged ? Promise.resolve(null) : fetchJson(enUrl),
-    chunksUnchanged ? Promise.resolve([]) : mapBounded(chunkUrls, 10, (u) => fetchText(u, {}, 12000)),
+    chunksUnchanged ? Promise.resolve([]) : mapBounded(chunkUrls, 12, (u) => fetchText(u, {}, 12000)),
   ]);
 
   const keys = enUnchanged ? previous.keys : extractHiggsfieldKeys(json);
 
   let staticMedia = previous?.staticMedia || [];
   let modelTokens = previous?.modelTokens || [];
+  let enumModels = previous?.enumModels || [];
+  let modelTitles = previous?.modelTitles || [];
+
   if (!chunksUnchanged) {
     const mediaSet = new Set();
     const tokenSet = new Set();
-    for (const txt of [homeHtml, videoHtml, exploreHtml, ...chunkTexts]) {
+    const enumSet = new Set();
+    const titleSet = new Set();
+    for (const txt of [homeHtml, videoHtml, aiImageHtml, exploreHtml, pricingHtml, ...chunkTexts]) {
       const ext = extractHiggsfieldMediaAndModels(txt);
       for (const m of ext.staticMedia) mediaSet.add(m);
       for (const t of ext.modelTokens) tokenSet.add(t);
+      for (const e of ext.enumModels) enumSet.add(e);
+      for (const tl of ext.modelTitles) titleSet.add(tl);
     }
     staticMedia = uniqueSorted([...mediaSet]);
     modelTokens = uniqueSorted([...tokenSet]);
+    enumModels = uniqueSorted([...enumSet]);
+    modelTitles = uniqueSorted([...titleSet]);
   }
 
   return {
     enUrl,
     chunkUrls,
+    featureFlags,
     keys,
     staticMedia,
     modelTokens,
+    enumModels,
+    modelTitles,
   };
 }
 
@@ -876,18 +957,52 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
-  // 9. Higgsfield l10n + static.higgsfield.ai media & model tokens
+  // 9. Higgsfield PostHog flags + tanstack y()/enum/title leaks + l10n
   if (current.higgsfield && previous.higgsfield) {
-    const newKeys = addedItems(current.higgsfield.keys, previous.higgsfield.keys);
+    const cFlags = current.higgsfield.featureFlags || {};
+    const pFlags = previous.higgsfield.featureFlags || {};
+    const addedFlags = [];
+    const flippedFlags = [];
+    if (Object.keys(pFlags).length > 0) {
+      for (const [k, v] of Object.entries(cFlags)) {
+        if (!(k in pFlags)) addedFlags.push(`${k}: ${JSON.stringify(v)}`);
+        else if (pFlags[k] !== v) flippedFlags.push(`${k}: ${JSON.stringify(pFlags[k])} -> ${JSON.stringify(v)}`);
+      }
+    }
+
     const newStaticMedia = addedItems(current.higgsfield.staticMedia, previous.higgsfield.staticMedia);
+    const newEnumModels = previous.higgsfield.enumModels
+      ? addedItems(current.higgsfield.enumModels, previous.higgsfield.enumModels)
+      : [];
+    const newModelTitles = previous.higgsfield.modelTitles
+      ? addedItems(current.higgsfield.modelTitles, previous.higgsfield.modelTitles)
+      : [];
     const newModelTokens = addedItems(current.higgsfield.modelTokens, previous.higgsfield.modelTokens);
-    if (newKeys.length || newStaticMedia.length || newModelTokens.length) {
+    const newKeys = addedItems(current.higgsfield.keys, previous.higgsfield.keys);
+
+    if (
+      addedFlags.length ||
+      flippedFlags.length ||
+      newStaticMedia.length ||
+      newEnumModels.length ||
+      newModelTitles.length ||
+      newModelTokens.length ||
+      newKeys.length
+    ) {
       events.push({
         source: 'higgsfield',
-        title: 'Higgsfield — New Media / Model / l10n Leaks',
+        title: 'Higgsfield — New Flags / Media / Model Leaks',
         url: PRELEAK_ENDPOINTS.higgsfieldHome,
         color: 0xec4899,
-        details: { newStaticMedia, newModelTokens, newKeys },
+        details: {
+          addedFlags,
+          flippedFlags,
+          newStaticMedia,
+          newEnumModels,
+          newModelTitles,
+          newModelTokens,
+          newKeys,
+        },
       });
     }
   }
