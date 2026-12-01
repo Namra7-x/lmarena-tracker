@@ -13,7 +13,7 @@
  * 10. Higgsfield 2-step l10n model/capability catalog (higgsfield.ai)
  * 11. Chinese Big Labs JS bundles: Moonshot/Kimi, Zhipu/GLM (z.ai), MiniMax
  * 12. Flowith Dev/Prod Edge Models + /web JS & Sitemap
- * 13. Perplexity /rest/models/config/v2 live model registry
+ * 13. Perplexity /rest/models/config & /rest/models/config/v2 live model registries
  */
 
 const USER_AGENT =
@@ -43,6 +43,7 @@ export const PRELEAK_ENDPOINTS = {
   flowithProdModels: 'https://edge.flowith.io/models',
   flowithWeb: 'https://flowith.io/web',
   flowithSitemap: 'https://flowith.io/sitemap.xml',
+  perplexityModelsConfigV1: 'https://www.perplexity.ai/rest/models/config',
   perplexityModelsConfig: 'https://www.perplexity.ai/rest/models/config/v2',
 };
 
@@ -890,35 +891,51 @@ export async function fetchFlowithAll(previous = null) {
 }
 
 // ---------------------------------------------------------------------------
-// 13. Perplexity /rest/models/config/v2 Live Model Registry
+// 13. Perplexity /rest/models/config & /rest/models/config/v2 Live Registries
 // ---------------------------------------------------------------------------
-export function parsePerplexityModelsConfig(json) {
-  if (!json || typeof json !== 'object' || !json.models || typeof json.models !== 'object') {
+export function parsePerplexityModelsConfig(...payloads) {
+  const valid = payloads.filter((j) => j && typeof j === 'object' && j.models && typeof j.models === 'object');
+  if (valid.length === 0) {
     return { models: {}, defaultModels: {}, compareModels: [] };
   }
   const models = {};
-  for (const id of Object.keys(json.models).sort()) {
-    const info = json.models[id];
-    if (!info || typeof info !== 'object') continue;
-    models[id] = {
-      label: info.label || id,
-      shortName: info.short_name || null,
-      provider: info.provider || null,
-      mode: info.mode || null,
-      tier: info.subscription_tier || info.subscriptionTier || null,
-    };
+  const defaultModels = {};
+  const compareSet = [];
+
+  for (const json of valid) {
+    for (const id of Object.keys(json.models).sort()) {
+      const info = json.models[id];
+      if (!info || typeof info !== 'object') continue;
+      models[id] = {
+        label: info.label || id,
+        shortName: info.short_name || null,
+        provider: info.provider || null,
+        mode: info.mode || null,
+        tier: info.subscription_tier || info.subscriptionTier || null,
+      };
+    }
+    if (json.default_models && typeof json.default_models === 'object') {
+      Object.assign(defaultModels, json.default_models);
+    }
+    if (Array.isArray(json.agentic_research_compare_models)) {
+      compareSet.push(...json.agentic_research_compare_models);
+    }
   }
-  const defaultModels =
-    json.default_models && typeof json.default_models === 'object' ? { ...json.default_models } : {};
-  const compareModels = Array.isArray(json.agentic_research_compare_models)
-    ? uniqueSorted(json.agentic_research_compare_models)
-    : [];
-  return { models, defaultModels, compareModels };
+
+  const sortedModels = {};
+  for (const id of Object.keys(models).sort()) sortedModels[id] = models[id];
+  return { models: sortedModels, defaultModels, compareModels: uniqueSorted(compareSet) };
 }
 
 export async function fetchPerplexityModelsConfig() {
-  const json = await fetchJson(PRELEAK_ENDPOINTS.perplexityModelsConfig);
-  return parsePerplexityModelsConfig(json);
+  const [v1Json, v2Json] = await Promise.all([
+    fetchJson(PRELEAK_ENDPOINTS.perplexityModelsConfigV1).catch(() => null),
+    fetchJson(PRELEAK_ENDPOINTS.perplexityModelsConfig).catch(() => null),
+  ]);
+  if (!v1Json && !v2Json) {
+    throw new Error('Perplexity /rest/models/config and /rest/models/config/v2 both failed');
+  }
+  return parsePerplexityModelsConfig(v1Json, v2Json);
 }
 
 // ---------------------------------------------------------------------------
@@ -1258,7 +1275,7 @@ export function diffPreleakState(current = {}, previous = {}) {
     ) {
       events.push({
         source: 'perplexity',
-        title: 'Perplexity — /rest/models/config/v2 Updates',
+        title: 'Perplexity — /rest/models/config & /v2 Updates',
         url: PRELEAK_ENDPOINTS.perplexityModelsConfig,
         color: 0x20808d,
         details: {

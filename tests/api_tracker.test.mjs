@@ -356,14 +356,20 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     const keys = extractHiggsfieldKeys({ KLING_4: 'Kling 4', common: { save: 'Save' }, models: { fable: 'Fable 5.2' } });
     assert.deepEqual(keys, ['KLING_4', 'models.fable']);
 
-    const pplx = parsePerplexityModelsConfig({
-      models: {
-        gpt6_2_astra: { label: 'GPT-6.2 Astra', short_name: null, provider: 'OPENAI', mode: 'search' },
-        claudefable52: { label: 'Claude Fable 5.2', short_name: 'Fable 5.2', provider: 'ANTHROPIC', mode: 'search', subscription_tier: 'pro' },
+    const pplx = parsePerplexityModelsConfig(
+      {
+        models: {
+          gpt6_2_astra: { label: 'GPT-6.2 Astra', short_name: null, provider: 'OPENAI', mode: 'search' },
+        },
+        default_models: { search: 'turbo' },
       },
-      default_models: { search: 'turbo' },
-      agentic_research_compare_models: ['gpt6_2_sol_thinking'],
-    });
+      {
+        models: {
+          claudefable52: { label: 'Claude Fable 5.2', short_name: 'Fable 5.2', provider: 'ANTHROPIC', mode: 'search', subscription_tier: 'pro' },
+        },
+        agentic_research_compare_models: ['gpt6_2_sol_thinking'],
+      }
+    );
     assert.equal(pplx.models.gpt6_2_astra.provider, 'OPENAI');
     assert.equal(pplx.models.claudefable52.tier, 'pro');
     assert.deepEqual(pplx.compareModels, ['gpt6_2_sol_thinking']);
