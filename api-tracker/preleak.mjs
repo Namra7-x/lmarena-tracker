@@ -37,6 +37,10 @@ export const PRELEAK_ENDPOINTS = {
   moonshotPlatform: 'https://platform.moonshot.ai/',
   zaiHome: 'https://z.ai/',
   minimaxHome: 'https://www.minimax.io/',
+  flowithDevModels: 'https://dev-edge.flowith.io/models',
+  flowithProdModels: 'https://edge.flowith.io/models',
+  flowithWeb: 'https://flowith.io/web',
+  flowithSitemap: 'https://flowith.io/sitemap.xml',
 };
 
 async function fetchText(url, options = {}, timeoutMs = 15000) {
@@ -795,6 +799,94 @@ export async function fetchChineseLabs(previous = {}) {
 }
 
 // ---------------------------------------------------------------------------
+// 11. Flowith Dev/Prod Edge Models + /web JS Chunks & /ai-models/ Sitemap
+// ---------------------------------------------------------------------------
+export function parseFlowithEdgeModels(json) {
+  if (!json || typeof json !== 'object' || Array.isArray(json)) return {};
+  const out = {};
+  for (const k of Object.keys(json).sort()) {
+    const m = json[k];
+    if (!m || typeof m !== 'object') continue;
+    out[k] = {
+      title: m.title || k,
+      media: m.media || null,
+      tier: m.tier || null,
+      comingSoon: Boolean(m.comingSoon),
+      price: m.price || null,
+    };
+  }
+  return out;
+}
+
+export function extractFlowithWebAndSitemap(webHtml, sitemapXml, jsTexts = []) {
+  const sitemapModels = [];
+  for (const m of (sitemapXml || '').match(/https:\/\/flowith\.io\/ai-models\/[^<\s]+/g) || []) {
+    sitemapModels.push(m.replace(/^https:\/\/flowith\.io\/ai-models\//, '').replace(/\/$/, ''));
+  }
+
+  const jsModels = [];
+  for (const txt of [webHtml || '', ...jsTexts]) {
+    for (const m of txt.match(
+      /["']((?:claude|gemini|gpt|grok|deepseek|qwen|glm|kimi|minimax|o[3-9]|sora|veo|wan|kling|seedance|seedream|oracle|neo)[-_a-z0-9.]{2,35})["']/gi
+    ) || []) {
+      const val = m.slice(1, -1);
+      if (!/\.(png|jpg|jpeg|svg|css|js|woff|ico)$/i.test(val)) {
+        jsModels.push(val);
+      }
+    }
+  }
+
+  return {
+    sitemapModels: uniqueSorted(sitemapModels),
+    jsModels: uniqueSorted(jsModels),
+  };
+}
+
+export async function fetchFlowithAll(previous = null) {
+  const [devJson, prodJson, webHtml, sitemapXml] = await Promise.all([
+    fetchJson(PRELEAK_ENDPOINTS.flowithDevModels).catch(() => null),
+    fetchJson(PRELEAK_ENDPOINTS.flowithProdModels).catch(() => null),
+    fetchText(PRELEAK_ENDPOINTS.flowithWeb).catch(() => ''),
+    fetchText(PRELEAK_ENDPOINTS.flowithSitemap).catch(() => ''),
+  ]);
+
+  const devModels = devJson ? parseFlowithEdgeModels(devJson) : previous?.devModels || {};
+  const prodModels = prodJson ? parseFlowithEdgeModels(prodJson) : previous?.prodModels || {};
+
+  const scripts = resolveScriptUrls(
+    webHtml,
+    'https://flowith.io',
+    /(?:https:\/\/[^"'\s<>\\]+)?\/js\/[^"'\s<>\\]+\.js/g
+  ).filter((s) =>
+    /(?:model|oracle|pricing|agent|store|index)/i.test(s) && !s.includes('.es-')
+  ).slice(0, 35);
+
+  const chunksUnchanged =
+    previous?.chunkUrls &&
+    JSON.stringify(previous.chunkUrls) === JSON.stringify(scripts) &&
+    previous?.jsModels &&
+    previous?.sitemapModels;
+
+  let jsModels = previous?.jsModels || [];
+  let sitemapModels = previous?.sitemapModels || [];
+
+  if (!chunksUnchanged) {
+    const jsTexts = await mapBounded(scripts, 10, (u) => fetchText(u, {}, 12000));
+    const ext = extractFlowithWebAndSitemap(webHtml, sitemapXml, jsTexts);
+    jsModels = ext.jsModels;
+    sitemapModels = ext.sitemapModels;
+  }
+
+  return {
+    devModels,
+    prodModels,
+    chunkUrls: scripts,
+    jsModels,
+    sitemapModels,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Diff Engine (Zero-Noise: Baseline first run per-source, alert only on real deltas)
 // ---------------------------------------------------------------------------
 function addedItems(currArr = [], prevArr = []) {
@@ -1031,6 +1123,62 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
+  // 11. Flowith Dev/Prod Edge Models + /web JS & /ai-models/ Sitemap
+  if (current.flowith && previous.flowith) {
+    const c = current.flowith;
+    const p = previous.flowith;
+
+    const newDevModels = [];
+    const devComingSoonFlipped = [];
+    const devPriceChanges = [];
+    if (Object.keys(p.devModels || {}).length > 0) {
+      for (const [id, info] of Object.entries(c.devModels || {})) {
+        const prevInfo = p.devModels[id];
+        if (!prevInfo) {
+          newDevModels.push(`${id}${info.comingSoon ? ' (comingSoon)' : ''}`);
+        } else {
+          if (prevInfo.comingSoon !== info.comingSoon) {
+            devComingSoonFlipped.push(`${id}: comingSoon ${prevInfo.comingSoon} -> ${info.comingSoon}`);
+          }
+          if (JSON.stringify(prevInfo.price) !== JSON.stringify(info.price)) {
+            devPriceChanges.push(`${id}: ${JSON.stringify(info.price)}`);
+          }
+        }
+      }
+    }
+
+    const newProdModels =
+      Object.keys(p.prodModels || {}).length > 0
+        ? Object.keys(c.prodModels || {}).filter((id) => !(id in p.prodModels))
+        : [];
+    const newJsModels = addedItems(c.jsModels, p.jsModels);
+    const newSitemapModels = addedItems(c.sitemapModels, p.sitemapModels);
+
+    if (
+      newDevModels.length ||
+      devComingSoonFlipped.length ||
+      devPriceChanges.length ||
+      newProdModels.length ||
+      newJsModels.length ||
+      newSitemapModels.length
+    ) {
+      events.push({
+        source: 'flowith',
+        title: 'Flowith — Dev/Prod Edge & JS Model Updates',
+        url: 'https://flowith.io/web',
+        color: 0x6366f1,
+        details: {
+          newDevModels,
+          devComingSoonFlipped,
+          devPriceChanges,
+          newProdModels,
+          newJsModels,
+          newSitemapModels,
+        },
+      });
+    }
+  }
+
   return events;
 }
 
@@ -1046,6 +1194,7 @@ export async function collectAllPreleakSources(previous = {}) {
     ['aiStudioOpenApi', () => fetchAiStudioOpenApi()],
     ['higgsfield', () => fetchHiggsfieldCatalog(previous.higgsfield)],
     ['chineseLabs', () => fetchChineseLabs(previous.chineseLabs || {})],
+    ['flowith', () => fetchFlowithAll(previous.flowith)],
   ];
 
   const settled = await Promise.allSettled(tasks.map(([, fn]) => fn()));

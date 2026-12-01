@@ -208,6 +208,12 @@ async function runPreleakTrack(cliWebhook) {
           ]),
           featureFlags: { ...(previous[key]?.featureFlags || {}), ...(val?.featureFlags || {}) },
         };
+      } else if (key === 'flowith') {
+        merged[key] = {
+          ...mergeMonotonicSection(previous[key], val, ['jsModels', 'sitemapModels']),
+          devModels: { ...(previous[key]?.devModels || {}), ...(val?.devModels || {}) },
+          prodModels: { ...(previous[key]?.prodModels || {}), ...(val?.prodModels || {}) },
+        };
       } else {
         merged[key] = val;
       }

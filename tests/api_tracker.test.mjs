@@ -26,6 +26,8 @@ import {
   extractHiggsfieldMediaAndModels,
   parseHiggsfieldPosthogFlags,
   extractChineseLabSignals,
+  parseFlowithEdgeModels,
+  extractFlowithWebAndSitemap,
   diffPreleakState,
 } from '../api-tracker/preleak.mjs';
 
@@ -332,6 +334,18 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     assert.ok(extractChineseLabSignals('const x="k31ProPurchase",y="K2.6";', 'kimi').includes('K2.6'));
     assert.ok(extractChineseLabSignals('const x="GLM-5.3-Flash";', 'zai').includes('GLM-5.3-Flash'));
     assert.ok(extractChineseLabSignals('const x="MiniMax-M2.5";', 'minimax').includes('MiniMax-M2.5'));
+
+    const flEdge = parseFlowithEdgeModels({
+      'gpt-6-luna': { title: 'GPT-6 Luna', media: 'text', tier: 't1', comingSoon: true, price: { prompt: 5 } },
+    });
+    assert.equal(flEdge['gpt-6-luna'].comingSoon, true);
+    const flWeb = extractFlowithWebAndSitemap(
+      '<script src="/js/model.js"></script>',
+      '<url><loc>https://flowith.io/ai-models/claude-fable-5-2/</loc></url>',
+      ['const m="gemini-nano-banana-2.1";']
+    );
+    assert.deepEqual(flWeb.sitemapModels, ['claude-fable-5-2']);
+    assert.deepEqual(flWeb.jsModels, ['gemini-nano-banana-2.1']);
 
     const hfHtml = '<script>window.__HF_I18N__={"assets":{"en":"https://l10n.higgsfield.ai/l10n/production/r/abc123/en.deadbeef.json"}};</script>';
     assert.equal(
