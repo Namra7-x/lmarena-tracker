@@ -1,7 +1,7 @@
 {
   "totalGroups": 86,
   "totalModels": 194,
-  "lastUpdated": "2026-12-01T05:03:26.401Z",
+  "lastUpdated": "2026-12-01T05:42:27.769Z",
   "models": {
     "qwen4-max": {
       "modelId": "qwen4-max",
@@ -149,7 +149,6 @@
         "batch",
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -214,7 +213,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search",
@@ -309,7 +307,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -370,7 +367,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -457,7 +453,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -518,7 +513,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -604,8 +598,9 @@
       "collectionTag": "qwen3.8",
       "features": [
         "cache",
+        "deep-thinking",
         "function-calling",
-        "prefix-completion",
+        "streaming-output",
         "structured-outputs",
         "web-search"
       ],
@@ -664,8 +659,9 @@
         "collectionTag": "qwen3.8",
         "features": [
           "cache",
+          "deep-thinking",
           "function-calling",
-          "prefix-completion",
+          "streaming-output",
           "structured-outputs",
           "web-search"
         ],
@@ -746,6 +742,8 @@
       "collectionTag": "qwen3.8",
       "features": [
         "function-calling",
+        "mcp-tools",
+        "speech-interruption",
         "web-search"
       ],
       "capabilities": [
@@ -803,8 +801,10 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3.8",
         "features": [
-          "web-search",
-          "function-calling"
+          "function-calling",
+          "mcp-tools",
+          "speech-interruption",
+          "web-search"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -1079,7 +1079,10 @@
       "updateAt": "2026-10-21T12:02:09.000+00:00",
       "latestOnlineAt": "2026-10-21T12:02:09.000+00:00",
       "collectionTag": null,
-      "features": [],
+      "features": [
+        "emotion-para-tags",
+        "voice-instructions"
+      ],
       "capabilities": [
         "Realtime-Text-to-Speech",
         "TTS"
@@ -1126,7 +1129,10 @@
         "updateAt": "2026-10-21T12:02:09.000+00:00",
         "description": "Qwen-Audio-3.1-TTS-Plus is a text-to-speech large model built for high-quality speech synthesis scenarios, supporting multiple minority languages and Chinese dialects. The model delivers authentic dialect pronunciation and features free-style instruction-following along with fine-grained tag-based control, enabling more precise manipulation of emotion, tone, persona, speaking rate, volume, and synthesis style. In voice cloning scenarios, the model exhibits enhanced robustness under complex acoustic conditions such as noise and reverberation, with further improvements in audio quality, clarity, resolution, and overall expressiveness. The Plus version places greater emphasis on synthesis fidelity and nuanced expression, making it ideal for professional use cases that demand higher audio quality, naturalness, and expressiveness — including content creation, audiobooks, film and television dubbing, brand voice design, and other premium speech services.",
         "aliyunRecommend": false,
-        "features": [],
+        "features": [
+          "emotion-para-tags",
+          "voice-instructions"
+        ],
         "modelInfo": {},
         "provider": "qwen",
         "permissions": {
@@ -1181,7 +1187,10 @@
       "updateAt": "2026-09-18T11:04:10.000+00:00",
       "latestOnlineAt": "2026-09-18T11:04:10.000+00:00",
       "collectionTag": null,
-      "features": [],
+      "features": [
+        "emotion-para-tags",
+        "voice-instructions"
+      ],
       "capabilities": [
         "Realtime-Text-to-Speech",
         "TTS"
@@ -1229,7 +1238,10 @@
         "updateAt": "2026-09-18T11:04:10.000+00:00",
         "description": "Qwen-Audio-3.1-TTS-Flash is a high-performance text-to-speech large model designed for real-time interactive scenarios, supporting multiple languages and dialects. The model features free-style instruction-following capability and fine-grained tag-based control, enabling flexible manipulation of emotion, tone, persona, speaking rate, volume, and other expressive attributes. In voice cloning scenarios, the model demonstrates enhanced robustness under complex acoustic conditions such as noise and reverberation, with improved audio quality, clarity, and overall expressiveness. The Flash version focuses on optimizing the real-time synthesis experience, making it well suited for low-latency interactive use cases including voice assistants, live conversations, and intelligent customer service.",
         "aliyunRecommend": false,
-        "features": [],
+        "features": [
+          "emotion-para-tags",
+          "voice-instructions"
+        ],
         "modelInfo": {},
         "provider": "qwen",
         "permissions": {
@@ -1287,7 +1299,11 @@
       "updateAt": "2026-09-10T14:32:41.000+00:00",
       "latestOnlineAt": "2026-09-10T14:32:41.000+00:00",
       "collectionTag": null,
-      "features": [],
+      "features": [
+        "instant-hotwords",
+        "precompiled-hotwords",
+        "speaker-diarization"
+      ],
       "capabilities": [
         "ASR"
       ],
@@ -1334,7 +1350,11 @@
         "updateAt": "2026-09-10T14:32:41.000+00:00",
         "description": "Qwen-Audio-3.1-ASR-Flash is a large-scale model supporting efficient short speech recognition, designed for high-quality, multilingual, and cultural content transcription scenarios. The model supports multilingual and multi-regional Chinese dialect recognition, and is optimized for the rhythm, cadence, and classical Chinese expression of ancient Chinese poetry. It features context enhancement, punctuation prediction, and text normalization capabilities. This version also supports controllable ASR/AST output for multiple dialects. It includes native transcription and polishing capabilities, as well as industrial-grade multi-person dialogue role-based transcription capabilities.",
         "aliyunRecommend": false,
-        "features": [],
+        "features": [
+          "instant-hotwords",
+          "precompiled-hotwords",
+          "speaker-diarization"
+        ],
         "modelInfo": {},
         "provider": "qwen",
         "permissions": {
@@ -1391,7 +1411,10 @@
       "updateAt": "2026-09-10T14:30:16.000+00:00",
       "latestOnlineAt": "2026-09-10T14:30:16.000+00:00",
       "collectionTag": null,
-      "features": [],
+      "features": [
+        "instant-hotwords",
+        "precompiled-hotwords"
+      ],
       "capabilities": [
         "Realtime-ASR"
       ],
@@ -1437,7 +1460,10 @@
         "updateAt": "2026-09-10T14:30:16.000+00:00",
         "description": "Qwen-Audio-3.1-ASR-Flash-Streaming is an end-to-end real-time speech recognition model designed for scenarios such as real-time conferencing, live subtitles, and intelligent interaction. It features low latency and high accuracy in streaming speech transcription. The model supports multilingual and multi-regional Chinese dialect recognition, seamless switching between Chinese and English, hot word and context enhancement, punctuation prediction, and text normalization. It also exhibits strong noise robustness and can adapt to complex acoustic environments. Furthermore, this version supports controllable ASR/AST output for multiple dialects.",
         "aliyunRecommend": false,
-        "features": [],
+        "features": [
+          "instant-hotwords",
+          "precompiled-hotwords"
+        ],
         "modelInfo": {},
         "provider": "qwen",
         "permissions": {
@@ -1493,7 +1519,11 @@
       "updateAt": "2026-09-10T14:32:51.000+00:00",
       "latestOnlineAt": "2026-09-10T14:32:51.000+00:00",
       "collectionTag": null,
-      "features": [],
+      "features": [
+        "instant-hotwords",
+        "precompiled-hotwords",
+        "speaker-diarization"
+      ],
       "capabilities": [
         "ASR"
       ],
@@ -1540,7 +1570,11 @@
         "updateAt": "2026-09-10T14:32:51.000+00:00",
         "description": "Qwen-Audio-3.1-ASR-Flash-Filetrans is an end-to-end offline speech recognition model designed for scenarios such as meeting transcription, content production, and call analysis. It supports multilingual and multi-regional Chinese dialect recognition. The model features high-precision transcription, hot word and context enhancement, speaker separation, punctuation prediction, and text normalization capabilities. It maintains stable performance even in complex noisy environments, making it the preferred choice for long audio transcription. This version also supports controllable ASR/AST output for multiple dialects.",
         "aliyunRecommend": false,
-        "features": [],
+        "features": [
+          "instant-hotwords",
+          "precompiled-hotwords",
+          "speaker-diarization"
+        ],
         "modelInfo": {},
         "provider": "qwen",
         "permissions": {
@@ -1703,7 +1737,10 @@
       "updateAt": "2026-09-21T15:49:23.000+00:00",
       "latestOnlineAt": "2026-09-21T15:49:23.000+00:00",
       "collectionTag": null,
-      "features": [],
+      "features": [
+        "instant-hotwords",
+        "precompiled-hotwords"
+      ],
       "capabilities": [
         "ASR"
       ],
@@ -1749,7 +1786,10 @@
         "updateAt": "2026-09-21T15:49:23.000+00:00",
         "description": "Qwen-Audio-3.1-ASR-Flash-Message is a highly accurate, flexible, and multilingual speech recognition model based on a large language model, featuring long-context capabilities. It not only supports the seamless transcription of ultra-long audio but also allows users to specify multiple languages ​​and specialized industry vocabulary. By integrating two distinct mechanisms for weighting custom keywords, the model achieves precise alignment in complex and specialized scenarios, significantly enhancing speech recognition accuracy in specific domains.",
         "aliyunRecommend": false,
-        "features": [],
+        "features": [
+          "instant-hotwords",
+          "precompiled-hotwords"
+        ],
         "modelInfo": {},
         "provider": "qwen",
         "permissions": {
@@ -1805,7 +1845,12 @@
       "updateAt": "2026-08-20T10:08:50.000+00:00",
       "latestOnlineAt": "2026-08-20T10:08:50.000+00:00",
       "collectionTag": "wan3.0",
-      "features": [],
+      "features": [
+        "first-last-frame2v",
+        "omni-modal-r2v",
+        "prompt-extend",
+        "video-extension"
+      ],
       "capabilities": [
         "VG"
       ],
@@ -1862,7 +1907,12 @@
         "description": "Wan3.0-Video-Prime is the high-speed video generation model of Wan3.0, with capabilities aligned to the standard version of Wan3.0-Video. It supports four-modal all-in-one reference and generates videos of up to 30 seconds, delivering an immersive audiovisual experience with significantly faster end-to-end generation.",
         "aliyunRecommend": false,
         "collectionTag": "wan3.0",
-        "features": [],
+        "features": [
+          "first-last-frame2v",
+          "omni-modal-r2v",
+          "prompt-extend",
+          "video-extension"
+        ],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -1928,7 +1978,10 @@
       "latestOnlineAt": "2026-08-06T06:35:58.000+00:00",
       "collectionTag": "wan3.0",
       "features": [
-        "model-experience"
+        "first-last-frame2v",
+        "omni-modal-r2v",
+        "prompt-extend",
+        "video-extension"
       ],
       "capabilities": [
         "VG"
@@ -1986,7 +2039,10 @@
         "aliyunRecommend": false,
         "collectionTag": "wan3.0",
         "features": [
-          "model-experience"
+          "first-last-frame2v",
+          "omni-modal-r2v",
+          "prompt-extend",
+          "video-extension"
         ],
         "modelInfo": {},
         "provider": "wan",
@@ -2050,6 +2106,8 @@
       "collectionTag": null,
       "features": [
         "function-calling",
+        "speaker-enhancement",
+        "speech-interruption",
         "web-search"
       ],
       "capabilities": [
@@ -2102,6 +2160,8 @@
         "aliyunRecommend": false,
         "features": [
           "function-calling",
+          "speaker-enhancement",
+          "speech-interruption",
           "web-search"
         ],
         "modelInfo": {
@@ -2177,6 +2237,8 @@
       "collectionTag": null,
       "features": [
         "function-calling",
+        "speaker-enhancement",
+        "speech-interruption",
         "web-search"
       ],
       "capabilities": [
@@ -2230,6 +2292,8 @@
         "aliyunRecommend": false,
         "features": [
           "function-calling",
+          "speaker-enhancement",
+          "speech-interruption",
           "web-search"
         ],
         "modelInfo": {
@@ -2309,7 +2373,8 @@
       "latestOnlineAt": "2026-08-04T15:55:59.000+00:00",
       "collectionTag": null,
       "features": [
-        "model-experience"
+        "negative-prompt",
+        "prompt-extend"
       ],
       "capabilities": [
         "IG"
@@ -2358,7 +2423,8 @@
         "description": "Accurate Prompt Understanding: Supports up to 4.5k token inputs, accurately interpreting complex text-and-image prompts and generating dense layouts in one pass. Reliable Text Rendering: Delivers crisp 10px text across 12 languages and 20+ fonts, making infographics and interfaces ready to use. Efficient Batch Production: Scales everyday tasks like posters, web pages, and UI screens with better cost efficiency, keeping creative output sustainable. Qwen-Image-3.0 Standard is built not just for visual quality, but for smooth, reliable daily creation—turning image generation into sustainable content productivity.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience"
+          "negative-prompt",
+          "prompt-extend"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -2416,7 +2482,8 @@
       "latestOnlineAt": "2026-07-20T14:02:36.000+00:00",
       "collectionTag": null,
       "features": [
-        "model-experience"
+        "negative-prompt",
+        "prompt-extend"
       ],
       "capabilities": [
         "IG"
@@ -2470,7 +2537,8 @@
         "description": "Rich content: Supports input of up to 4.5k tokens and dense information layout with images-within-images, enabling complex layouts like newspapers, storyboards, menus, and exam papers to be generated in a single pass.\n\nAuthentic detail: Supports precise rendering of text as small as 10px, and vividly reproduces fine details such as micro-expressions, pores, and individual strands of hair—approaching the quality of real photography.\n\nDeep knowledge: Supports native rendering of 12 languages and various fonts, realistic simulation of mainstream interfaces such as web pages, games, and live streams, fully incorporating external knowledge.\n\nQwen-Image-3.0-Pro isn't just pursuing \"good looks\"—it's pursuing \"usefulness\", making image generation a truly deployable productivity tool.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience"
+          "negative-prompt",
+          "prompt-extend"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -2534,7 +2602,11 @@
       "updateAt": "2026-09-11T09:59:17.000+00:00",
       "latestOnlineAt": "2026-09-11T09:59:17.000+00:00",
       "collectionTag": "qwen3.8",
-      "features": [],
+      "features": [
+        "hotwords",
+        "target-language",
+        "translate-speaker-detection"
+      ],
       "capabilities": [
         "Realtime-Audio-Translate"
       ],
@@ -2585,7 +2657,11 @@
         "description": "The real-time version of Qwen3.8-LiveTranslate-Flash, which is a high-precision, highly responsive, and robust multilingual simultaneous audio and video interpretation model. Leveraging Qwen-Omni's powerful infrastructure, massive multimodal data, cross-language and cross-modal alignment, and visual enhancement technologies, Qwen3.8-LiveTranslate-Flash offers both offline and real-time audio and video translation capabilities. It can understand 60 languages and speak 29 languages.",
         "aliyunRecommend": false,
         "collectionTag": "qwen3.8",
-        "features": [],
+        "features": [
+          "target-language",
+          "hotwords",
+          "translate-speaker-detection"
+        ],
         "modelInfo": {
           "contextWindow": 53248,
           "maxInputTokens": 49152,
@@ -2924,7 +3000,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "structured-outputs",
         "web-search"
       ],
@@ -2981,7 +3056,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "structured-outputs",
           "web-search"
         ],
@@ -3066,7 +3140,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -3124,7 +3197,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "structured-outputs",
           "web-search",
           "prefix-completion"
@@ -3201,7 +3273,8 @@
       "latestOnlineAt": "2026-07-30T15:11:55.000+00:00",
       "collectionTag": null,
       "features": [
-        "model-experience"
+        "instant-hotwords",
+        "precompiled-hotwords"
       ],
       "capabilities": [
         "ASR"
@@ -3252,7 +3325,8 @@
         "description": "The Bailing ASR version, updated in June 2026, fully supports the seven major dialect systems of traditional Chinese (Mandarin/Wu/Xiang/Gan/Hakka/Min/Yue) and is compatible with over 20 regional Mandarin accents. It features specific optimizations for the rhythm, meter, and literary expression characteristics of classical Chinese poetry, improving the accuracy of poetry recognition and making it suitable for cultural heritage, educational explanations, and audiobooks. Improved punctuation prediction and text normalization capabilities make the output text more consistent with written expression habits; numbers, dates, and amounts are automatically converted to standard formats, enhancing readability and professionalism. The language support has been expanded to include English, Japanese, Korean, Vietnamese, Thai, Indonesian, Malay, Filipino, Hindi, Arabic, French, German, Spanish, Portuguese, Russian, Italian, Dutch, Swedish, Danish, Finnish, Norwegian, Greek, Polish, Czech, Hungarian, Romanian, Bulgarian, Croatian, and Slovak, totaling 30 languages. It supports contextualization capabilities and can transcribe audio up to 5 minutes in length.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience"
+          "instant-hotwords",
+          "precompiled-hotwords"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -3312,7 +3386,10 @@
       "updateAt": "2026-07-30T15:11:21.000+00:00",
       "latestOnlineAt": "2026-07-30T15:11:21.000+00:00",
       "collectionTag": null,
-      "features": [],
+      "features": [
+        "instant-hotwords",
+        "precompiled-hotwords"
+      ],
       "capabilities": [
         "Realtime-ASR"
       ],
@@ -3361,7 +3438,10 @@
         "updateAt": "2026-07-30T15:11:21.000+00:00",
         "description": "Qwen-Audio-3.0-ASR-Flash-Streaming is a flagship speech recognition model developed by Tongyi Labs specifically for low-latency, high-concurrency real-time interactive scenarios. It not only achieves an extremely smooth \"speak and hear\" experience but also deeply integrates context (enhanced context) capabilities. Furthermore, it has undergone in-depth reinforcement training for specialized industry vocabulary, making it the top choice for building applications such as real-time conference interpretation, intelligent customer service agent assistance, and voice assistants.",
         "aliyunRecommend": false,
-        "features": [],
+        "features": [
+          "instant-hotwords",
+          "precompiled-hotwords"
+        ],
         "modelInfo": {},
         "provider": "qwen",
         "permissions": {
@@ -3423,7 +3503,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -3475,7 +3554,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -3557,7 +3635,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -3598,7 +3675,7 @@
         "autoTPM": true,
         "experience": true,
         "displayQpmLimit": true,
-        "deploy": false
+        "deploy": true
       },
       "rawItem": {
         "inferenceMetadata": {
@@ -3619,7 +3696,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -3649,7 +3725,7 @@
           "autoTPM": true,
           "experience": true,
           "displayQpmLimit": true,
-          "deploy": false
+          "deploy": true
         },
         "model": "qwen3.8-27b",
         "serviceSites": [
@@ -3673,8 +3749,7 @@
           "sft": [
             "full",
             "lora"
-          ],
-          "dpo": []
+          ]
         },
         "inferenceProvider": "bailian",
         "name": "Qwen3.8-27B",
@@ -3712,7 +3787,8 @@
       "collectionTag": null,
       "features": [
         "function-calling",
-        "model-experience",
+        "speaker-enhancement",
+        "speech-interruption",
         "web-search"
       ],
       "capabilities": [
@@ -3769,7 +3845,8 @@
         "aliyunRecommend": false,
         "features": [
           "function-calling",
-          "model-experience",
+          "speaker-enhancement",
+          "speech-interruption",
           "web-search"
         ],
         "modelInfo": {
@@ -3848,7 +3925,8 @@
       "collectionTag": null,
       "features": [
         "function-calling",
-        "model-experience",
+        "speaker-enhancement",
+        "speech-interruption",
         "web-search"
       ],
       "capabilities": [
@@ -3905,7 +3983,8 @@
         "aliyunRecommend": false,
         "features": [
           "function-calling",
-          "model-experience",
+          "speaker-enhancement",
+          "speech-interruption",
           "web-search"
         ],
         "modelInfo": {
@@ -3982,9 +4061,7 @@
       "updateAt": "2026-06-16T06:14:47.000+00:00",
       "latestOnlineAt": "2026-06-16T06:14:47.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -4034,9 +4111,7 @@
         "updateAt": "2026-06-16T06:14:47.000+00:00",
         "description": "HappyHorse-1.1-T2V supports Text-to-Video generation with improved semantic understanding, cinematic shot control, and dynamic motion rendering. It more accurately captures creative intent, producing high-quality videos with smoother motion, richer details, stronger visual consistency, and more natural character actions, scene atmosphere, and physical dynamics.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "happyhorse",
         "permissions": {
@@ -4097,9 +4172,7 @@
       "updateAt": "2026-06-16T03:16:14.000+00:00",
       "latestOnlineAt": "2026-06-16T03:16:14.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -4151,9 +4224,7 @@
         "updateAt": "2026-06-16T03:16:14.000+00:00",
         "description": "HappyHorse-1.1-I2V supports Image-to-Video generation with improved visual quality, dynamic performance, and cross-clip consistency. It more accurately understands the input image and preserves creative intent, delivering significant improvements in skin texture realism, character ID consistency across clips, motion smoothness, text rendering stability, and audio-visual synchronization, producing high-quality videos with greater realism, richer details, and stronger overall consistency.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {
           "maxReasoningTokens": 1049
         },
@@ -4221,9 +4292,7 @@
       "updateAt": "2026-06-16T03:16:08.000+00:00",
       "latestOnlineAt": "2026-06-16T03:16:08.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -4275,9 +4344,7 @@
         "updateAt": "2026-06-16T03:16:08.000+00:00",
         "description": "HappyHorse-1.1-R2V supports Reference-to-Video generation with significantly improved stability in subject, scene style, and visual consistency. With support for up to 9 reference images, it can more accurately understand and preserve creative intent, delivering stronger controllability and expressiveness across characters, scenes, styles, and cinematic motion.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "happyhorse",
         "permissions": {
@@ -4339,7 +4406,8 @@
       "latestOnlineAt": "2026-07-14T09:48:32.000+00:00",
       "collectionTag": null,
       "features": [
-        "model-experience"
+        "emotion-para-tags",
+        "voice-instructions"
       ],
       "capabilities": [
         "Realtime-Text-to-Speech",
@@ -4392,7 +4460,8 @@
         "description": "Qwen-Audio-3.0-TTS-Plus is a high-performance speech synthesis model from Tongyi Labs, designed for high-quality speech generation scenarios. Compared with the previous version, it supports more low-resource languages and Chinese dialects, significantly improves dialect authenticity, and enhances free-style instruction following and fine-grained tag control for more accurate control over emotion, tone, character, speaking rate, volume, and synthesis style. It is also more robust under noisy and reverberant acoustic conditions, with further improvements in audio quality, clarity, resolution, and overall expressiveness. The Plus version focuses more on synthesis quality and detailed expressiveness, making it suitable for professional scenarios with higher requirements for audio quality, naturalness, and expressiveness, such as content creation, audiobooks, film and video dubbing, brand voice design, and premium speech services.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience"
+          "emotion-para-tags",
+          "voice-instructions"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -4455,7 +4524,8 @@
       "latestOnlineAt": "2026-07-14T09:49:14.000+00:00",
       "collectionTag": null,
       "features": [
-        "model-experience"
+        "emotion-para-tags",
+        "voice-instructions"
       ],
       "capabilities": [
         "Realtime-Text-to-Speech",
@@ -4508,7 +4578,8 @@
         "description": "Qwen-Audio-3.0-TTS-Flash is a high-performance speech synthesis model , optimized for real-time interactive scenarios. Compared with the previous version, it supports more low-resource languages and Chinese dialects, improves dialect authenticity, and enhances free-style instruction following and fine-grained tag control for more flexible control over emotion, tone, character, speaking rate, volume, and expressive style. It is also more robust under noisy and reverberant acoustic conditions, with improved audio quality, clarity, and overall expressiveness. The Flash version focuses on real-time synthesis, making it suitable for voice assistants, real-time dialogue, intelligent customer service, and other low-latency interactive applications.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience"
+          "emotion-para-tags",
+          "voice-instructions"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -4570,9 +4641,7 @@
       "updateAt": "2026-04-21T17:07:19.000+00:00",
       "latestOnlineAt": "2026-04-21T17:07:19.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -4622,9 +4691,7 @@
         "updateAt": "2026-04-21T17:07:19.000+00:00",
         "description": "HappyHorse-1.0-T2V supports text-to-video generation, featuring highly realistic dynamic rendering. It accurately comprehends text semantics to produce high-quality videos that are fluid, natural, and rich in detail.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "happyhorse",
         "permissions": {
@@ -4684,9 +4751,7 @@
       "updateAt": "2026-04-21T17:06:59.000+00:00",
       "latestOnlineAt": "2026-04-21T17:06:59.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -4738,9 +4803,7 @@
         "updateAt": "2026-04-21T17:06:59.000+00:00",
         "description": "HappyHorse-1.0-I2V enables image-to-video generation, featuring highly realistic dynamic rendering. It accurately comprehends both text and image semantics to produce high-quality videos that are fluid, natural, and rich in detail.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "happyhorse",
         "permissions": {
@@ -4800,9 +4863,7 @@
       "updateAt": "2026-04-26T07:53:40.000+00:00",
       "latestOnlineAt": "2026-04-26T07:53:40.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -4853,9 +4914,7 @@
         "updateAt": "2026-04-26T07:53:40.000+00:00",
         "description": "HappyHorse-1.0-R2V supports Reference-to-Video generation, offering enhanced stability in subject and scene referencing. Capable of processing up to 9 reference images, it precisely preserves creative intent to deliver superior performance.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "happyhorse",
         "permissions": {
@@ -4914,9 +4973,7 @@
       "updateAt": "2026-04-26T11:54:26.000+00:00",
       "latestOnlineAt": "2026-04-26T11:54:26.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -4969,9 +5026,7 @@
         "updateAt": "2026-04-26T11:54:26.000+00:00",
         "description": "HappyHorse-1.0-V2V supports advanced video editing through natural language instructions. It allows for local or global editing of video elements using up to 5 reference images, precisely preserving original motion dynamics to achieve superior expressiveness.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "happyhorse",
         "permissions": {
@@ -5034,7 +5089,6 @@
         "batch",
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -5099,7 +5153,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "web-search",
           "structured-outputs",
@@ -5196,7 +5249,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -5261,7 +5313,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "web-search",
           "structured-outputs"
@@ -5352,7 +5403,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "web-search"
       ],
@@ -5411,7 +5461,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "web-search"
         ],
@@ -5501,7 +5550,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "web-search"
       ],
@@ -5565,7 +5613,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "web-search"
         ],
@@ -5655,7 +5702,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "web-search"
       ],
@@ -5714,7 +5760,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "web-search"
         ],
@@ -5801,7 +5846,6 @@
       "collectionTag": "qwen3.7",
       "features": [
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "web-search"
       ],
@@ -5859,7 +5903,6 @@
         "collectionTag": "qwen3.7",
         "features": [
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "web-search"
         ],
@@ -5946,7 +5989,6 @@
       "collectionTag": "qwen3.7",
       "features": [
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "web-search"
       ],
@@ -6004,7 +6046,6 @@
         "collectionTag": "qwen3.7",
         "features": [
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "web-search"
         ],
@@ -6090,7 +6131,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -6155,7 +6195,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -6246,7 +6285,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -6311,7 +6349,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -6401,7 +6438,10 @@
       "updateAt": "2026-09-11T07:10:05.000+00:00",
       "latestOnlineAt": "2026-09-11T07:10:05.000+00:00",
       "collectionTag": "happyoyster-1.0",
-      "features": [],
+      "features": [
+        "derived-world",
+        "real-time-interaction"
+      ],
       "capabilities": [
         "World-Model"
       ],
@@ -6450,7 +6490,10 @@
         "description": "HappyOyster Adventure is an open-world model featuring real-time interaction and explorability. It generates immersive environments from multimodal (text/image) inputs, enabling seamless exploration through real-time interaction, navigation, and camera control.",
         "aliyunRecommend": false,
         "collectionTag": "happyoyster-1.0",
-        "features": [],
+        "features": [
+          "derived-world",
+          "real-time-interaction"
+        ],
         "modelInfo": {},
         "provider": "happyoyster",
         "permissions": {
@@ -6505,7 +6548,11 @@
       "updateAt": "2026-09-11T07:05:08.000+00:00",
       "latestOnlineAt": "2026-09-11T07:05:08.000+00:00",
       "collectionTag": "happyoyster-1.0",
-      "features": [],
+      "features": [
+        "derived-world",
+        "real-time-interaction",
+        "timeline-control"
+      ],
       "capabilities": [
         "World-Model"
       ],
@@ -6554,7 +6601,11 @@
         "description": "HappyOyster Directing is an open-world model featuring real-time interaction and immersive narrative generation. It creates world environments from multimodal (text/image) inputs, enabling continuous, text-driven real-time world evolution at any moment.",
         "aliyunRecommend": false,
         "collectionTag": "happyoyster-1.0",
-        "features": [],
+        "features": [
+          "derived-world",
+          "real-time-interaction",
+          "timeline-control"
+        ],
         "modelInfo": {},
         "provider": "happyoyster",
         "permissions": {
@@ -6615,7 +6666,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -6680,7 +6730,6 @@
         "collectionTag": "qwen3.6",
         "features": [
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search",
@@ -6771,7 +6820,6 @@
       "collectionTag": "qwen3.6",
       "features": [
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -6835,7 +6883,6 @@
         "collectionTag": "qwen3.6",
         "features": [
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -6923,7 +6970,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -6989,7 +7035,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -7078,7 +7123,6 @@
       "collectionTag": "qwen3.6",
       "features": [
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -7142,7 +7186,6 @@
         "collectionTag": "qwen3.6",
         "features": [
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -7228,7 +7271,6 @@
       "collectionTag": "qwen3.6",
       "features": [
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -7292,7 +7334,6 @@
         "collectionTag": "qwen3.6",
         "features": [
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -7379,7 +7420,6 @@
       "collectionTag": "qwen3.6",
       "features": [
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -7444,7 +7484,6 @@
         "collectionTag": "qwen3.6",
         "features": [
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -7814,7 +7853,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "structured-outputs",
         "web-search"
       ],
@@ -7868,7 +7906,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "structured-outputs",
           "web-search"
         ],
@@ -7951,7 +7988,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "structured-outputs",
         "web-search"
       ],
@@ -8008,7 +8044,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "web-search",
           "structured-outputs"
         ],
@@ -8089,7 +8124,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "structured-outputs",
         "web-search"
       ],
@@ -8146,7 +8180,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "web-search",
           "structured-outputs"
         ],
@@ -8228,7 +8261,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -8292,7 +8324,6 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3.5",
         "features": [
-          "model-experience",
           "function-calling",
           "structured-outputs",
           "web-search",
@@ -8351,7 +8382,7 @@
         "maxInputTokens": 991808,
         "offlineInfo": {
           "inference": {
-            "announceUrl": "https://www.aliyun.com/notice/118728",
+            "announceUrl": "https://www.alibabacloud.com/zh/notice/detail?id=2217",
             "offlineTime": "2027-01-19 10:00:00"
           }
         },
@@ -8393,7 +8424,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -8457,7 +8487,6 @@
         "collectionTag": "qwen3.5",
         "features": [
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search",
@@ -8553,7 +8582,6 @@
       "collectionTag": "qwen3.5",
       "features": [
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -8592,7 +8620,7 @@
         "cpt": false,
         "experience": true,
         "displayQpmLimit": true,
-        "deploy": false,
+        "deploy": true,
         "sellingByQpm": false,
         "experienceV2": false,
         "eval": false,
@@ -8616,7 +8644,6 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3.5",
         "features": [
-          "model-experience",
           "function-calling",
           "structured-outputs",
           "web-search",
@@ -8645,7 +8672,7 @@
           "cpt": false,
           "experience": true,
           "displayQpmLimit": true,
-          "deploy": false,
+          "deploy": true,
           "sellingByQpm": false,
           "experienceV2": false,
           "eval": false,
@@ -8673,7 +8700,7 @@
         "maxInputTokens": 991808,
         "offlineInfo": {
           "inference": {
-            "announceUrl": "https://www.aliyun.com/notice/118728",
+            "announceUrl": "https://www.alibabacloud.com/zh/notice/detail?id=2217",
             "offlineTime": "2027-01-19 10:00:00"
           }
         },
@@ -8713,7 +8740,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -8749,16 +8775,20 @@
         "app": false,
         "dpo": false,
         "inference": true,
+        "workflow": false,
         "selfServiceLimitIncrease": true,
         "cpt": false,
         "experience": true,
         "displayQpmLimit": true,
         "deploy": false,
         "sellingByQpm": false,
+        "workflowText": false,
         "experienceV2": false,
         "eval": false,
         "experienceUpcoming": false,
-        "tokenMetering": true
+        "appV2": false,
+        "tokenMetering": true,
+        "appV1": false
       },
       "rawItem": {
         "inferenceMetadata": {
@@ -8777,7 +8807,6 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3.5",
         "features": [
-          "model-experience",
           "function-calling",
           "structured-outputs",
           "web-search",
@@ -8804,16 +8833,20 @@
           "app": false,
           "dpo": false,
           "inference": true,
+          "workflow": false,
           "selfServiceLimitIncrease": true,
           "cpt": false,
           "experience": true,
           "displayQpmLimit": true,
           "deploy": false,
           "sellingByQpm": false,
+          "workflowText": false,
           "experienceV2": false,
           "eval": false,
           "experienceUpcoming": false,
-          "tokenMetering": true
+          "appV2": false,
+          "tokenMetering": true,
+          "appV1": false
         },
         "model": "qwen3.5-flash",
         "serviceSites": [
@@ -8871,7 +8904,6 @@
       "collectionTag": "qwen3.5",
       "features": [
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -8934,7 +8966,6 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3.5",
         "features": [
-          "model-experience",
           "function-calling",
           "structured-outputs",
           "web-search",
@@ -9024,7 +9055,7 @@
       "collectionTag": "Qwen3.5",
       "features": [
         "function-calling",
-        "model-experience",
+        "speech-interruption",
         "web-search"
       ],
       "capabilities": [
@@ -9087,9 +9118,9 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
-          "web-search",
           "function-calling",
-          "model-experience"
+          "speech-interruption",
+          "web-search"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -9172,7 +9203,7 @@
       "collectionTag": "Qwen3.5",
       "features": [
         "function-calling",
-        "model-experience",
+        "speech-interruption",
         "web-search"
       ],
       "capabilities": [
@@ -9234,9 +9265,9 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
-          "web-search",
           "function-calling",
-          "model-experience"
+          "speech-interruption",
+          "web-search"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -9315,7 +9346,7 @@
       "collectionTag": "Qwen3.5",
       "features": [
         "function-calling",
-        "model-experience",
+        "speech-interruption",
         "web-search"
       ],
       "capabilities": [
@@ -9378,9 +9409,9 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
-          "web-search",
           "function-calling",
-          "model-experience"
+          "speech-interruption",
+          "web-search"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -9461,7 +9492,7 @@
       "collectionTag": "Qwen3.5",
       "features": [
         "function-calling",
-        "model-experience",
+        "speech-interruption",
         "web-search"
       ],
       "capabilities": [
@@ -9524,9 +9555,9 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
-          "web-search",
           "function-calling",
-          "model-experience"
+          "speech-interruption",
+          "web-search"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -9592,6 +9623,162 @@
         "RPMRequests Per Minute": "60"
       }
     },
+    "qwen3.5-397b-a17b": {
+      "modelId": "qwen3.5-397b-a17b",
+      "name": "Qwen3.5-397B-A17B",
+      "modelAlias": null,
+      "provider": "qwen",
+      "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
+      "category": "Flagship",
+      "description": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers state-of-the-art performance comparable to leading-edge models across a wide range of tasks, including language understanding, logical reasoning, code generation, agent-based tasks, image understanding, video understanding, and graphical user interface (GUI) interactions. With its robust code-generation and agent capabilities, the model exhibits strong generalization across diverse agent.",
+      "shortDescription": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers state-of-the-art performance comparable to leading-edge models across a wide range of tasks, including language understanding, logical reasoning, code generation, agent-based tasks, image understanding, video understanding, and graphical user interface (GUI) interactions. With its robust code-generation and agent capabilities, the model exhibits strong generalization across diverse agent.",
+      "updateAt": "2026-02-15T09:18:22.000+00:00",
+      "latestOnlineAt": "2026-02-15T09:18:22.000+00:00",
+      "collectionTag": "qwen3.5",
+      "features": [
+        "function-calling",
+        "prefix-completion",
+        "structured-outputs",
+        "web-search"
+      ],
+      "capabilities": [
+        "Reasoning",
+        "TG",
+        "VU"
+      ],
+      "modelInfo": {
+        "contextWindow": 262144,
+        "maxInputTokens": 260096,
+        "maxOutputTokens": 65536,
+        "maxReasoningTokens": 81920,
+        "reasoningMaxInputTokens": 258048,
+        "reasoningMaxOutputTokens": 65536
+      },
+      "inferenceMetadata": {
+        "requestModality": [
+          "Text",
+          "Image",
+          "Video"
+        ],
+        "responseModality": [
+          "Text"
+        ]
+      },
+      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
+      "modelPortalUrl": "https://www.qwencloud.com/models/qwen3.5-397b-a17b",
+      "markdownUrl": "https://www.qwencloud.com/models/qwen3.5-397b-a17b.md",
+      "supports": {
+        "sft": false,
+        "app": false,
+        "dpo": false,
+        "inference": true,
+        "cpt": false,
+        "experience": true,
+        "displayQpmLimit": true,
+        "deploy": true,
+        "sellingByQpm": false,
+        "experienceV2": false,
+        "eval": false,
+        "experienceUpcoming": false,
+        "tokenMetering": true
+      },
+      "rawItem": {
+        "inferenceMetadata": {
+          "response_modality": [
+            "Text"
+          ],
+          "request_modality": [
+            "Text",
+            "Image",
+            "Video"
+          ]
+        },
+        "applyType": 0,
+        "updateAt": "2026-02-15T09:18:22.000+00:00",
+        "description": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers state-of-the-art performance comparable to leading-edge models across a wide range of tasks, including language understanding, logical reasoning, code generation, agent-based tasks, image understanding, video understanding, and graphical user interface (GUI) interactions. With its robust code-generation and agent capabilities, the model exhibits strong generalization across diverse agent.",
+        "aliyunRecommend": false,
+        "collectionTag": "qwen3.5",
+        "features": [
+          "function-calling",
+          "structured-outputs",
+          "web-search",
+          "prefix-completion"
+        ],
+        "modelInfo": {
+          "contextWindow": 262144,
+          "maxInputTokens": 260096,
+          "maxReasoningTokens": 81920,
+          "reasoningMaxInputTokens": 258048,
+          "maxOutputTokens": 65536,
+          "reasoningMaxOutputTokens": 65536
+        },
+        "provider": "qwen",
+        "permissions": {
+          "inference": true
+        },
+        "quota": {},
+        "scope": "PUBLIC",
+        "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
+        "supports": {
+          "sft": false,
+          "app": false,
+          "dpo": false,
+          "inference": true,
+          "cpt": false,
+          "experience": true,
+          "displayQpmLimit": true,
+          "deploy": true,
+          "sellingByQpm": false,
+          "experienceV2": false,
+          "eval": false,
+          "experienceUpcoming": false,
+          "tokenMetering": true
+        },
+        "model": "qwen3.5-397b-a17b",
+        "serviceSites": [
+          "international"
+        ],
+        "capabilities": [
+          "Reasoning",
+          "VU",
+          "TG"
+        ],
+        "activationStatus": 0,
+        "versionTag": "SNAPSHOT",
+        "shortDescription": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers state-of-the-art performance comparable to leading-edge models across a wide range of tasks, including language understanding, logical reasoning, code generation, agent-based tasks, image understanding, video understanding, and graphical user interface (GUI) interactions. With its robust code-generation and agent capabilities, the model exhibits strong generalization across diverse agent.",
+        "maxOutputTokens": 65536,
+        "latestOnlineAt": "2026-02-15T09:18:22.000+00:00",
+        "tags": [],
+        "license": {},
+        "contextWindow": 262144,
+        "maxInputTokens": 260096,
+        "offlineInfo": {
+          "inference": {
+            "announceUrl": "https://www.aliyun.com/notice/118728",
+            "offlineTime": "2027-01-19 10:00:00"
+          }
+        },
+        "inferenceProvider": "bailian",
+        "name": "Qwen3.5-397B-A17B",
+        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
+        "needApply": false,
+        "category": "Flagship"
+      },
+      "pricing": {
+        "Input": "$0.6Per 1M tokens",
+        "Output": "$3.6Per 1M tokens"
+      },
+      "limits": {
+        "Max Input": "260K",
+        "Max Output": "65K",
+        "Max Input (Thinking)": "258K",
+        "Max Output (Thinking)": "65K",
+        "Context": "262K",
+        "Max Reasoning": "81K",
+        "TPMTokens Per Minute": "1M",
+        "RPMRequests Per Minute": "600"
+      }
+    },
     "qwen3.5-35b-a3b": {
       "modelId": "qwen3.5-35b-a3b",
       "name": "Qwen3.5-35B-A3B",
@@ -9606,7 +9793,6 @@
       "collectionTag": "qwen3.5",
       "features": [
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -9669,7 +9855,6 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3.5",
         "features": [
-          "model-experience",
           "function-calling",
           "structured-outputs",
           "web-search",
@@ -9744,6 +9929,156 @@
         "RPMRequests Per Minute": "600"
       }
     },
+    "qwen3.5-122b-a10b": {
+      "modelId": "qwen3.5-122b-a10b",
+      "name": "Qwen3.5-122B-A10B",
+      "modelAlias": null,
+      "provider": "qwen",
+      "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
+      "category": "Cost-optimized",
+      "description": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
+      "shortDescription": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
+      "updateAt": "2026-02-23T12:34:19.000+00:00",
+      "latestOnlineAt": "2026-02-23T12:34:19.000+00:00",
+      "collectionTag": "qwen3.5",
+      "features": [
+        "function-calling",
+        "prefix-completion",
+        "structured-outputs",
+        "web-search"
+      ],
+      "capabilities": [
+        "Reasoning",
+        "TG",
+        "VU"
+      ],
+      "modelInfo": {
+        "contextWindow": 262144,
+        "maxInputTokens": 260096,
+        "maxOutputTokens": 65536,
+        "maxReasoningTokens": 81920,
+        "reasoningMaxInputTokens": 258048,
+        "reasoningMaxOutputTokens": 65536
+      },
+      "inferenceMetadata": {
+        "requestModality": [
+          "Text",
+          "Image",
+          "Video"
+        ],
+        "responseModality": [
+          "Text"
+        ]
+      },
+      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
+      "modelPortalUrl": "https://www.qwencloud.com/models/qwen3.5-122b-a10b",
+      "markdownUrl": "https://www.qwencloud.com/models/qwen3.5-122b-a10b.md",
+      "supports": {
+        "sft": false,
+        "app": false,
+        "dpo": false,
+        "inference": true,
+        "cpt": false,
+        "experience": true,
+        "displayQpmLimit": true,
+        "deploy": true,
+        "sellingByQpm": false,
+        "experienceV2": false,
+        "eval": false,
+        "experienceUpcoming": false,
+        "tokenMetering": true
+      },
+      "rawItem": {
+        "inferenceMetadata": {
+          "response_modality": [
+            "Text"
+          ],
+          "request_modality": [
+            "Text",
+            "Image",
+            "Video"
+          ]
+        },
+        "applyType": 0,
+        "updateAt": "2026-02-23T12:34:19.000+00:00",
+        "description": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
+        "aliyunRecommend": false,
+        "collectionTag": "qwen3.5",
+        "features": [
+          "function-calling",
+          "structured-outputs",
+          "web-search",
+          "prefix-completion"
+        ],
+        "modelInfo": {
+          "contextWindow": 262144,
+          "maxInputTokens": 260096,
+          "maxReasoningTokens": 81920,
+          "reasoningMaxInputTokens": 258048,
+          "maxOutputTokens": 65536,
+          "reasoningMaxOutputTokens": 65536
+        },
+        "provider": "qwen",
+        "permissions": {
+          "inference": true
+        },
+        "quota": {},
+        "scope": "PUBLIC",
+        "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
+        "supports": {
+          "sft": false,
+          "app": false,
+          "dpo": false,
+          "inference": true,
+          "cpt": false,
+          "experience": true,
+          "displayQpmLimit": true,
+          "deploy": true,
+          "sellingByQpm": false,
+          "experienceV2": false,
+          "eval": false,
+          "experienceUpcoming": false,
+          "tokenMetering": true
+        },
+        "model": "qwen3.5-122b-a10b",
+        "serviceSites": [
+          "international"
+        ],
+        "capabilities": [
+          "Reasoning",
+          "VU",
+          "TG"
+        ],
+        "activationStatus": 0,
+        "versionTag": "SNAPSHOT",
+        "shortDescription": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
+        "maxOutputTokens": 65536,
+        "latestOnlineAt": "2026-02-23T12:34:19.000+00:00",
+        "tags": [],
+        "license": {},
+        "contextWindow": 262144,
+        "maxInputTokens": 260096,
+        "inferenceProvider": "bailian",
+        "name": "Qwen3.5-122B-A10B",
+        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
+        "needApply": false,
+        "category": "Cost-optimized"
+      },
+      "pricing": {
+        "Input": "$0.4Per 1M tokens",
+        "Output": "$3.2Per 1M tokens"
+      },
+      "limits": {
+        "Max Input": "260K",
+        "Max Output": "65K",
+        "Max Input (Thinking)": "258K",
+        "Max Output (Thinking)": "65K",
+        "Context": "262K",
+        "Max Reasoning": "81K",
+        "TPMTokens Per Minute": "1M",
+        "RPMRequests Per Minute": "600"
+      }
+    },
     "qwen3.5-27b": {
       "modelId": "qwen3.5-27b",
       "name": "Qwen3.5-27B",
@@ -9757,9 +10092,7 @@
       "latestOnlineAt": "2026-02-23T12:34:42.000+00:00",
       "collectionTag": "qwen3.5",
       "features": [
-        "fine-tuning",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -9823,12 +10156,10 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3.5",
         "features": [
-          "model-experience",
           "function-calling",
           "structured-outputs",
           "web-search",
-          "prefix-completion",
-          "fine-tuning"
+          "prefix-completion"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -9894,316 +10225,6 @@
       "pricing": {
         "Input": "$0.3Per 1M tokens",
         "Output": "$2.4Per 1M tokens"
-      },
-      "limits": {
-        "Max Input": "260K",
-        "Max Output": "65K",
-        "Max Input (Thinking)": "258K",
-        "Max Output (Thinking)": "65K",
-        "Context": "262K",
-        "Max Reasoning": "81K",
-        "TPMTokens Per Minute": "1M",
-        "RPMRequests Per Minute": "600"
-      }
-    },
-    "qwen3.5-397b-a17b": {
-      "modelId": "qwen3.5-397b-a17b",
-      "name": "Qwen3.5-397B-A17B",
-      "modelAlias": null,
-      "provider": "qwen",
-      "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
-      "category": "Flagship",
-      "description": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers state-of-the-art performance comparable to leading-edge models across a wide range of tasks, including language understanding, logical reasoning, code generation, agent-based tasks, image understanding, video understanding, and graphical user interface (GUI) interactions. With its robust code-generation and agent capabilities, the model exhibits strong generalization across diverse agent.",
-      "shortDescription": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers state-of-the-art performance comparable to leading-edge models across a wide range of tasks, including language understanding, logical reasoning, code generation, agent-based tasks, image understanding, video understanding, and graphical user interface (GUI) interactions. With its robust code-generation and agent capabilities, the model exhibits strong generalization across diverse agent.",
-      "updateAt": "2026-02-15T09:18:22.000+00:00",
-      "latestOnlineAt": "2026-02-15T09:18:22.000+00:00",
-      "collectionTag": "qwen3.5",
-      "features": [
-        "function-calling",
-        "model-experience",
-        "prefix-completion",
-        "structured-outputs",
-        "web-search"
-      ],
-      "capabilities": [
-        "Reasoning",
-        "TG",
-        "VU"
-      ],
-      "modelInfo": {
-        "contextWindow": 262144,
-        "maxInputTokens": 260096,
-        "maxOutputTokens": 65536,
-        "maxReasoningTokens": 81920,
-        "reasoningMaxInputTokens": 258048,
-        "reasoningMaxOutputTokens": 65536
-      },
-      "inferenceMetadata": {
-        "requestModality": [
-          "Text",
-          "Image",
-          "Video"
-        ],
-        "responseModality": [
-          "Text"
-        ]
-      },
-      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
-      "modelPortalUrl": "https://www.qwencloud.com/models/qwen3.5-397b-a17b",
-      "markdownUrl": "https://www.qwencloud.com/models/qwen3.5-397b-a17b.md",
-      "supports": {
-        "sft": false,
-        "app": false,
-        "dpo": false,
-        "inference": true,
-        "cpt": false,
-        "experience": true,
-        "displayQpmLimit": true,
-        "deploy": true,
-        "sellingByQpm": false,
-        "experienceV2": false,
-        "eval": false,
-        "experienceUpcoming": false,
-        "tokenMetering": true
-      },
-      "rawItem": {
-        "inferenceMetadata": {
-          "response_modality": [
-            "Text"
-          ],
-          "request_modality": [
-            "Text",
-            "Image",
-            "Video"
-          ]
-        },
-        "applyType": 0,
-        "updateAt": "2026-02-15T09:18:22.000+00:00",
-        "description": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers state-of-the-art performance comparable to leading-edge models across a wide range of tasks, including language understanding, logical reasoning, code generation, agent-based tasks, image understanding, video understanding, and graphical user interface (GUI) interactions. With its robust code-generation and agent capabilities, the model exhibits strong generalization across diverse agent.",
-        "aliyunRecommend": false,
-        "collectionTag": "qwen3.5",
-        "features": [
-          "model-experience",
-          "function-calling",
-          "structured-outputs",
-          "web-search",
-          "prefix-completion"
-        ],
-        "modelInfo": {
-          "contextWindow": 262144,
-          "maxInputTokens": 260096,
-          "maxReasoningTokens": 81920,
-          "reasoningMaxInputTokens": 258048,
-          "maxOutputTokens": 65536,
-          "reasoningMaxOutputTokens": 65536
-        },
-        "provider": "qwen",
-        "permissions": {
-          "inference": true
-        },
-        "quota": {},
-        "scope": "PUBLIC",
-        "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
-        "supports": {
-          "sft": false,
-          "app": false,
-          "dpo": false,
-          "inference": true,
-          "cpt": false,
-          "experience": true,
-          "displayQpmLimit": true,
-          "deploy": true,
-          "sellingByQpm": false,
-          "experienceV2": false,
-          "eval": false,
-          "experienceUpcoming": false,
-          "tokenMetering": true
-        },
-        "model": "qwen3.5-397b-a17b",
-        "serviceSites": [
-          "international"
-        ],
-        "capabilities": [
-          "Reasoning",
-          "VU",
-          "TG"
-        ],
-        "activationStatus": 0,
-        "versionTag": "SNAPSHOT",
-        "shortDescription": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers state-of-the-art performance comparable to leading-edge models across a wide range of tasks, including language understanding, logical reasoning, code generation, agent-based tasks, image understanding, video understanding, and graphical user interface (GUI) interactions. With its robust code-generation and agent capabilities, the model exhibits strong generalization across diverse agent.",
-        "maxOutputTokens": 65536,
-        "latestOnlineAt": "2026-02-15T09:18:22.000+00:00",
-        "tags": [],
-        "license": {},
-        "contextWindow": 262144,
-        "maxInputTokens": 260096,
-        "offlineInfo": {
-          "inference": {
-            "announceUrl": "https://www.alibabacloud.com/zh/notice/detail?id=2217",
-            "offlineTime": "2027-01-19 10:00:00"
-          }
-        },
-        "inferenceProvider": "bailian",
-        "name": "Qwen3.5-397B-A17B",
-        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
-        "needApply": false,
-        "category": "Flagship"
-      },
-      "pricing": {
-        "Input": "$0.6Per 1M tokens",
-        "Output": "$3.6Per 1M tokens"
-      },
-      "limits": {
-        "Max Input": "260K",
-        "Max Output": "65K",
-        "Max Input (Thinking)": "258K",
-        "Max Output (Thinking)": "65K",
-        "Context": "262K",
-        "Max Reasoning": "81K",
-        "TPMTokens Per Minute": "1M",
-        "RPMRequests Per Minute": "600"
-      }
-    },
-    "qwen3.5-122b-a10b": {
-      "modelId": "qwen3.5-122b-a10b",
-      "name": "Qwen3.5-122B-A10B",
-      "modelAlias": null,
-      "provider": "qwen",
-      "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
-      "category": "Cost-optimized",
-      "description": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
-      "shortDescription": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
-      "updateAt": "2026-02-23T12:34:19.000+00:00",
-      "latestOnlineAt": "2026-02-23T12:34:19.000+00:00",
-      "collectionTag": "qwen3.5",
-      "features": [
-        "function-calling",
-        "model-experience",
-        "prefix-completion",
-        "structured-outputs",
-        "web-search"
-      ],
-      "capabilities": [
-        "Reasoning",
-        "TG",
-        "VU"
-      ],
-      "modelInfo": {
-        "contextWindow": 262144,
-        "maxInputTokens": 260096,
-        "maxOutputTokens": 65536,
-        "maxReasoningTokens": 81920,
-        "reasoningMaxInputTokens": 258048,
-        "reasoningMaxOutputTokens": 65536
-      },
-      "inferenceMetadata": {
-        "requestModality": [
-          "Text",
-          "Image",
-          "Video"
-        ],
-        "responseModality": [
-          "Text"
-        ]
-      },
-      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
-      "modelPortalUrl": "https://www.qwencloud.com/models/qwen3.5-122b-a10b",
-      "markdownUrl": "https://www.qwencloud.com/models/qwen3.5-122b-a10b.md",
-      "supports": {
-        "sft": false,
-        "app": false,
-        "dpo": false,
-        "inference": true,
-        "cpt": false,
-        "experience": true,
-        "displayQpmLimit": true,
-        "deploy": true,
-        "sellingByQpm": false,
-        "experienceV2": false,
-        "eval": false,
-        "experienceUpcoming": false,
-        "tokenMetering": true
-      },
-      "rawItem": {
-        "inferenceMetadata": {
-          "response_modality": [
-            "Text"
-          ],
-          "request_modality": [
-            "Text",
-            "Image",
-            "Video"
-          ]
-        },
-        "applyType": 0,
-        "updateAt": "2026-02-23T12:34:19.000+00:00",
-        "description": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
-        "aliyunRecommend": false,
-        "collectionTag": "qwen3.5",
-        "features": [
-          "model-experience",
-          "function-calling",
-          "structured-outputs",
-          "web-search",
-          "prefix-completion"
-        ],
-        "modelInfo": {
-          "contextWindow": 262144,
-          "maxInputTokens": 260096,
-          "maxReasoningTokens": 81920,
-          "reasoningMaxInputTokens": 258048,
-          "maxOutputTokens": 65536,
-          "reasoningMaxOutputTokens": 65536
-        },
-        "provider": "qwen",
-        "permissions": {
-          "inference": true
-        },
-        "quota": {},
-        "scope": "PUBLIC",
-        "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
-        "supports": {
-          "sft": false,
-          "app": false,
-          "dpo": false,
-          "inference": true,
-          "cpt": false,
-          "experience": true,
-          "displayQpmLimit": true,
-          "deploy": true,
-          "sellingByQpm": false,
-          "experienceV2": false,
-          "eval": false,
-          "experienceUpcoming": false,
-          "tokenMetering": true
-        },
-        "model": "qwen3.5-122b-a10b",
-        "serviceSites": [
-          "international"
-        ],
-        "capabilities": [
-          "Reasoning",
-          "VU",
-          "TG"
-        ],
-        "activationStatus": 0,
-        "versionTag": "SNAPSHOT",
-        "shortDescription": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
-        "maxOutputTokens": 65536,
-        "latestOnlineAt": "2026-02-23T12:34:19.000+00:00",
-        "tags": [],
-        "license": {},
-        "contextWindow": 262144,
-        "maxInputTokens": 260096,
-        "inferenceProvider": "bailian",
-        "name": "Qwen3.5-122B-A10B",
-        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
-        "needApply": false,
-        "category": "Cost-optimized"
-      },
-      "pricing": {
-        "Input": "$0.4Per 1M tokens",
-        "Output": "$3.2Per 1M tokens"
       },
       "limits": {
         "Max Input": "260K",
@@ -10336,7 +10357,9 @@
       "latestOnlineAt": "2026-07-30T07:18:37.000+00:00",
       "collectionTag": null,
       "features": [
-        "model-experience"
+        "instant-hotwords",
+        "precompiled-hotwords",
+        "speaker-diarization"
       ],
       "capabilities": [
         "ASR"
@@ -10388,7 +10411,9 @@
         "description": "qwen-audio-3.0-asr-flash-filetrans is a high-performance transcription model designed specifically for non-real-time, full-segment audio and video files. It not only integrates context enhancement capabilities but also enhances the recognition accuracy of trending words in vertical industries, making it ideal for short video subtitles, customer service quality inspection, and financial dual-recording scenarios.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience"
+          "instant-hotwords",
+          "precompiled-hotwords",
+          "speaker-diarization"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -10785,7 +10810,9 @@
       "updateAt": "2026-10-09T16:00:00.000+00:00",
       "latestOnlineAt": "2026-10-09T16:00:00.000+00:00",
       "collectionTag": null,
-      "features": [],
+      "features": [
+        "prompt-extend"
+      ],
       "capabilities": [
         "IG"
       ],
@@ -10832,7 +10859,9 @@
         "updateAt": "2026-10-09T16:00:00.000+00:00",
         "description": "Qwen-Image-2.1-Pro is an image model in the Qwen family that balances generation quality, inference efficiency, and cost. Qwen-Image-2.1 unifies text-to-image generation and image editing in a single model, with just 7B parameters in its visual generation component and native support for generating and editing transparent images. This update introduces four key improvements:\n\nCompact and efficient: A lightweight architecture and inference optimizations balance image quality and computational cost.\nNative transparency, unified creation and editing: Generate regular or transparent images from prompts, edit transparent layers, and extract subjects from photos.\nVersatile editing: Use up to 10 reference images, specify local edits, preserve people and products, and handle a wide range of tasks.\nRealistic textures and refined aesthetics: Improved typography, portrait lighting, and fine details make generated images more visually compelling.",
         "aliyunRecommend": false,
-        "features": [],
+        "features": [
+          "prompt-extend"
+        ],
         "modelInfo": {},
         "provider": "qwen",
         "permissions": {
@@ -10886,7 +10915,9 @@
       "updateAt": "2026-10-09T12:40:43.000+00:00",
       "latestOnlineAt": "2026-10-09T12:40:43.000+00:00",
       "collectionTag": null,
-      "features": [],
+      "features": [
+        "prompt-extend"
+      ],
       "capabilities": [
         "IG"
       ],
@@ -10933,7 +10964,9 @@
         "updateAt": "2026-10-09T12:40:43.000+00:00",
         "description": "Qwen-Image-2.1-Turbo is the most balanced and cost-effective open-source image generation model currently available in the Qwen-Image series. Qwen-Image-2.1 offers four key strengths:\nCompact Model, Strong Performance, Exceptional Value.\nNative Transparency, Unified Generation and Editing.\nVersatile Editing: Multiple References, Local Control, Fidelity, and Comprehensive Capabilities.\nRealistic Textures, Elegant Typography, and Beautiful Portraits.",
         "aliyunRecommend": false,
-        "features": [],
+        "features": [
+          "prompt-extend"
+        ],
         "modelInfo": {},
         "provider": "qwen",
         "permissions": {
@@ -10975,118 +11008,6 @@
       },
       "limits": {}
     },
-    "qwen-image-2.0": {
-      "modelId": "qwen-image-2.0",
-      "name": "Qwen-Image-2.0",
-      "modelAlias": "qwen-image-2.0",
-      "provider": "qwen",
-      "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
-      "category": "Visual",
-      "description": "The Qwen-Image-2.0 series of accelerated models integrates image generation and image editing, offering enhanced text-rendering capabilities with support for 1,000-token prompts, more realistic textures, finely detailed photorealistic scenes, and improved semantic consistency. The accelerated version effectively strikes an optimal balance between model performance and quality.",
-      "shortDescription": "The Qwen-Image-2.0 series of accelerated models integrates image generation and image editing, offering enhanced text-rendering capabilities with support for 1,000-token prompts, more realistic textures, finely detailed photorealistic scenes, and improved semantic consistency. The accelerated version effectively strikes an optimal balance between model performance and quality.",
-      "updateAt": "2026-03-03T11:31:36.000+00:00",
-      "latestOnlineAt": "2026-03-03T11:31:36.000+00:00",
-      "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
-      "capabilities": [
-        "IG"
-      ],
-      "modelInfo": {
-        "contextWindow": null,
-        "maxInputTokens": null,
-        "maxOutputTokens": null,
-        "maxReasoningTokens": null,
-        "reasoningMaxInputTokens": null,
-        "reasoningMaxOutputTokens": null
-      },
-      "inferenceMetadata": {
-        "requestModality": [
-          "Text",
-          "Image"
-        ],
-        "responseModality": [
-          "Image"
-        ]
-      },
-      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-edit-api",
-      "modelPortalUrl": "https://www.qwencloud.com/models/qwen-image-2.0",
-      "markdownUrl": "https://www.qwencloud.com/models/qwen-image-2.0.md",
-      "supports": {
-        "sft": true,
-        "fineTune": true,
-        "experienceV2": true,
-        "eval": true,
-        "inference": true,
-        "experience": true,
-        "displayQpmLimit": true
-      },
-      "rawItem": {
-        "inferenceMetadata": {
-          "response_modality": [
-            "Image"
-          ],
-          "request_modality": [
-            "Text",
-            "Image"
-          ]
-        },
-        "applyType": 0,
-        "updateAt": "2026-03-03T11:31:36.000+00:00",
-        "description": "The Qwen-Image-2.0 series of accelerated models integrates image generation and image editing, offering enhanced text-rendering capabilities with support for 1,000-token prompts, more realistic textures, finely detailed photorealistic scenes, and improved semantic consistency. The accelerated version effectively strikes an optimal balance between model performance and quality.",
-        "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
-        "modelInfo": {},
-        "provider": "qwen",
-        "permissions": {
-          "inference": true
-        },
-        "quota": {},
-        "scope": "PUBLIC",
-        "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
-        "supports": {
-          "sft": true,
-          "fineTune": true,
-          "experienceV2": true,
-          "eval": true,
-          "inference": true,
-          "experience": true,
-          "displayQpmLimit": true
-        },
-        "model": "qwen-image-2.0",
-        "serviceSites": [
-          "international"
-        ],
-        "capabilities": [
-          "IG"
-        ],
-        "activationStatus": 0,
-        "modelAlias": "qwen-image-2.0",
-        "versionTag": "MAJOR",
-        "shortDescription": "The Qwen-Image-2.0 series of accelerated models integrates image generation and image editing, offering enhanced text-rendering capabilities with support for 1,000-token prompts, more realistic textures, finely detailed photorealistic scenes, and improved semantic consistency. The accelerated version effectively strikes an optimal balance between model performance and quality.",
-        "equivalentSnapshot": "qwen-image-2.0-2026-03-03",
-        "latestOnlineAt": "2026-03-03T11:31:36.000+00:00",
-        "tags": [],
-        "license": {},
-        "trainingTypes": {
-          "sft": [
-            "lora"
-          ]
-        },
-        "inferenceProvider": "bailian",
-        "name": "Qwen-Image-2.0",
-        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-edit-api",
-        "needApply": false,
-        "category": "Visual"
-      },
-      "pricing": {
-        "Image Generation": "$0.035Per image"
-      },
-      "limits": {}
-    },
     "qwen-image-2.0-pro": {
       "modelId": "qwen-image-2.0-pro",
       "name": "Qwen-Image-2.0-Pro",
@@ -11100,7 +11021,8 @@
       "latestOnlineAt": "2026-04-22T16:00:00.000+00:00",
       "collectionTag": null,
       "features": [
-        "model-experience"
+        "negative-prompt",
+        "prompt-extend"
       ],
       "capabilities": [
         "IG"
@@ -11149,7 +11071,8 @@
         "description": "The full-featured Qwen-Image-2.0 series models integrate image generation and image editing, offering enhanced text rendering with support for 1,000-token prompts, more refined realistic textures, detailed depiction of photorealistic scenes, and stronger semantic adherence. The full-featured version delivers the strongest text rendering and most lifelike textures in the 2.0 series.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience"
+          "negative-prompt",
+          "prompt-extend"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -11199,6 +11122,120 @@
       },
       "limits": {}
     },
+    "qwen-image-2.0": {
+      "modelId": "qwen-image-2.0",
+      "name": "Qwen-Image-2.0",
+      "modelAlias": "qwen-image-2.0",
+      "provider": "qwen",
+      "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
+      "category": "Visual",
+      "description": "The Qwen-Image-2.0 series of accelerated models integrates image generation and image editing, offering enhanced text-rendering capabilities with support for 1,000-token prompts, more realistic textures, finely detailed photorealistic scenes, and improved semantic consistency. The accelerated version effectively strikes an optimal balance between model performance and quality.",
+      "shortDescription": "The Qwen-Image-2.0 series of accelerated models integrates image generation and image editing, offering enhanced text-rendering capabilities with support for 1,000-token prompts, more realistic textures, finely detailed photorealistic scenes, and improved semantic consistency. The accelerated version effectively strikes an optimal balance between model performance and quality.",
+      "updateAt": "2026-03-03T11:31:36.000+00:00",
+      "latestOnlineAt": "2026-03-03T11:31:36.000+00:00",
+      "collectionTag": null,
+      "features": [
+        "negative-prompt",
+        "prompt-extend"
+      ],
+      "capabilities": [
+        "IG"
+      ],
+      "modelInfo": {
+        "contextWindow": null,
+        "maxInputTokens": null,
+        "maxOutputTokens": null,
+        "maxReasoningTokens": null,
+        "reasoningMaxInputTokens": null,
+        "reasoningMaxOutputTokens": null
+      },
+      "inferenceMetadata": {
+        "requestModality": [
+          "Text",
+          "Image"
+        ],
+        "responseModality": [
+          "Image"
+        ]
+      },
+      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-edit-api",
+      "modelPortalUrl": "https://www.qwencloud.com/models/qwen-image-2.0",
+      "markdownUrl": "https://www.qwencloud.com/models/qwen-image-2.0.md",
+      "supports": {
+        "sft": true,
+        "fineTune": true,
+        "experienceV2": true,
+        "eval": true,
+        "inference": true,
+        "experience": true,
+        "displayQpmLimit": true
+      },
+      "rawItem": {
+        "inferenceMetadata": {
+          "response_modality": [
+            "Image"
+          ],
+          "request_modality": [
+            "Text",
+            "Image"
+          ]
+        },
+        "applyType": 0,
+        "updateAt": "2026-03-03T11:31:36.000+00:00",
+        "description": "The Qwen-Image-2.0 series of accelerated models integrates image generation and image editing, offering enhanced text-rendering capabilities with support for 1,000-token prompts, more realistic textures, finely detailed photorealistic scenes, and improved semantic consistency. The accelerated version effectively strikes an optimal balance between model performance and quality.",
+        "aliyunRecommend": false,
+        "features": [
+          "negative-prompt",
+          "prompt-extend"
+        ],
+        "modelInfo": {},
+        "provider": "qwen",
+        "permissions": {
+          "inference": true
+        },
+        "quota": {},
+        "scope": "PUBLIC",
+        "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
+        "supports": {
+          "sft": true,
+          "fineTune": true,
+          "experienceV2": true,
+          "eval": true,
+          "inference": true,
+          "experience": true,
+          "displayQpmLimit": true
+        },
+        "model": "qwen-image-2.0",
+        "serviceSites": [
+          "international"
+        ],
+        "capabilities": [
+          "IG"
+        ],
+        "activationStatus": 0,
+        "modelAlias": "qwen-image-2.0",
+        "versionTag": "MAJOR",
+        "shortDescription": "The Qwen-Image-2.0 series of accelerated models integrates image generation and image editing, offering enhanced text-rendering capabilities with support for 1,000-token prompts, more realistic textures, finely detailed photorealistic scenes, and improved semantic consistency. The accelerated version effectively strikes an optimal balance between model performance and quality.",
+        "equivalentSnapshot": "qwen-image-2.0-2026-03-03",
+        "latestOnlineAt": "2026-03-03T11:31:36.000+00:00",
+        "tags": [],
+        "license": {},
+        "trainingTypes": {
+          "sft": [
+            "lora"
+          ]
+        },
+        "inferenceProvider": "bailian",
+        "name": "Qwen-Image-2.0",
+        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-edit-api",
+        "needApply": false,
+        "category": "Visual"
+      },
+      "pricing": {
+        "Image Generation": "$0.035Per image"
+      },
+      "limits": {}
+    },
     "qwen-image-2.0-pro-2026-06-22": {
       "modelId": "qwen-image-2.0-pro-2026-06-22",
       "name": "Qwen-Image-2.0-Pro-2026-06-22",
@@ -11212,7 +11249,8 @@
       "latestOnlineAt": "2026-06-25T07:34:52.000+00:00",
       "collectionTag": null,
       "features": [
-        "model-experience"
+        "negative-prompt",
+        "prompt-extend"
       ],
       "capabilities": [
         "IG"
@@ -11266,7 +11304,8 @@
         "description": "The Qwen-Image-2.0 series full-fledged model integrates image generation and editing; it boasts more professional text rendering capabilities with 1k token command support, more delicate and realistic textures, meticulous depiction of realistic scenes, and stronger semantic adherence. The full-fledged version possesses the strongest text rendering capabilities and realistic textures in the 2.0 series.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience"
+          "negative-prompt",
+          "prompt-extend"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -11315,122 +11354,6 @@
       },
       "limits": {}
     },
-    "qwen-image-2.0-pro-2026-04-22": {
-      "modelId": "qwen-image-2.0-pro-2026-04-22",
-      "name": "Qwen-Image-2.0-Pro-2026-04-22",
-      "modelAlias": "qwen-image-2.0-pro-0303",
-      "provider": "qwen",
-      "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
-      "category": "Visual",
-      "description": "The full-capacity Qwen-Image-2.0 model integrates image generation and image editing. Compared with the March 3 snapshot, this version features a significant improvement in visual quality, particularly in textural details, lighting and shadows, and material rendering. It also supports multilingual in-image text generation and delivers a more balanced performance across various artistic styles. This release is based on a snapshot taken on April 22, 2026.",
-      "shortDescription": "The full-capacity Qwen-Image-2.0 model integrates image generation and image editing. Compared with the March 3 snapshot, this version features a significant improvement in visual quality, particularly in textural details, lighting and shadows, and material rendering. It also supports multilingual in-image text generation and delivers a more balanced performance across various artistic styles. This release is based on a snapshot taken on April 22, 2026.",
-      "updateAt": "2026-04-23T14:11:16.000+00:00",
-      "latestOnlineAt": "2026-04-23T14:11:16.000+00:00",
-      "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
-      "capabilities": [
-        "IG"
-      ],
-      "modelInfo": {
-        "contextWindow": null,
-        "maxInputTokens": null,
-        "maxOutputTokens": null,
-        "maxReasoningTokens": null,
-        "reasoningMaxInputTokens": null,
-        "reasoningMaxOutputTokens": null
-      },
-      "inferenceMetadata": {
-        "requestModality": [
-          "Image",
-          "Text"
-        ],
-        "responseModality": [
-          "Image"
-        ]
-      },
-      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-edit-api",
-      "modelPortalUrl": "https://www.qwencloud.com/models/qwen-image-2.0-pro-2026-04-22",
-      "markdownUrl": "https://www.qwencloud.com/models/qwen-image-2.0-pro-2026-04-22.md",
-      "supports": {
-        "sft": false,
-        "app": false,
-        "dpo": false,
-        "experienceV2": false,
-        "eval": false,
-        "inference": true,
-        "cpt": false,
-        "experienceUpcoming": false,
-        "experience": true,
-        "displayQpmLimit": true,
-        "deploy": false,
-        "sellingByQpm": false
-      },
-      "rawItem": {
-        "inferenceMetadata": {
-          "response_modality": [
-            "Image"
-          ],
-          "request_modality": [
-            "Image",
-            "Text"
-          ]
-        },
-        "applyType": 0,
-        "updateAt": "2026-04-23T14:11:16.000+00:00",
-        "description": "The full-capacity Qwen-Image-2.0 model integrates image generation and image editing. Compared with the March 3 snapshot, this version features a significant improvement in visual quality, particularly in textural details, lighting and shadows, and material rendering. It also supports multilingual in-image text generation and delivers a more balanced performance across various artistic styles. This release is based on a snapshot taken on April 22, 2026.",
-        "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
-        "modelInfo": {},
-        "provider": "qwen",
-        "permissions": {
-          "inference": true
-        },
-        "quota": {},
-        "scope": "PUBLIC",
-        "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
-        "supports": {
-          "sft": false,
-          "app": false,
-          "dpo": false,
-          "experienceV2": false,
-          "eval": false,
-          "inference": true,
-          "cpt": false,
-          "experienceUpcoming": false,
-          "experience": true,
-          "displayQpmLimit": true,
-          "deploy": false,
-          "sellingByQpm": false
-        },
-        "model": "qwen-image-2.0-pro-2026-04-22",
-        "serviceSites": [
-          "international"
-        ],
-        "capabilities": [
-          "IG"
-        ],
-        "activationStatus": 0,
-        "modelAlias": "qwen-image-2.0-pro-0303",
-        "versionTag": "SNAPSHOT",
-        "shortDescription": "The full-capacity Qwen-Image-2.0 model integrates image generation and image editing. Compared with the March 3 snapshot, this version features a significant improvement in visual quality, particularly in textural details, lighting and shadows, and material rendering. It also supports multilingual in-image text generation and delivers a more balanced performance across various artistic styles. This release is based on a snapshot taken on April 22, 2026.",
-        "latestOnlineAt": "2026-04-23T14:11:16.000+00:00",
-        "tags": [],
-        "license": {},
-        "inferenceProvider": "bailian",
-        "name": "Qwen-Image-2.0-Pro-2026-04-22",
-        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-edit-api",
-        "needApply": false,
-        "category": "Visual"
-      },
-      "pricing": {
-        "Image Generation": "$0.075Per image"
-      },
-      "limits": {}
-    },
     "qwen-image-2.0-pro-2026-03-03": {
       "modelId": "qwen-image-2.0-pro-2026-03-03",
       "name": "Qwen-Image-2.0-Pro-2026-03-03",
@@ -11444,7 +11367,8 @@
       "latestOnlineAt": "2026-03-03T11:32:19.000+00:00",
       "collectionTag": null,
       "features": [
-        "model-experience"
+        "negative-prompt",
+        "prompt-extend"
       ],
       "capabilities": [
         "IG"
@@ -11490,7 +11414,8 @@
         "description": "The full-featured Qwen-Image-2.0 series models integrate image generation and image editing, offering enhanced text rendering with support for 1,000-token prompts, more refined realistic textures, detailed depiction of photorealistic scenes, and stronger semantic adherence. The full-featured version delivers the strongest text rendering and most lifelike textures in the 2.0 series.This version is a snapshot as of March 3, 2026.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience"
+          "negative-prompt",
+          "prompt-extend"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -11544,7 +11469,8 @@
       "latestOnlineAt": "2026-03-03T11:32:11.000+00:00",
       "collectionTag": null,
       "features": [
-        "model-experience"
+        "negative-prompt",
+        "prompt-extend"
       ],
       "capabilities": [
         "IG"
@@ -11590,7 +11516,8 @@
         "description": "The Qwen-Image-2.0 series of accelerated models integrates image generation and image editing, offering enhanced text-rendering capabilities with support for 1,000-token prompts, more realistic textures, finely detailed photorealistic scenes, and improved semantic consistency. The accelerated version effectively strikes an optimal balance between model performance and quality.This version is a snapshot as of March 3, 2026.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience"
+          "negative-prompt",
+          "prompt-extend"
         ],
         "modelInfo": {},
         "provider": "qwen",
@@ -11631,6 +11558,124 @@
       },
       "limits": {}
     },
+    "qwen-image-2.0-pro-2026-04-22": {
+      "modelId": "qwen-image-2.0-pro-2026-04-22",
+      "name": "Qwen-Image-2.0-Pro-2026-04-22",
+      "modelAlias": "qwen-image-2.0-pro-0303",
+      "provider": "qwen",
+      "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
+      "category": "Visual",
+      "description": "The full-capacity Qwen-Image-2.0 model integrates image generation and image editing. Compared with the March 3 snapshot, this version features a significant improvement in visual quality, particularly in textural details, lighting and shadows, and material rendering. It also supports multilingual in-image text generation and delivers a more balanced performance across various artistic styles. This release is based on a snapshot taken on April 22, 2026.",
+      "shortDescription": "The full-capacity Qwen-Image-2.0 model integrates image generation and image editing. Compared with the March 3 snapshot, this version features a significant improvement in visual quality, particularly in textural details, lighting and shadows, and material rendering. It also supports multilingual in-image text generation and delivers a more balanced performance across various artistic styles. This release is based on a snapshot taken on April 22, 2026.",
+      "updateAt": "2026-04-23T14:11:16.000+00:00",
+      "latestOnlineAt": "2026-04-23T14:11:16.000+00:00",
+      "collectionTag": null,
+      "features": [
+        "negative-prompt",
+        "prompt-extend"
+      ],
+      "capabilities": [
+        "IG"
+      ],
+      "modelInfo": {
+        "contextWindow": null,
+        "maxInputTokens": null,
+        "maxOutputTokens": null,
+        "maxReasoningTokens": null,
+        "reasoningMaxInputTokens": null,
+        "reasoningMaxOutputTokens": null
+      },
+      "inferenceMetadata": {
+        "requestModality": [
+          "Image",
+          "Text"
+        ],
+        "responseModality": [
+          "Image"
+        ]
+      },
+      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-edit-api",
+      "modelPortalUrl": "https://www.qwencloud.com/models/qwen-image-2.0-pro-2026-04-22",
+      "markdownUrl": "https://www.qwencloud.com/models/qwen-image-2.0-pro-2026-04-22.md",
+      "supports": {
+        "sft": false,
+        "app": false,
+        "dpo": false,
+        "experienceV2": false,
+        "eval": false,
+        "inference": true,
+        "cpt": false,
+        "experienceUpcoming": false,
+        "experience": true,
+        "displayQpmLimit": true,
+        "deploy": false,
+        "sellingByQpm": false
+      },
+      "rawItem": {
+        "inferenceMetadata": {
+          "response_modality": [
+            "Image"
+          ],
+          "request_modality": [
+            "Image",
+            "Text"
+          ]
+        },
+        "applyType": 0,
+        "updateAt": "2026-04-23T14:11:16.000+00:00",
+        "description": "The full-capacity Qwen-Image-2.0 model integrates image generation and image editing. Compared with the March 3 snapshot, this version features a significant improvement in visual quality, particularly in textural details, lighting and shadows, and material rendering. It also supports multilingual in-image text generation and delivers a more balanced performance across various artistic styles. This release is based on a snapshot taken on April 22, 2026.",
+        "aliyunRecommend": false,
+        "features": [
+          "negative-prompt",
+          "prompt-extend"
+        ],
+        "modelInfo": {},
+        "provider": "qwen",
+        "permissions": {
+          "inference": true
+        },
+        "quota": {},
+        "scope": "PUBLIC",
+        "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
+        "supports": {
+          "sft": false,
+          "app": false,
+          "dpo": false,
+          "experienceV2": false,
+          "eval": false,
+          "inference": true,
+          "cpt": false,
+          "experienceUpcoming": false,
+          "experience": true,
+          "displayQpmLimit": true,
+          "deploy": false,
+          "sellingByQpm": false
+        },
+        "model": "qwen-image-2.0-pro-2026-04-22",
+        "serviceSites": [
+          "international"
+        ],
+        "capabilities": [
+          "IG"
+        ],
+        "activationStatus": 0,
+        "modelAlias": "qwen-image-2.0-pro-0303",
+        "versionTag": "SNAPSHOT",
+        "shortDescription": "The full-capacity Qwen-Image-2.0 model integrates image generation and image editing. Compared with the March 3 snapshot, this version features a significant improvement in visual quality, particularly in textural details, lighting and shadows, and material rendering. It also supports multilingual in-image text generation and delivers a more balanced performance across various artistic styles. This release is based on a snapshot taken on April 22, 2026.",
+        "latestOnlineAt": "2026-04-23T14:11:16.000+00:00",
+        "tags": [],
+        "license": {},
+        "inferenceProvider": "bailian",
+        "name": "Qwen-Image-2.0-Pro-2026-04-22",
+        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-edit-api",
+        "needApply": false,
+        "category": "Visual"
+      },
+      "pricing": {
+        "Image Generation": "$0.075Per image"
+      },
+      "limits": {}
+    },
     "qwen3.5-omni-flash": {
       "modelId": "qwen3.5-omni-flash",
       "name": "Qwen3.5-Omni-Flash",
@@ -11644,7 +11689,9 @@
       "latestOnlineAt": "2026-03-26T07:07:23.000+00:00",
       "collectionTag": "Qwen3.5",
       "features": [
-        "model-experience",
+        "batch",
+        "function-calling",
+        "streaming-output",
         "web-search"
       ],
       "capabilities": [
@@ -11707,8 +11754,10 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
-          "web-search",
-          "model-experience"
+          "batch",
+          "function-calling",
+          "streaming-output",
+          "web-search"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -11788,7 +11837,8 @@
       "latestOnlineAt": "2026-03-26T07:58:50.000+00:00",
       "collectionTag": "Qwen3.5",
       "features": [
-        "model-experience",
+        "function-calling",
+        "streaming-output",
         "web-search"
       ],
       "capabilities": [
@@ -11851,8 +11901,9 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
+          "function-calling",
           "web-search",
-          "model-experience"
+          "streaming-output"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -11931,8 +11982,10 @@
       "latestOnlineAt": "2026-03-26T07:57:46.000+00:00",
       "collectionTag": "Qwen3.5",
       "features": [
+        "batch",
         "function-calling",
-        "model-experience",
+        "streaming-output",
+        "structured-outputs",
         "web-search"
       ],
       "capabilities": [
@@ -11995,9 +12048,11 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
-          "web-search",
+          "batch",
           "function-calling",
-          "model-experience"
+          "streaming-output",
+          "structured-outputs",
+          "web-search"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -12077,7 +12132,9 @@
       "latestOnlineAt": "2026-03-26T07:07:42.000+00:00",
       "collectionTag": "Qwen3.5",
       "features": [
-        "model-experience",
+        "function-calling",
+        "streaming-output",
+        "structured-outputs",
         "web-search"
       ],
       "capabilities": [
@@ -12140,8 +12197,10 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
+          "function-calling",
+          "structured-outputs",
           "web-search",
-          "model-experience"
+          "streaming-output"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -12437,9 +12496,7 @@
       "updateAt": "2025-12-21T16:00:00.000+00:00",
       "latestOnlineAt": "2025-12-21T16:00:00.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "IG"
       ],
@@ -12495,9 +12552,7 @@
         "updateAt": "2025-12-21T16:00:00.000+00:00",
         "description": "Z-Image-Turbo is a highly efficient image-generation model that has topped the Artificial Analysis benchmark as the world’s No. 1 open-source text-to-image model. With just 6 billion parameters and an 8-step inference process, it generates photo-realistic images comparable to those produced by large-scale commercial models, while excelling in bilingual Chinese–English text rendering, complex semantic understanding, and diverse thematic generation.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "qwen-domain-model",
         "permissions": {
@@ -12563,7 +12618,6 @@
       "collectionTag": "qwen3",
       "features": [
         "cache",
-        "model-experience",
         "prefix-completion",
         "structured-outputs"
       ],
@@ -12632,7 +12686,6 @@
         "features": [
           "prefix-completion",
           "cache",
-          "model-experience",
           "structured-outputs"
         ],
         "modelInfo": {
@@ -12727,8 +12780,8 @@
       "latestOnlineAt": "2026-04-03T03:21:36.000+00:00",
       "collectionTag": "wan2.7",
       "features": [
-        "fine-tuning",
-        "model-experience"
+        "first-last-frame2v",
+        "prompt-extend"
       ],
       "capabilities": [
         "VG"
@@ -12785,8 +12838,8 @@
         "aliyunRecommend": false,
         "collectionTag": "wan2.7",
         "features": [
-          "model-experience",
-          "fine-tuning"
+          "first-last-frame2v",
+          "prompt-extend"
         ],
         "modelInfo": {},
         "provider": "wan",
@@ -12840,130 +12893,6 @@
       },
       "limits": {}
     },
-    "wan2.6-i2v": {
-      "modelId": "wan2.6-i2v",
-      "name": "Wan2.6-I2V",
-      "modelAlias": null,
-      "provider": "wan",
-      "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
-      "category": "Wan",
-      "description": "Wan2.6-I2V, intelligent shot scheduling enables multi‑camera storytelling, delivers higher‑quality voice generation, supports stable multi‑speaker dialogue with more natural and realistic vocal timbres, and supports generation of clips up to 15 seconds in length.",
-      "shortDescription": "Latest-generation image-to-video model",
-      "updateAt": "2025-12-03T13:03:01.000+00:00",
-      "latestOnlineAt": "2025-12-03T13:03:01.000+00:00",
-      "collectionTag": "wan2.6",
-      "features": [
-        "model-experience"
-      ],
-      "capabilities": [
-        "VG"
-      ],
-      "modelInfo": {
-        "contextWindow": null,
-        "maxInputTokens": null,
-        "maxOutputTokens": null,
-        "maxReasoningTokens": null,
-        "reasoningMaxInputTokens": null,
-        "reasoningMaxOutputTokens": null
-      },
-      "inferenceMetadata": {
-        "requestModality": [
-          "Image",
-          "Text",
-          "Audio"
-        ],
-        "responseModality": [
-          "Video",
-          "Audio"
-        ]
-      },
-      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/legacy-image-to-video-api-reference",
-      "modelPortalUrl": "https://www.qwencloud.com/models/wan2.6-i2v",
-      "markdownUrl": "https://www.qwencloud.com/models/wan2.6-i2v.md",
-      "supports": {
-        "sft": false,
-        "fineTune": true,
-        "app": false,
-        "dpo": false,
-        "inference": true,
-        "cpt": false,
-        "checkpointImport": false,
-        "experience": true,
-        "displayQpmLimit": true,
-        "deploy": false,
-        "sellingByQpm": false,
-        "tokenizer": false,
-        "experienceV2": false,
-        "eval": true,
-        "experienceUpcoming": false
-      },
-      "rawItem": {
-        "inferenceMetadata": {
-          "response_modality": [
-            "Video",
-            "Audio"
-          ],
-          "request_modality": [
-            "Image",
-            "Text",
-            "Audio"
-          ]
-        },
-        "applyType": 0,
-        "updateAt": "2025-12-03T13:03:01.000+00:00",
-        "description": "Wan2.6-I2V, intelligent shot scheduling enables multi‑camera storytelling, delivers higher‑quality voice generation, supports stable multi‑speaker dialogue with more natural and realistic vocal timbres, and supports generation of clips up to 15 seconds in length.",
-        "aliyunRecommend": false,
-        "collectionTag": "wan2.6",
-        "features": [
-          "model-experience"
-        ],
-        "modelInfo": {},
-        "provider": "wan",
-        "permissions": {
-          "inference": true
-        },
-        "quota": {},
-        "scope": "PUBLIC",
-        "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
-        "supports": {
-          "sft": false,
-          "fineTune": true,
-          "app": false,
-          "dpo": false,
-          "inference": true,
-          "cpt": false,
-          "checkpointImport": false,
-          "experience": true,
-          "displayQpmLimit": true,
-          "deploy": false,
-          "sellingByQpm": false,
-          "tokenizer": false,
-          "experienceV2": false,
-          "eval": true,
-          "experienceUpcoming": false
-        },
-        "model": "wan2.6-i2v",
-        "serviceSites": [
-          "international"
-        ],
-        "capabilities": [
-          "VG"
-        ],
-        "activationStatus": 0,
-        "versionTag": "MAJOR",
-        "shortDescription": "Latest-generation image-to-video model",
-        "latestOnlineAt": "2025-12-03T13:03:01.000+00:00",
-        "tags": [],
-        "license": {},
-        "inferenceProvider": "bailian",
-        "name": "Wan2.6-I2V",
-        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/legacy-image-to-video-api-reference",
-        "needApply": false,
-        "category": "Wan"
-      },
-      "pricing": {},
-      "limits": {}
-    },
     "wan2.6-i2v-flash": {
       "modelId": "wan2.6-i2v-flash",
       "name": "wan2.6-I2V-flash",
@@ -12976,9 +12905,7 @@
       "updateAt": "2026-01-15T07:18:54.000+00:00",
       "latestOnlineAt": "2026-01-15T07:18:54.000+00:00",
       "collectionTag": "Wan2.6",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -13038,9 +12965,7 @@
         "description": "Wan2.6 image to video flash, faster and more cost-effective generation. Intelligent shot scheduling enables multi‑camera storytelling, supports stable multi‑speaker dialogue with more natural and realistic vocal timbres, and supports generation of clips up to 15 seconds in length.",
         "aliyunRecommend": false,
         "collectionTag": "Wan2.6",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -13091,6 +13016,126 @@
         "Video Generation(720P no audio)": "$0.025Per second",
         "Video Generation(1080P no audio)": "$0.0375Per second"
       },
+      "limits": {}
+    },
+    "wan2.6-i2v": {
+      "modelId": "wan2.6-i2v",
+      "name": "Wan2.6-I2V",
+      "modelAlias": null,
+      "provider": "wan",
+      "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
+      "category": "Wan",
+      "description": "Wan2.6-I2V, intelligent shot scheduling enables multi‑camera storytelling, delivers higher‑quality voice generation, supports stable multi‑speaker dialogue with more natural and realistic vocal timbres, and supports generation of clips up to 15 seconds in length.",
+      "shortDescription": "Latest-generation image-to-video model",
+      "updateAt": "2025-12-03T13:03:01.000+00:00",
+      "latestOnlineAt": "2025-12-03T13:03:01.000+00:00",
+      "collectionTag": "wan2.6",
+      "features": [],
+      "capabilities": [
+        "VG"
+      ],
+      "modelInfo": {
+        "contextWindow": null,
+        "maxInputTokens": null,
+        "maxOutputTokens": null,
+        "maxReasoningTokens": null,
+        "reasoningMaxInputTokens": null,
+        "reasoningMaxOutputTokens": null
+      },
+      "inferenceMetadata": {
+        "requestModality": [
+          "Image",
+          "Text",
+          "Audio"
+        ],
+        "responseModality": [
+          "Video",
+          "Audio"
+        ]
+      },
+      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/legacy-image-to-video-api-reference",
+      "modelPortalUrl": "https://www.qwencloud.com/models/wan2.6-i2v",
+      "markdownUrl": "https://www.qwencloud.com/models/wan2.6-i2v.md",
+      "supports": {
+        "sft": false,
+        "fineTune": true,
+        "app": false,
+        "dpo": false,
+        "inference": true,
+        "cpt": false,
+        "checkpointImport": false,
+        "experience": true,
+        "displayQpmLimit": true,
+        "deploy": false,
+        "sellingByQpm": false,
+        "tokenizer": false,
+        "experienceV2": false,
+        "eval": true,
+        "experienceUpcoming": false
+      },
+      "rawItem": {
+        "inferenceMetadata": {
+          "response_modality": [
+            "Video",
+            "Audio"
+          ],
+          "request_modality": [
+            "Image",
+            "Text",
+            "Audio"
+          ]
+        },
+        "applyType": 0,
+        "updateAt": "2025-12-03T13:03:01.000+00:00",
+        "description": "Wan2.6-I2V, intelligent shot scheduling enables multi‑camera storytelling, delivers higher‑quality voice generation, supports stable multi‑speaker dialogue with more natural and realistic vocal timbres, and supports generation of clips up to 15 seconds in length.",
+        "aliyunRecommend": false,
+        "collectionTag": "wan2.6",
+        "features": [],
+        "modelInfo": {},
+        "provider": "wan",
+        "permissions": {
+          "inference": true
+        },
+        "quota": {},
+        "scope": "PUBLIC",
+        "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
+        "supports": {
+          "sft": false,
+          "fineTune": true,
+          "app": false,
+          "dpo": false,
+          "inference": true,
+          "cpt": false,
+          "checkpointImport": false,
+          "experience": true,
+          "displayQpmLimit": true,
+          "deploy": false,
+          "sellingByQpm": false,
+          "tokenizer": false,
+          "experienceV2": false,
+          "eval": true,
+          "experienceUpcoming": false
+        },
+        "model": "wan2.6-i2v",
+        "serviceSites": [
+          "international"
+        ],
+        "capabilities": [
+          "VG"
+        ],
+        "activationStatus": 0,
+        "versionTag": "MAJOR",
+        "shortDescription": "Latest-generation image-to-video model",
+        "latestOnlineAt": "2025-12-03T13:03:01.000+00:00",
+        "tags": [],
+        "license": {},
+        "inferenceProvider": "bailian",
+        "name": "Wan2.6-I2V",
+        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/legacy-image-to-video-api-reference",
+        "needApply": false,
+        "category": "Wan"
+      },
+      "pricing": {},
       "limits": {}
     },
     "wan2.2-kf2v-flash": {
@@ -13225,9 +13270,7 @@
       "updateAt": "2026-04-26T08:47:58.000+00:00",
       "latestOnlineAt": "2026-04-26T08:47:58.000+00:00",
       "collectionTag": "wan2.7",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -13281,9 +13324,7 @@
         "description": "Wan2.7 image to video, performance fully reimagined. Delivering nuanced and organic emotional depth in narrative arcs and visceral, bone-crunching impact in action sequences. Enhanced by rhythmic cinematic cuts for unparalleled storytelling power.This version is a snapshot as of April 25, 2026.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.7",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -13342,9 +13383,7 @@
       "updateAt": "2025-09-23T11:29:03.000+00:00",
       "latestOnlineAt": "2025-09-23T11:29:03.000+00:00",
       "collectionTag": "wan2.5",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -13404,9 +13443,7 @@
         "description": "The upgraded Wan2.5 Preview image to video model, newly upgraded model architecture supports synchronized audio generation with visuals, enables 10-second long video generation, and offers enhanced instruction adherence, improved motion capabilities, and superior image quality.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.5",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -13470,9 +13507,7 @@
       "updateAt": "2025-08-15T03:03:03.000+00:00",
       "latestOnlineAt": "2025-08-15T03:03:03.000+00:00",
       "collectionTag": "wan2.2",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -13528,9 +13563,7 @@
         "description": "The upgraded Wan 2.2 image to video Flash model, delivers faster speed with optimized stability, more powerful prompt following, improved consistency for text, portraits, and products, and precise shot control.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.2",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -13593,9 +13626,7 @@
       "updateAt": "2025-07-28T13:16:33.000+00:00",
       "latestOnlineAt": "2025-07-28T13:16:33.000+00:00",
       "collectionTag": "wan2.2",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -13651,9 +13682,7 @@
         "description": "The upgraded Wan 2.2 Plus image to video model, delivers higher quality results with optimized stability, more powerful prompt following, improved consistency for text, portraits, and products, and precise shot control.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.2",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -14306,7 +14335,7 @@
       "latestOnlineAt": "2026-07-01T11:02:38.000+00:00",
       "collectionTag": "wan2.7",
       "features": [
-        "model-experience"
+        "prompt-extend"
       ],
       "capabilities": [
         "VG"
@@ -14364,7 +14393,7 @@
         "aliyunRecommend": false,
         "collectionTag": "wan2.7",
         "features": [
-          "model-experience"
+          "prompt-extend"
         ],
         "modelInfo": {},
         "provider": "wan",
@@ -14406,6 +14435,125 @@
         "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan-video-to-video-api-reference",
         "needApply": false,
         "category": "Visual"
+      },
+      "pricing": {
+        "Video Generation(720P)": "$0.1Per second",
+        "Video Generation(1080P)": "$0.15Per second"
+      },
+      "limits": {}
+    },
+    "wan2.7-r2v": {
+      "modelId": "wan2.7-r2v",
+      "name": "Wan2.7-R2V",
+      "modelAlias": null,
+      "provider": "wan",
+      "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
+      "category": "Wan",
+      "description": "Wan2.7 reference to video, enhanced consistency & performance. Delivering superior stability for characters, props, and scenes. Supports hybrid referencing of up to 5 mixed image/video inputs and audio timbre cloning. Together with core engine upgrades, it achieves unprecedented cinematic expressive power.",
+      "shortDescription": "Wan2.7 reference to video, enhanced consistency & performance. Delivering superior stability for characters, props, and scenes. Supports hybrid referencing of up to 5 mixed image/video inputs and audio timbre cloning. Together with core engine upgrades, it achieves unprecedented cinematic expressive power.",
+      "updateAt": "2026-04-03T03:21:15.000+00:00",
+      "latestOnlineAt": "2026-04-03T03:21:15.000+00:00",
+      "collectionTag": "wan2.7",
+      "features": [
+        "prompt-extend"
+      ],
+      "capabilities": [
+        "VG"
+      ],
+      "modelInfo": {
+        "contextWindow": null,
+        "maxInputTokens": null,
+        "maxOutputTokens": null,
+        "maxReasoningTokens": null,
+        "reasoningMaxInputTokens": null,
+        "reasoningMaxOutputTokens": null
+      },
+      "inferenceMetadata": {
+        "requestModality": [
+          "Audio",
+          "Image",
+          "Text",
+          "Video"
+        ],
+        "responseModality": [
+          "Video"
+        ]
+      },
+      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan-video-to-video-api-reference",
+      "modelPortalUrl": "https://www.qwencloud.com/models/wan2.7-r2v",
+      "markdownUrl": "https://www.qwencloud.com/models/wan2.7-r2v.md",
+      "supports": {
+        "sft": false,
+        "dpo": false,
+        "experienceV2": true,
+        "eval": false,
+        "inference": true,
+        "cpt": false,
+        "experienceUpcoming": false,
+        "experience": true,
+        "displayQpmLimit": true,
+        "deploy": false,
+        "sellingByQpm": false
+      },
+      "rawItem": {
+        "inferenceMetadata": {
+          "response_modality": [
+            "Video"
+          ],
+          "request_modality": [
+            "Audio",
+            "Image",
+            "Text",
+            "Video"
+          ]
+        },
+        "applyType": 0,
+        "updateAt": "2026-04-03T03:21:15.000+00:00",
+        "description": "Wan2.7 reference to video, enhanced consistency & performance. Delivering superior stability for characters, props, and scenes. Supports hybrid referencing of up to 5 mixed image/video inputs and audio timbre cloning. Together with core engine upgrades, it achieves unprecedented cinematic expressive power.",
+        "aliyunRecommend": false,
+        "collectionTag": "wan2.7",
+        "features": [
+          "prompt-extend"
+        ],
+        "modelInfo": {},
+        "provider": "wan",
+        "permissions": {
+          "inference": true
+        },
+        "quota": {},
+        "scope": "PUBLIC",
+        "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
+        "supports": {
+          "sft": false,
+          "dpo": false,
+          "experienceV2": true,
+          "eval": false,
+          "inference": true,
+          "cpt": false,
+          "experienceUpcoming": false,
+          "experience": true,
+          "displayQpmLimit": true,
+          "deploy": false,
+          "sellingByQpm": false
+        },
+        "model": "wan2.7-r2v",
+        "serviceSites": [
+          "international"
+        ],
+        "capabilities": [
+          "VG"
+        ],
+        "activationStatus": 0,
+        "versionTag": "MAJOR",
+        "shortDescription": "Wan2.7 reference to video, enhanced consistency & performance. Delivering superior stability for characters, props, and scenes. Supports hybrid referencing of up to 5 mixed image/video inputs and audio timbre cloning. Together with core engine upgrades, it achieves unprecedented cinematic expressive power.",
+        "latestOnlineAt": "2026-04-03T03:21:15.000+00:00",
+        "tags": [],
+        "license": {},
+        "inferenceProvider": "bailian",
+        "name": "Wan2.7-R2V",
+        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan-video-to-video-api-reference",
+        "needApply": false,
+        "category": "Wan"
       },
       "pricing": {
         "Video Generation(720P)": "$0.1Per second",
@@ -14660,125 +14808,6 @@
       },
       "limits": {}
     },
-    "wan2.7-r2v": {
-      "modelId": "wan2.7-r2v",
-      "name": "Wan2.7-R2V",
-      "modelAlias": null,
-      "provider": "wan",
-      "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
-      "category": "Wan",
-      "description": "Wan2.7 reference to video, enhanced consistency & performance. Delivering superior stability for characters, props, and scenes. Supports hybrid referencing of up to 5 mixed image/video inputs and audio timbre cloning. Together with core engine upgrades, it achieves unprecedented cinematic expressive power.",
-      "shortDescription": "Wan2.7 reference to video, enhanced consistency & performance. Delivering superior stability for characters, props, and scenes. Supports hybrid referencing of up to 5 mixed image/video inputs and audio timbre cloning. Together with core engine upgrades, it achieves unprecedented cinematic expressive power.",
-      "updateAt": "2026-04-03T03:21:15.000+00:00",
-      "latestOnlineAt": "2026-04-03T03:21:15.000+00:00",
-      "collectionTag": "wan2.7",
-      "features": [
-        "model-experience"
-      ],
-      "capabilities": [
-        "VG"
-      ],
-      "modelInfo": {
-        "contextWindow": null,
-        "maxInputTokens": null,
-        "maxOutputTokens": null,
-        "maxReasoningTokens": null,
-        "reasoningMaxInputTokens": null,
-        "reasoningMaxOutputTokens": null
-      },
-      "inferenceMetadata": {
-        "requestModality": [
-          "Audio",
-          "Image",
-          "Text",
-          "Video"
-        ],
-        "responseModality": [
-          "Video"
-        ]
-      },
-      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan-video-to-video-api-reference",
-      "modelPortalUrl": "https://www.qwencloud.com/models/wan2.7-r2v",
-      "markdownUrl": "https://www.qwencloud.com/models/wan2.7-r2v.md",
-      "supports": {
-        "sft": false,
-        "dpo": false,
-        "experienceV2": true,
-        "eval": false,
-        "inference": true,
-        "cpt": false,
-        "experienceUpcoming": false,
-        "experience": true,
-        "displayQpmLimit": true,
-        "deploy": false,
-        "sellingByQpm": false
-      },
-      "rawItem": {
-        "inferenceMetadata": {
-          "response_modality": [
-            "Video"
-          ],
-          "request_modality": [
-            "Audio",
-            "Image",
-            "Text",
-            "Video"
-          ]
-        },
-        "applyType": 0,
-        "updateAt": "2026-04-03T03:21:15.000+00:00",
-        "description": "Wan2.7 reference to video, enhanced consistency & performance. Delivering superior stability for characters, props, and scenes. Supports hybrid referencing of up to 5 mixed image/video inputs and audio timbre cloning. Together with core engine upgrades, it achieves unprecedented cinematic expressive power.",
-        "aliyunRecommend": false,
-        "collectionTag": "wan2.7",
-        "features": [
-          "model-experience"
-        ],
-        "modelInfo": {},
-        "provider": "wan",
-        "permissions": {
-          "inference": true
-        },
-        "quota": {},
-        "scope": "PUBLIC",
-        "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
-        "supports": {
-          "sft": false,
-          "dpo": false,
-          "experienceV2": true,
-          "eval": false,
-          "inference": true,
-          "cpt": false,
-          "experienceUpcoming": false,
-          "experience": true,
-          "displayQpmLimit": true,
-          "deploy": false,
-          "sellingByQpm": false
-        },
-        "model": "wan2.7-r2v",
-        "serviceSites": [
-          "international"
-        ],
-        "capabilities": [
-          "VG"
-        ],
-        "activationStatus": 0,
-        "versionTag": "MAJOR",
-        "shortDescription": "Wan2.7 reference to video, enhanced consistency & performance. Delivering superior stability for characters, props, and scenes. Supports hybrid referencing of up to 5 mixed image/video inputs and audio timbre cloning. Together with core engine upgrades, it achieves unprecedented cinematic expressive power.",
-        "latestOnlineAt": "2026-04-03T03:21:15.000+00:00",
-        "tags": [],
-        "license": {},
-        "inferenceProvider": "bailian",
-        "name": "Wan2.7-R2V",
-        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan-video-to-video-api-reference",
-        "needApply": false,
-        "category": "Wan"
-      },
-      "pricing": {
-        "Video Generation(720P)": "$0.1Per second",
-        "Video Generation(1080P)": "$0.15Per second"
-      },
-      "limits": {}
-    },
     "wan2.7-t2v": {
       "modelId": "wan2.7-t2v",
       "name": "Wan2.7-T2V",
@@ -14792,7 +14821,7 @@
       "latestOnlineAt": "2026-04-03T03:21:49.000+00:00",
       "collectionTag": "wan2.7",
       "features": [
-        "model-experience"
+        "prompt-extend"
       ],
       "capabilities": [
         "VG"
@@ -14846,7 +14875,7 @@
         "aliyunRecommend": false,
         "collectionTag": "wan2.7",
         "features": [
-          "model-experience"
+          "prompt-extend"
         ],
         "modelInfo": {},
         "provider": "wan",
@@ -14906,9 +14935,7 @@
       "updateAt": "2025-12-03T13:03:19.000+00:00",
       "latestOnlineAt": "2025-12-03T13:03:19.000+00:00",
       "collectionTag": "wan2.6",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -14966,9 +14993,7 @@
         "description": "Wan2.6 text to video, Intelligent shot scheduling supports multi-shot storytelling, generating multi-shot narrative videos with consistent subjects, scenes, and atmosphere, with a maximum duration of 15 seconds. It delivers better instruction following, and improved visual fidelity.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.6",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -15028,9 +15053,7 @@
       "updateAt": "2026-07-01T11:02:31.000+00:00",
       "latestOnlineAt": "2026-07-01T11:02:31.000+00:00",
       "collectionTag": "wan2.7",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -15082,9 +15105,7 @@
         "description": "Wan2.7 text to video, performance fully reimagined. Delivering nuanced and organic emotional depth in narrative arcs and visceral, bone-crunching impact in action sequences. Enhanced by rhythmic cinematic cuts for unparalleled storytelling power.This version is a snapshot as of June 12, 2026.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.7",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -15144,9 +15165,7 @@
       "updateAt": "2026-04-26T08:47:52.000+00:00",
       "latestOnlineAt": "2026-04-26T08:47:52.000+00:00",
       "collectionTag": "wan2.7",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -15198,9 +15217,7 @@
         "description": "Wan2.7 text to video, performance fully reimagined. Delivering nuanced and organic emotional depth in narrative arcs and visceral, bone-crunching impact in action sequences. Enhanced by rhythmic cinematic cuts for unparalleled storytelling power.This version is a snapshot as of April 25, 2026.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.7",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -15259,9 +15276,7 @@
       "updateAt": "2025-09-23T11:29:00.000+00:00",
       "latestOnlineAt": "2025-09-23T11:29:00.000+00:00",
       "collectionTag": "wan2.5",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -15319,9 +15334,7 @@
         "description": "The upgraded Wan2.5 Preview text to video model, newly upgraded model architecture supports synchronized audio generation with visuals, enables 10-second long video generation, and offers enhanced instruction adherence, improved motion capabilities, and superior image quality.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.5",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -15385,9 +15398,7 @@
       "updateAt": "2025-07-28T13:16:41.000+00:00",
       "latestOnlineAt": "2025-07-28T13:16:41.000+00:00",
       "collectionTag": "wan2.2",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VG"
       ],
@@ -15441,9 +15452,7 @@
         "description": "Newly upgraded Wan 2.2 Text-to-Video delivers higher video quality. Can stably generate large-scale complex motion and supports cinematic visual expression and control, with stronger instruction following to achieve real-world restoration.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.2",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -15738,7 +15747,7 @@
       "latestOnlineAt": "2026-04-03T03:19:35.000+00:00",
       "collectionTag": "wan2.7",
       "features": [
-        "model-experience"
+        "prompt-extend"
       ],
       "capabilities": [
         "VG"
@@ -15794,7 +15803,7 @@
         "aliyunRecommend": false,
         "collectionTag": "wan2.7",
         "features": [
-          "model-experience"
+          "prompt-extend"
         ],
         "modelInfo": {},
         "provider": "wan",
@@ -15854,9 +15863,7 @@
       "updateAt": "2025-12-15T08:05:15.000+00:00",
       "latestOnlineAt": "2025-12-15T08:05:15.000+00:00",
       "collectionTag": "wan2.6",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "IG"
       ],
@@ -15911,9 +15918,7 @@
         "description": "Wan2.6 text to image, Upgraded visual quality, aesthetics, and instruction-following deliver precise style control, realistic portraits, long-text understanding, and broad historical/cultural IP coverage, enabling high-quality, highly expressive visual generation.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.6",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -15976,9 +15981,7 @@
       "updateAt": "2025-09-23T16:30:19.000+00:00",
       "latestOnlineAt": "2025-09-23T16:30:19.000+00:00",
       "collectionTag": "wan2.5",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "IG"
       ],
@@ -16032,9 +16035,7 @@
         "description": "The upgraded Wan2.5 Preview text to image model, newly upgraded model architecture significantly enhances visual aesthetics, design sensibility, and realistic texture. It excels in precise instruction adherence, generates text proficiently in English, Chinese, and less common languages, and supports the generation of complex structured long texts, charts, and architectural diagrams.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.5",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -16096,9 +16097,7 @@
       "updateAt": "2025-07-28T13:16:22.000+00:00",
       "latestOnlineAt": "2025-07-28T13:16:22.000+00:00",
       "collectionTag": "wan2.2",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "IG"
       ],
@@ -16152,9 +16151,7 @@
         "description": "Newly upgraded Wan 2.2 Text-to-Image offers richer visual details. Fully upgraded creativity, stability, and photorealism, stronger instruction following, and native support for multiple styles. Supports up to 2 MP generation and smart prompt rewriting.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.2",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -16216,9 +16213,7 @@
       "updateAt": "2025-07-28T13:16:09.000+00:00",
       "latestOnlineAt": "2025-07-28T13:16:09.000+00:00",
       "collectionTag": "wan2.2",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "IG"
       ],
@@ -16272,9 +16267,7 @@
         "description": "Newly upgraded Wan 2.2 Text-to-Image offers faster generation speed. Fully upgraded creativity, stability, and photorealism, stronger instruction following, and native support for multiple styles. Supports up to 2 MP generation and smart prompt rewriting.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.2",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -16336,9 +16329,7 @@
       "updateAt": "2025-05-22T04:29:02.000+00:00",
       "latestOnlineAt": "2025-05-22T04:29:02.000+00:00",
       "collectionTag": "wan2.6",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "IG"
       ],
@@ -16391,9 +16382,7 @@
         "updateAt": "2025-05-22T04:29:02.000+00:00",
         "description": "Wan2.1 Text-to-Image Plus version, Generate more image details. Upgraded in image beauty, realism, and artistry. Stronger semantic understanding ability, rich style generalization ability, supports up to 2 million pixel generation, supports smart prompt rewriting.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -16455,9 +16444,7 @@
       "updateAt": "2025-05-22T04:28:50.000+00:00",
       "latestOnlineAt": "2025-05-22T04:28:50.000+00:00",
       "collectionTag": "wan2.6",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "IG"
       ],
@@ -16510,9 +16497,7 @@
         "updateAt": "2025-05-22T04:28:50.000+00:00",
         "description": "Wan2.1 Text-to-Image Turbo version, faster generation speed. Upgraded in image beauty, realism, and artistry. Stronger semantic understanding ability, rich style generalization ability, supports up to 2 million pixel generation, supports smart prompt rewriting.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -16574,10 +16559,7 @@
       "updateAt": "2026-04-01T02:53:17.000+00:00",
       "latestOnlineAt": "2026-04-01T02:53:17.000+00:00",
       "collectionTag": "wan2.7",
-      "features": [
-        "fine-tuning",
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "IG"
       ],
@@ -16631,10 +16613,7 @@
         "description": "Wan2.7 – image generation and editing，supports text to image, text/image to sequential images, image editing, multi-image reference generation, and interactive editing. Delivers enhanced performance in text rendering, subject consistency, and complex instruction following.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.7",
-        "features": [
-          "model-experience",
-          "fine-tuning"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -16699,10 +16678,7 @@
       "updateAt": "2026-04-01T02:53:24.000+00:00",
       "latestOnlineAt": "2026-04-01T02:53:24.000+00:00",
       "collectionTag": "wan2.7",
-      "features": [
-        "fine-tuning",
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "IG"
       ],
@@ -16756,10 +16732,7 @@
         "description": "Wan2.7–image-pro，supports text to image, text/image to sequential images, image editing, multi-image reference generation, and interactive editing. Delivers enhanced performance in text rendering, subject consistency, and complex instruction following.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.7",
-        "features": [
-          "model-experience",
-          "fine-tuning"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -16946,9 +16919,7 @@
       "updateAt": "2025-09-23T16:28:56.000+00:00",
       "latestOnlineAt": "2025-09-23T16:28:56.000+00:00",
       "collectionTag": "wan2.5",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "IG"
       ],
@@ -17002,9 +16973,7 @@
         "description": "The upgraded Wan2.5 Preview image edit model, newly upgraded model architecture supports rich image editing capabilities via instruction control, with enhanced instruction adherence. It also enables multi-image reference generation with high consistency and demonstrates excellent text generation performance.",
         "aliyunRecommend": false,
         "collectionTag": "wan2.5",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "wan",
         "permissions": {
@@ -17209,9 +17178,7 @@
       "updateAt": "2025-12-03T16:00:00.000+00:00",
       "latestOnlineAt": "2025-12-03T16:00:00.000+00:00",
       "collectionTag": "qwen3",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "Multimodal-Omni"
       ],
@@ -17274,9 +17241,7 @@
         "description": "Qwen3-Omni-Flash multimodal large-scale model, based on the Thinker–Talker Mixed Expert (MoE) architecture, supports efficient understanding and speech generation of text, images, audio, and video. It can interact with text in 119 languages ​​and speech in 20 languages, generating human-like speech for precise cross-lingual communication. The model boasts powerful command-following and system prompt customization capabilities, flexibly adapting to conversational styles and character settings. It is widely used in scenarios such as text creation, voice assistants, and multimedia analysis, providing a natural and smooth multimodal interaction experience.",
         "aliyunRecommend": false,
         "collectionTag": "qwen3",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {},
         "provider": "qwen",
         "permissions": {
@@ -17494,7 +17459,6 @@
       "features": [
         "batch",
         "cache",
-        "model-experience",
         "prefix-completion",
         "structured-outputs"
       ],
@@ -17561,7 +17525,6 @@
           "prefix-completion",
           "batch",
           "cache",
-          "model-experience",
           "structured-outputs"
         ],
         "modelInfo": {
@@ -17665,7 +17628,6 @@
       "latestOnlineAt": "2025-07-30T16:00:00.000+00:00",
       "collectionTag": "qwen3",
       "features": [
-        "model-experience",
         "prefix-completion",
         "structured-outputs"
       ],
@@ -17730,7 +17692,6 @@
         "collectionTag": "qwen3",
         "features": [
           "prefix-completion",
-          "model-experience",
           "structured-outputs"
         ],
         "modelInfo": {
@@ -17822,7 +17783,6 @@
       "latestOnlineAt": "2025-07-22T17:58:58.000+00:00",
       "collectionTag": "qwen3",
       "features": [
-        "model-experience",
         "prefix-completion"
       ],
       "capabilities": [
@@ -17883,8 +17843,7 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3",
         "features": [
-          "prefix-completion",
-          "model-experience"
+          "prefix-completion"
         ],
         "modelInfo": {
           "contextWindow": 131072,
@@ -17969,7 +17928,6 @@
       "latestOnlineAt": "2025-04-29T03:00:53.000+00:00",
       "collectionTag": "qwen3",
       "features": [
-        "model-experience",
         "prefix-completion",
         "structured-outputs"
       ],
@@ -18032,7 +17990,6 @@
         "collectionTag": "qwen3",
         "features": [
           "prefix-completion",
-          "model-experience",
           "structured-outputs"
         ],
         "modelInfo": {
@@ -18117,7 +18074,6 @@
       "latestOnlineAt": "2025-01-30T15:30:20.000+00:00",
       "collectionTag": "qwen3",
       "features": [
-        "model-experience",
         "prefix-completion",
         "structured-outputs"
       ],
@@ -18178,7 +18134,6 @@
         "aliyunRecommend": false,
         "features": [
           "prefix-completion",
-          "model-experience",
           "structured-outputs"
         ],
         "modelInfo": {
@@ -18246,143 +18201,6 @@
         "Context": "131K",
         "TPMTokens Per Minute": "100K",
         "RPMRequests Per Minute": "60"
-      }
-    },
-    "qwen3-livetranslate-flash": {
-      "modelId": "qwen3-livetranslate-flash",
-      "name": "Qwen3-LiveTranslate-Flash",
-      "modelAlias": null,
-      "provider": "qwen-domain-model",
-      "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
-      "category": "Audio",
-      "description": "Qwen3-LiveTranslate-Flash is a high-precision, highly responsive, and robust multilingual real-time audio and video interpretation model. Leveraging Qwen3-Omni’s powerful infrastructure, massive multimodal data, cross-language and cross-modal alignment, and visual enhancement technologies, Qwen3-LiveTranslate-Flash provides both offline and real-time audio and video translation capabilities. It can understand 19 languages and speak 10 languages, and also supports 8 Chinese dialects.",
-      "shortDescription": "Qwen3-LiveTranslate-Flash is a high-precision, highly responsive, and robust multilingual real-time audio and video interpretation model. Leveraging Qwen3-Omni’s powerful infrastructure, massive multimodal data, cross-language and cross-modal alignment, and visual enhancement technologies, Qwen3-LiveTranslate-Flash provides both offline and real-time audio and video translation capabilities. It can understand 19 languages and speak 10 languages, and also supports 8 Chinese dialects.",
-      "updateAt": "2025-12-04T12:21:57.000+00:00",
-      "latestOnlineAt": "2025-12-04T12:21:57.000+00:00",
-      "collectionTag": null,
-      "features": [],
-      "capabilities": [
-        "Realtime-ASR"
-      ],
-      "modelInfo": {
-        "contextWindow": 53248,
-        "maxInputTokens": 49152,
-        "maxOutputTokens": 4096,
-        "maxReasoningTokens": null,
-        "reasoningMaxInputTokens": null,
-        "reasoningMaxOutputTokens": null
-      },
-      "inferenceMetadata": {
-        "requestModality": [
-          "Audio",
-          "Video"
-        ],
-        "responseModality": [
-          "Text",
-          "Audio"
-        ]
-      },
-      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-livetranslate-flash",
-      "modelPortalUrl": "https://www.qwencloud.com/models/qwen3-livetranslate-flash",
-      "markdownUrl": "https://www.qwencloud.com/models/qwen3-livetranslate-flash.md",
-      "supports": {
-        "sft": false,
-        "fineTune": false,
-        "app": false,
-        "dpo": false,
-        "inference": true,
-        "cpt": false,
-        "checkpointImport": false,
-        "experience": false,
-        "displayQpmLimit": true,
-        "deploy": false,
-        "sellingByQpm": false,
-        "tokenizer": false,
-        "experienceV2": false,
-        "eval": false,
-        "experienceUpcoming": false,
-        "tokenMetering": true
-      },
-      "rawItem": {
-        "inferenceMetadata": {
-          "response_modality": [
-            "Text",
-            "Audio"
-          ],
-          "request_modality": [
-            "Audio",
-            "Video"
-          ]
-        },
-        "applyType": 0,
-        "updateAt": "2025-12-04T12:21:57.000+00:00",
-        "description": "Qwen3-LiveTranslate-Flash is a high-precision, highly responsive, and robust multilingual real-time audio and video interpretation model. Leveraging Qwen3-Omni’s powerful infrastructure, massive multimodal data, cross-language and cross-modal alignment, and visual enhancement technologies, Qwen3-LiveTranslate-Flash provides both offline and real-time audio and video translation capabilities. It can understand 19 languages and speak 10 languages, and also supports 8 Chinese dialects.",
-        "aliyunRecommend": false,
-        "features": [],
-        "modelInfo": {
-          "contextWindow": 53248,
-          "maxInputTokens": 49152,
-          "maxOutputTokens": 4096
-        },
-        "provider": "qwen-domain-model",
-        "permissions": {
-          "inference": true
-        },
-        "quota": {},
-        "scope": "PUBLIC",
-        "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
-        "supports": {
-          "sft": false,
-          "fineTune": false,
-          "app": false,
-          "dpo": false,
-          "inference": true,
-          "cpt": false,
-          "checkpointImport": false,
-          "experience": false,
-          "displayQpmLimit": true,
-          "deploy": false,
-          "sellingByQpm": false,
-          "tokenizer": false,
-          "experienceV2": false,
-          "eval": false,
-          "experienceUpcoming": false,
-          "tokenMetering": true
-        },
-        "model": "qwen3-livetranslate-flash",
-        "serviceSites": [
-          "international"
-        ],
-        "capabilities": [
-          "Realtime-ASR"
-        ],
-        "activationStatus": 0,
-        "versionTag": "MAJOR",
-        "shortDescription": "Qwen3-LiveTranslate-Flash is a high-precision, highly responsive, and robust multilingual real-time audio and video interpretation model. Leveraging Qwen3-Omni’s powerful infrastructure, massive multimodal data, cross-language and cross-modal alignment, and visual enhancement technologies, Qwen3-LiveTranslate-Flash provides both offline and real-time audio and video translation capabilities. It can understand 19 languages and speak 10 languages, and also supports 8 Chinese dialects.",
-        "maxOutputTokens": 4096,
-        "latestOnlineAt": "2025-12-04T12:21:57.000+00:00",
-        "tags": [],
-        "license": {},
-        "contextWindow": 53248,
-        "maxInputTokens": 49152,
-        "offlineInfo": {
-          "inference": {
-            "announceUrl": ""
-          }
-        },
-        "inferenceProvider": "bailian",
-        "name": "Qwen3-LiveTranslate-Flash",
-        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-livetranslate-flash",
-        "needApply": false,
-        "category": "Audio"
-      },
-      "pricing": {},
-      "limits": {
-        "Max Input": "49K",
-        "Max Output": "4K",
-        "Context": "53K",
-        "TPMTokens Per Minute": "100K",
-        "RPMRequests Per Minute": "100"
       }
     },
     "qwen3-livetranslate-flash-2025-12-01": {
@@ -18522,6 +18340,143 @@
         "RPMRequests Per Minute": "100"
       }
     },
+    "qwen3-livetranslate-flash": {
+      "modelId": "qwen3-livetranslate-flash",
+      "name": "Qwen3-LiveTranslate-Flash",
+      "modelAlias": null,
+      "provider": "qwen-domain-model",
+      "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
+      "category": "Audio",
+      "description": "Qwen3-LiveTranslate-Flash is a high-precision, highly responsive, and robust multilingual real-time audio and video interpretation model. Leveraging Qwen3-Omni’s powerful infrastructure, massive multimodal data, cross-language and cross-modal alignment, and visual enhancement technologies, Qwen3-LiveTranslate-Flash provides both offline and real-time audio and video translation capabilities. It can understand 19 languages and speak 10 languages, and also supports 8 Chinese dialects.",
+      "shortDescription": "Qwen3-LiveTranslate-Flash is a high-precision, highly responsive, and robust multilingual real-time audio and video interpretation model. Leveraging Qwen3-Omni’s powerful infrastructure, massive multimodal data, cross-language and cross-modal alignment, and visual enhancement technologies, Qwen3-LiveTranslate-Flash provides both offline and real-time audio and video translation capabilities. It can understand 19 languages and speak 10 languages, and also supports 8 Chinese dialects.",
+      "updateAt": "2025-12-04T12:21:57.000+00:00",
+      "latestOnlineAt": "2025-12-04T12:21:57.000+00:00",
+      "collectionTag": null,
+      "features": [],
+      "capabilities": [
+        "Realtime-ASR"
+      ],
+      "modelInfo": {
+        "contextWindow": 53248,
+        "maxInputTokens": 49152,
+        "maxOutputTokens": 4096,
+        "maxReasoningTokens": null,
+        "reasoningMaxInputTokens": null,
+        "reasoningMaxOutputTokens": null
+      },
+      "inferenceMetadata": {
+        "requestModality": [
+          "Audio",
+          "Video"
+        ],
+        "responseModality": [
+          "Text",
+          "Audio"
+        ]
+      },
+      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-livetranslate-flash",
+      "modelPortalUrl": "https://www.qwencloud.com/models/qwen3-livetranslate-flash",
+      "markdownUrl": "https://www.qwencloud.com/models/qwen3-livetranslate-flash.md",
+      "supports": {
+        "sft": false,
+        "fineTune": false,
+        "app": false,
+        "dpo": false,
+        "inference": true,
+        "cpt": false,
+        "checkpointImport": false,
+        "experience": false,
+        "displayQpmLimit": true,
+        "deploy": false,
+        "sellingByQpm": false,
+        "tokenizer": false,
+        "experienceV2": false,
+        "eval": false,
+        "experienceUpcoming": false,
+        "tokenMetering": true
+      },
+      "rawItem": {
+        "inferenceMetadata": {
+          "response_modality": [
+            "Text",
+            "Audio"
+          ],
+          "request_modality": [
+            "Audio",
+            "Video"
+          ]
+        },
+        "applyType": 0,
+        "updateAt": "2025-12-04T12:21:57.000+00:00",
+        "description": "Qwen3-LiveTranslate-Flash is a high-precision, highly responsive, and robust multilingual real-time audio and video interpretation model. Leveraging Qwen3-Omni’s powerful infrastructure, massive multimodal data, cross-language and cross-modal alignment, and visual enhancement technologies, Qwen3-LiveTranslate-Flash provides both offline and real-time audio and video translation capabilities. It can understand 19 languages and speak 10 languages, and also supports 8 Chinese dialects.",
+        "aliyunRecommend": false,
+        "features": [],
+        "modelInfo": {
+          "contextWindow": 53248,
+          "maxInputTokens": 49152,
+          "maxOutputTokens": 4096
+        },
+        "provider": "qwen-domain-model",
+        "permissions": {
+          "inference": true
+        },
+        "quota": {},
+        "scope": "PUBLIC",
+        "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
+        "supports": {
+          "sft": false,
+          "fineTune": false,
+          "app": false,
+          "dpo": false,
+          "inference": true,
+          "cpt": false,
+          "checkpointImport": false,
+          "experience": false,
+          "displayQpmLimit": true,
+          "deploy": false,
+          "sellingByQpm": false,
+          "tokenizer": false,
+          "experienceV2": false,
+          "eval": false,
+          "experienceUpcoming": false,
+          "tokenMetering": true
+        },
+        "model": "qwen3-livetranslate-flash",
+        "serviceSites": [
+          "international"
+        ],
+        "capabilities": [
+          "Realtime-ASR"
+        ],
+        "activationStatus": 0,
+        "versionTag": "MAJOR",
+        "shortDescription": "Qwen3-LiveTranslate-Flash is a high-precision, highly responsive, and robust multilingual real-time audio and video interpretation model. Leveraging Qwen3-Omni’s powerful infrastructure, massive multimodal data, cross-language and cross-modal alignment, and visual enhancement technologies, Qwen3-LiveTranslate-Flash provides both offline and real-time audio and video translation capabilities. It can understand 19 languages and speak 10 languages, and also supports 8 Chinese dialects.",
+        "maxOutputTokens": 4096,
+        "latestOnlineAt": "2025-12-04T12:21:57.000+00:00",
+        "tags": [],
+        "license": {},
+        "contextWindow": 53248,
+        "maxInputTokens": 49152,
+        "offlineInfo": {
+          "inference": {
+            "announceUrl": ""
+          }
+        },
+        "inferenceProvider": "bailian",
+        "name": "Qwen3-LiveTranslate-Flash",
+        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen3-livetranslate-flash",
+        "needApply": false,
+        "category": "Audio"
+      },
+      "pricing": {},
+      "limits": {
+        "Max Input": "49K",
+        "Max Output": "4K",
+        "Context": "53K",
+        "TPMTokens Per Minute": "100K",
+        "RPMRequests Per Minute": "100"
+      }
+    },
     "qwen-flash": {
       "modelId": "qwen-flash",
       "name": "Qwen-Flash",
@@ -18536,7 +18491,6 @@
       "collectionTag": "qwen3",
       "features": [
         "cache",
-        "model-experience",
         "prefix-completion",
         "structured-outputs"
       ],
@@ -18600,7 +18554,6 @@
         "features": [
           "prefix-completion",
           "cache",
-          "model-experience",
           "structured-outputs"
         ],
         "modelInfo": {
@@ -18691,7 +18644,6 @@
       "latestOnlineAt": "2025-08-01T07:40:03.000+00:00",
       "collectionTag": "qwen3",
       "features": [
-        "model-experience",
         "prefix-completion",
         "structured-outputs"
       ],
@@ -18751,7 +18703,6 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3",
         "features": [
-          "model-experience",
           "prefix-completion",
           "structured-outputs"
         ],
@@ -18838,7 +18789,6 @@
       "features": [
         "batch",
         "cache",
-        "model-experience",
         "prefix-completion",
         "structured-outputs"
       ],
@@ -18901,7 +18851,6 @@
           "prefix-completion",
           "batch",
           "cache",
-          "model-experience",
           "structured-outputs"
         ],
         "modelInfo": {
@@ -18988,7 +18937,6 @@
       "collectionTag": "qwen3",
       "features": [
         "cache",
-        "model-experience",
         "prefix-completion"
       ],
       "capabilities": [
@@ -19047,8 +18995,7 @@
         "collectionTag": "qwen3",
         "features": [
           "prefix-completion",
-          "cache",
-          "model-experience"
+          "cache"
         ],
         "modelInfo": {
           "contextWindow": 1000000,
@@ -19131,7 +19078,6 @@
       "latestOnlineAt": "2025-07-29T08:42:49.000+00:00",
       "collectionTag": "qwen3",
       "features": [
-        "model-experience",
         "prefix-completion"
       ],
       "capabilities": [
@@ -19189,8 +19135,7 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3",
         "features": [
-          "prefix-completion",
-          "model-experience"
+          "prefix-completion"
         ],
         "modelInfo": {
           "contextWindow": 1000000,
@@ -19377,9 +19322,7 @@
       "updateAt": "2025-07-24T10:45:21.000+00:00",
       "latestOnlineAt": "2025-07-24T10:45:21.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "TG"
       ],
@@ -19433,9 +19376,7 @@
         "updateAt": "2025-07-24T10:45:21.000+00:00",
         "description": "Qwen-MT-Plus is a flagship multilingual large language model specializing in translation. Being part of the Qwen model series, it supports translation between 92 languages and significantly outperforms traditional translation models in contextual understanding, terminology intervention, format preservation, and domain-specific tasks, and thereby delivers more natural and accurate translations.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {
           "contextWindow": 4096,
           "maxInputTokens": 2048,
@@ -19512,9 +19453,7 @@
       "updateAt": "2025-11-11T01:38:46.000+00:00",
       "latestOnlineAt": "2025-11-11T01:38:46.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "TG"
       ],
@@ -19568,9 +19507,7 @@
         "updateAt": "2025-11-11T01:38:46.000+00:00",
         "description": "Qwen-MT-Flash, a large language model from the Qwen series, has been fully upgraded with the Qwen3 architecture for significantly enhanced performance and translation quality. It provides rapid, cost-effective translation across 92 languages, while supporting advanced features such as terminology intervention, format preservation, and domain-specific adaptation. It is the ideal choice for applications requiring a powerful balance of speed, quality, and cost.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {
           "contextWindow": 16384,
           "maxInputTokens": 8192,
@@ -19794,7 +19731,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "structured-outputs"
       ],
       "capabilities": [
@@ -19847,7 +19783,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "structured-outputs"
         ],
         "modelInfo": {
@@ -19929,7 +19864,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "prefix-completion",
         "structured-outputs",
         "web-search"
@@ -19983,7 +19917,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "prefix-completion",
           "structured-outputs",
           "web-search"
@@ -20068,7 +20001,6 @@
       "features": [
         "cache",
         "function-calling",
-        "model-experience",
         "structured-outputs"
       ],
       "capabilities": [
@@ -20125,7 +20057,6 @@
         "features": [
           "cache",
           "function-calling",
-          "model-experience",
           "structured-outputs"
         ],
         "modelInfo": {
@@ -20343,7 +20274,9 @@
       "latestOnlineAt": "2026-05-19T08:25:35.000+00:00",
       "collectionTag": "qwen3.5",
       "features": [
-        "model-experience"
+        "hotwords",
+        "source-language",
+        "target-language"
       ],
       "capabilities": [
         "Realtime-Audio-Translate"
@@ -20400,7 +20333,9 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3.5",
         "features": [
-          "model-experience"
+          "source-language",
+          "target-language",
+          "hotwords"
         ],
         "modelInfo": {
           "contextWindow": 53248,
@@ -20478,7 +20413,9 @@
       "latestOnlineAt": "2026-05-19T08:25:49.000+00:00",
       "collectionTag": "qwen3.5",
       "features": [
-        "model-experience"
+        "hotwords",
+        "source-language",
+        "target-language"
       ],
       "capabilities": [
         "Realtime-Audio-Translate"
@@ -20535,7 +20472,9 @@
         "aliyunRecommend": false,
         "collectionTag": "qwen3.5",
         "features": [
-          "model-experience"
+          "source-language",
+          "target-language",
+          "hotwords"
         ],
         "modelInfo": {
           "contextWindow": 53248,
@@ -20992,9 +20931,7 @@
       "updateAt": "2025-11-19T11:49:54.000+00:00",
       "latestOnlineAt": "2025-11-19T11:49:54.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "TG"
       ],
@@ -21048,9 +20985,7 @@
         "updateAt": "2025-11-19T11:49:54.000+00:00",
         "description": "Qwen-MT-Lite is a large language model of the Qwen model series that specializes in multi-lingual translation. It provides high-quality and rapid translation services across 32 languages at a cost-effective price. It offers features such as terminology intervention, format preservation, and domain-specific translation to cater to the diverse needs of various applications, ensuring both efficiency and performance.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {
           "contextWindow": 16384,
           "maxInputTokens": 8192,
@@ -22009,9 +21944,7 @@
       "updateAt": "2025-11-19T16:00:00.000+00:00",
       "latestOnlineAt": "2025-11-19T16:00:00.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VU"
       ],
@@ -22067,9 +22000,7 @@
         "updateAt": "2025-11-19T16:00:00.000+00:00",
         "description": "Qwen-VL_OCR is an OCR model trained based on Qwen-VL. It aggregates various image-text recognition, parsing, and processing tasks through a unified model approach, offering powerful image-text recognition capabilities.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {
           "contextWindow": 38192,
           "maxInputTokens": 30000,
@@ -22153,9 +22084,7 @@
       "updateAt": "2025-11-21T10:30:59.000+00:00",
       "latestOnlineAt": "2025-11-21T10:30:59.000+00:00",
       "collectionTag": null,
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "VU"
       ],
@@ -22211,9 +22140,7 @@
         "updateAt": "2025-11-21T10:30:59.000+00:00",
         "description": "This model is a snapshot version from November 20, 2025, and is based on the latest Qwen-VL3 architecture with a comprehensive upgrade. It features significant improvements in document parsing and text localization capabilities, as well as substantial reductions in end-to-end latency and illusions.",
         "aliyunRecommend": false,
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {
           "contextWindow": 38192,
           "maxInputTokens": 30000,
@@ -22291,8 +22218,7 @@
       "latestOnlineAt": "2026-01-13T04:04:02.000+00:00",
       "collectionTag": null,
       "features": [
-        "cache",
-        "model-experience"
+        "cache"
       ],
       "capabilities": [
         "TG"
@@ -22348,7 +22274,6 @@
         "description": "The Qwen Role-Playing Model Series is specifically optimized for muti-language anthropomorphic interaction scenarios. It demonstrates advanced capabilities in character consistency maintenance, context-aware dialogue progression, and empathetic engagement, enabling precise personalized character embodiment. This version significantly enhances Japanese linguistic localization (including dialects and honorifics), human-like role-playing authenticity, narrative coherence control, and scenario-based cognitive intelligence.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience",
           "cache"
         ],
         "modelInfo": {
@@ -22537,7 +22462,6 @@
       "collectionTag": null,
       "features": [
         "cache",
-        "model-experience",
         "structured-outputs"
       ],
       "capabilities": [
@@ -22596,7 +22520,6 @@
         "description": "The role-playing model of the Qwen series. This is a dynamically updated version, and notifications will be provided in advance for any model updates. It is suitable for anthropomorphic role-playing and has optimized capabilities in following predefined character instructions, advancing conversations, and demonstrating active listening and empathy. Additionally, it supports the deep restoration of personalized characters.",
         "aliyunRecommend": false,
         "features": [
-          "model-experience",
           "structured-outputs",
           "cache"
         ],
@@ -24729,9 +24652,7 @@
       "updateAt": "2026-07-31T03:37:52.000+00:00",
       "latestOnlineAt": "2026-07-31T03:37:52.000+00:00",
       "collectionTag": "qwen3.7",
-      "features": [
-        "model-experience"
-      ],
+      "features": [],
       "capabilities": [
         "TR"
       ],
@@ -24756,11 +24677,11 @@
       "markdownUrl": "https://www.qwencloud.com/models/qwen3.7-text-embedding.md",
       "supports": {
         "fineTune": false,
-        "experienceV2": true,
+        "experienceV2": false,
         "eval": false,
         "inference": true,
         "tokenMetering": true,
-        "experience": true,
+        "experience": false,
         "displayQpmLimit": true,
         "deploy": false
       },
@@ -24778,9 +24699,7 @@
         "description": "This is a multilingual unified text vector model trained by Tongyi Lab based on Qwen3.7. Compared to text-embedding-v4, it has significantly improved performance in text retrieval, clustering, and classification. It achieves a 20% improvement on evaluation tasks such as MTEB multilingual, Chinese-English, and code retrieval. It supports user-defined vector dimensions ranging from 256 to 2560.",
         "aliyunRecommend": false,
         "collectionTag": "qwen3.7",
-        "features": [
-          "model-experience"
-        ],
+        "features": [],
         "modelInfo": {
           "contextWindow": 131072,
           "maxInputTokens": 131072
@@ -24794,11 +24713,11 @@
         "providerIconUrl": "https://img.alicdn.com/imgextra/i4/O1CN01jUX90V26sRbiy5V5L_!!6000000007717-55-tps-40-40.svg",
         "supports": {
           "fineTune": false,
-          "experienceV2": true,
+          "experienceV2": false,
           "eval": false,
           "inference": true,
           "tokenMetering": true,
-          "experience": true,
+          "experience": false,
           "displayQpmLimit": true,
           "deploy": false
         },
@@ -24877,12 +24796,12 @@
         "selfServiceLimitIncrease": true,
         "cpt": false,
         "checkpointImport": false,
-        "experience": false,
+        "experience": true,
         "displayQpmLimit": true,
         "deploy": false,
         "sellingByQpm": false,
         "tokenizer": false,
-        "experienceV2": false,
+        "experienceV2": true,
         "eval": false,
         "experienceUpcoming": false,
         "tokenMetering": true
@@ -24917,12 +24836,12 @@
           "selfServiceLimitIncrease": true,
           "cpt": false,
           "checkpointImport": false,
-          "experience": false,
+          "experience": true,
           "displayQpmLimit": true,
           "deploy": false,
           "sellingByQpm": false,
           "tokenizer": false,
-          "experienceV2": false,
+          "experienceV2": true,
           "eval": false,
           "experienceUpcoming": false,
           "tokenMetering": true
