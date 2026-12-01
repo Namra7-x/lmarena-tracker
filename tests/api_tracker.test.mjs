@@ -28,6 +28,7 @@ import {
   extractChineseLabSignals,
   parseFlowithEdgeModels,
   extractFlowithWebAndSitemap,
+  parsePerplexityModelsConfig,
   diffPreleakState,
 } from '../api-tracker/preleak.mjs';
 
@@ -354,6 +355,18 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     );
     const keys = extractHiggsfieldKeys({ KLING_4: 'Kling 4', common: { save: 'Save' }, models: { fable: 'Fable 5.2' } });
     assert.deepEqual(keys, ['KLING_4', 'models.fable']);
+
+    const pplx = parsePerplexityModelsConfig({
+      models: {
+        gpt6_2_astra: { label: 'GPT-6.2 Astra', short_name: null, provider: 'OPENAI', mode: 'search' },
+        claudefable52: { label: 'Claude Fable 5.2', short_name: 'Fable 5.2', provider: 'ANTHROPIC', mode: 'search', subscription_tier: 'pro' },
+      },
+      default_models: { search: 'turbo' },
+      agentic_research_compare_models: ['gpt6_2_sol_thinking'],
+    });
+    assert.equal(pplx.models.gpt6_2_astra.provider, 'OPENAI');
+    assert.equal(pplx.models.claudefable52.tier, 'pro');
+    assert.deepEqual(pplx.compareModels, ['gpt6_2_sol_thinking']);
   });
 
   it('diffs only genuine deltas and builds clean Discord embeds', () => {
@@ -361,6 +374,11 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
       anthropicDeep: { flags: { projectAriel: false }, mappings: [], slugs: [] },
       aiStudioBundle: { models: ['models/gemini-3-pro'] },
       chineseLabs: { zai: { chunkUrls: ['a.js'], tokens: ['GLM-5.2'] } },
+      perplexity: {
+        models: { gpt6_2_astra: { label: 'GPT-6.2 Astra', provider: 'OPENAI', mode: 'search', tier: null } },
+        defaultModels: { search: 'turbo' },
+        compareModels: ['gpt6_2_sol_thinking'],
+      },
     };
     const curr = {
       anthropicDeep: {
@@ -370,12 +388,21 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
       },
       aiStudioBundle: { models: ['models/gemini-3-pro', 'models/gemini-4-hydrogen'] },
       chineseLabs: { zai: { chunkUrls: ['b.js'], tokens: ['GLM-5.2', 'GLM-5.3'] } },
+      perplexity: {
+        models: {
+          gpt6_2_astra: { label: 'GPT-6.2 Astra', provider: 'OPENAI', mode: 'search', tier: null },
+          claudefable52: { label: 'Claude Fable 5.2', provider: 'ANTHROPIC', mode: 'search', tier: 'pro' },
+        },
+        defaultModels: { search: 'gpt6_2_astra' },
+        compareModels: ['gpt6_2_sol_thinking', 'claude55opusthinking'],
+      },
     };
     const events = diffPreleakState(curr, prev);
-    assert.equal(events.length, 3);
+    assert.equal(events.length, 4);
     const embeds = buildPreleakEmbeds(events);
-    assert.equal(embeds.length, 3);
+    assert.equal(embeds.length, 4);
     assert.ok(embeds[0].title.includes('Anthropic'));
+    assert.ok(embeds.some((e) => e.title.includes('Perplexity')));
   });
 
   it('paginates large pre-leak payloads across fields/embeds with zero "+N more" truncation', () => {

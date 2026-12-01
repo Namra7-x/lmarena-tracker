@@ -214,6 +214,13 @@ async function runPreleakTrack(cliWebhook) {
           devModels: { ...(previous[key]?.devModels || {}), ...(val?.devModels || {}) },
           prodModels: { ...(previous[key]?.prodModels || {}), ...(val?.prodModels || {}) },
         };
+      } else if (key === 'perplexity') {
+        if (!previous[key]?.models) newlyBaselined++;
+        merged[key] = {
+          ...mergeMonotonicSection(previous[key], val, ['compareModels']),
+          models: { ...(previous[key]?.models || {}), ...(val?.models || {}) },
+          defaultModels: { ...(previous[key]?.defaultModels || {}), ...(val?.defaultModels || {}) },
+        };
       } else {
         merged[key] = val;
       }

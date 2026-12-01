@@ -12,6 +12,8 @@
  *  9. Google AI Studio GenerateContent OpenAPI spec
  * 10. Higgsfield 2-step l10n model/capability catalog (higgsfield.ai)
  * 11. Chinese Big Labs JS bundles: Moonshot/Kimi, Zhipu/GLM (z.ai), MiniMax
+ * 12. Flowith Dev/Prod Edge Models + /web JS & Sitemap
+ * 13. Perplexity /rest/models/config/v2 live model registry
  */
 
 const USER_AGENT =
@@ -41,6 +43,7 @@ export const PRELEAK_ENDPOINTS = {
   flowithProdModels: 'https://edge.flowith.io/models',
   flowithWeb: 'https://flowith.io/web',
   flowithSitemap: 'https://flowith.io/sitemap.xml',
+  perplexityModelsConfig: 'https://www.perplexity.ai/rest/models/config/v2',
 };
 
 async function fetchText(url, options = {}, timeoutMs = 15000) {
@@ -887,6 +890,38 @@ export async function fetchFlowithAll(previous = null) {
 }
 
 // ---------------------------------------------------------------------------
+// 13. Perplexity /rest/models/config/v2 Live Model Registry
+// ---------------------------------------------------------------------------
+export function parsePerplexityModelsConfig(json) {
+  if (!json || typeof json !== 'object' || !json.models || typeof json.models !== 'object') {
+    return { models: {}, defaultModels: {}, compareModels: [] };
+  }
+  const models = {};
+  for (const id of Object.keys(json.models).sort()) {
+    const info = json.models[id];
+    if (!info || typeof info !== 'object') continue;
+    models[id] = {
+      label: info.label || id,
+      shortName: info.short_name || null,
+      provider: info.provider || null,
+      mode: info.mode || null,
+      tier: info.subscription_tier || info.subscriptionTier || null,
+    };
+  }
+  const defaultModels =
+    json.default_models && typeof json.default_models === 'object' ? { ...json.default_models } : {};
+  const compareModels = Array.isArray(json.agentic_research_compare_models)
+    ? uniqueSorted(json.agentic_research_compare_models)
+    : [];
+  return { models, defaultModels, compareModels };
+}
+
+export async function fetchPerplexityModelsConfig() {
+  const json = await fetchJson(PRELEAK_ENDPOINTS.perplexityModelsConfig);
+  return parsePerplexityModelsConfig(json);
+}
+
+// ---------------------------------------------------------------------------
 // Diff Engine (Zero-Noise: Baseline first run per-source, alert only on real deltas)
 // ---------------------------------------------------------------------------
 function addedItems(currArr = [], prevArr = []) {
@@ -1179,6 +1214,63 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
+  // 13. Perplexity /rest/models/config/v2 Live Model Registry
+  if (current.perplexity && previous.perplexity) {
+    const c = current.perplexity;
+    const p = previous.perplexity;
+
+    const newModels = [];
+    const labelOrTierChanges = [];
+    if (Object.keys(p.models || {}).length > 0) {
+      for (const [id, info] of Object.entries(c.models || {})) {
+        const prevInfo = p.models[id];
+        if (!prevInfo) {
+          const meta = [info.provider, info.mode].filter(Boolean).join(' • ');
+          newModels.push(`${id} (${info.label}${meta ? ` | ${meta}` : ''})`);
+        } else {
+          if (prevInfo.label !== info.label) {
+            labelOrTierChanges.push(`${id}: label "${prevInfo.label}" -> "${info.label}"`);
+          }
+          if (prevInfo.tier !== info.tier) {
+            labelOrTierChanges.push(`${id}: tier ${prevInfo.tier ?? 'null'} -> ${info.tier ?? 'null'}`);
+          }
+        }
+      }
+    }
+
+    const defaultModelChanges = [];
+    if (Object.keys(p.defaultModels || {}).length > 0) {
+      for (const [mode, modelId] of Object.entries(c.defaultModels || {})) {
+        if (p.defaultModels[mode] !== modelId) {
+          defaultModelChanges.push(`${mode}: ${p.defaultModels[mode] ?? 'none'} -> ${modelId}`);
+        }
+      }
+    }
+
+    const newCompareModels =
+      (p.compareModels || []).length > 0 ? addedItems(c.compareModels, p.compareModels) : [];
+
+    if (
+      newModels.length ||
+      labelOrTierChanges.length ||
+      defaultModelChanges.length ||
+      newCompareModels.length
+    ) {
+      events.push({
+        source: 'perplexity',
+        title: 'Perplexity — /rest/models/config/v2 Updates',
+        url: PRELEAK_ENDPOINTS.perplexityModelsConfig,
+        color: 0x20808d,
+        details: {
+          newModels,
+          labelOrTierChanges,
+          defaultModelChanges,
+          newCompareModels,
+        },
+      });
+    }
+  }
+
   return events;
 }
 
@@ -1195,6 +1287,7 @@ export async function collectAllPreleakSources(previous = {}) {
     ['higgsfield', () => fetchHiggsfieldCatalog(previous.higgsfield)],
     ['chineseLabs', () => fetchChineseLabs(previous.chineseLabs || {})],
     ['flowith', () => fetchFlowithAll(previous.flowith)],
+    ['perplexity', () => fetchPerplexityModelsConfig()],
   ];
 
   const settled = await Promise.allSettled(tasks.map(([, fn]) => fn()));
