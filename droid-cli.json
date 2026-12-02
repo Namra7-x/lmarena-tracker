@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "droid-cli",
-  "version": "1.24.0",
+  "version": "1.25.0",
   "observedVersion": "1.25.0",
-  "scannedVersion": "1.24.0",
-  "deliveredVersion": "1.24.0",
+  "scannedVersion": "1.25.0",
+  "deliveredVersion": "1.25.0",
   "alertedVersion": "1.25.0",
-  "releaseId": "droid@1.24.0",
-  "releaseKey": "415335c74fa10c561bae4d3836d55779",
+  "releaseId": "droid@1.25.0",
+  "releaseKey": "41b60d0df35bd3365095f7f99e40ec96",
   "channel": "stable",
   "versionScheme": "semver",
-  "identityFingerprint": "2133aa3b105fa080a71beb763af4279d53b434128c24776c531f501976c06f63",
+  "identityFingerprint": "3cfc15fa74e410c13bba0b49f08fa56451e5e91c1b1d625bf0b09b9ae24dc27d",
   "diagnosticFingerprint": null,
-  "scanId": "DR-20261201-001",
+  "scanId": "DR-20261202-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-01T01:52:51.493Z",
+  "lastSuccessfulScan": "2026-12-02T03:19:36.951Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "DR-20261202-001",
-    "version": "1.25.0",
-    "releaseKey": "41b60d0df35bd3365095f7f99e40ec96",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 758,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-02T03:19:21.154Z",
-    "updatedAt": "2026-12-02T03:19:21.154Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "DR-20261202-001",
+      "version": "1.25.0",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-02T03:19:36.951Z"
+    },
     {
       "scanId": "DR-20261201-001",
       "version": "1.24.0",
@@ -289,6 +293,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "1.25.0",
+      "releaseKey": "41b60d0df35bd3365095f7f99e40ec96",
+      "scanId": "DR-20261202-001",
+      "scannedAt": "2026-12-02T03:19:36.951Z",
+      "deliveredAt": "2026-12-02T03:19:36.951Z",
+      "artifactSha256": "a3ac36cd42a7bd6a02eba3213ae941af50ba63790694700ab8bd30a8ccd5724e",
+      "stringCount": 64436,
+      "urlCount": 599
+    },
+    {
       "version": "1.24.0",
       "releaseKey": "415335c74fa10c561bae4d3836d55779",
       "scanId": "DR-20261201-001",
@@ -393,6 +407,150 @@
   "recentSignals": [
     {
       "category": "model_id",
+      "value": "associated-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "claude-code",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "cpu-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "extended-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "fingerprintjs-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "libjpeg-turbo",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "match-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "med-plus",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "regctrl-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "restrict-plus",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "sampling-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "script-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
       "value": "write-high",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -404,6 +562,354 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "hidden_command",
+      "value": "--experimental-stream-iter--throw-deprecation--no-",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowAllCaps",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowArray",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowAsImport",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowAsStatement",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowAsStatementnoVoidExpected",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowAsThisParameter",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowAtRootLevel",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowBatchAssign",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowBoolean",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowCall",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowComputed",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowConstructorFlags",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowConstructorOnly",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowDeclarations",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowDefaultCaseForExhaustiveSwitch",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowDefinitionsallowFootnoteDefinitionsu",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowDestructuredState",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowDestructuring",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowElseIf",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowEmptyCatch",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowErrorBoundary",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowEscape",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowExportNames",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowExpressions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowExpressionStatement",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowExpressionValues",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowFinally",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowFunctions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -421,6 +927,126 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowImplicitThe",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowImportingTsExtensions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowIndexSignaturePropertyAccess",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowIndirect",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowInParentheses",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowInterfaces",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowInterfacesoptionnoEmptyObjectT",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowLineSeparatedGroups",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowLiteralToggle",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowLoop",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowNonSPTagging",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -432,6 +1058,42 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowNumberAndString",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowObjectPatternsAsParameters",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowOptionalChaining",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -449,6 +1111,150 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowPrimitiveModules",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowReferrer",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowRegexCharacters",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowRegExp",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowRethrowing",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowReturnAny",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowSeparatedGroups",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowSeparateTypeImports",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowShortCircuit",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowSimpleOperations",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowSingleElementEquality",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowSingleExtends",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowSingleExtendsiu",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -460,6 +1266,30 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowTransparency",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowUnboundThispreferArrowCallbackUnexpected",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -477,6 +1307,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowUnresolved",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowUnrestrictedAccess",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -491,6 +1333,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowUnsafeDynamicCyclicDependency",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowUnsupportedTiers",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -502,6 +1356,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowVue3Compat",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -771,6 +1637,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enableFixer",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enableForeignKeyConstraints",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -922,6 +1800,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableRestrictedOptions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -1429,6 +2319,42 @@
     },
     {
       "category": "feature_flag",
+      "value": "shouldBreak",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "shouldGenerate",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "shouldInvokeNativeGetters",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "shouldNegate",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1440,6 +2366,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "shouldNotHaveTypeCheck",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -1972,6 +2910,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "useDefCost",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -2560,6 +3510,42 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "useKeyedState",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "useKind",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "useKindFor",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -3711,6 +4697,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "useWindowVirtualizer",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "useZombieMode",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4453,6 +5451,18 @@
     },
     {
       "category": "env_var",
+      "value": "GITHUB_ACCESS_TOKEN",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "env_var",
       "value": "HPE_INTERNAL",
       "score": 12,
       "tier": "HIDDEN",
@@ -4621,6 +5631,42 @@
     },
     {
       "category": "env_var",
+      "value": "NAPI_EXPERIMENTAL",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "env_var",
+      "value": "NAPI_VERSION_EXPERIMENTAL",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "env_var",
+      "value": "NEW_TOKEN",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "droid",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "env_var",
       "value": "NO_PUBLIC_KEY",
       "score": 12,
       "tier": "HIDDEN",
@@ -4776,35 +5822,15 @@
   ],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 9538,
-    "peakMemoryMb": 320
+    "executionTimeMs": 10821,
+    "peakMemoryMb": 327
   },
   "knownSignals": {}
 }
