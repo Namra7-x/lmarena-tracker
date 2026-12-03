@@ -1,7 +1,7 @@
 {
   "totalGroups": 86,
   "totalModels": 194,
-  "lastUpdated": "2026-12-01T05:42:27.769Z",
+  "lastUpdated": "2026-12-03T08:32:23.238Z",
   "models": {
     "qwen4-max": {
       "modelId": "qwen4-max",
@@ -492,7 +492,7 @@
         "autoTPM": true,
         "experience": true,
         "displayQpmLimit": true,
-        "deploy": false
+        "deploy": true
       },
       "rawItem": {
         "inferenceMetadata": {
@@ -541,7 +541,7 @@
           "autoTPM": true,
           "experience": true,
           "displayQpmLimit": true,
-          "deploy": false
+          "deploy": true
         },
         "model": "qwen3.8-flash",
         "serviceSites": [
@@ -2908,7 +2908,7 @@
         "eval": false,
         "inference": true,
         "tokenMetering": true,
-        "autoTPM": false,
+        "autoTPM": true,
         "displayQpmLimit": true,
         "deploy": false
       },
@@ -2953,7 +2953,7 @@
           "eval": false,
           "inference": true,
           "tokenMetering": true,
-          "autoTPM": false,
+          "autoTPM": true,
           "displayQpmLimit": true,
           "deploy": false
         },
@@ -3675,7 +3675,7 @@
         "autoTPM": true,
         "experience": true,
         "displayQpmLimit": true,
-        "deploy": true
+        "deploy": false
       },
       "rawItem": {
         "inferenceMetadata": {
@@ -3725,7 +3725,7 @@
           "autoTPM": true,
           "experience": true,
           "displayQpmLimit": true,
-          "deploy": true
+          "deploy": false
         },
         "model": "qwen3.8-27b",
         "serviceSites": [
@@ -3749,7 +3749,8 @@
           "sft": [
             "full",
             "lora"
-          ]
+          ],
+          "dpo": []
         },
         "inferenceProvider": "bailian",
         "name": "Qwen3.8-27B",
@@ -8775,20 +8776,16 @@
         "app": false,
         "dpo": false,
         "inference": true,
-        "workflow": false,
         "selfServiceLimitIncrease": true,
         "cpt": false,
         "experience": true,
         "displayQpmLimit": true,
         "deploy": false,
         "sellingByQpm": false,
-        "workflowText": false,
         "experienceV2": false,
         "eval": false,
         "experienceUpcoming": false,
-        "appV2": false,
-        "tokenMetering": true,
-        "appV1": false
+        "tokenMetering": true
       },
       "rawItem": {
         "inferenceMetadata": {
@@ -8833,20 +8830,16 @@
           "app": false,
           "dpo": false,
           "inference": true,
-          "workflow": false,
           "selfServiceLimitIncrease": true,
           "cpt": false,
           "experience": true,
           "displayQpmLimit": true,
           "deploy": false,
           "sellingByQpm": false,
-          "workflowText": false,
           "experienceV2": false,
           "eval": false,
           "experienceUpcoming": false,
-          "appV2": false,
-          "tokenMetering": true,
-          "appV1": false
+          "tokenMetering": true
         },
         "model": "qwen3.5-flash",
         "serviceSites": [
@@ -9623,6 +9616,156 @@
         "RPMRequests Per Minute": "60"
       }
     },
+    "qwen3.5-122b-a10b": {
+      "modelId": "qwen3.5-122b-a10b",
+      "name": "Qwen3.5-122B-A10B",
+      "modelAlias": null,
+      "provider": "qwen",
+      "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
+      "category": "Cost-optimized",
+      "description": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
+      "shortDescription": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
+      "updateAt": "2026-02-23T12:34:19.000+00:00",
+      "latestOnlineAt": "2026-02-23T12:34:19.000+00:00",
+      "collectionTag": "qwen3.5",
+      "features": [
+        "function-calling",
+        "prefix-completion",
+        "structured-outputs",
+        "web-search"
+      ],
+      "capabilities": [
+        "Reasoning",
+        "TG",
+        "VU"
+      ],
+      "modelInfo": {
+        "contextWindow": 262144,
+        "maxInputTokens": 260096,
+        "maxOutputTokens": 65536,
+        "maxReasoningTokens": 81920,
+        "reasoningMaxInputTokens": 258048,
+        "reasoningMaxOutputTokens": 65536
+      },
+      "inferenceMetadata": {
+        "requestModality": [
+          "Text",
+          "Image",
+          "Video"
+        ],
+        "responseModality": [
+          "Text"
+        ]
+      },
+      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
+      "modelPortalUrl": "https://www.qwencloud.com/models/qwen3.5-122b-a10b",
+      "markdownUrl": "https://www.qwencloud.com/models/qwen3.5-122b-a10b.md",
+      "supports": {
+        "sft": false,
+        "app": false,
+        "dpo": false,
+        "inference": true,
+        "cpt": false,
+        "experience": true,
+        "displayQpmLimit": true,
+        "deploy": true,
+        "sellingByQpm": false,
+        "experienceV2": false,
+        "eval": false,
+        "experienceUpcoming": false,
+        "tokenMetering": true
+      },
+      "rawItem": {
+        "inferenceMetadata": {
+          "response_modality": [
+            "Text"
+          ],
+          "request_modality": [
+            "Text",
+            "Image",
+            "Video"
+          ]
+        },
+        "applyType": 0,
+        "updateAt": "2026-02-23T12:34:19.000+00:00",
+        "description": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
+        "aliyunRecommend": false,
+        "collectionTag": "qwen3.5",
+        "features": [
+          "function-calling",
+          "structured-outputs",
+          "web-search",
+          "prefix-completion"
+        ],
+        "modelInfo": {
+          "contextWindow": 262144,
+          "maxInputTokens": 260096,
+          "maxReasoningTokens": 81920,
+          "reasoningMaxInputTokens": 258048,
+          "maxOutputTokens": 65536,
+          "reasoningMaxOutputTokens": 65536
+        },
+        "provider": "qwen",
+        "permissions": {
+          "inference": true
+        },
+        "quota": {},
+        "scope": "PUBLIC",
+        "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
+        "supports": {
+          "sft": false,
+          "app": false,
+          "dpo": false,
+          "inference": true,
+          "cpt": false,
+          "experience": true,
+          "displayQpmLimit": true,
+          "deploy": true,
+          "sellingByQpm": false,
+          "experienceV2": false,
+          "eval": false,
+          "experienceUpcoming": false,
+          "tokenMetering": true
+        },
+        "model": "qwen3.5-122b-a10b",
+        "serviceSites": [
+          "international"
+        ],
+        "capabilities": [
+          "Reasoning",
+          "VU",
+          "TG"
+        ],
+        "activationStatus": 0,
+        "versionTag": "SNAPSHOT",
+        "shortDescription": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
+        "maxOutputTokens": 65536,
+        "latestOnlineAt": "2026-02-23T12:34:19.000+00:00",
+        "tags": [],
+        "license": {},
+        "contextWindow": 262144,
+        "maxInputTokens": 260096,
+        "inferenceProvider": "bailian",
+        "name": "Qwen3.5-122B-A10B",
+        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
+        "needApply": false,
+        "category": "Cost-optimized"
+      },
+      "pricing": {
+        "Input": "$0.4Per 1M tokens",
+        "Output": "$3.2Per 1M tokens"
+      },
+      "limits": {
+        "Max Input": "260K",
+        "Max Output": "65K",
+        "Max Input (Thinking)": "258K",
+        "Max Output (Thinking)": "65K",
+        "Context": "262K",
+        "Max Reasoning": "81K",
+        "TPMTokens Per Minute": "1M",
+        "RPMRequests Per Minute": "600"
+      }
+    },
     "qwen3.5-397b-a17b": {
       "modelId": "qwen3.5-397b-a17b",
       "name": "Qwen3.5-397B-A17B",
@@ -9754,7 +9897,7 @@
         "maxInputTokens": 260096,
         "offlineInfo": {
           "inference": {
-            "announceUrl": "https://www.aliyun.com/notice/118728",
+            "announceUrl": "https://www.alibabacloud.com/zh/notice/detail?id=2217",
             "offlineTime": "2027-01-19 10:00:00"
           }
         },
@@ -9926,156 +10069,6 @@
         "Context": "262K",
         "Max Reasoning": "81K",
         "TPMTokens Per Minute": "5M",
-        "RPMRequests Per Minute": "600"
-      }
-    },
-    "qwen3.5-122b-a10b": {
-      "modelId": "qwen3.5-122b-a10b",
-      "name": "Qwen3.5-122B-A10B",
-      "modelAlias": null,
-      "provider": "qwen",
-      "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
-      "category": "Cost-optimized",
-      "description": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
-      "shortDescription": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
-      "updateAt": "2026-02-23T12:34:19.000+00:00",
-      "latestOnlineAt": "2026-02-23T12:34:19.000+00:00",
-      "collectionTag": "qwen3.5",
-      "features": [
-        "function-calling",
-        "prefix-completion",
-        "structured-outputs",
-        "web-search"
-      ],
-      "capabilities": [
-        "Reasoning",
-        "TG",
-        "VU"
-      ],
-      "modelInfo": {
-        "contextWindow": 262144,
-        "maxInputTokens": 260096,
-        "maxOutputTokens": 65536,
-        "maxReasoningTokens": 81920,
-        "reasoningMaxInputTokens": 258048,
-        "reasoningMaxOutputTokens": 65536
-      },
-      "inferenceMetadata": {
-        "requestModality": [
-          "Text",
-          "Image",
-          "Video"
-        ],
-        "responseModality": [
-          "Text"
-        ]
-      },
-      "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
-      "modelPortalUrl": "https://www.qwencloud.com/models/qwen3.5-122b-a10b",
-      "markdownUrl": "https://www.qwencloud.com/models/qwen3.5-122b-a10b.md",
-      "supports": {
-        "sft": false,
-        "app": false,
-        "dpo": false,
-        "inference": true,
-        "cpt": false,
-        "experience": true,
-        "displayQpmLimit": true,
-        "deploy": true,
-        "sellingByQpm": false,
-        "experienceV2": false,
-        "eval": false,
-        "experienceUpcoming": false,
-        "tokenMetering": true
-      },
-      "rawItem": {
-        "inferenceMetadata": {
-          "response_modality": [
-            "Text"
-          ],
-          "request_modality": [
-            "Text",
-            "Image",
-            "Video"
-          ]
-        },
-        "applyType": 0,
-        "updateAt": "2026-02-23T12:34:19.000+00:00",
-        "description": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
-        "aliyunRecommend": false,
-        "collectionTag": "qwen3.5",
-        "features": [
-          "function-calling",
-          "structured-outputs",
-          "web-search",
-          "prefix-completion"
-        ],
-        "modelInfo": {
-          "contextWindow": 262144,
-          "maxInputTokens": 260096,
-          "maxReasoningTokens": 81920,
-          "reasoningMaxInputTokens": 258048,
-          "maxOutputTokens": 65536,
-          "reasoningMaxOutputTokens": 65536
-        },
-        "provider": "qwen",
-        "permissions": {
-          "inference": true
-        },
-        "quota": {},
-        "scope": "PUBLIC",
-        "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
-        "supports": {
-          "sft": false,
-          "app": false,
-          "dpo": false,
-          "inference": true,
-          "cpt": false,
-          "experience": true,
-          "displayQpmLimit": true,
-          "deploy": true,
-          "sellingByQpm": false,
-          "experienceV2": false,
-          "eval": false,
-          "experienceUpcoming": false,
-          "tokenMetering": true
-        },
-        "model": "qwen3.5-122b-a10b",
-        "serviceSites": [
-          "international"
-        ],
-        "capabilities": [
-          "Reasoning",
-          "VU",
-          "TG"
-        ],
-        "activationStatus": 0,
-        "versionTag": "SNAPSHOT",
-        "shortDescription": "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of overall performance, this model is second only to Qwen3.5-397B-A17B. Its text capabilities significantly outperform those of Qwen3-235B-2507, and its visual capabilities surpass those of Qwen3-VL-235B.",
-        "maxOutputTokens": 65536,
-        "latestOnlineAt": "2026-02-23T12:34:19.000+00:00",
-        "tags": [],
-        "license": {},
-        "contextWindow": 262144,
-        "maxInputTokens": 260096,
-        "inferenceProvider": "bailian",
-        "name": "Qwen3.5-122B-A10B",
-        "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-api-reference",
-        "needApply": false,
-        "category": "Cost-optimized"
-      },
-      "pricing": {
-        "Input": "$0.4Per 1M tokens",
-        "Output": "$3.2Per 1M tokens"
-      },
-      "limits": {
-        "Max Input": "260K",
-        "Max Output": "65K",
-        "Max Input (Thinking)": "258K",
-        "Max Output (Thinking)": "65K",
-        "Context": "262K",
-        "Max Reasoning": "81K",
-        "TPMTokens Per Minute": "1M",
         "RPMRequests Per Minute": "600"
       }
     },
@@ -10942,7 +10935,8 @@
       "modelPortalUrl": "https://www.qwencloud.com/models/qwen-image-2.1-turbo",
       "markdownUrl": "https://www.qwencloud.com/models/qwen-image-2.1-turbo.md",
       "supports": {
-        "fineTune": false,
+        "sft": true,
+        "fineTune": true,
         "experienceV2": true,
         "eval": false,
         "inference": true,
@@ -10976,7 +10970,8 @@
         "scope": "PUBLIC",
         "providerIconUrl": "https://img.alicdn.com/imgextra/i2/O1CN0117jcJ81NSCCOQHyGH_!!6000000001568-55-tps-40-40.svg",
         "supports": {
-          "fineTune": false,
+          "sft": true,
+          "fineTune": true,
           "experienceV2": true,
           "eval": false,
           "inference": true,
@@ -10997,6 +10992,11 @@
         "latestOnlineAt": "2026-10-09T12:40:43.000+00:00",
         "tags": [],
         "license": {},
+        "trainingTypes": {
+          "sft": [
+            "lora"
+          ]
+        },
         "inferenceProvider": "bailian",
         "name": "Qwen-Image-2.1-Turbo",
         "docUrl": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
@@ -11689,8 +11689,6 @@
       "latestOnlineAt": "2026-03-26T07:07:23.000+00:00",
       "collectionTag": "Qwen3.5",
       "features": [
-        "batch",
-        "function-calling",
         "streaming-output",
         "web-search"
       ],
@@ -11754,10 +11752,8 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
-          "batch",
-          "function-calling",
-          "streaming-output",
-          "web-search"
+          "web-search",
+          "streaming-output"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -11837,7 +11833,6 @@
       "latestOnlineAt": "2026-03-26T07:58:50.000+00:00",
       "collectionTag": "Qwen3.5",
       "features": [
-        "function-calling",
         "streaming-output",
         "web-search"
       ],
@@ -11901,7 +11896,6 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
-          "function-calling",
           "web-search",
           "streaming-output"
         ],
@@ -11982,10 +11976,7 @@
       "latestOnlineAt": "2026-03-26T07:57:46.000+00:00",
       "collectionTag": "Qwen3.5",
       "features": [
-        "batch",
-        "function-calling",
         "streaming-output",
-        "structured-outputs",
         "web-search"
       ],
       "capabilities": [
@@ -12048,11 +12039,8 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
-          "batch",
-          "function-calling",
-          "streaming-output",
-          "structured-outputs",
-          "web-search"
+          "web-search",
+          "streaming-output"
         ],
         "modelInfo": {
           "contextWindow": 262144,
@@ -12132,7 +12120,6 @@
       "latestOnlineAt": "2026-03-26T07:07:42.000+00:00",
       "collectionTag": "Qwen3.5",
       "features": [
-        "function-calling",
         "streaming-output",
         "structured-outputs",
         "web-search"
@@ -12197,7 +12184,6 @@
         "aliyunRecommend": false,
         "collectionTag": "Qwen3.5",
         "features": [
-          "function-calling",
           "structured-outputs",
           "web-search",
           "streaming-output"
