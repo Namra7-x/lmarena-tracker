@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "opencode-cli",
-  "version": "2.4.3",
+  "version": "2.4.4",
   "observedVersion": "2.4.4",
-  "scannedVersion": "2.4.3",
-  "deliveredVersion": "2.4.3",
+  "scannedVersion": "2.4.4",
+  "deliveredVersion": "2.4.4",
   "alertedVersion": "2.4.4",
-  "releaseId": "@opencode/cli@2.4.3",
-  "releaseKey": "82a7cc9eeb34e78dc72a43fb1ca1901b",
+  "releaseId": "@opencode/cli@2.4.4",
+  "releaseKey": "7dfdae64ce58d7585b9992d0eb999780",
   "channel": "v2",
   "versionScheme": "semver",
-  "identityFingerprint": "e770ae981d3fd7e9a6a3bb8ab4b84d307525be244de19be7bd10248fbf789d98",
+  "identityFingerprint": "d58b6880dc0bf96af5f760fe34b240d1ed71d533c32dd12bfc6534a177e9a876",
   "diagnosticFingerprint": null,
-  "scanId": "OC-20261129-001",
+  "scanId": "OC-20261203-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-11-29T19:38:17.027Z",
+  "lastSuccessfulScan": "2026-12-03T00:36:34.667Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "OC-20261203-001",
-    "version": "2.4.4",
-    "releaseKey": "7dfdae64ce58d7585b9992d0eb999780",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 790,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-03T00:36:26.931Z",
-    "updatedAt": "2026-12-03T00:36:26.931Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "OC-20261203-001",
+      "version": "2.4.4",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-03T00:36:34.667Z"
+    },
     {
       "scanId": "OC-20261129-001",
       "version": "2.4.3",
@@ -197,6 +201,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "2.4.4",
+      "releaseKey": "7dfdae64ce58d7585b9992d0eb999780",
+      "scanId": "OC-20261203-001",
+      "scannedAt": "2026-12-03T00:36:34.667Z",
+      "deliveredAt": "2026-12-03T00:36:34.667Z",
+      "artifactSha256": "8a31447575f1326c688e6e2bed2f141c629ad37cba7d4979374e7af88858fca0",
+      "stringCount": 161,
+      "urlCount": 0
+    },
+    {
       "version": "2.4.3",
       "releaseKey": "82a7cc9eeb34e78dc72a43fb1ca1901b",
       "scanId": "OC-20261129-001",
@@ -231,35 +245,15 @@
   "recentSignals": [],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 174,
-    "peakMemoryMb": 178
+    "executionTimeMs": 2187,
+    "peakMemoryMb": 46
   },
   "knownSignals": {}
 }
