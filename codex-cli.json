@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "codex-cli",
-  "version": "0.173.0",
+  "version": "0.174.0",
   "observedVersion": "0.174.0",
-  "scannedVersion": "0.173.0",
-  "deliveredVersion": "0.173.0",
+  "scannedVersion": "0.174.0",
+  "deliveredVersion": "0.174.0",
   "alertedVersion": "0.174.0",
-  "releaseId": "@openai/codex@0.173.0",
-  "releaseKey": "3e66f0c42698ad35c1cd86706a10fecf",
+  "releaseId": "@openai/codex@0.174.0",
+  "releaseKey": "d8961869966fbd3f6eeab02b5f2b2e5d",
   "channel": "stable",
   "versionScheme": null,
-  "identityFingerprint": "1fa8b8527337d44c9d8e75975c28f206b05c82aab91086f70ad23d4e1c9aca61",
+  "identityFingerprint": "1878c8a3f9afbb497affb39f8ab828970b18fa178d8c107312d628a98bb4821a",
   "diagnosticFingerprint": null,
-  "scanId": "CX-20261202-001",
+  "scanId": "CX-20261204-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-02T02:23:26.958Z",
+  "lastSuccessfulScan": "2026-12-04T02:13:20.463Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "skipped"
   },
-  "pendingDelivery": {
-    "scanId": "CX-20261204-001",
-    "version": "0.174.0",
-    "releaseKey": "d8961869966fbd3f6eeab02b5f2b2e5d",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 1270,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-04T02:13:11.720Z",
-    "updatedAt": "2026-12-04T02:13:11.720Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CX-20261204-001",
+      "version": "0.174.0",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-04T02:13:20.463Z"
+    },
     {
       "scanId": "CX-20261202-001",
       "version": "0.173.0",
@@ -109,6 +113,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "0.174.0",
+      "releaseKey": "d8961869966fbd3f6eeab02b5f2b2e5d",
+      "scanId": "CX-20261204-001",
+      "scannedAt": "2026-12-04T02:13:20.463Z",
+      "deliveredAt": "2026-12-04T02:13:20.463Z",
+      "artifactSha256": "df444d0041bf6aace69238fe9e037dfc54bb6016a99477279262d53d537f01c8",
+      "stringCount": 243,
+      "urlCount": 9
+    },
+    {
       "version": "0.173.0",
       "releaseKey": "3e66f0c42698ad35c1cd86706a10fecf",
       "scanId": "CX-20261202-001",
@@ -133,35 +147,15 @@
   "recentSignals": [],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 3361,
-    "peakMemoryMb": 63
+    "executionTimeMs": 2968,
+    "peakMemoryMb": 16
   },
   "knownSignals": {}
 }
