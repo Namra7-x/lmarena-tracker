@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "gemini-desktop",
-  "version": "build-20261204-051819",
+  "version": "build-20261204-185051",
   "observedVersion": "build-20261204-185051",
-  "scannedVersion": "build-20261204-051819",
-  "deliveredVersion": "build-20261204-051819",
+  "scannedVersion": "build-20261204-185051",
+  "deliveredVersion": "build-20261204-185051",
   "alertedVersion": "build-20261204-185051",
-  "releaseId": "gemini-desktop-build-20261204-051819",
-  "releaseKey": "b462c5fb4d38a688241b9d33c63919e0",
+  "releaseId": "gemini-desktop-build-20261204-185051",
+  "releaseKey": "9d5fcca8227b97ebe618149dd5c52774",
   "channel": "stable",
   "versionScheme": "build",
-  "identityFingerprint": "9c30a2c9829582aea391e06d207f153ca90c9a3fdc2353f7d0670f707afd4e41",
-  "diagnosticFingerprint": "6410dff12b106ecd229115c0d94e7ead5d19ec23ada00ece6e5a5dcef9bbeb3e",
-  "scanId": "GD-20261204-001",
+  "identityFingerprint": "69328361f6985e69e88c0fb71d7c6de4cd9c694c0b9a8201babb0b06cadfa73e",
+  "diagnosticFingerprint": null,
+  "scanId": "GD-20261204-002",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-04T06:36:52.077Z",
+  "lastSuccessfulScan": "2026-12-04T18:53:08.007Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "GD-20261204-002",
-    "version": "build-20261204-185051",
-    "releaseKey": "9d5fcca8227b97ebe618149dd5c52774",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 1066,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-04T18:52:07.383Z",
-    "updatedAt": "2026-12-04T18:52:07.383Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "GD-20261204-002",
+      "version": "build-20261204-185051",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-04T18:53:08.007Z"
+    },
     {
       "scanId": "GD-20261204-001",
       "version": "build-20261204-051819",
@@ -61,6 +65,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "build-20261204-185051",
+      "releaseKey": "9d5fcca8227b97ebe618149dd5c52774",
+      "scanId": "GD-20261204-002",
+      "scannedAt": "2026-12-04T18:53:08.007Z",
+      "deliveredAt": "2026-12-04T18:53:08.007Z",
+      "artifactSha256": "72e372bb05a233eb01f9902f94fc4dff4c249ad4f38d054e1b4a41e2394240f5",
+      "stringCount": 465493,
+      "urlCount": 574
+    },
+    {
       "version": "build-20261204-051819",
       "releaseKey": "b462c5fb4d38a688241b9d33c63919e0",
       "scanId": "GD-20261204-001",
@@ -74,28 +88,2468 @@
   "hotSignals": [],
   "recentSignals": [
     {
-      "category": "model_id",
-      "value": "blue-high",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
+      "category": "feature_flag",
+      "value": "enable_aae_variant",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": []
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_action_card_universal_links",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_async_dictation_audio_capture_init",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_bobbin_live_agent",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_chat_v2_max_content_width",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_client_common_context_logging",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_collapsible_long_assistant_response",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_conversation_live_deeplink",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_cua_self_window_occlusion",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_dapper_mobile_for_process_query",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_deep_research_report_export_to_docs",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_deep_research_report_export_to_notebooklm",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_deeplink_account_match",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_default_glass_chat_input",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_deterministic_live_activity_teardown",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_DISCOVERY_FEED_AUTO_EXPAND",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_dynamo_dec_polish",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_eager_remy_timeline_hosting",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_external_billing_and_upgrade_refresh",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_file_upload_consent_dialog",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_host_remy_capability_eligibility_check",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_image_edit_contextual_discovery_banner",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_IMAGE_GEN_LUMA_VEIL_LOADER",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_image_gen_response_rendered_appflow_fix",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_image_studio_start_card_effect",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_import_memory",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_in_app_browser_cookie_vault",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_input_image_attachment_edit_button",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_intuitive_editing_erase_glow",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_intuitive_editing_quota_upgrade_snackbar",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_intuitive_editing_select_disable_unedited_submit",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_intuitive_image_editing_dynamic_",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_intuitive_image_editing_erase_glow",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_intuitive_image_editing_quota_upgrade_snackbar",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_keep_turns_settled_during_initial_load",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_lazy_inline_camera_controls",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_live_ui_interaction_",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_live_zero_state_server_suggestions",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_living_spark_cursor_gaze",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_maps_cards_turn_level_template_parcel",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_media_gen_template_cache_gallery_state_check",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_multi_bubble_responses",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_multi_select_context_menu_actions",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_multi_window_partial_screen_context_ios",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_oobe_spark_convergence_copy",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_overlay_chat_bubble",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_plus_menu_more_mentions_button",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_progressive_library_display",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_REMY_MEDIA_GEN_",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_remy_mode_for_loaded_conversations",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_reply_quote_in_typed_live_message",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_resign_active_conversation_cache_flush",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_resque_skip_reconnect_on_offline_error",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_resque_skip_reconnect_on_pre_connection_error",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_resque_strict_error_classification",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_robin_op_execution_appflow_logging",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_settled_conversation_cache_save",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_task_and_prefill_discovery_actions",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_template_gallery_create_style_card",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_template_gallery_falling_sprites",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_template_gallery_falling_sprites_cap",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_template_gallery_preview_swap_shader",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_template_gallery_share_link",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_template_gallery_start_card_effect",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_updated_action_row_and_menus",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_user_prompt_inline_mentions",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_video_studio",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_zero_state_live_mode",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_zero_state_takeover_carousel_redesign",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_zero_state_takeover_lottie_background",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_zero_state_takeover_per_card_ve_logging",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_zero_state_takeover_shader_background",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_zero_state_takeover_tilt_physics",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableAaeVariant",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableClearActivityCenterBadgeOnOpen",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableCUASelfWindowOcclusion",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDailyBriefFreeformTasks",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDeeplinkAccountMatch",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDefaultGlassChatInput",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDeviceContactsLookup",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDynamoBrowserCardInlineSignIn",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableFileUploadConsentDialog",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableHydrofoilM3",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableHydrofoilM4",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableImageEditContextualDiscoveryBanner",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableImageGenLumaVeilLoader",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableImageStudioStartCardEffect",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableImportMemory",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableInAppBrowserCookieVault",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableInlineMentionChips",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableInputImageAttachmentEditButton",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableIntuitiveImageEditingDynamicToolCarouselSpacing",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableIntuitiveImageEditingEraseGlow",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableIntuitiveImageEditingQuotaUpgradeSnackbar",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableIntuitiveImageEditingSelectDisableUneditedSubmit",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLiveUiInteractionToolActions",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMediaGenTemplateCacheGalleryStateCheck",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMultiSelectContextMenuActions",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableOverlayChatBubble",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableRemyMediaGenToolChips",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSettledConversationCacheSave",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTemplateGalleryCompactInputOnScroll",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTemplateGalleryCreateStyleCard",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTemplateGalleryCreators",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTemplateGalleryDarkPromptBox",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTemplateGalleryFallingSprites",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTemplateGalleryFallingSpritesCap",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTemplateGalleryPreviewSwapShader",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTemplateGalleryShareLink",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableVegaLivingSparkCursorGaze",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableVegaMultiBubbleResponses",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableVegaOnboardingNUXBootSplash",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableVegaOnboardingNUXSidebarBadge",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableVegaOnboardingNUXZeroState",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableVideoStudio",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gateObservationGeneration",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_BROWSER_FIND_CLEAR",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_COHORT_ADOPTION_DRIVE_BANNER_V2",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_COHORT_ADOPTION_GMAIL_BANNER_V2",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_gemini_action",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_GEMINI_DISCOVERY_ACTION",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_PROGRESS_FALLBACK_WORKSPACE_FILE_TITLE",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_TURN_HELP",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_TURN_IN_PROGRESS",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_TURN_IN_PROGRESS_WITH_STEPS_FORMAT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_TURN_STEPS_FORMAT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_WORK_PANE_OPEN_REMOTE_FILE_HELP_FORMAT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_WORK_PANE_OPEN_REMOTE_FILE_LABEL_FORMAT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_WORK_PANE_REVEAL_LOCAL_FILE_HELP_FORMAT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_WORK_PANE_REVEAL_LOCAL_FILE_LABEL_FORMAT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp__video_studio",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_ACTION_CONFIRM",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_ACTION_EXECUTE",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_ACTION_PREPARE",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_ACTION_UNSPECIFIED",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_CONFIG_JSON",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_CONSENT_CANCEL_BUTTON_HELP",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_CONSENT_CONNECT_BUTTON_HELP",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_ERROR_REASON_NONE",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_ERROR_REASON_OTHER",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_ERROR_REASON_SAVE_FAILED",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_ERROR_REASON_SPIN_UP_FAILED",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_ERROR_REASON_UNSPECIFIED",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_OUTCOME_FAILURE",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_OUTCOME_SUCCESS",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_OUTCOME_UNSPECIFIED",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_SOURCE_",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_SOURCE_SETTINGS_UI",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_SOURCE_UNSPECIFIED",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_TRANSPORT_TYPE_HTTP",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_TRANSPORT_TYPE_STDIO",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_TRANSPORT_TYPE_UNSPECIFIED",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_actions",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_bridge_event_counter",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_CALL_END",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_CALL_START",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_CHIPS",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_DESCRIBE_HINT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_ERASE_HINT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_guardian_attachment",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_MODE",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_RESIZE_HINT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_RESTYLE_HINT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_SELECT_HINT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_session_duration",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_session_outcome_counter",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_spark",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "capability",
+      "value": "enable_deep_research_report_export_to_docs",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "capability",
+      "value": "enable_deep_research_report_export_to_notebooklm",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "capability",
+      "value": "REMY_STEP_ACTIVITY_KIND_DEEP_RESEARCH",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "capability",
+      "value": "VEGA_ACTIVITY_KIND_DEEP_RESEARCH",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "ENABLE_DISCOVERY_FEED_AUTO_EXPAND",
+      "score": 37,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "ENABLE_IMAGE_GEN_LUMA_VEIL_LOADER",
+      "score": 37,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "ENABLE_REMY_MEDIA_GEN_",
+      "score": 37,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
     },
     {
       "category": "model_id",
-      "value": "blue-low",
-      "score": 25,
+      "value": "beat-preview",
+      "score": 34,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/Resources/VideoStudioWebArtifactResources.bundle/studio_bundle.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": []
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "sig-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
     },
     {
       "category": "model_id",
@@ -111,139 +2565,7 @@
     },
     {
       "category": "model_id",
-      "value": "gemini-3-1-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-3.1-pro-preview",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-3.6-flash",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-4-argon",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-4-carbon",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-4-neon",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-advanced",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
       "value": "gemini-artifact.invalid",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-backupmanager.err",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Library/LaunchDaemons/com.google.gemini.backupmanager.plist",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-backupmanager.out",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Library/LaunchDaemons/com.google.gemini.backupmanager.plist",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-color-scheme-managed",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-dark-class-managed",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -291,54 +2613,6 @@
     },
     {
       "category": "model_id",
-      "value": "gemini-generated",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-highlight-style",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-internal",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-missed-response",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
       "value": "gemini-pending-slide-index",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -363,67 +2637,7 @@
     },
     {
       "category": "model_id",
-      "value": "gemini-privacy-security-controls",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-schedule",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-selection",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
       "value": "gemini-slides-viewport-stabilizer-style",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-spark",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-vega-transcript-bottom",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -441,54 +2655,6 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "greek-low",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "green-high",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "green-low",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "large-max",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": []
@@ -531,204 +2697,12 @@
     },
     {
       "category": "model_id",
-      "value": "max-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "nego-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "non-lite",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Helpers/GeminiAppLauncher.app/Contents/MacOS/GeminiAppLauncher",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "non-ultra",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "orange-high",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "orange-low",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "pcx-high",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "pcx-low",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "purple-high",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "purple-low",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "red-high",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "red-low",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "regctrl-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "roman-low",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
       "value": "sec-pro",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Helpers/GeminiAppLauncher.app/Contents/MacOS/GeminiAppLauncher",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "stc-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "surface-low",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/PlugIns/GeminiWidgetExtension.appex/Contents/MacOS/GeminiWidgetExtension",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": []
@@ -1589,18 +3563,6 @@
     },
     {
       "category": "experiment",
-      "value": "experiment_server",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "experiment",
       "value": "EXPERIMENT_SET_CONFIG_INVALID",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1686,18 +3648,6 @@
     {
       "category": "experiment",
       "value": "EXPERIMENT_SLOT4_UNISERVE",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "experiment",
-      "value": "experiment_start_time_",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -2333,18 +4283,6 @@
     },
     {
       "category": "feature_flag",
-      "value": "allowFreeText",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Gemini 1.144.9.1499/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
       "value": "allowFromEmbargoedCountries",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -2873,90 +4811,6 @@
     },
     {
       "category": "feature_flag",
-      "value": "beta_binomial_lpmf",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Resources/highlightjs_bundle.bundle/highlight.pack.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "beta_binomial_rng",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Resources/highlightjs_bundle.bundle/highlight.pack.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "beta_cdf",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Resources/highlightjs_bundle.bundle/highlight.pack.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "beta_lccdf",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Resources/highlightjs_bundle.bundle/highlight.pack.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "beta_lcdf",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Resources/highlightjs_bundle.bundle/highlight.pack.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "beta_lpdf",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Resources/highlightjs_bundle.bundle/highlight.pack.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "beta_rng",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/Resources/highlightjs_bundle.bundle/highlight.pack.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
       "value": "CANARY_STATE_CANARY",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -3186,18 +5040,6 @@
     {
       "category": "feature_flag",
       "value": "canUseProvider",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "canUseProviderWithJavaSecurityProvider",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -3461,66 +5303,6 @@
     },
     {
       "category": "feature_flag",
-      "value": "DARK_LAUNCH_FOR_GENAI_TRAINING_EXCLUSIONS",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "DARK_LAUNCH_FOR_MODEL_TRAINING_EXCLUSIONS",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "DARK_LAUNCH_FOR_SALT_NO_PERSONALIZATION",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "DARK_LAUNCH_FOR_SEARCH_ADS_LIMITATIONS",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "DARK_LAUNCH_FOR_UNKNOWN_CAPABILITY",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
       "value": "DARK_LAUNCH_GEMINI",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -3545,30 +5327,6 @@
     },
     {
       "category": "feature_flag",
-      "value": "dark_launch_infra_mutation_policy",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "DARK_LAUNCH_INFRASTRUCTURE_DATA_MUTATIONS",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
       "value": "dark_launch_marker",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -3582,18 +5340,6 @@
     {
       "category": "feature_flag",
       "value": "dark_launch_result",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "DARK_MEDIA_QUERY",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -3690,18 +5436,6 @@
     {
       "category": "feature_flag",
       "value": "dark_mode_rendered_card",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "DARK_TEXT_COLOR",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -3838,10 +5572,12 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
+      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-c2EGov/mnt/Gemini.app/Contents/MacOS/Gemini",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": []
+      "platforms": [
+        "darwin"
+      ]
     },
     {
       "category": "feature_flag",
@@ -4517,18 +6253,6 @@
     },
     {
       "category": "feature_flag",
-      "value": "enable_app_switching_web_intent",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
       "value": "enable_appending_size_option_to_download_url",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4718,1395 +6442,19 @@
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_ast_code_block_first_party_svg_renderer",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_ast_code_block_syntax_highlighting",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_async_component_in_place_update_ios",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_async_mode",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_async_start_google_one_service",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_async_video_generation",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_attach_",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_attachment_processing",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_attachments_in_live",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_attachments_remove_button_in_live",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_attribution_scoring",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_attribution_text_for_real_size_images",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_attribution_url_ve_logging",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_audio_capture_pcm_output",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_audio_cleaner_high_pass_filter",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_audio_frame_count",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_audio_hardware_advancement_rescue",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_audio_level_events",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_audio_logging",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_audio_output_type_logging",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_audio_query_embedding",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_audio_session_as_service",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_audio_session_configuration_failure_handling",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_augment_context",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_aura_picker",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_aura_picker_",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_aura_picker_server_driven_template",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_aureus_upgrade_button_for_ios_chrome",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_authuser_account_switch_prompt",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_ais",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_ais_prompt_ranking",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_backup",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_complete_in_zs",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_mute_on_attachment_in_live",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_opt_in_after_tos_success",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_AUTO_OPT_IN_FOR_EMAIL_UPDATES",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_optin_for_email_updates",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_play_tts_app_flow_logging",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_select_input_companions_for_templates",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_stats",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_tts_prewarm_race_fix",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_auto_update_opt_in",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_autodesk_bundled_",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_automatic_punctuation",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_AUTOSHARDING_LB",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_autosignin",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_avatar",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_avatar_candidate_removal",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_avoid_caching_for_aborted_thread_fix",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_background_query_streaming_keep_alive",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BACKOFF_CLOSENESS_SCORERS",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BACKOFF_COUNTERFACTUAL",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_backoff_for_food_ordering_filter",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BACKOFF_RESULT",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BACKOFF_RESULT_MERGE_PRE_PRICE",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_backoff_results",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_backoff_results_for_hours",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_backtrace_async",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BACKUPS",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_backward_propagation_fast_path",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bard_advanced_mode_status_storage",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bard_advanced_thread_subtitle",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bard_error_code_for_classification",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bard_error_code_in_error_reporter",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bard_error_code_logging",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bard_ineligible_reason",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BARD_LOGGING",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BARD_LOGGING_FALSE",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BARGE_IN",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_barhopper_metadata_logging",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_basnet",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_batch_highlight_to_ask_quotes",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_batched_view",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_beyond_delegation",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_beyond_recognizer_for_carplay",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bfloat16_sendrecv",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bitfield_chunks_defaults_resolution",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_blank_name_for_business_notebook",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_blender_bundled_",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_block_creation",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_block_explicit_podcasts",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_block_render_cache",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_block_ux_overhaul",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_blue_remy",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_blue_remy_cards",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_blue_remy_confirmation_card",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_blue_remy_work_log",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_blue_space",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bobbin_credential_vault",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bobbin_live_browser_session",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bobbin_task_confirmation_card",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BOGWEB",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BOQ_BOOKING_MODULE_IN_SERP",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bot_indicator_in_threads",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BOT_PROJECTS",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BOTTOM_REFINEMENS_HOTELS_SERP",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_brand_kit_creation_card",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_browser_settings_page",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_BROWSY_ATOMIC_PACK_ON_SERP",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_btree",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bucketed_sampling",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_builtin_screenshot_lasso",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_builtin_screenshot_lasso_window_selection",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bulleted_text_templates",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_bundled_",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_business_consent_discovery_action",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_business_in_sidenav_dynamic_slot",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_business_landing_page",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_business_landing_page_",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_business_landing_page_brand_kit",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_business_landing_page_business_plugin",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_business_landing_page_hero_carousel",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_business_landing_page_image_templates",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/hdiutil-extract-26wP3c/mnt/Gemini.app/Contents/MacOS/Gemini",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
     }
   ],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 55180,
-    "peakMemoryMb": 529
+    "executionTimeMs": 53210,
+    "peakMemoryMb": 527
   },
   "knownSignals": {}
 }
