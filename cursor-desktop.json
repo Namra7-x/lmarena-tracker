@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "cursor-desktop",
-  "version": "3.32.25",
+  "version": "3.33.23",
   "observedVersion": "3.33.23",
-  "scannedVersion": "3.32.25",
-  "deliveredVersion": "3.32.25",
+  "scannedVersion": "3.33.23",
+  "deliveredVersion": "3.33.23",
   "alertedVersion": "3.33.23",
-  "releaseId": "cursor-desktop@3.32.25-d3b7354f6e78",
-  "releaseKey": "004ee1113496bead7f0e8338ca36bef8",
+  "releaseId": "cursor-desktop@3.33.23-2e11a4762cfa",
+  "releaseKey": "9cdc5d733b89fa094aa892956cda15f0",
   "channel": "stable",
   "versionScheme": "semver",
-  "identityFingerprint": "41df9471bde337e0aae63dde1e9bdb4ebd96dc9c8b4f39345ba8120d66934883",
-  "diagnosticFingerprint": "36c86ab5bfa74e8c151c22f5984f02f5a7051c8f9e7513e1d40ff2249d0ec824",
-  "scanId": "CR-20261202-001",
+  "identityFingerprint": "e4e1cc3858ee728ad12df800ee85c6414df49af5e15f4e7c2dfe07c6ef3f18ad",
+  "diagnosticFingerprint": null,
+  "scanId": "CR-20261205-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-02T13:06:48.152Z",
+  "lastSuccessfulScan": "2026-12-05T02:11:25.342Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "CR-20261205-001",
-    "version": "3.33.23",
-    "releaseKey": "9cdc5d733b89fa094aa892956cda15f0",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 838,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-05T02:09:17.379Z",
-    "updatedAt": "2026-12-05T02:09:17.379Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CR-20261205-001",
+      "version": "3.33.23",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt.gz",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-05T02:11:25.342Z"
+    },
     {
       "scanId": "CR-20261202-001",
       "version": "3.32.25",
@@ -189,6 +193,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "3.33.23",
+      "releaseKey": "9cdc5d733b89fa094aa892956cda15f0",
+      "scanId": "CR-20261205-001",
+      "scannedAt": "2026-12-05T02:11:25.342Z",
+      "deliveredAt": "2026-12-05T02:11:25.342Z",
+      "artifactSha256": "40f41191f5acc7e18094c6e03855b8f6ebb15ff3becaec951f76e4b7740fcf5d",
+      "stringCount": 1234353,
+      "urlCount": 2670
+    },
+    {
       "version": "3.32.25",
       "releaseKey": "004ee1113496bead7f0e8338ca36bef8",
       "scanId": "CR-20261202-001",
@@ -239,18 +253,187 @@
       "urlCount": 2588
     }
   ],
-  "hotSignals": [],
+  "hotSignals": [
+    {
+      "category": "model_id",
+      "value": "claude-4.6-sonnet-high-thinking",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-ease-in",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-memory",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-pop-in",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "kimi-k2p5-agent",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-exec/dist/main.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "kimi-k2p5-rl",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-exec/dist/main.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    }
+  ],
   "recentSignals": [
     {
-      "category": "pricing",
-      "value": "molten.pty-host.output-ledger-write | input $?/1M | output $100/1M",
-      "score": 43,
+      "category": "agent_mode",
+      "value": "AGENT_SKILLS_WAIT_MS",
+      "score": 54,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "NEW",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/pty-host/terminal-output-worker.cjs",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-4.6-sonnet-high-thinking",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-ease-in",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-memory",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-pop-in",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "kimi-k2p5-agent",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-exec/dist/main.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "kimi-k2p5-rl",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-exec/dist/main.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
       "platforms": [
         "darwin"
       ]
@@ -290,7 +473,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -360,7 +543,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -523,49 +706,7 @@
     },
     {
       "category": "model_id",
-      "value": "chart-pie",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/out/vs/workbench/workbench.anysphere-ui.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "chat-bubbles",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/out/vs/workbench/workbench.anysphere-ui.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
       "value": "check",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/out/vs/workbench/workbench.anysphere-ui.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "check-circle",
       "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
@@ -668,7 +809,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/7764.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/4893.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -682,7 +823,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/7764.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/4893.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -696,21 +837,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/7764.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-4.5-opus-high",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/4893.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -724,7 +851,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/7764.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/4893.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -809,20 +936,6 @@
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
       "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-local-agent-runtime/dist/main.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-sonnet-5-thinking-high",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/7764.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -990,7 +1103,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1055,34 +1168,6 @@
     },
     {
       "category": "model_id",
-      "value": "deploy-intent-new-agent",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "deploy-prototype-nudge",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
       "value": "diff",
       "score": 40,
       "tier": "EARLY SIGNAL",
@@ -1116,7 +1201,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/notes-filters-CWPbnxMf.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/notes-filters-Dl9MRRlv.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1172,7 +1257,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1186,7 +1271,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1200,7 +1285,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1228,21 +1313,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "exclamation-circle",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/out/vs/workbench/workbench.anysphere-ui.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1340,7 +1411,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1438,7 +1509,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/7764.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/4893.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1452,7 +1523,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/7764.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/4893.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1480,7 +1551,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/7764.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/4893.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1522,7 +1593,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1671,40 +1742,12 @@
     },
     {
       "category": "model_id",
-      "value": "grok-agents",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/3815.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "grok-bot",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/notes-filters-CWPbnxMf.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
       "value": "grok-bot-contextual-banner",
       "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1732,7 +1775,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/mcp-B-v9n1s0.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/electron-main/cursor-links.cjs",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1840,20 +1883,6 @@
     {
       "category": "model_id",
       "value": "image",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/out/vs/workbench/workbench.anysphere-ui.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "image-square",
       "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
@@ -2012,21 +2041,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "local-deploy-handoff",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2124,7 +2139,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2138,21 +2153,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "new-project-presend-deploy",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2166,7 +2167,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2208,7 +2209,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/mcp-B-v9n1s0.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/electron-main/cursor-links.cjs",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2348,7 +2349,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2432,7 +2433,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2460,7 +2461,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2474,21 +2475,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "pulse",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/out/vs/workbench/workbench.anysphere-ui.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2791,20 +2778,6 @@
     },
     {
       "category": "model_id",
-      "value": "stop-circle",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/out/vs/workbench/workbench.anysphere-ui.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
       "value": "table",
       "score": 40,
       "tier": "EARLY SIGNAL",
@@ -2852,7 +2825,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2894,7 +2867,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2908,7 +2881,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2992,7 +2965,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3028,13 +3001,279 @@
       ]
     },
     {
-      "category": "feature_flag",
-      "value": "enablePrCreationForgeGuida",
+      "category": "endpoint_domain",
+      "value": "https://github.com/acme/api/pull/123",
       "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "NEW",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/security-agents-CqJiyKSY.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "canUseClientSideSubagentForTaskTool",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableAwaitForSubagents",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableCaching",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableExecuteHookExec",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableGrepTool",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMainProcessCloudRefresh",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/engine/engine.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableNestedSubagents",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableReadLints",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSandboxSharedBuildCache",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSemanticSearch",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSendToUser",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSplitViewResizing",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/standaloneServices-DZWYqBRP.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSymbolicToolCalls",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableUniversalCiting",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableVoiceSendToCallTool",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableYoloMode",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gate_unhydrated",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.anysphere-ui.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gateLayout",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gatePending",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3043,7 +3282,623 @@
     },
     {
       "category": "agent_mode",
-      "value": "MCP_NETWORK_OFF",
+      "value": "agent_client",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/resources/helpers/cursorsandbox",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_CATALOG_INDEX",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_CATALOG_INDEX_ENV",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_CLOUD_SESSIONS",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_CLOUD_SESSIONS_ENV",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_CONVERSATION_STATE_LAYOUT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_HOSTED_MCP_ROUTING_ENV",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_LINK_TOKEN_LOG_REDACTION",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_LINK_TOKEN_LOG_REDACTION_ENV",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_MCP_SCHEMA_JSON",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_MCP_SCHEMA_JSON_ENV",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_MCP_SLIM_DESCRIPTORS",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_DAEMON_MCP_SLIM_DESCRIPTORS_ENV",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_HOST_LOCAL_LOOP",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_kind",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_ONLY",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_role",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_skills_redacted",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_STORE_AUTOMATION_MOUNT_NAME",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_STORE_MOUNT_ROOT",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_transcript_path",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_TURN_RESULT_LABEL_NAMES",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_WEBSOCKET_DELIVERY_AMBIGUOUS_ERROR_NAME",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_WEBSOCKET_PROTOCOL_VERSION",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_AUTH_INPUT_SCHEMA2",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_AUTH_VIRTUAL_TOOL_NAME",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_descriptors",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_http_exchange",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_http_exchange_logging_failure",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_oauth_provider_initialized",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_oauth_refresh_prepare",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_oauth_tokens_loaded",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_oauth_tokens_saved",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_TAILNET_CONNECT_DETAIL",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_TAILNET_OTHER_TAILNET_DETAIL",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_TAILNET_TEAM_CONNECT_DETAIL",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_task",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "subagent_model_config",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "subagent_model_overrides",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "subagent_return",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_call_batches",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_CALL_EVENT_DEFERRED_ERROR_CLASS",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "TOOL_CALLS_PER_RESPONSE_CAP_NOTICE",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_dropped",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -3112,8 +3967,50 @@
       ]
     },
     {
+      "category": "plan_entitlement",
+      "value": "isEnterprise",
+      "score": 37,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
       "category": "env_var",
-      "value": "BARE_SAFE_TOKEN",
+      "value": "CONTEXT_USAGE_CANVAS_DATA_KEY",
+      "score": 37,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/engine/engine.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "GLOBAL_OPENTELEMETRY_API_KEY",
+      "score": 37,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "CHANGED",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "MCP_TOOL_REQUIRES_CONFIRMATION_META_KEY",
       "score": 37,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -3127,11 +4024,53 @@
     },
     {
       "category": "env_var",
-      "value": "FEATURE_GATE",
+      "value": "POST_IMPORT_CHECKPOINT_KEY",
       "score": 37,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "SHOW_LISTED_MODELS_KEY",
+      "score": 37,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "WORKSPACE_TRUST_KEY",
+      "score": 37,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-4.5-opus-high",
+      "score": 35,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "CHANGED",
       "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -3144,10 +4083,66 @@
       "value": "claude-4.5-opus-high-thinking",
       "score": 35,
       "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
+      "activationStatus": "REFERENCED",
       "diffStatus": "CHANGED",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-always-local/dist/main.js",
-      "discoveryMethod": "ast_property_model",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/engine/engine.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-sonnet-5-thinking-high",
+      "score": 35,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "CHANGED",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-agents",
+      "score": 35,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "CHANGED",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-bot",
+      "score": 35,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "CHANGED",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "o1",
+      "score": 35,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/html-language-features/server/dist/node/htmlServerMain.js",
+      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -3160,8 +4155,50 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "NEW",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.anysphere-ui-automations.js",
       "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "composer-max",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "extra-high",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "x-money",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/electron-main/cursor-links.cjs",
+      "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -3370,7 +4407,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/mcpPrefill-BwRusna1.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/mcpPrefill-BQ_ESDHe.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3435,54 +4472,12 @@
     },
     {
       "category": "feature_flag",
-      "value": "chart-pie",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/onboarding-BMjNhCGr.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "chat-bubbles",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/new-agent-pane-NqUPWfg3.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
       "value": "check",
       "score": 30,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pr-commit-sha-U8FWgCCo.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "check-circle",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-ui-copy-qFrkSc2c.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/view-DEzK83wb.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3510,7 +4505,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/view-CMWH5Am9.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/view-DEzK83wb.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3538,7 +4533,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/view-CMWH5Am9.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/view-DEzK83wb.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3827,13 +4822,13 @@
     },
     {
       "category": "feature_flag",
-      "value": "exclamation-circle",
+      "value": "enableMenuBarMnemonics",
       "score": 30,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-ui-copy-qFrkSc2c.js",
-      "discoveryMethod": "ast_config_object",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
+      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -3875,6 +4870,20 @@
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
       "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-mcp/dist/613.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "git-merge",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "REINTRODUCED",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-packages-DYucVO9h.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3959,20 +4968,6 @@
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
       "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-mcp/dist/613.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "image-square",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4168,7 +5163,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/font-families-C9sryrRS.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4415,20 +5410,6 @@
     },
     {
       "category": "feature_flag",
-      "value": "pulse",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/switch-trace-panel-JcaAMvjA.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
       "value": "py_generic_services",
       "score": 30,
       "tier": "WEAK SIGNAL",
@@ -4583,6 +5564,20 @@
     },
     {
       "category": "feature_flag",
+      "value": "review",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "REINTRODUCED",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-packages-DYucVO9h.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
       "value": "SAFE",
       "score": 30,
       "tier": "WEAK SIGNAL",
@@ -4630,7 +5625,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4681,6 +5676,20 @@
     },
     {
       "category": "feature_flag",
+      "value": "stack",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "REINTRODUCED",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-packages-DYucVO9h.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
       "value": "status",
       "score": 30,
       "tier": "WEAK SIGNAL",
@@ -4714,21 +5723,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "stop-circle",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4756,7 +5751,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BYi0OGPe.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4896,8 +5891,22 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-ui-copy-qFrkSc2c.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/checks-panel-GTt7VzBf.js",
       "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "ENABLED_KEY",
+      "score": 27,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -4910,7 +5919,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4952,7 +5961,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/page-CChvH1ME.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/view-YR1K9kei.js",
       "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4972,6 +5981,30 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "model_id",
+      "value": "byteorder-lite",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/LICENSES.chromium.html",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "caniuse-lite",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/extensions/ms-vscode.vscode-js-profile-table/ThirdPartyNotices.txt",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "model_id",
@@ -4995,20 +6028,6 @@
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
       "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-4-5-sonnet-20250929",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-always-local/dist/main.js",
       "discoveryMethod": "ast_property_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5045,6 +6064,20 @@
     },
     {
       "category": "model_id",
+      "value": "claude-user",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "cmd-k",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -5059,6 +6092,18 @@
     },
     {
       "category": "model_id",
+      "value": "collection-plus",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
       "value": "consumption-lite",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -5070,6 +6115,42 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "model_id",
+      "value": "cost-high",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "cost-low",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "cpu-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "model_id",
@@ -5115,31 +6196,51 @@
     },
     {
       "category": "model_id",
-      "value": "disable model",
+      "value": "disable-pro",
       "score": 25,
       "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
+      "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/search-BhmiBSWf.js",
-      "discoveryMethod": "ast_property_model_array",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
+      "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
+      "platforms": []
     },
     {
       "category": "model_id",
-      "value": "enable model",
+      "value": "enable-pro",
       "score": 25,
       "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
+      "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/search-BhmiBSWf.js",
-      "discoveryMethod": "ast_property_model_array",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/bin/cursor-tunnel",
+      "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "esiyi-high",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "folder-plus",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "model_id",
@@ -5255,12 +6356,252 @@
     },
     {
       "category": "model_id",
-      "value": "grok-build-unboxing",
+      "value": "gradient-high",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/build-meta/compiler-coverage.json",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "greek-low",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-adapt-bg",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-adapt-border",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-adapt-fill",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-adapt-flood-color",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-adapt-ink",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-adapt-stop-color",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-adapt-stroke",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-block",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-build-file",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/electron-main/host.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-card-cell",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-card-grid",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-card-layout-style",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-card-stack",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-card-stack-frame",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-frame",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-hover-bg",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-hover-border",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-hover-ink",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-hover-underline",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": []
@@ -5281,12 +6622,472 @@
     },
     {
       "category": "model_id",
+      "value": "grok-interaction-style",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-interactive",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-items",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-ix-bg",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-ix-border",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-ix-ink",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-ix-underline",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-keep-colors",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-literal-color-style",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-nested-too-deep",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-paged",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-palette",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-plugins",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/electron-main/cursor-links.cjs",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-pressed-bg",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-figure",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-grid",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-item",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-lead",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-lead-number",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-list-marker",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-media",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-scroll",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-style",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-table-columns",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-raw-wide",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-reveal",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-reveal-scope",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-section-error",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-showing-of",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-slot",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-spin",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-table-label-track",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-table-prose-min",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-table-prose-track",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-table-sentence-min",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-table-width",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "grok-theme-change",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/canvas/canvas-runtime-cursor-pages.esm.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
       "value": "grok-transcribe",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/voice-call-HLKYjJ16.js",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/voice-call-up8cVrcb.js",
       "discoveryMethod": "ast_property_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5295,17 +7096,65 @@
     },
     {
       "category": "model_id",
-      "value": "hide model",
+      "value": "hard-max",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "headless",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/search-BhmiBSWf.js",
-      "discoveryMethod": "ast_property_model_array",
+      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
+      "discoveryMethod": "ast_property_model",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "model_id",
+      "value": "heap-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "image-preview",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/extensions/media-preview/dist/extension.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "isi-low",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "model_id",
@@ -5348,1857 +7197,19 @@
       "platforms": [
         "darwin"
       ]
-    },
-    {
-      "category": "model_id",
-      "value": "llama-3.2-3b",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "mac-mini",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "magnifyingglass-plus",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "mass-micro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "mgf1-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/bin/cursor-tunnel",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "mistral-large",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "mistral-occitanska",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "mistral-vaikutteinen",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "model picker",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/search-BhmiBSWf.js",
-      "discoveryMethod": "ast_property_model_array",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "moz-max",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "new-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/thread-reply-DybBZ7Pk.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "notebook-preview",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "o1-mini",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "o1-preview",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "o3-mini",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "object-lite",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/themes/cursor-dark.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "outlineModel",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/editorOptions-DJn8NKXo.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "package-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/cursorsandbox",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "pane-plus",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/build-meta/compiler-coverage.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "pdf-preview",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/build-meta/compiler-coverage.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "perf-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "person-plus",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "plan-execution",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_binary_equality_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "play-services-vision-20",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/LICENSES.chromium.html",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "processing-instruct",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/extensions/microsoft-authentication/dist/libmsalruntime_arm64.dylib",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "redacted-reasoning",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/engine/engine.cjs",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "regctrl-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/bin/cursor-tunnel",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "regex-lite",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/LICENSES.chromium.html",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "robot-plus",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "roman-low",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "SAFE",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/7764.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "sand-cua",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-always-local/dist/main.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "smiley-plus",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "sora-sompeng-ziffern",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "squares-plus",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "subagent-preview",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/build-meta/compiler-coverage.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "tab-max",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "tcg-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "thinking-high",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "thinking-low",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-icon-drawings-DEWGz5vP.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "trace-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "trace-turbo",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "unknown-model-xyz",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": "ast_property_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "voice-preview",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/molten/dist/build-meta/compiler-coverage.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "volume-lite",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "wasm-max",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "model_id",
-      "value": "xss-pro",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/resources/helpers/node",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "agent_host_daemon_lifecycle",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_call_gate",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "cursor_agent_host_move_exec",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_call_gate",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_preview",
-      "score": 24,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "CHANGED",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/agent-host-daemon/dist/bin/daemon.cjs",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "pricing",
-      "value": "unknown | input $?/1M | output $1/1M",
-      "score": 18,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Cursor Installer/Cursor.app/Contents/Resources/app/extensions/ipynb/dist/ipynbMain.node.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "pricing",
-      "value": "unknown | input $?/1M | output $1000/1M",
-      "score": 18,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/ms-vscode.js-debug/src/extension.js",
-      "discoveryMethod": "ast_pricing_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "pricing",
-      "value": "unknown | input $0/1M | output $?/1M",
-      "score": 18,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/view-CjItXGFq.js",
-      "discoveryMethod": "ast_pricing_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "pricing",
-      "value": "unknown | input $1/1M | output $?/1M",
-      "score": 18,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.glass.main.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "pricing",
-      "value": "unknown | input $2/1M | output $?/1M",
-      "score": 18,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_pricing_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "pricing",
-      "value": "unknown | input $5/1M | output $?/1M",
-      "score": 18,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startRecording-B3mIOdbK.js",
-      "discoveryMethod": "ast_pricing_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/v2/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/esm-BM1FoEN6.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/cursor",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/boot-BGsjsVA_.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/graph",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/dune-devtools/assets/index-DUjHXpuR.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/page",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/dune-devtools/assets/index-DUjHXpuR.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/stores",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/dune-devtools/assets/index-DUjHXpuR.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v2",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/view-4f0J83uc.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v2?settings=pull-requests",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/view-4f0J83uc.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/formatters-DbAeHfeY.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://[",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/engine/plugins-worker.cjs",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://127.0.0.1",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/cursor-files/cursor-files.js",
-      "discoveryMethod": "ast_network_call",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://127.0.0.1:",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/github-authentication/dist/extension.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://169.254.169.254",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/microsoft-authentication/dist/extension.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://169.254.170.2",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-exec/dist/736.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://example.com",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-4FcmCjP3.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://go/bcidlogs/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://go/cloud/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://go/debugdata",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/boot-BGsjsVA_.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://go/logs/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://go/pqc/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://go/prompts/?conversationId=",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://go/prompts/?requestId=",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://go/reqlogs/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://localhost",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/esm-BM1FoEN6.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://localhost:",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-host/dist/1384.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://localhost:4000",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://localhost:8787/callback",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/mcp-B-v9n1s0.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://ns.adobe.com/xdp/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://ns.adobe.com/xdp/pdf/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://ns.adobe.com/xfdf/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://ns.adobe.com/xmpmeta/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://pr-page.invalid",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/commits-seats-CX4VQLIi.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://unix",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/ms-vscode.js-debug/src/extension.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://worker-api",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-agent-worker/dist/main.js",
-      "discoveryMethod": "ast_network_call",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/chunk-YOKDWASO-DnUX_Lb6.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.w3.org/1998/Math/MathML",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/web-namespaces-BEjylMYF.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.w3.org/1999/xhtml",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/web-namespaces-BEjylMYF.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.w3.org/1999/xlink",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/web-namespaces-BEjylMYF.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.w3.org/1999/XSL/Transform",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.w3.org/2000/09/xmldsig#",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.w3.org/2000/svg",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/AzureDevOpsLogo-D1sEb66M.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.w3.org/2000/xmlns/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/web-namespaces-BEjylMYF.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.w3.org/XML/1998/namespace",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/web-namespaces-BEjylMYF.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.xfa.org/schema/xci/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.xfa.org/schema/xdc/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.xfa.org/schema/xfa-connection-set/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.xfa.org/schema/xfa-data/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.xfa.org/schema/xfa-form/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.xfa.org/schema/xfa-locale-set/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.xfa.org/schema/xfa-source-set/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "http://www.xfa.org/schema/xfa-template/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/pdf-worker-CjSGGhRp.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/canvas-page-address-dialog-CSO9DhWa.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://[",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/code/electron-utility/mcpProcess/mcpProcessMain.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://$1/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/SharedRepositoryPicker-3osylhPx.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://agent-link.invalid/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://agents.invalid/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/commits-seats-CX4VQLIi.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://aistudio.google.com/app/apikey",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/api-keys-settings-1GvrXux5.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://aka.ms/vscode-download-git",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/boot-BGsjsVA_.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://aka.ms/vscode-extension-bisect",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_network_call",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://aka.ms/vscode-remote/faq/old-linux",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_network_call",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://aka.ms/vscode-server-doc",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_network_call",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://aka.ms/vscode-troubleshoot-terminal-launch",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_network_call",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://api.cursor.com",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-backend-ChqkVT9m.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://api.github.com",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://api.github.com/graphql",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_network_call",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://api.github.com/search/issues?q=is:issue+state:open+in:title+repo:",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://api.npms.io/v2/search?q=",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/terminal-suggest/dist/terminalSuggestMain.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://api.npms.io/v2/search?size=20&q=",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/terminal-suggest/dist/terminalSuggestMain.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://api.npms.io/v2/search/suggestions?q=",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/terminal-suggest/dist/terminalSuggestMain.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://api.openai.com/v1",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/api-keys-settings-1GvrXux5.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://api2.cursor.sh",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/cursor-backend-ChqkVT9m.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://api2.cursor.sh/automations/webhook/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/form-deps-33Aj7yLF.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://app.slack.com/apps-manage/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/setup-step-DAVYpabq.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://app.slack.com/archives/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/session-keys-gP9C1HeO.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://app.slack.com/client/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://apps.apple.com/app/cursor/id6767085653",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://avatars.githubusercontent.com/in/1210556",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/commits-panel-Cp_Eoprd.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://avatars.githubusercontent.com/u/",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/github/dist/extension.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://base-ui.com/production-error",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/molten/dist/renderer/assets/startup-shared-BuUzcSEv.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://bedrock-runtime.",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/cursor-local-agent-runtime/dist/main.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
     }
   ],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 117899,
-    "peakMemoryMb": 2506
+    "executionTimeMs": 119256,
+    "peakMemoryMb": 2532
   },
   "knownSignals": {}
 }
