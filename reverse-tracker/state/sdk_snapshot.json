@@ -1,6 +1,6 @@
 {
   "@anthropic-ai/sdk": {
-    "version": "1.17.0",
+    "version": "1.18.0",
     "models": [
       "claude-3-5-sonnet-20241022",
       "claude-fable-5",
@@ -79,6 +79,7 @@
       "output-128k-2025-02-19",
       "output-300k-2026-03-24",
       "pdfs-2024-09-25",
+      "platform-efs-attestation-2026-11-05",
       "prompt-caching-2024-07-31",
       "server-side-fallback-2026-06-01",
       "server-side-fallback-2026-07-01",
@@ -155,10 +156,8 @@
       "environment_id",
       "execution_identity",
       "expires_at",
-      "external_id",
       "external_key_id",
       "external_user_details",
-      "external_user_onboarded_at",
       "fallback_credit_token",
       "fallbacks",
       "files",
@@ -193,6 +192,7 @@
       "output_config",
       "output_format",
       "path",
+      "policy_attestations",
       "precondition",
       "provider_config",
       "rbac_group_ids",
@@ -422,6 +422,9 @@
       "/v1/tunnels/{tunnel_id}/reveal_token",
       "/v1/tunnels/{tunnel_id}/rotate_token",
       "/v1/user_profiles",
+      "/v1/user_profiles/eligibility_lists",
+      "/v1/user_profiles/eligibility_lists/{eligibility_list_id}",
+      "/v1/user_profiles/eligibility_lists/{eligibility_list_id}/content",
       "/v1/user_profiles/{user_profile_id}",
       "/v1/user_profiles/{user_profile_id}/action_urls",
       "/v1/user_profiles/{user_profile_id}/enrollment_url",
@@ -434,9 +437,9 @@
       "/v1/vaults/{vault_id}/credentials/{credential_id}/archive",
       "/v1/vaults/{vault_id}/credentials/{credential_id}/mcp_oauth_validate"
     ],
-    "lastUpdated": "2026-12-03T18:41:03.679Z",
+    "lastUpdated": "2026-12-07T18:45:11.199Z",
     "tag": "latest",
-    "shasum": "c32deec0f669fa7a35ad15dee7f7dea903db0d43",
+    "shasum": "598128e3535c99baed8aeb4ff1024be969d9a12d",
     "displayName": "Anthropic Claude SDK",
     "family": "anthropic"
   },
