@@ -91,108 +91,53 @@ export function computeSdkDiff(pkgName, newVersion, newReversed, prevSnapshotPkg
  * Formats a clean executive summary message for Telegram (strictly capped under 3,500 characters).
  */
 export function formatSdkTelegramSummary(diff, labDisplayName = '', distTag = 'latest') {
+  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const formatSection = (header, items, maxShow = 20) => {
+    if (!items || items.length === 0) return [];
+    const shown = items.slice(0, maxShow).map((x) => `• <code>${esc(x)}</code>`);
+    if (items.length > maxShow) {
+      shown.push(`<i>…and ${items.length - maxShow} more in attached diff</i>`);
+    }
+    const body = items.length > 4 ? `<blockquote expandable>${shown.join('\n')}</blockquote>` : shown.join('\n');
+    return [header, body, ''];
+  };
+
   const tagBadge = distTag && distTag !== 'latest' ? ` [${distTag.toUpperCase()} PRE-RELEASE]` : '';
   const lines = [
-    `📦 <b>Official SDK Release &amp; Deep Reverse${tagBadge}</b>`,
-    `🏷️ <b>Package:</b> <code>${diff.packageName}</code> (v${diff.newVersion})`,
+    `📦 <b>Official SDK Deep Reverse${esc(tagBadge)}</b>`,
+    `🏷️ <b>Package:</b> <code>${esc(diff.packageName)}</code> (<code>v${esc(diff.newVersion)}</code>)`,
   ];
 
   if (diff.oldVersion) {
-    lines.push(`🔄 <b>Version Bump:</b> <code>${diff.oldVersion}</code> ➔ <code>${diff.newVersion}</code>`);
+    lines.push(`🔄 <b>Version:</b> <code>${esc(diff.oldVersion)}</code> ➔ <b><code>${esc(diff.newVersion)}</code></b>`);
   }
   if (labDisplayName) {
-    lines.push(`🏢 <b>Lab:</b> ${labDisplayName}`);
+    lines.push(`🏢 <b>Lab:</b> ${esc(labDisplayName)}`);
   }
   lines.push('');
 
-  if (diff.addedModels.length > 0) {
-    lines.push(`🆕 <b>Newly Added Models (${diff.addedModels.length}):</b>`);
-    for (const m of diff.addedModels.slice(0, 15)) {
-      lines.push(`• <code>${m}</code>`);
-    }
-    if (diff.addedModels.length > 15) {
-      lines.push(`<i>...and ${diff.addedModels.length - 15} more in attached diff</i>`);
-    }
-    lines.push('');
-  }
-
-  if (diff.addedEndpoints && diff.addedEndpoints.length > 0) {
-    lines.push(`🌐 <b>New API Endpoints (${diff.addedEndpoints.length}):</b>`);
-    for (const ep of diff.addedEndpoints.slice(0, 10)) {
-      lines.push(`• <code>${ep}</code>`);
-    }
-    if (diff.addedEndpoints.length > 10) {
-      lines.push(`<i>...and ${diff.addedEndpoints.length - 10} more in attached diff</i>`);
-    }
-    lines.push('');
-  }
-
-  if (diff.addedBetaHeaders.length > 0) {
-    lines.push(`⚡ <b>New Beta Headers &amp; Feature Flags (${diff.addedBetaHeaders.length}):</b>`);
-    for (const b of diff.addedBetaHeaders.slice(0, 12)) {
-      lines.push(`• <code>${b}</code>`);
-    }
-    if (diff.addedBetaHeaders.length > 12) {
-      lines.push(`<i>...and ${diff.addedBetaHeaders.length - 12} more in attached diff</i>`);
-    }
-    lines.push('');
-  }
-
-  if (diff.addedRequestParams && diff.addedRequestParams.length > 0) {
-    lines.push(`⚙️ <b>New Request Parameters (${diff.addedRequestParams.length}):</b>`);
-    for (const p of diff.addedRequestParams.slice(0, 10)) {
-      lines.push(`• <code>${p}</code>`);
-    }
-    lines.push('');
-  }
+  lines.push(...formatSection(`🆕 <b>Newly Added Models (${diff.addedModels.length}):</b>`, diff.addedModels, 25));
+  lines.push(...formatSection(`🌐 <b>New API Endpoints (${(diff.addedEndpoints || []).length}):</b>`, diff.addedEndpoints, 15));
+  lines.push(...formatSection(`⚡ <b>New Beta Headers &amp; Flags (${diff.addedBetaHeaders.length}):</b>`, diff.addedBetaHeaders, 20));
+  lines.push(...formatSection(`⚙️ <b>New Request Parameters (${(diff.addedRequestParams || []).length}):</b>`, diff.addedRequestParams, 20));
 
   if (diff.addedServiceTiers && diff.addedServiceTiers.length > 0) {
-    lines.push(`🚀 <b>New Service Tiers:</b> <code>${diff.addedServiceTiers.join(', ')}</code>\n`);
+    lines.push(`🚀 <b>New Service Tiers:</b> <code>${esc(diff.addedServiceTiers.join(', '))}</code>\n`);
   }
 
   if (diff.addedEfforts && diff.addedEfforts.length > 0) {
-    lines.push(`🧠 <b>Reasoning Effort Levels:</b> <code>${diff.addedEfforts.join(', ')}</code>\n`);
+    lines.push(`🧠 <b>Reasoning Effort Levels:</b> <code>${esc(diff.addedEfforts.join(', '))}</code>\n`);
   }
 
-  if (diff.addedTools && diff.addedTools.length > 0) {
-    lines.push(`🛠️ <b>New Tool / Hook Schemas (${diff.addedTools.length}):</b>`);
-    for (const t of diff.addedTools.slice(0, 8)) {
-      lines.push(`• <code>${t}</code>`);
-    }
-    lines.push('');
-  }
-
-  if (diff.addedEnvVars && diff.addedEnvVars.length > 0) {
-    lines.push(`🔑 <b>New Env Vars (${diff.addedEnvVars.length}):</b>`);
-    for (const ev of diff.addedEnvVars.slice(0, 8)) {
-      lines.push(`• <code>${ev}</code>`);
-    }
-    lines.push('');
-  }
-
-  if (diff.addedSymbols && diff.addedSymbols.length > 0) {
-    lines.push(`🧩 <b>New Exported Types / APIs (${diff.addedSymbols.length}):</b>`);
-    for (const sym of diff.addedSymbols.slice(0, 8)) {
-      lines.push(`• <code>${sym}</code>`);
-    }
-    if (diff.addedSymbols.length > 8) {
-      lines.push(`<i>...and ${diff.addedSymbols.length - 8} more in attached diff</i>`);
-    }
-    lines.push('');
-  }
-
-  if (diff.removedModels.length > 0) {
-    lines.push(`❌ <b>Removed / Deprecated Models (${diff.removedModels.length}):</b>`);
-    for (const m of diff.removedModels.slice(0, 5)) {
-      lines.push(`• <code>${m}</code>`);
-    }
-    lines.push('');
-  }
+  lines.push(...formatSection(`🛠️ <b>New Tool / Hook Schemas (${(diff.addedTools || []).length}):</b>`, diff.addedTools, 15));
+  lines.push(...formatSection(`🔑 <b>New Env Vars (${(diff.addedEnvVars || []).length}):</b>`, diff.addedEnvVars, 15));
+  lines.push(...formatSection(`🧩 <b>New Exported Types / APIs (${(diff.addedSymbols || []).length}):</b>`, diff.addedSymbols, 15));
+  lines.push(...formatSection(`❌ <b>Removed / Deprecated Models (${diff.removedModels.length}):</b>`, diff.removedModels, 8));
 
   const pkgLink = diff.packageName.startsWith('pypi:')
     ? `https://pypi.org/project/${diff.packageName.slice(5)}/`
     : `https://www.npmjs.com/package/${diff.packageName}`;
-  lines.push(`📎 <i>Detailed technical type diff attached as document below.</i>`);
+  lines.push(`📎 <i>Full technical diff attached as document below.</i>`);
   lines.push(`🔗 <a href="${pkgLink}">${diff.packageName.startsWith('pypi:') ? 'PyPI' : 'NPM'} Package Link</a>`);
 
   return lines.join('\n');

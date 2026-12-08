@@ -328,6 +328,39 @@ export class TelegramClient {
   }
 
   /**
+   * Send a Bot API 10.x Rich Message (native tables, headings, expandable blocks)
+   * with automatic fallback to standard HTML sendMessage if unsupported.
+   */
+  async sendRichMessage(blocks, fallbackHtml, options = {}) {
+    if (!this.isConfigured()) {
+      return this.sendMessage(fallbackHtml, options);
+    }
+
+    if (Array.isArray(blocks) && blocks.length > 0) {
+      const topicId = this.getTopicId(this.family, this.componentId);
+      const payload = {
+        chat_id: this.chatId,
+        blocks,
+      };
+      if (options.topicId || topicId) {
+        payload.message_thread_id = Number(options.topicId || topicId);
+      }
+      try {
+        const res = await this.requestWithRetry('sendRichMessage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (res?.ok) return res;
+      } catch {
+        // Fall back seamlessly to HTML sendMessage
+      }
+    }
+
+    return this.sendMessage(fallbackHtml, options);
+  }
+
+  /**
    * Edit existing message text.
    */
   async editMessageText(messageId, newHtmlText) {

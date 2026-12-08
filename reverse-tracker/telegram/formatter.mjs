@@ -178,38 +178,44 @@ export function formatCompletionMessage({
   }
   msg += '\n';
 
+  const wrapBlock = (lines, expandThreshold = 3) => {
+    if (lines.length === 0) return '';
+    const inner = lines.join('\n');
+    return lines.length > expandThreshold ? `<blockquote expandable>${inner}</blockquote>\n` : `${inner}\n`;
+  };
+
   // Major Early Signals
   if (majorSignals.length > 0) {
     msg += `🔥 <b>MAJOR EARLY SIGNALS</b>\n`;
-    for (const sig of majorSignals.slice(0, 10)) {
+    const lines = majorSignals.slice(0, 15).map((sig) => {
       const plat = formatPlatformLabels(sig.platforms || []);
-      msg += `• <b>${escapeHtml(sig.category)}:</b> <code>${escapeHtml(sig.value)}</code> (${escapeHtml(plat)})\n`;
-    }
-    msg += '\n';
+      return `• <b>${escapeHtml(sig.category)}:</b> <code>${escapeHtml(sig.value)}</code> (${escapeHtml(plat)})`;
+    });
+    msg += wrapBlock(lines, 4) + '\n';
   }
 
   // High Signals
   if (highSignals.length > 0) {
     msg += `⭐ <b>HIGH-CONFIDENCE SIGNALS</b>\n`;
-    for (const sig of highSignals.slice(0, 5)) {
-      msg += `• <b>${escapeHtml(sig.category)}:</b> <code>${escapeHtml(sig.value)}</code> (${sig.score} pts)\n`;
-    }
-    msg += '\n';
+    const lines = highSignals.slice(0, 10).map((sig) =>
+      `• <b>${escapeHtml(sig.category)}:</b> <code>${escapeHtml(sig.value)}</code> (${sig.score} pts)`
+    );
+    msg += wrapBlock(lines, 3) + '\n';
   }
 
   // Modified / Activated Signals
   if (changedSignals.length > 0) {
     msg += `🔄 <b>MODIFIED / ACTIVATED SIGNALS (${changedSignals.length})</b>\n`;
-    for (const sig of changedSignals.slice(0, 8)) {
+    const lines = changedSignals.slice(0, 12).map((sig) => {
       const statusShift = sig.previousStatus && sig.activationStatus && sig.previousStatus !== sig.activationStatus
         ? ` (<code>${escapeHtml(sig.previousStatus)}</code> ➔ <b>${escapeHtml(sig.activationStatus)}</b>)`
         : '';
-      msg += `• <b>${escapeHtml(sig.category)}:</b> <code>${escapeHtml(sig.value)}</code>${statusShift}\n`;
+      return `• <b>${escapeHtml(sig.category)}:</b> <code>${escapeHtml(sig.value)}</code>${statusShift}`;
+    });
+    if (changedSignals.length > 12) {
+      lines.push(`<i>…plus ${changedSignals.length - 12} more modified signals in leaks.txt</i>`);
     }
-    if (changedSignals.length > 8) {
-      msg += `<i>…plus ${changedSignals.length - 8} more modified signals in leaks.txt</i>\n`;
-    }
-    msg += '\n';
+    msg += wrapBlock(lines, 4) + '\n';
   } else if (majorSignals.length === 0 && highSignals.length === 0 && totalLeaks === 0 && pricingSignals.length === 0) {
     msg += `ℹ️ <i>Routine update: No early leak signals detected in this release.</i>\n\n`;
   }
@@ -217,10 +223,8 @@ export function formatCompletionMessage({
   // Model / pricing tables
   if (pricingSignals.length > 0) {
     msg += `💵 <b>MODEL &amp; PRICING TABLE</b> (${modelCount} models · ${pricingCount} rates)\n`;
-    for (const sig of pricingSignals.slice(0, 6)) {
-      msg += `• <code>${escapeHtml(sig.value)}</code>\n`;
-    }
-    msg += '\n';
+    const lines = pricingSignals.slice(0, 10).map((sig) => `• <code>${escapeHtml(sig.value)}</code>`);
+    msg += wrapBlock(lines, 4) + '\n';
   }
 
   // Files summary badge. Only list files that were actually uploaded.

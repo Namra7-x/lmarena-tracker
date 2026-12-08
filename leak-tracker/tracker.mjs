@@ -178,6 +178,33 @@ export async function runLeakTracker(options = {}) {
 
   let diff = computeLeakDiff(current, baseline);
 
+  // Silent auto-rebaseline when expanding GCP SKU filters or Azure Retail pagination
+  // from a legacy smaller snapshot so historical SKUs never spam Discord.
+  if (baseline && !isForceAlert) {
+    let rebaselined = false;
+    if ((baseline.gcpSkus || []).length < 300 && diff.channel1.newGcpSkus.length > 50) {
+      console.log(`[Leak Tracker] Silently re-baselining expanded GCP SKUs (${baseline.gcpSkus?.length || 0} -> ${current.gcpSkus.length}) to prevent historical spam.`);
+      diff.channel1.newGcpSkus = [];
+      rebaselined = true;
+    }
+    if ((baseline.azureRetailPrices || []).length < 1500 && diff.channel1.newAzureRetail.length > 100) {
+      console.log(`[Leak Tracker] Silently re-baselining paginated Azure Retail SKUs (${baseline.azureRetailPrices?.length || 0} -> ${current.azureRetailPrices.length}) to prevent historical spam.`);
+      diff.channel1.newAzureRetail = [];
+      rebaselined = true;
+    }
+    if (rebaselined) {
+      diff.channel1.hasChanges =
+        diff.channel1.newGcpSkus.length > 0 ||
+        diff.channel1.newBedrockMaster.length > 0 ||
+        diff.channel1.newAzureRetail.length > 0 ||
+        diff.channel1.newVertexPricingModels.length > 0 ||
+        diff.channel1.newAwsOfferCodes.length > 0 ||
+        diff.channel1.newJumpstart.length > 0;
+      diff.hasChanges = diff.channel1.hasChanges || diff.channel2.hasChanges;
+      saveSnapshot(current);
+    }
+  }
+
   // 1. Initial Baseline Run
   if (diff.isFirstRun && !isForceAlert) {
     console.log('[Leak Tracker] Baseline snapshot calibrated with zero spam:');
