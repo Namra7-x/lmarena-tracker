@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "antigravity-desktop",
-  "version": "2.38.0",
+  "version": "2.39.0",
   "observedVersion": "2.39.0",
-  "scannedVersion": "2.38.0",
-  "deliveredVersion": "2.38.0",
+  "scannedVersion": "2.39.0",
+  "deliveredVersion": "2.39.0",
   "alertedVersion": "2.39.0",
-  "releaseId": "antigravity-desktop@2.38.0-4725664708952064",
-  "releaseKey": "c292cb7e9660d11bfbcc930600720d45",
+  "releaseId": "antigravity-desktop@2.39.0-6460267027103744",
+  "releaseKey": "778a88af91b353161b81e3fd50d99553",
   "channel": "stable",
   "versionScheme": "semver",
-  "identityFingerprint": "2355239e9f0208b93564516f54ddb2d0bfc65ebe16653e67dabedbf77f373cf4",
+  "identityFingerprint": "7595832425c981ff9afb4b6e669dd8132727a83137bb3a4caf0038266336da8b",
   "diagnosticFingerprint": null,
-  "scanId": "AD-20261203-001",
+  "scanId": "AD-20261208-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-03T23:37:46.345Z",
+  "lastSuccessfulScan": "2026-12-08T02:15:44.779Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "AD-20261208-001",
-    "version": "2.39.0",
-    "releaseKey": "778a88af91b353161b81e3fd50d99553",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 1089,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-08T02:15:15.890Z",
-    "updatedAt": "2026-12-08T02:15:15.890Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "AD-20261208-001",
+      "version": "2.39.0",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-08T02:15:44.779Z"
+    },
     {
       "scanId": "AD-20261203-001",
       "version": "2.38.0",
@@ -173,6 +177,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "2.39.0",
+      "releaseKey": "778a88af91b353161b81e3fd50d99553",
+      "scanId": "AD-20261208-001",
+      "scannedAt": "2026-12-08T02:15:44.779Z",
+      "deliveredAt": "2026-12-08T02:15:44.779Z",
+      "artifactSha256": "b87e97c5e4b05bd3a409111b3b9f99f5a4ce62875d6f4746e2d41d6fbefefcf7",
+      "stringCount": 337399,
+      "urlCount": 1190
+    },
+    {
       "version": "2.38.0",
       "releaseKey": "c292cb7e9660d11bfbcc930600720d45",
       "scanId": "AD-20261203-001",
@@ -256,7 +270,7 @@
   "hotSignals": [
     {
       "category": "model_id",
-      "value": "gemini-4-h",
+      "value": "gemini-3.1-pro-lowsystem_instructionmarshal",
       "score": 50,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -272,7 +286,7 @@
   "recentSignals": [
     {
       "category": "model_id",
-      "value": "gemini-4-h",
+      "value": "gemini-3.1-pro-lowsystem_instructionmarshal",
       "score": 50,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -280,6 +294,20 @@
       "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
       "discoveryMethod": null,
       "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-sonnet-5-5",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
@@ -299,22 +327,8 @@
       ]
     },
     {
-      "category": "experiment",
-      "value": "exp_score",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "feature_flag",
-      "value": "ax_key",
+      "value": "ax_type",
       "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -328,21 +342,7 @@
     },
     {
       "category": "feature_flag",
-      "value": "canUseCdpForProfile",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/chromeCookieImporter.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enable_multidexinvoker",
+      "value": "enable_media_search",
       "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -356,35 +356,7 @@
     },
     {
       "category": "feature_flag",
-      "value": "GATE_EXTRA_TIMEOUT_MS",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "gate_force",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "GATE_RESULT",
+      "value": "enableMediaSearch",
       "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -397,134 +369,8 @@
       ]
     },
     {
-      "category": "feature_flag",
-      "value": "GATE_UNSUPPORTED",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/windowsComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "gateArgs",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "gateCalls",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "gateSupported",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "agent_mode",
-      "value": "agent_colors",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/desktopHost/host.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_cursor",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "Antigravity.app/Contents/Resources/bin/agy-desktop-helper",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_cursor_diag",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/bin/agy-desktop-helper",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_cursor_live_check",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/bin/agy-desktop-helper",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_cursor_verdict",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/bin/agy-desktop-helper",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_folder",
+      "value": "agent_credential_refresh_required",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -538,7 +384,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_REMOTE_TOPIC_ROUTE_DECISION_AMBIGUOUS",
+      "value": "AGENT_HARNESS_CORTEX",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -552,7 +398,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_REMOTE_TOPIC_ROUTE_DECISION_CREATE",
+      "value": "AGENT_HARNESS_ONEHARNESS",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -566,7 +412,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_REMOTE_TOPIC_ROUTE_DECISION_ROUTE",
+      "value": "AGENT_HARNESS_UNSPECIFIED",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -580,7 +426,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_REMOTE_TOPIC_ROUTE_DECISION_UNSPECIFIED",
+      "value": "AGENT_MEMBERSHIP_MANAGEMENT_MODE_DIRECT",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -594,7 +440,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_REMOTE_TOPIC_ROUTE_MODE_SINGLE_PASS",
+      "value": "AGENT_MEMBERSHIP_MANAGEMENT_MODE_EXTERNAL",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -608,7 +454,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_REMOTE_TOPIC_ROUTE_MODE_TWO_STAGE",
+      "value": "AGENT_MEMBERSHIP_MANAGEMENT_MODE_UNSPECIFIED",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -622,7 +468,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_REMOTE_TOPIC_ROUTE_MODE_UNSPECIFIED",
+      "value": "agent_monitoringscript_execution",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -636,21 +482,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_TAKEN_OVER",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/computerOps.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_labels",
+      "value": "AGENT_PLUGIN_KIND_PLUGIN",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -664,7 +496,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "MCP_APP_TAB_KEY_RESOURCE_URI",
+      "value": "AGENT_PLUGIN_KIND_SKILL",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -678,7 +510,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "MCP_APP_TAB_KEY_UNSPECIFIED",
+      "value": "AGENT_PLUGIN_KIND_UNSPECIFIED",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -692,7 +524,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "TOOL_CHOICE_MODE_AUTO",
+      "value": "AGENT_REMOTE_SESSION_CARD_KIND_REVIEW",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -706,7 +538,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "TOOL_CHOICE_MODE_NONE",
+      "value": "AGENT_REMOTE_SESSION_MESSAGE_KIND_STANDARD",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -720,7 +552,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "TOOL_CHOICE_MODE_REQUIRED",
+      "value": "AGENT_REMOTE_SESSION_MESSAGE_KIND_STATUS",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -734,7 +566,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "TOOL_CHOICE_MODE_UNSPECIFIED",
+      "value": "AGENT_REMOTE_SESSION_MESSAGE_KIND_UNSPECIFIED",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -748,7 +580,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "TOOL_DISPATCH",
+      "value": "AGENT_REMOTE_SESSION_ORIGIN_PROACTIVE",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -762,7 +594,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "tool_removals",
+      "value": "AGENT_REMOTE_SESSION_ORIGIN_UNSPECIFIED",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -775,8 +607,8 @@
       ]
     },
     {
-      "category": "capability",
-      "value": "1google_search_call",
+      "category": "agent_mode",
+      "value": "AGENT_TEAM_ROOM_WAKE_MODE_ALWAYS",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -789,8 +621,8 @@
       ]
     },
     {
-      "category": "capability",
-      "value": "timeoutidempotentclose_pagelist_pagessearch_web",
+      "category": "agent_mode",
+      "value": "AGENT_TEAM_ROOM_WAKE_MODE_MENTION_ONLY",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -803,97 +635,13 @@
       ]
     },
     {
-      "category": "capability",
-      "value": "typeDIFF_TYPE_UNIFIEDGOOGLE_SEARCH_WEBunsupported",
+      "category": "agent_mode",
+      "value": "AGENT_TEAM_ROOM_WAKE_MODE_UNSPECIFIED",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "NEW",
       "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "COMPUTER_ACTION_TYPE_AX_KEY",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/proto/computer_payload_pb.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "NGOOGLE_INTERNAL",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "REMOTE_USER_CREDENTIAL_KIND_HTTP_SECRET",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "REMOTE_USER_CREDENTIAL_KIND_RAW_SECRET",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "RGOOGLE_INTERNAL",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "STOP_ALL_SHORTCUT_KEY",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/gate.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -902,7 +650,7 @@
     },
     {
       "category": "model_id",
-      "value": "foundgemini-3-pro-previewtext",
+      "value": "lowgemini-3-pro-imagegemini",
       "score": 34,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -916,7 +664,7 @@
     },
     {
       "category": "model_id",
-      "value": "sonnet-4xdg_runtime_dirgemini-4-carbonjetski_service",
+      "value": "qgemini-3-1-pro-lowinvalid",
       "score": 34,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -929,12 +677,12 @@
       ]
     },
     {
-      "category": "feature_flag",
-      "value": "enable_computer_remote_host",
-      "score": 30,
+      "category": "model_id",
+      "value": "sfetchdefaultconfiggemini-4-neon-highgemini-4-argon-lowgemini-3-pro",
+      "score": 34,
       "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
       "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -943,9 +691,9 @@
       ]
     },
     {
-      "category": "feature_flag",
-      "value": "enable_computer_remote_view",
-      "score": 30,
+      "category": "capability",
+      "value": "google_search_result",
+      "score": 29,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
@@ -972,7 +720,19 @@
     },
     {
       "category": "model_id",
-      "value": "billing-pro",
+      "value": "browser-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/browserEngine/browserEngine.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "bypass-pro",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -984,7 +744,43 @@
     },
     {
       "category": "model_id",
-      "value": "claude-sonnet-4",
+      "value": "change-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "claude-github",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "claude-reviewer",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "foundgemini-3-pro-previewtext",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -995,18 +791,6 @@
       "platforms": [
         "darwin"
       ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-sonnet-4-5",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
     },
     {
       "category": "model_id",
@@ -1024,7 +808,67 @@
     },
     {
       "category": "model_id",
-      "value": "gemini-4-neon-low",
+      "value": "grok-free.app",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestCrossSiteCredentials.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "hub-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/preload.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "human-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewPromptPreload.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "main-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/browserStream/browserViewerHandler.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "msdos-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewDownloadRouting.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "non-lite",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1036,7 +880,31 @@
     },
     {
       "category": "model_id",
-      "value": "quota-pro",
+      "value": "point-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/preload.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "privacy-micro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/ipcHandlers.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "retry-max",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1045,6 +913,32 @@
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "same-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestFramePolicy.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "sonnet-4xdg_runtime_dirgemini-4-carbonjetski_service",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
     },
     {
       "category": "model_id",
@@ -1062,17 +956,15 @@
     },
     {
       "category": "model_id",
-      "value": "sonnet-5-5-mediumgemini",
+      "value": "ssh-pro",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/sshPrompts.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
+      "platforms": []
     },
     {
       "category": "model_id",
@@ -1089,18 +981,28 @@
       ]
     },
     {
-      "category": "capability",
-      "value": "search_web",
-      "score": 24,
+      "category": "model_id",
+      "value": "with-pro",
+      "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "CHANGED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/default_app.asar/index.html",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "pricing",
+      "value": "Context cost per worker = index (~10",
+      "score": 18,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
       "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
+      "platforms": []
     },
     {
       "category": "model_id",
@@ -1174,6 +1076,30 @@
     },
     {
       "category": "experiment",
+      "value": "EXP_MODEL_TRAINING_FOR_PRODUCTION",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "experiment",
+      "value": "EXP_TABLE",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/qrEncoder.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "experiment",
       "value": "EXPERIMENT_ANALYSIS",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1213,6 +1139,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_debug_string_fingerprint",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "experiment",
@@ -1328,6 +1266,18 @@
     },
     {
       "category": "experiment",
+      "value": "experiment_server",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "experiment",
       "value": "EXPERIMENT_SOURCE_API_SERVER",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1353,6 +1303,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "experiment",
+      "value": "EXPERIMENT_SOURCE_LANGUAGE_SERVER",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "experiment",
@@ -1482,6 +1444,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowAgentAccessNonWorkspaceFiles",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowAlias",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1510,6 +1484,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowAnyScope",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowAppDeployments",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1535,6 +1521,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowAuthKeyInBearer",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -1580,6 +1578,30 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowBackendBatchRequestWithoutContentId",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowBatchInnerPathWithoutLeadingSlash",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowBatchPathOverride",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1622,6 +1644,30 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowBrokenJavaUnsignedDeserializationBehavior",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowBrowserExperimentalFeatures",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowBrowserUse",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1633,6 +1679,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowCascadeAccessGitignoreFiles",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -1664,6 +1722,66 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowCrash",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/wcvIpcHandlers.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowCredentialIds",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/cablev2.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowDetails",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestNetworkController.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowDiscoverableUserIpSystemParameter",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowDomain",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowDomainsB",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1692,6 +1810,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowEviction",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowExperimentalMonitors",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1703,6 +1833,30 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowFile",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/wcvZOrderController.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowFileChooser",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/wcvZOrderController.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -1804,6 +1958,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowGuestCertificateForOwner",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewSecurityState.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowGzipCompression",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1857,6 +2023,42 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowInitialNavigation",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewBrowser.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowInsecure",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/bootstrapScript.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowInsecureArtifactUrls",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/sshConnection.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -1958,6 +2160,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowNonOauth",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowNonproductionAccounts",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1983,6 +2197,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowOutOfBounds",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/wcvZOrderController.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -2053,6 +2279,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowSamplingObjectLevelNecessary2",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -2140,6 +2378,30 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowServiceAccount",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowSignIn",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/sshConnection.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowStickyPremiumModels",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -2179,6 +2441,30 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowTrailingIpv4",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewBrowser.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowUnprefixedPath",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -2252,6 +2538,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowWebContentsView",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewBrowser.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowWebsocketUpgrade",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -2263,6 +2561,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowWebviewCertificate",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/preload.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -2286,48 +2596,6 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "ax_press",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "ax_select",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "ax_set_value",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2378,7 +2646,7 @@
     },
     {
       "category": "feature_flag",
-      "value": "canUseCachedMeasurementendOfLineIndex",
+      "value": "dark_launch_infra_mutation_policy",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -2386,23 +2654,43 @@
       "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
+      "platforms": []
     },
     {
       "category": "feature_flag",
-      "value": "click_ref",
+      "value": "DARK_LAUNCH_INFRASTRUCTURE_DATA_MUTATIONS",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "DARK_LAUNCH_INFRASTRUCTURE_RPC_BLOCKING",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "DARK_LAUNCH_INFRASTRUCTURE_RPC_BLOCKING_V2",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -2700,6 +2988,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "ENABLE_AUTOCOMPLETE_DURING_INTELLISENSE",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "ENABLE_AUTOMATED_MEMORIES",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -2826,6 +3126,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "ENABLE_CAIS_INTEGRATION",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "ENABLE_CARRAY",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -2879,6 +3191,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_command_cascade_modeR",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -2977,6 +3301,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_continuation",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -3117,6 +3453,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_discovery_field_mask_paths_query_param",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -3666,6 +4014,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_inner_batch_error_fallback",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enable_input_detection",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -3862,6 +4222,30 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_log_frontline_tls_protocol_negotiation",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_log_grpc_autobahn_stream_close_latency",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enable_log_task_info",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -3887,6 +4271,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_low_level_tools_instructions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -3960,6 +4356,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_model_based_auto_executionR",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "ENABLE_MORE_LOGGING",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4030,6 +4438,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_notifications_for_special_events",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enable_notifications_for_special_eventsB",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4097,6 +4517,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_org_quota_for_all_consumers",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -4380,6 +4812,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_prompt_injection_detection",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "ENABLE_PROXY_WEB_SERVER",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4405,6 +4849,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_pruning",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -4461,6 +4917,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_quota_user_override_without_ip_fallback",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -4548,6 +5016,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_reversibility_adjudication",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enable_reversibility_adjudicationB",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4615,6 +5095,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_RUN_COMMAND",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -4758,6 +5250,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_separate_recognition_per_channel",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "ENABLE_SESSION_STORAGE",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4769,6 +5273,30 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_SHELL_COMMAND_TRAJECTORY",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_sidecars",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/languageServer.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -4912,6 +5440,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_stdin_streaming",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enable_strict_bad_url_check",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4937,6 +5477,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_SUPERCOMPLETE",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -5374,6 +5926,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_write_observations_computation",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enable_write_observations_computationB",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5444,6 +6008,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enableAgentA",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enableAiCredits",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5500,6 +6076,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enableBigqueryTool",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enableBrowserSubagentAutoInvoke",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5543,20 +6131,6 @@
     {
       "category": "feature_flag",
       "value": "enableBusinessLogin",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableBusinessLoginJ",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -5735,6 +6309,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDiscoveryFieldMaskPathsQueryParam",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -5990,6 +6576,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enableIndividualUserAnalytics",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enableInnerBatchErrorFallback",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -6029,6 +6627,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableJsonFixup",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -6074,6 +6684,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enableLatencyTelemetry",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enableLazyLoad",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -6085,6 +6707,42 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLogErrorOnly",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLogFrontlineTlsProtocolNegotiation",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLogGrpcAutobahnStreamCloseLatency",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -6186,24 +6844,12 @@
     },
     {
       "category": "feature_flag",
-      "value": "enableNetworkTracking",
+      "value": "enableNetwork",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewSecurityState.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableNotificationsForSpecialEvents",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestNetworkController.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": []
@@ -6234,31 +6880,7 @@
     },
     {
       "category": "feature_flag",
-      "value": "enablePageDomain",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestFileChooserController.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
       "value": "enablePartialResponseJ",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enablePeerDelegation",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -6392,18 +7014,6 @@
     },
     {
       "category": "feature_flag",
-      "value": "enableProjectBlacklistRedirection",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
       "value": "enableProjectOverrides",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -6461,687 +7071,19 @@
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableRead",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableRefreshTool",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableResponseGrounding",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableResponseRejection",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableReversibilityAdjudication",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableRewrites",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableRoundRobin",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSampling",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSaving",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableScratchpad",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSearchInFileTool",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSeparateRecognitionPerChannel",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSlomatic",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSmallestRepoFirst",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSoundsForSpecialEvents",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSpeakerDiarization",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSpokenEmojis",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSpokenPunctuation",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableStrictBadUrlCheck",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableTabSounds",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableTasks",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableTeamworkSubagent",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableTerminalCompletion",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableTerminalSandbox",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableThinking",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableTimeoutNotification",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableToolSummary",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableToolTimestamp",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableTopLevelMethods",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableU13Experience",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableU18Experience",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableUrlVetting",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableUserApprovalCheck",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableUserQuestions",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableVoiceActivityEvents",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableWidget",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableWordConfidence",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableWordTimeOffsets",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableWrite",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableWriteObservationsComputation",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableZeroDataRetention",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentConfig",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentConfigB",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentConfigJ",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentFeaturesJson",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentFlags",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentGroup",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentJson",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentName",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentTags",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentVariantJson",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "experimentVariantsJson",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "featureAttributions",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "feature_flag",
-      "value": "featureAttributionsSchemaUri",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Antigravity.app/Contents/Resources/bin/language_server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
     }
   ],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 33987,
-    "peakMemoryMb": 1026
+    "executionTimeMs": 22919,
+    "peakMemoryMb": 1022
   },
   "knownSignals": {}
 }
