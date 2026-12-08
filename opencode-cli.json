@@ -1,47 +1,51 @@
 {
   "schemaVersion": 2,
   "componentId": "opencode-cli",
-  "version": "2.4.5",
+  "version": "2.4.6",
   "observedVersion": "2.4.6",
-  "scannedVersion": "2.4.5",
-  "deliveredVersion": "2.4.5",
+  "scannedVersion": "2.4.6",
+  "deliveredVersion": "2.4.6",
   "alertedVersion": "2.4.6",
-  "releaseId": "@opencode/cli@2.4.5",
-  "releaseKey": "ac6f537ec237e5e9d1ab45a776ba2ef7",
+  "releaseId": "@opencode/cli@2.4.6",
+  "releaseKey": "17aa16cf6a04a3cfeea9e08ac75baf86",
   "channel": "v2",
   "versionScheme": "semver",
-  "identityFingerprint": "dcddce40d309b672043c771db6455b2022d2487ecd58481a67c2ad7efaa81945",
-  "diagnosticFingerprint": "fda522654203544618925c1f60734249bf53cc62609b5cf59470e000319a5fc9",
-  "scanId": "OC-20261204-001",
+  "identityFingerprint": "665b8f7d616d88c22472a8781e07cd9c79a1df193c94b2ac2ffe665d1bd8d42a",
+  "diagnosticFingerprint": null,
+  "scanId": "OC-20261208-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-04T23:53:19.785Z",
+  "lastSuccessfulScan": "2026-12-08T06:17:27.356Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
-    "acornAst": "completed",
+    "acornAst": "skipped",
     "goReSym": "skipped",
     "sourceMap": "skipped",
     "sevenZip": "skipped",
     "asar": "skipped",
     "tar": "completed",
     "zip": "skipped",
-    "multiEncodingScanner": "completed"
+    "multiEncodingScanner": "skipped"
   },
-  "pendingDelivery": {
-    "scanId": "OC-20261208-001",
-    "version": "2.4.6",
-    "releaseKey": "17aa16cf6a04a3cfeea9e08ac75baf86",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 846,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-08T06:17:15.971Z",
-    "updatedAt": "2026-12-08T06:17:15.971Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "OC-20261208-001",
+      "version": "2.4.6",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-08T06:17:27.356Z"
+    },
     {
       "scanId": "OC-20261204-001",
       "version": "2.4.5",
@@ -229,6 +233,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "2.4.6",
+      "releaseKey": "17aa16cf6a04a3cfeea9e08ac75baf86",
+      "scanId": "OC-20261208-001",
+      "scannedAt": "2026-12-08T06:17:27.356Z",
+      "deliveredAt": "2026-12-08T06:17:27.356Z",
+      "artifactSha256": "502ef5d68479f081c5ef888eaf6aaac36504081eb36038d5d1fb575bdea1964f",
+      "stringCount": 8,
+      "urlCount": 0
+    },
+    {
       "version": "2.4.5",
       "releaseKey": "ac6f537ec237e5e9d1ab45a776ba2ef7",
       "scanId": "OC-20261204-001",
@@ -283,35 +297,15 @@
   "recentSignals": [],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 2834,
-    "peakMemoryMb": 47
+    "executionTimeMs": 5227,
+    "peakMemoryMb": 12
   },
   "knownSignals": {}
 }
