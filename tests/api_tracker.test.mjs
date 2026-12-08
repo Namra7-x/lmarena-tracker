@@ -29,6 +29,7 @@ import {
   parseFlowithEdgeModels,
   extractFlowithWebAndSitemap,
   parsePerplexityModelsConfig,
+  parseFalModels,
   diffPreleakState,
 } from '../api-tracker/preleak.mjs';
 
@@ -373,6 +374,23 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     assert.equal(pplx.models.gpt6_2_astra.provider, 'OPENAI');
     assert.equal(pplx.models.claudefable52.tier, 'pro');
     assert.deepEqual(pplx.compareModels, ['gpt6_2_sol_thinking']);
+
+    const fal = parseFalModels([
+      {
+        models: [
+          { endpoint_id: 'fal-ai/nano-banana-pro/edit', metadata: { display_name: 'Nano Banana Pro', category: 'image-to-image', status: 'active' } },
+          { endpoint_id: 'fal-ai/veo3.1', metadata: { display_name: 'Veo 3.1', category: 'text-to-video', status: 'beta' } },
+        ],
+      },
+    ]);
+    assert.equal(fal.models['fal-ai/veo3.1'].status, 'beta');
+    const falEvents = diffPreleakState(
+      { fal: { models: { ...fal.models, 'fal-ai/flux-3': { name: 'Flux 3', category: 'text-to-image', status: 'active' } } } },
+      { fal }
+    );
+    assert.equal(falEvents.length, 1);
+    assert.equal(falEvents[0].source, 'fal');
+    assert.ok(falEvents[0].details.newModels[0].includes('fal-ai/flux-3'));
   });
 
   it('diffs only genuine deltas and builds clean Discord embeds', () => {

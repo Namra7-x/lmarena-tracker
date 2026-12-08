@@ -221,6 +221,11 @@ async function runPreleakTrack(cliWebhook) {
           models: { ...(previous[key]?.models || {}), ...(val?.models || {}) },
           defaultModels: { ...(previous[key]?.defaultModels || {}), ...(val?.defaultModels || {}) },
         };
+      } else if (key === 'fal') {
+        if (!previous[key]?.models) newlyBaselined++;
+        merged[key] = {
+          models: { ...(previous[key]?.models || {}), ...(val?.models || {}) },
+        };
       } else {
         merged[key] = val;
       }

@@ -14,6 +14,7 @@
  * 11. Chinese Big Labs JS bundles: Moonshot/Kimi, Zhipu/GLM (z.ai), MiniMax
  * 12. Flowith Dev/Prod Edge Models + /web JS & Sitemap
  * 13. Perplexity /rest/models/config & /rest/models/config/v2 live model registries
+ * 14. fal.ai /v1/models paginated JSON model catalog
  */
 
 const USER_AGENT =
@@ -45,6 +46,8 @@ export const PRELEAK_ENDPOINTS = {
   flowithSitemap: 'https://flowith.io/sitemap.xml',
   perplexityModelsConfigV1: 'https://www.perplexity.ai/rest/models/config',
   perplexityModelsConfig: 'https://www.perplexity.ai/rest/models/config/v2',
+  falModels: 'https://api.fal.ai/v1/models?limit=100',
+  falWebModels: 'https://fal.ai/api/models',
 };
 
 async function fetchText(url, options = {}, timeoutMs = 15000) {
@@ -939,6 +942,78 @@ export async function fetchPerplexityModelsConfig() {
 }
 
 // ---------------------------------------------------------------------------
+// 14. fal.ai /v1/models Paginated JSON Catalog
+// ---------------------------------------------------------------------------
+export function parseFalModels(pages = []) {
+  const models = {};
+  for (const page of pages) {
+    // Support both api.fal.ai/v1/models ({ models }) and fal.ai/api/models ({ items })
+    for (const item of page?.models || []) {
+      const id = item?.endpoint_id;
+      if (!id || typeof id !== 'string') continue;
+      const meta = item.metadata || {};
+      models[id] = {
+        name: meta.display_name || id,
+        category: meta.category || null,
+        status: meta.status || null,
+      };
+    }
+    for (const item of page?.items || []) {
+      const id = item?.id;
+      if (!id || typeof id !== 'string') continue;
+      const lab = item?.discovery?.lab || null;
+      const cat = item?.category || item?.discovery?.tasks?.[0] || null;
+      models[id] = {
+        name: item.title || id,
+        category: lab ? `${lab}${cat ? ` • ${cat}` : ''}` : cat,
+        status: 'active',
+      };
+    }
+  }
+  const sorted = {};
+  for (const id of Object.keys(models).sort()) sorted[id] = models[id];
+  return { models: sorted };
+}
+
+export async function fetchFalModels() {
+  const pages = [];
+  let cursor = null;
+  // Cap at 3 pages (300 models) per 1-minute cycle to stay well under api.fal.ai's IP rate limit,
+  // with automatic fallback to fal.ai/api/models if api.fal.ai returns HTTP 429.
+  const MAX_PAGES = 3;
+
+  for (let i = 0; i < MAX_PAGES; i++) {
+    const url = cursor
+      ? `${PRELEAK_ENDPOINTS.falModels}&cursor=${encodeURIComponent(cursor)}`
+      : PRELEAK_ENDPOINTS.falModels;
+    try {
+      const data = await fetchJson(url);
+      pages.push(data);
+      if (!data?.has_more || !data?.next_cursor) break;
+      cursor = data.next_cursor;
+    } catch {
+      break;
+    }
+  }
+
+  // Always supplement or fall back via fal.ai/api/models (returns discovery.lab & newest/featured models)
+  for (const p of [1, 2]) {
+    try {
+      const webPage = await fetchJson(`${PRELEAK_ENDPOINTS.falWebModels}?page=${p}`);
+      pages.push(webPage);
+    } catch {
+      // Non-fatal if already have pages
+    }
+  }
+
+  if (pages.length === 0) {
+    throw new Error('Both api.fal.ai/v1/models and fal.ai/api/models failed');
+  }
+
+  return parseFalModels(pages);
+}
+
+// ---------------------------------------------------------------------------
 // Diff Engine (Zero-Noise: Baseline first run per-source, alert only on real deltas)
 // ---------------------------------------------------------------------------
 function addedItems(currArr = [], prevArr = []) {
@@ -1288,6 +1363,38 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
+  // 14. fal.ai /v1/models Paginated JSON Catalog
+  if (current.fal && previous.fal) {
+    const c = current.fal;
+    const p = previous.fal;
+    const newModels = [];
+    const statusChanges = [];
+
+    if (Object.keys(p.models || {}).length > 0) {
+      for (const [id, info] of Object.entries(c.models || {})) {
+        const prevInfo = p.models[id];
+        if (!prevInfo) {
+          const meta = [info.category, info.status && info.status !== 'active' ? info.status : null]
+            .filter(Boolean)
+            .join(' | ');
+          newModels.push(`${id} (${info.name}${meta ? ` • ${meta}` : ''})`);
+        } else if (prevInfo.status !== info.status) {
+          statusChanges.push(`${id}: status ${prevInfo.status ?? 'null'} -> ${info.status ?? 'null'}`);
+        }
+      }
+    }
+
+    if (newModels.length || statusChanges.length) {
+      events.push({
+        source: 'fal',
+        title: 'fal.ai — /v1/models Catalog Updates',
+        url: 'https://fal.ai/models',
+        color: 0x7c3aed,
+        details: { newModels, statusChanges },
+      });
+    }
+  }
+
   return events;
 }
 
@@ -1305,6 +1412,7 @@ export async function collectAllPreleakSources(previous = {}) {
     ['chineseLabs', () => fetchChineseLabs(previous.chineseLabs || {})],
     ['flowith', () => fetchFlowithAll(previous.flowith)],
     ['perplexity', () => fetchPerplexityModelsConfig()],
+    ['fal', () => fetchFalModels()],
   ];
 
   const settled = await Promise.allSettled(tasks.map(([, fn]) => fn()));
