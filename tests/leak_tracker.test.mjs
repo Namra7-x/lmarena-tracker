@@ -262,6 +262,23 @@ describe('Leak Tracker — Notifier & Embed Formatter Verification', () => {
     }
   });
 
+  it('renders GCP SKU pricing and regions cleanly in buildGcpSkuEmbed', () => {
+    const embed = buildGcpSkuEmbed([
+      {
+        skuId: '580C-F1DF-D9E4',
+        description: 'Generate content gemini nano banana 3 input',
+        category: 'Gemini API',
+        service: 'AEFD-7695-64FA',
+        filter: 'gemini',
+        prices: ['1.00 USD per 1,000,000 token'],
+        regions: ['global'],
+      },
+    ]);
+    assert.ok(embed.fields[0].value.includes('1.00 USD per 1,000,000 token'));
+    assert.ok(embed.fields[0].value.includes('global'));
+    assert.ok(embed.fields[0].value.includes('Pricing:'));
+  });
+
   it('prevents DesignArena CDN replica-skew flapping while still catching real additions immediately', () => {
     const oldState = {
       models: {

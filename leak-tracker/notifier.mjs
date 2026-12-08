@@ -128,11 +128,20 @@ export function buildGcpSkuEmbeds(skus) {
     const partNum = index + 1;
     const partSuffix = totalParts > 1 ? ` [Part ${partNum}/${totalParts}]` : '';
 
-    const fields = chunk.map((s) => ({
-      name: `🏷️ ${s.category} • \`${s.skuId}\``,
-      value: `**Description:** ${s.description}\n**Service:** \`${s.service}\` (Matched filter: \`${s.filter}\`)`,
-      inline: false,
-    }));
+    const fields = chunk.map((s) => {
+      const priceStr = Array.isArray(s.prices) && s.prices.length > 0
+        ? s.prices.slice(0, 3).map((p) => `\`${p}\``).join(', ')
+        : '`Pending / Not Published`';
+      const regionList = Array.isArray(s.regions) ? s.regions : [];
+      const regionStr = regionList.length > 0
+        ? `${regionList.slice(0, 4).join(', ')}${regionList.length > 4 ? ` (+${regionList.length - 4} more)` : ''}`
+        : 'global';
+      return {
+        name: `🏷️ ${s.category} • \`${s.skuId}\``,
+        value: `**Description:** ${s.description}\n**Pricing:** ${priceStr}\n**Regions:** \`${regionStr}\` • **Service:** \`${s.service}\` (Filter: \`${s.filter}\`)`,
+        inline: false,
+      };
+    });
 
     return {
       title: `☁️ Google Cloud SKU — New Model Billing Lines Detected (${count})${partSuffix}`,

@@ -64,6 +64,8 @@ export async function fetchGcpSkus() {
                   category,
                   service,
                   filter: item.filter,
+                  prices: Array.isArray(s.prices) ? s.prices : [],
+                  regions: Array.isArray(s.service_regions) ? s.service_regions : [],
                 });
               }
             }
