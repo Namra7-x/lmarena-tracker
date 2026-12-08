@@ -248,3 +248,22 @@ test('generateInsidersCandidates & fetchAntigravityInsiders resolve newest GCS I
     globalThis.fetch = originalFetch;
   }
 });
+
+test('extractTar preserves extensionless native binaries under package/vendor/', () => {
+  const makeTarEntry = (name, buf) => {
+    const header = Buffer.alloc(512, 0);
+    header.write(name, 0, 'utf8');
+    header.write(buf.length.toString(8).padStart(11, '0') + ' ', 124, 'ascii');
+    header.write('0', 156, 'ascii');
+    const pad = Buffer.alloc((512 - (buf.length % 512)) % 512, 0);
+    return Buffer.concat([header, buf, pad]);
+  };
+  const fakeMachO = Buffer.concat([Buffer.from([0xcf, 0xfa, 0xed, 0xfe]), Buffer.from('gpt-6-astra-codex-test')]);
+  const tar = Buffer.concat([
+    makeTarEntry('package/package.json', Buffer.from('{"name":"@openai/codex"}')),
+    makeTarEntry('package/vendor/aarch64-apple-darwin/codex/codex', fakeMachO),
+    Buffer.alloc(1024, 0),
+  ]);
+  const files = extractTar(zlib.gzipSync(tar));
+  assert.ok(files.some((f) => f.path === 'package/vendor/aarch64-apple-darwin/codex/codex'));
+});

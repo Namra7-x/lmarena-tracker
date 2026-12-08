@@ -84,6 +84,16 @@ const SEVEN_ZIP_INCLUDE_PATTERNS = [
   '*catalog*',
   '*setting*',
   '*preference*',
+  '*codex*',
+  '*claude*',
+  '*opencode*',
+  '*cursor*',
+  '*devin*',
+  '*antigravity*',
+  '*gemini*',
+  '*droid*',
+  '*/bin/*',
+  '*/vendor/*',
 ];
 
 /**
@@ -133,14 +143,27 @@ function extractWithGnuTar(buffer, filename, cmd, gzipped, options = {}) {
 
   try {
     fs.writeFileSync(tmpInput, buffer);
+    // Extract full tarball (excluding only non-code media/font assets) so extensionless
+    // Rust/Go/Bun binaries (e.g. package/vendor/aarch64-apple-darwin/codex/codex) are never skipped.
     const args = [
       gzipped ? '-xzf' : '-xf',
       tmpInput,
       '-C',
       tmpOut,
-      '--wildcards',
-      '--no-anchored',
-      ...SEVEN_ZIP_INCLUDE_PATTERNS,
+      '--exclude=*.png',
+      '--exclude=*.jpg',
+      '--exclude=*.jpeg',
+      '--exclude=*.webp',
+      '--exclude=*.gif',
+      '--exclude=*.svg',
+      '--exclude=*.ico',
+      '--exclude=*.icns',
+      '--exclude=*.woff',
+      '--exclude=*.woff2',
+      '--exclude=*.ttf',
+      '--exclude=*.mp4',
+      '--exclude=*.mp3',
+      '--exclude=*.wav',
     ];
     const proc = spawnSync(cmd, args, {
       timeout: SEVEN_ZIP_TIMEOUT_MS,
