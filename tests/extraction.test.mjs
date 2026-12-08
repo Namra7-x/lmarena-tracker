@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { extractTar, extractZip, isSafeRelativePath } from '../reverse-tracker/extraction/archive.mjs';
 import { extractAsar, isAsar } from '../reverse-tracker/extraction/asar.mjs';
+import { extractBunFs, isBunExecutable } from '../reverse-tracker/extraction/bunfs.mjs';
 import { extractSourceMap } from '../reverse-tracker/extraction/sourcemap.mjs';
+import { fetchCodexCli } from '../reverse-tracker/sources/openai.mjs';
+import { fetchClaudeCode } from '../reverse-tracker/sources/anthropic.mjs';
+import { fetchOpenCodeCli } from '../reverse-tracker/sources/other.mjs';
 
 test('isSafeRelativePath prevents path traversal (zip-slip)', () => {
   assert.equal(isSafeRelativePath('package.json'), true);
@@ -93,4 +97,102 @@ test('extractSourceMap parses sourcesContent and filters third party paths', () 
   const thirdParty = sources.find((s) => s.path.includes('lodash'));
   assert.ok(thirdParty);
   assert.equal(thirdParty.isFirstParty, false);
+});
+
+test('extractBunFs carves embedded JS modules from Bun single-file binaries', () => {
+  const padding = Buffer.alloc(64, 0);
+  const jsPayload = Buffer.from(
+    '// @bun\n' +
+      'const secretModels = ["claude-fable-5-2", "claude-opus-5-5"];\n' +
+      'export function getModels() { return secretModels; }\n'.padEnd(320, ' '),
+    'utf8'
+  );
+  const trailer = Buffer.from('\n---- Bun! ----\n', 'utf8');
+  const bin = Buffer.concat([padding, jsPayload, Buffer.alloc(16, 0), trailer]);
+
+  assert.equal(isBunExecutable(bin), true);
+  const files = extractBunFs(bin, 'claude');
+  assert.equal(files.length, 1);
+  assert.equal(files[0].priority, 1);
+  assert.ok(files[0].path.endsWith('.js'));
+  assert.ok(files[0].buffer.toString('utf8').includes('claude-fable-5-2'));
+});
+
+test('CLI source adapters resolve early channels and optionalDependencies native binaries', async () => {
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      if (u === 'https://registry.npmjs.org/@openai/codex') {
+        return new Response(
+          JSON.stringify({
+            'dist-tags': { latest: '0.174.0', alpha: '0.176.0-alpha.39' },
+            versions: {
+              '0.176.0-alpha.39': {
+                dist: { tarball: 'https://registry.npmjs.org/@openai/codex/-/codex-0.176.0-alpha.39.tgz' },
+                optionalDependencies: {
+                  '@openai/codex-darwin-arm64': 'npm:@openai/codex@0.176.0-alpha.39-darwin-arm64',
+                },
+              },
+              '0.176.0-alpha.39-darwin-arm64': {
+                dist: { tarball: 'https://registry.npmjs.org/@openai/codex/-/codex-0.176.0-alpha.39-darwin-arm64.tgz', integrity: 'sha512-abc' },
+              },
+            },
+          }),
+          { status: 200 }
+        );
+      }
+      if (u === 'https://downloads.claude.ai/claude-code-releases/latest') {
+        return new Response('2.1.339\n', { status: 200 });
+      }
+      if (u === 'https://registry.npmjs.org/@anthropic-ai/claude-code') {
+        return new Response(
+          JSON.stringify({ 'dist-tags': { latest: '2.1.337', next: '2.1.339' }, versions: {} }),
+          { status: 200 }
+        );
+      }
+      if (u === 'https://downloads.claude.ai/claude-code-releases/2.1.339/manifest.json') {
+        return new Response(
+          JSON.stringify({ platforms: { 'darwin-arm64': { checksum: 'deadbeef' } } }),
+          { status: 200 }
+        );
+      }
+      if (u === 'https://registry.npmjs.org/@opencode/cli') {
+        return new Response(
+          JSON.stringify({
+            'dist-tags': { latest: '2.4.5' },
+            versions: { '2.4.5': { dist: { tarball: 'https://registry.npmjs.org/@opencode/cli/-/cli-2.4.5.tgz' } } },
+          }),
+          { status: 200 }
+        );
+      }
+      if (u === 'https://registry.npmjs.org/@opencode/cli-darwin-arm64') {
+        return new Response(
+          JSON.stringify({
+            versions: { '2.4.5': { dist: { tarball: 'https://registry.npmjs.org/@opencode/cli-darwin-arm64/-/cli-darwin-arm64-2.4.5.tgz' } } },
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response('Not Found', { status: 404 });
+    };
+
+    const codex = await fetchCodexCli();
+    assert.equal(codex.version, '0.176.0-alpha.39');
+    assert.equal(codex.channel, 'alpha');
+    assert.equal(codex.artifacts[0].target, 'darwin-arm64');
+    assert.ok(codex.artifacts[0].url.includes('darwin-arm64.tgz'));
+
+    const claude = await fetchClaudeCode();
+    assert.equal(claude.version, '2.1.339');
+    assert.equal(claude.artifacts[0].target, 'darwin-arm64');
+    assert.ok(claude.artifacts[0].url.includes('2.1.339/darwin-arm64/claude'));
+
+    const opencode = await fetchOpenCodeCli();
+    assert.equal(opencode.version, '2.4.5');
+    assert.equal(opencode.artifacts[0].target, 'darwin-arm64');
+    assert.ok(opencode.artifacts[0].url.includes('cli-darwin-arm64'));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

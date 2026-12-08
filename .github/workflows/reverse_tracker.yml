@@ -71,13 +71,23 @@ jobs:
       - name: Install Node Dependencies
         run: npm ci --prefer-offline --no-audit
 
-      - name: Ensure 7-Zip Archive Tool
+      - name: Ensure 7-Zip & Binary Unpack Tools
         run: |
+          PKGS=""
           if ! command -v 7z >/dev/null 2>&1 && ! command -v 7za >/dev/null 2>&1 && ! command -v 7zz >/dev/null 2>&1; then
-            echo "Installing p7zip-full..."
-            sudo apt-get update -qq && sudo apt-get install -qq -y --no-install-recommends p7zip-full
+            PKGS="$PKGS p7zip-full"
+          fi
+          if ! command -v strings >/dev/null 2>&1; then
+            PKGS="$PKGS binutils"
+          fi
+          if ! command -v unsquashfs >/dev/null 2>&1; then
+            PKGS="$PKGS squashfs-tools"
+          fi
+          if [ -n "$PKGS" ]; then
+            echo "Installing:$PKGS..."
+            sudo apt-get update -qq && sudo apt-get install -qq -y --no-install-recommends $PKGS || true
           else
-            echo "✅ 7-Zip CLI is available"
+            echo "✅ 7-Zip, binutils, and squashfs-tools are available"
           fi
 
       - name: Run Tracker Detection & Deep Scan

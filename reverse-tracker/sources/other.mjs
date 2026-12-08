@@ -22,11 +22,49 @@ export async function fetchOpenCodeCli() {
   if (!latest) throw new Error('No latest dist-tag found for @opencode/cli');
 
   const verData = data.versions?.[latest];
-  const tarball = verData?.dist?.tarball;
-  const integrity = verData?.dist?.integrity || verData?.dist?.shasum;
-  if (!tarball) throw new Error(`No tarball found for @opencode/cli@${latest}`);
+  const wrapperTarball = verData?.dist?.tarball;
+  const wrapperIntegrity = verData?.dist?.integrity || verData?.dist?.shasum;
+  if (!wrapperTarball) throw new Error(`No tarball found for @opencode/cli@${latest}`);
 
-  assertUrlAllowed(tarball);
+  // Resolve real native binary from optionalDependencies (@opencode/cli-darwin-arm64 / linux-x64)
+  const artifacts = [];
+  for (const target of ['darwin-arm64', 'linux-x64']) {
+    const pkgUrl = `https://registry.npmjs.org/@opencode/cli-${target}`;
+    assertUrlAllowed(pkgUrl);
+    try {
+      const pRes = await fetch(pkgUrl, {
+        headers: { 'User-Agent': UA, Accept: 'application/json' },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (pRes.ok) {
+        const pData = await pRes.json();
+        const pTar = pData.versions?.[latest]?.dist?.tarball;
+        if (pTar) {
+          assertUrlAllowed(pTar);
+          artifacts.push({
+            target,
+            url: pTar,
+            checksum: pData.versions[latest]?.dist?.integrity || pData.versions[latest]?.dist?.shasum || null,
+            format: 'tgz',
+            type: 'tarball',
+          });
+        }
+      }
+    } catch {
+      // Fall back cleanly
+    }
+  }
+
+  if (artifacts.length === 0) {
+    assertUrlAllowed(wrapperTarball);
+    artifacts.push({
+      target: 'all',
+      url: wrapperTarball,
+      checksum: wrapperIntegrity,
+      format: 'tgz',
+      type: 'tarball',
+    });
+  }
 
   return {
     componentId: 'opencode-cli',
@@ -36,15 +74,7 @@ export async function fetchOpenCodeCli() {
     versionScheme: 'semver',
     releaseId: `@opencode/cli@${latest}`,
     channel: 'v2',
-    artifacts: [
-      {
-        target: 'all',
-        url: tarball,
-        checksum: integrity,
-        format: 'tgz',
-        type: 'tarball',
-      },
-    ],
+    artifacts,
     metadata: {
       npmPublished: data.time?.[latest],
     },

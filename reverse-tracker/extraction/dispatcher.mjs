@@ -20,6 +20,7 @@ import {
   isJavaClass,
 } from './archive.mjs';
 import { extractAsar, isAsar } from './asar.mjs';
+import { extractBunFs, isBunExecutable } from './bunfs.mjs';
 import { extractStrings } from './strings.mjs';
 import { extractSourceMap, extractInlineSourceMaps } from './sourcemap.mjs';
 
@@ -840,6 +841,21 @@ export function extractArtifact(buffer, format, target, artifactUrl = '', option
       } else {
         f.priority = getFilePriority(f.path, f.buffer);
         extractedFiles.push(f);
+
+        // If this is a Bun single-file executable (e.g. Claude Code / OpenCode),
+        // extract its embedded JS/JSON modules into priority-1 virtual files for AST & URL analysis.
+        if (f.priority === 2) {
+          try {
+            const binBuf = f.buffer || (f.fullPath && (f.size ?? 0) <= MAX_SINGLE_FILE_BYTES ? fs.readFileSync(f.fullPath) : null);
+            if (binBuf && isBunExecutable(binBuf)) {
+              const bunFiles = extractBunFs(binBuf, f.path);
+              for (const bf of bunFiles) extractedFiles.push(bf);
+              if (bunFiles.length > 0) status.discoveredFiles += bunFiles.length;
+            }
+          } catch {
+            // Non-fatal: raw binary string extraction still runs on `f`
+          }
+        }
       }
     }
 
