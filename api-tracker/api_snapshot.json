@@ -1,7 +1,7 @@
 {
   "totalGroups": 89,
   "totalModels": 198,
-  "lastUpdated": "2026-12-07T16:05:11.210Z",
+  "lastUpdated": "2026-12-08T06:22:07.575Z",
   "models": {
     "qwen4-max": {
       "modelId": "qwen4-max",
@@ -295,6 +295,7 @@
       "features": [
         "first-last-frame2v",
         "omni-modal-r2v",
+        "video-edit",
         "video-extension"
       ],
       "capabilities": [
@@ -353,6 +354,7 @@
         "features": [
           "omni-modal-r2v",
           "first-last-frame2v",
+          "video-edit",
           "video-extension"
         ],
         "modelInfo": {},
@@ -413,6 +415,7 @@
       "features": [
         "first-last-frame2v",
         "omni-modal-r2v",
+        "video-edit",
         "video-extension"
       ],
       "capabilities": [
@@ -471,6 +474,7 @@
         "features": [
           "omni-modal-r2v",
           "first-last-frame2v",
+          "video-edit",
           "video-extension"
         ],
         "modelInfo": {},
@@ -1110,9 +1114,7 @@
         "Context": "1M",
         "Max Reasoning": "256K",
         "TPMTokens Per Minute": "2000000"
-      },
-      "markdownOverview": "Qwen’s next-generation native omni-modal model supports context lengths of up to 1M tokens and natively accepts text, image, audio, and video inputs. Built on the Qwen3.8-Flash-Next architecture, it is designed for agentic capabilities in real-world productivity scenarios. In addition to coding, knowledge work, GUI interaction, and other agentic tasks, it delivers significant performance gains in workflows that require integrated processing of text, images, audio, and video, including video editing, music video creation, film and video production and narration, multimedia summarization, and audio-video dialogue. It supports two-channel and four-channel spatial audio understanding and is compatible with both the DashScope and OpenAI protocols. We recommend installing the companion Qwen-MM-Plugins to help agent frameworks access its native multimodal capabilities.",
-      "overview": "Qwen’s next-generation native omni-modal model supports context lengths of up to 1M tokens and natively accepts text, image, audio, and video inputs. Built on the Qwen3.8-Flash-Next architecture, it is designed for agentic capabilities in real-world productivity scenarios. In addition to coding, knowledge work, GUI interaction, and other agentic tasks, it delivers significant performance gains in workflows that require integrated processing of text, images, audio, and video, including video editing, music video creation, film and video production and narration, multimedia summarization, and audio-video dialogue. It supports two-channel and four-channel spatial audio understanding and is compatible with both the DashScope and OpenAI protocols. We recommend installing the companion Qwen-MM-Plugins to help agent frameworks access its native multimodal capabilities."
+      }
     },
     "qwen3.8-omni-flash-realtime": {
       "modelId": "qwen3.8-omni-flash-realtime",
@@ -3412,7 +3414,7 @@
         "eval": false,
         "inference": true,
         "tokenMetering": true,
-        "autoTPM": false,
+        "autoTPM": true,
         "displayQpmLimit": true,
         "deploy": false
       },
@@ -3457,7 +3459,7 @@
           "eval": false,
           "inference": true,
           "tokenMetering": true,
-          "autoTPM": false,
+          "autoTPM": true,
           "displayQpmLimit": true,
           "deploy": false
         },
