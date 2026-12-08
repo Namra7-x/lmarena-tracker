@@ -3,7 +3,7 @@
   "componentId": "cursor-desktop",
   "version": "3.33.23",
   "observedVersion": "3.33.34",
-  "scannedVersion": "3.33.23",
+  "scannedVersion": "3.33.34",
   "deliveredVersion": "3.33.23",
   "alertedVersion": "3.33.34",
   "releaseId": "cursor-desktop@3.33.23-2e11a4762cfa",
@@ -11,19 +11,19 @@
   "channel": "stable",
   "versionScheme": "semver",
   "identityFingerprint": "59cde917dae6736831959cc20bdf7932b9e888ad95c69a9ad46429cfe1138c19",
-  "diagnosticFingerprint": "44a51f86c85fd3c7b5fd0472739845074a25cdb4e9a35007067711d7f480f353",
-  "scanId": "CR-20261205-001",
-  "coverageState": "COMPLETE",
+  "diagnosticFingerprint": null,
+  "scanId": "CR-20261208-001",
+  "coverageState": "PARTIAL",
   "lastSuccessfulScan": "2026-12-05T02:11:25.342Z",
-  "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastFailureTime": "2026-12-08T17:46:58.118Z",
+  "lastDeliveryStatus": "PARTIAL",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
-    "acornAst": "completed",
+    "acornAst": "skipped",
     "goReSym": "skipped",
     "sourceMap": "skipped",
-    "sevenZip": "completed",
-    "asar": "completed",
+    "sevenZip": "failed",
+    "asar": "skipped",
     "tar": "skipped",
     "zip": "skipped",
     "multiEncodingScanner": "completed"
@@ -32,16 +32,47 @@
     "scanId": "CR-20261208-001",
     "version": "3.33.34",
     "releaseKey": "455cc17dc5dfcc1454538c453544ecac",
-    "status": "ALERTED",
+    "status": "PARTIAL",
     "alertSent": true,
     "alertMessageId": 862,
-    "expectedFiles": [],
-    "deliveredFiles": [],
+    "expectedFiles": [
+      "leaks.txt",
+      "diff.txt",
+      "strings.txt.gz",
+      "urls.txt",
+      "models-and-pricing.txt",
+      "scan-summary.txt"
+    ],
+    "deliveredFiles": [
+      "leaks.txt",
+      "diff.txt",
+      "strings.txt.gz",
+      "urls.txt",
+      "models-and-pricing.txt",
+      "scan-summary.txt"
+    ],
     "failedFiles": [],
-    "createdAt": "2026-12-08T17:43:47.470Z",
-    "updatedAt": "2026-12-08T17:43:47.470Z"
+    "coverageState": "PARTIAL",
+    "createdAt": "2026-12-08T17:46:58.118Z",
+    "updatedAt": "2026-12-08T17:46:58.118Z"
   },
   "deliveryLedger": [
+    {
+      "scanId": "CR-20261208-001",
+      "version": "3.33.34",
+      "status": "PARTIAL",
+      "coverageState": "PARTIAL",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt.gz",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-08T17:46:58.118Z"
+    },
     {
       "scanId": "CR-20261205-001",
       "version": "3.33.23",
@@ -4148,34 +4179,6 @@
     },
     {
       "category": "model_id",
-      "value": "o1",
-      "score": 35,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/extensions/html-language-features/server/dist/node/htmlServerMain.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "o3",
-      "score": 35,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Grok Build Installer/Grok Build.app/Contents/Resources/app/out/vs/workbench/workbench.anysphere-ui-automations.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
       "value": "composer-max",
       "score": 34,
       "tier": "WEAK SIGNAL",
@@ -7213,35 +7216,17 @@
   ],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "lastCoverageGaps": [],
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
+  "lastCoverageGaps": [
+    "linux-x64: extraction partial (APPIMAGE extraction failed)"
+  ],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 119256,
-    "peakMemoryMb": 2532
+    "executionTimeMs": 164696,
+    "peakMemoryMb": 2812
   },
   "knownSignals": {}
 }
