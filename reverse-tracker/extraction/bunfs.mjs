@@ -6,17 +6,18 @@
 
 const BUN_TRAILER = Buffer.from('\n---- Bun! ----\n');
 const BUNFS_MARKER = Buffer.from('/$bunfs/');
+const NODE_SEA_MARKER = Buffer.from('NODE_SEA_BLOB');
 const MAX_CHUNKS = 200;
 const MAX_CHUNK_BYTES = 32 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 64 * 1024 * 1024;
 
 export function isBunExecutable(buffer) {
   if (!Buffer.isBuffer(buffer) || buffer.length < 64) return false;
-  return buffer.includes(BUN_TRAILER) || buffer.includes(BUNFS_MARKER);
+  return buffer.includes(BUN_TRAILER) || buffer.includes(BUNFS_MARKER) || buffer.includes(NODE_SEA_MARKER);
 }
 
 /**
- * Extract embedded JS/JSON module payloads from a Bun single-file binary.
+ * Extract embedded JS/JSON module payloads from a Bun single-file or Node SEA binary.
  * Returns virtual file descriptors compatible with dispatcher.mjs.
  */
 export function extractBunFs(buffer, basePath = 'binary') {
@@ -26,8 +27,14 @@ export function extractBunFs(buffer, basePath = 'binary') {
   const seenOffsets = new Set();
   let totalBytes = 0;
 
-  // Locate `// @bun` or `/$bunfs/root/` module boundaries and carve out contiguous printable JS regions
-  const markers = [Buffer.from('// @bun'), Buffer.from('//$bunfs/'), Buffer.from('/$bunfs/root/')];
+  // Locate BunFS (`// @bun`, `/$bunfs/`) or Node SEA / JS module headers inside binary
+  const markers = [
+    Buffer.from('// @bun'),
+    Buffer.from('//$bunfs/'),
+    Buffer.from('/$bunfs/root/'),
+    Buffer.from('"use strict";'),
+    Buffer.from("'use strict';"),
+  ];
 
   for (const marker of markers) {
     let idx = 0;

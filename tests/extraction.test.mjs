@@ -209,3 +209,16 @@ test('context_model_slot promotes unknown codenames out of WEAK SIGNAL without h
   assert.notEqual(scored.tier, TIERS.WEAK_SIGNAL);
   assert.notEqual(scored.tier, TIERS.HIDDEN);
 });
+
+test('extractBunFs also extracts Node SEA embedded JS payloads', () => {
+  const seaHeader = Buffer.from('NODE_SEA_BLOB\0\0\0', 'utf8');
+  const seaJs = Buffer.from(
+    '"use strict";\nconst seaModels = ["gpt-6-orion", "claude-fable-5-2"];\nexport const api = "/v1/responses";\n'.padEnd(320, ' '),
+    'utf8'
+  );
+  const bin = Buffer.concat([Buffer.alloc(32, 0), seaHeader, seaJs, Buffer.alloc(16, 0)]);
+  assert.equal(isBunExecutable(bin), true);
+  const files = extractBunFs(bin, 'node-sea-cli');
+  assert.equal(files.length, 1);
+  assert.ok(files[0].buffer.toString('utf8').includes('gpt-6-orion'));
+});
