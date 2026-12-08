@@ -25,7 +25,6 @@ import { fileURLToPath } from 'node:url';
 
 import {
   fetchGcpSkus,
-  fetchAzureFoundryModels,
   fetchAwsBedrockMaster,
   fetchAzureRetailFeeds,
   fetchGoogleVertexPricingHtml,
@@ -42,8 +41,6 @@ import {
   sendDiscordWebhook,
   buildGcpSkuEmbed,
   buildGcpSkuEmbeds,
-  buildAzureFoundryEmbed,
-  buildAzureFoundryEmbeds,
   buildAwsBedrockMasterEmbed,
   buildAwsBedrockMasterEmbeds,
   buildAzureRetailPricesEmbed,
@@ -97,10 +94,9 @@ export async function runLeakTracker(options = {}) {
 
   console.log(`[Leak Tracker] Scanning pre-release catalogs & code staging (${isForceAlert ? 'LIVE TEST MODE' : 'WATCHDOG'})...`);
 
-  // Run all 12 fetchers concurrently
+  // Run all 11 fetchers concurrently
   const [
     gcpRes,
-    azureFoundryRes,
     awsBedrockRes,
     azureRetailRes,
     vertexHtmlRes,
@@ -113,7 +109,6 @@ export async function runLeakTracker(options = {}) {
     openapiYamlRes,
   ] = await Promise.allSettled([
     fetchGcpSkus(),
-    fetchAzureFoundryModels(),
     fetchAwsBedrockMaster(),
     fetchAzureRetailFeeds(),
     fetchGoogleVertexPricingHtml(),
@@ -128,7 +123,6 @@ export async function runLeakTracker(options = {}) {
 
   const current = {
     gcpSkus: gcpRes.status === 'fulfilled' ? gcpRes.value : [],
-    azureFoundryModels: azureFoundryRes.status === 'fulfilled' ? azureFoundryRes.value : [],
     awsBedrockMaster: awsBedrockRes.status === 'fulfilled' ? awsBedrockRes.value : { version: 'unknown', products: [] },
     azureRetailPrices: azureRetailRes.status === 'fulfilled' ? azureRetailRes.value : [],
     googleVertexPricingModels: vertexHtmlRes.status === 'fulfilled' ? vertexHtmlRes.value : [],
@@ -184,27 +178,10 @@ export async function runLeakTracker(options = {}) {
 
   let diff = computeLeakDiff(current, baseline);
 
-  // Merge Azure Foundry seen models monotonically (after computing diff) so items
-  // rotating past slot #50 remain in baseline and never re-trigger.
-  if (baseline?.azureFoundryModels) {
-    const seenMap = new Map();
-    for (const m of current.azureFoundryModels) {
-      seenMap.set(`${m.name}::${m.version}`, m);
-    }
-    for (const m of baseline.azureFoundryModels) {
-      const k = `${m.name}::${m.version}`;
-      if (!seenMap.has(k) && seenMap.size < 400) {
-        seenMap.set(k, m);
-      }
-    }
-    current.azureFoundryModels = Array.from(seenMap.values());
-  }
-
   // 1. Initial Baseline Run
   if (diff.isFirstRun && !isForceAlert) {
     console.log('[Leak Tracker] Baseline snapshot calibrated with zero spam:');
     console.log(`  - GCP SKUs: ${current.gcpSkus.length}`);
-    console.log(`  - Azure Foundry Models: ${current.azureFoundryModels.length}`);
     console.log(`  - AWS Bedrock Master Products: ${current.awsBedrockMaster.products.length}`);
     console.log(`  - Azure Retail Prices: ${current.azureRetailPrices.length}`);
     console.log(`  - Google Vertex HTML Models: ${current.googleVertexPricingModels.length}`);
@@ -253,9 +230,6 @@ export async function runLeakTracker(options = {}) {
     console.log('[Leak Tracker] 🚨 Channel 1 changes detected! Dispatching to Early Model channel...');
     if (diff.channel1.newGcpSkus.length > 0) {
       await sendDiscordWebhook('earlyModel', { embeds: buildGcpSkuEmbeds(diff.channel1.newGcpSkus) });
-    }
-    if (diff.channel1.newAzureFoundry.length > 0) {
-      await sendDiscordWebhook('earlyModel', { embeds: buildAzureFoundryEmbeds(diff.channel1.newAzureFoundry) });
     }
     if (diff.channel1.newBedrockMaster.length > 0) {
       await sendDiscordWebhook('earlyModel', { embeds: buildAwsBedrockMasterEmbeds(diff.channel1.newBedrockMaster, current.awsBedrockMaster.version) });

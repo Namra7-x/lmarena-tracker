@@ -152,41 +152,6 @@ export function buildGcpSkuEmbed(skus) {
   return decorateEmbeds(buildGcpSkuEmbeds(skus));
 }
 
-export function buildAzureFoundryEmbeds(models) {
-  const count = models.length;
-  if (count === 0) return [];
-
-  const chunks = chunkArray(models, CHUNK_SIZE);
-  const totalParts = chunks.length;
-
-  return chunks.map((chunk, index) => {
-    const partNum = index + 1;
-    const partSuffix = totalParts > 1 ? ` [Part ${partNum}/${totalParts}]` : '';
-
-    const fields = chunk.map((m) => ({
-      name: `🔥 ${m.displayName || m.name} (\`v${m.version}\`)`,
-      value: `**Publisher:** \`${m.publisher}\` • **Status:** \`${m.lifecycleStatus}\`\n**Registry:** \`${m.registry}\`${m.createdTime ? `\n**Created:** \`${m.createdTime}\`` : ''}`,
-      inline: false,
-    }));
-
-    return {
-      title: `🔷 Azure AI Foundry — New Model(s) Deployed (${count})${partSuffix}`,
-      description: partNum === 1
-        ? `Microsoft staged **${count} new model(s)** in the Azure AI Foundry Asset Catalog.`
-        : `*Continued from Part ${partNum - 1} (${chunk.length} models in this embed)*`,
-      url: 'https://ai.azure.com/explore/models',
-      color: LEAK_CONFIG.colors.azure,
-      fields,
-      footer: { text: `Source: Azure AI Foundry Asset Gallery API • Early Model Tracker${totalParts > 1 ? ` • Part ${partNum} of ${totalParts}` : ''}` },
-      timestamp: new Date().toISOString(),
-    };
-  });
-}
-
-export function buildAzureFoundryEmbed(models) {
-  return decorateEmbeds(buildAzureFoundryEmbeds(models));
-}
-
 export function buildAwsBedrockMasterEmbeds(newProducts, version) {
   const count = newProducts.length;
   if (count === 0) return [];

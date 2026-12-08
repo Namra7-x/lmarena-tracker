@@ -2,10 +2,9 @@
  * Leak Tracker — Configuration
  * Covers:
  * 1. Early Model Tracker (Channel 1 - alongside Qwen):
- *    - Google Cloud SKU Catalog (generic token/gemini/claude filters)
- *    - Azure AI Foundry Asset Catalog (models ordered by createdTime desc)
+ *    - Google Cloud SKU Catalog (token/gemini/claude/veo/imagen/lyria/vertex/partner model filters)
  *    - AWS Bedrock Master Feed (AmazonBedrock/current/index.json - Grok, Kimi, MiniMax, Nemotron, Nova)
- *    - Azure Retail Prices (Foundry Models, Azure OpenAI, and AI+Machine Learning)
+ *    - Azure Retail Prices (Foundry Models & Azure OpenAI, paginated)
  *    - Google Vertex AI Pricing Table HTML (pre-staged Gemini models in table anchors)
  *    - AWS Generic Offers Index (aws/index.json)
  *    - AWS SageMaker JumpStart (proprietary-sdk-manifest.json)
@@ -31,11 +30,27 @@ export const LEAK_CONFIG = {
   endpoints: {
     // Channel 1: Pre-Release & Early Catalogs (Early Model Tracker / Qwen Channel)
     gcpSkus: [
-      { filter: 'token', url: 'https://cloud.google.com/__/json/searchskus?filter=token&currency=USD' },
-      { filter: 'gemini', url: 'https://cloud.google.com/__/json/searchskus?filter=gemini&currency=USD' },
-      { filter: 'claude', url: 'https://cloud.google.com/__/json/searchskus?filter=claude&currency=USD' },
-    ],
-    azureFoundryModels: 'https://api.catalog.azureml.ms/asset-gallery/v1.0/models',
+      'token',
+      'gemini',
+      'gemini 3',
+      'gemini 4',
+      'claude',
+      'claude 4',
+      'claude 5',
+      'veo',
+      'imagen',
+      'lyria',
+      'vertex',
+      'deepseek',
+      'qwen',
+      'llama',
+      'glm',
+      'kimi',
+      'grok',
+    ].map((filter) => ({
+      filter,
+      url: `https://cloud.google.com/__/json/searchskus?filter=${encodeURIComponent(filter)}&currency=USD`,
+    })),
     awsBedrockMaster: 'https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json',
     azureRetailFeeds: [
       { name: 'Foundry Models', url: 'https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&$filter=serviceName%20eq%20%27Foundry%20Models%27' },

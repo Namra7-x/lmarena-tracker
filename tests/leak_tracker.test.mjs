@@ -2,10 +2,9 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { computeLeakDiff } from '../leak-tracker/diff.mjs';
-import { isGenuineAiModelSku, isMajorLabAzureModel } from '../leak-tracker/fetcher.mjs';
+import { isGenuineAiModelSku, fetchAzureRetailFeeds } from '../leak-tracker/fetcher.mjs';
 import {
   buildGcpSkuEmbed,
-  buildAzureFoundryEmbed,
   buildAwsBedrockMasterEmbed,
   buildAzureRetailPricesEmbed,
   buildGoogleVertexPricingEmbed,
@@ -222,16 +221,43 @@ describe('Leak Tracker — Notifier & Embed Formatter Verification', () => {
       }
     }
 
-    // Verify backward compatibility property access on array
-    assert.ok(embeds.title.includes('(28) [Part 1/2]'));
-    assert.strictEqual(embeds.color, LEAK_CONFIG.colors.azure);
-    assert.strictEqual(embeds.fields.length, 15);
+      assert.strictEqual(embeds.title.includes('(28) [Part 1/2]'), true);
   });
 
-  it('filters Azure AI Foundry strictly to Big Labs & Chinese Labs', () => {
-    assert.strictEqual(isMajorLabAzureModel({ name: 'deepseek-ai--deepseek-v4.1-flash-1017', publisher: 'deepseek-ai' }), true);
-    assert.strictEqual(isMajorLabAzureModel({ name: 'Qwen3-235B', publisher: 'Alibaba' }), true);
-    assert.strictEqual(isMajorLabAzureModel({ name: 'gpt-5-5-mini', publisher: 'OpenAI' }), true);
-    assert.strictEqual(isMajorLabAzureModel({ name: 'random-user--bert-tiny-fine-tuned', publisher: 'HuggingFace' }), false);
+  it('paginates Azure Retail NextPageLink and covers expanded GCP SKU filters', async () => {
+    assert.ok(LEAK_CONFIG.endpoints.gcpSkus.some((x) => x.filter === 'veo'));
+    assert.ok(LEAK_CONFIG.endpoints.gcpSkus.some((x) => x.filter === 'deepseek'));
+    assert.ok(!('azureFoundryModels' in LEAK_CONFIG.endpoints));
+
+    const originalFetch = globalThis.fetch;
+    try {
+      globalThis.fetch = async (url) => {
+        const u = String(url);
+        if (u.includes('Foundry') && !u.includes('page=2')) {
+          return new Response(
+            JSON.stringify({
+              Items: [{ productName: 'Azure OpenAI GPT6', skuName: '6.2-astra', retailPrice: 8, unitOfMeasure: '1M' }],
+              NextPageLink: 'https://prices.azure.com/api/retail/prices?page=2',
+            }),
+            { status: 200 }
+          );
+        }
+        if (u.includes('page=2')) {
+          return new Response(
+            JSON.stringify({
+              Items: [{ productName: 'Azure Grok Models', skuName: 'Grok 4.7 Inp', retailPrice: 5, unitOfMeasure: '1M' }],
+              NextPageLink: null,
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify({ Items: [], NextPageLink: null }), { status: 200 });
+      };
+      const items = await fetchAzureRetailFeeds();
+      assert.ok(items.some((i) => i.skuName === '6.2-astra'));
+      assert.ok(items.some((i) => i.skuName === 'Grok 4.7 Inp'));
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
   });
 });

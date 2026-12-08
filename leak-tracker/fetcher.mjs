@@ -34,81 +34,44 @@ async function fetchSafe(url, options = {}) {
 }
 
 /**
- * 1. Google Cloud SKU Catalog Fetcher
+ * 1. Google Cloud SKU Catalog Fetcher (parallel across all AI model/vendor filters)
  */
 export async function fetchGcpSkus() {
   const allSkus = new Map();
 
-  for (const item of LEAK_CONFIG.endpoints.gcpSkus) {
-    try {
+  const results = await Promise.allSettled(
+    LEAK_CONFIG.endpoints.gcpSkus.map(async (item) => {
       const res = await fetchSafe(item.url);
       let text = await res.text();
       if (text.startsWith(")]}'")) {
         text = text.substring(text.indexOf('\n') + 1);
       }
-      const data = JSON.parse(text);
-      const groups = data.skus || [];
-      for (const grp of groups) {
-        const category = grp.category || 'General';
-        const service = grp.cloud_service_id || 'GCP';
-        for (const s of grp.skus || []) {
-          if (s.sku_id && !allSkus.has(s.sku_id)) {
-            allSkus.set(s.sku_id, {
-              skuId: s.sku_id,
-              description: s.description || 'Unknown SKU',
-              category,
-              service,
-              filter: item.filter,
-            });
-          }
+      return { filter: item.filter, data: JSON.parse(text) };
+    })
+  );
+
+  for (const res of results) {
+    if (res.status !== 'fulfilled') continue;
+    const { filter, data } = res.value;
+    const groups = data.skus || [];
+    for (const grp of groups) {
+      const category = grp.category || 'General';
+      const service = grp.cloud_service_id || 'GCP';
+      for (const s of grp.skus || []) {
+        if (s.sku_id && !allSkus.has(s.sku_id)) {
+          allSkus.set(s.sku_id, {
+            skuId: s.sku_id,
+            description: s.description || 'Unknown SKU',
+            category,
+            service,
+            filter,
+          });
         }
       }
-    } catch (err) {
-      console.warn(`[Leak Tracker] GCP SKU filter '${item.filter}' failed:`, err.message);
     }
   }
 
   return Array.from(allSkus.values());
-}
-
-/**
- * 2. Azure AI Foundry Asset Catalog Fetcher
- * Filtered strictly to Big Labs & Chinese Labs so community AzureML re-uploads don't spam.
- */
-const AZURE_MAJOR_LAB_RE =
-  /\b(?:openai|gpt|o[1-9]-|codex|sora|anthropic|claude|google|gemini|gemma|veo|imagen|xai|grok|meta|llama|mistral|codestral|cohere|command|deepseek|qwen|qwq|alibaba|zhipu|glm|chatglm|minimax|moonshot|kimi|bytedance|seed|doubao|stepfun|baichun|yi-|hunyuan|ernie|nvidia|nemotron|microsoft|phi-)\b/i;
-
-export function isMajorLabAzureModel(model) {
-  const hay = `${model?.name || ''} ${model?.displayName || ''} ${model?.publisher || ''}`;
-  return AZURE_MAJOR_LAB_RE.test(hay);
-}
-
-export async function fetchAzureFoundryModels() {
-  const body = JSON.stringify({
-    order: [{ field: 'createdTime', direction: 'desc' }],
-    pageSize: 50,
-  });
-
-  const res = await fetchSafe(LEAK_CONFIG.endpoints.azureFoundryModels, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body,
-  });
-
-  const data = await res.json();
-  const summaries = data.summaries || [];
-
-  return summaries
-    .map((m) => ({
-      name: m.name || m.displayName,
-      version: m.version || 'latest',
-      publisher: m.publisher || 'Unknown',
-      lifecycleStatus: m.lifecycleStatus || 'Active',
-      createdTime: m.createdTime || null,
-      displayName: m.displayName || m.name,
-      registry: m.registry || 'azureml',
-    }))
-    .filter(isMajorLabAzureModel);
 }
 
 /**
@@ -174,31 +137,39 @@ export function isGenuineAiModelSku(item) {
 }
 
 /**
- * 4. Azure Retail Prices (Foundry Models & Azure OpenAI)
+ * 4. Azure Retail Prices (Foundry Models & Azure OpenAI, paginated via NextPageLink)
  * Strictly filtered to genuine AI foundation models.
  */
 export async function fetchAzureRetailFeeds() {
   const uniqueSkus = new Map();
+  const MAX_PAGES = 15;
 
   for (const feed of LEAK_CONFIG.endpoints.azureRetailFeeds) {
     try {
-      const res = await fetchSafe(feed.url);
-      const data = await res.json();
-      const items = data.Items || [];
+      let nextUrl = feed.url;
+      let page = 0;
+      while (nextUrl && page < MAX_PAGES) {
+        page++;
+        const res = await fetchSafe(nextUrl);
+        const data = await res.json();
+        const items = data.Items || [];
 
-      for (const item of items) {
-        if (!isGenuineAiModelSku({ ...item, feedName: feed.name })) continue;
-        const key = `${item.productName}::${item.skuName}`;
-        if (!uniqueSkus.has(key)) {
-          uniqueSkus.set(key, {
-            productName: item.productName,
-            skuName: item.skuName,
-            retailPrice: item.retailPrice,
-            unitOfMeasure: item.unitOfMeasure,
-            effectiveStartDate: item.effectiveStartDate,
-            feedName: feed.name,
-          });
+        for (const item of items) {
+          if (!isGenuineAiModelSku({ ...item, feedName: feed.name })) continue;
+          const key = `${item.productName}::${item.skuName}`;
+          if (!uniqueSkus.has(key)) {
+            uniqueSkus.set(key, {
+              productName: item.productName,
+              skuName: item.skuName,
+              retailPrice: item.retailPrice,
+              unitOfMeasure: item.unitOfMeasure,
+              effectiveStartDate: item.effectiveStartDate,
+              feedName: feed.name,
+            });
+          }
         }
+
+        nextUrl = data.NextPageLink || null;
       }
     } catch (err) {
       console.warn(`[Leak Tracker] Azure Retail feed '${feed.name}' failed:`, err.message);

@@ -3,7 +3,6 @@
  * Computes exact state transitions for:
  * Channel 1 (Early Model / Qwen):
  *   - GCP SKUs
- *   - Azure Foundry Models
  *   - AWS Bedrock Master Pricing (Grok 4.7, Kimi, MiniMax, Nemotron, Nova)
  *   - Azure Retail Prices (Foundry, Azure OpenAI, AI+ML)
  *   - Google Vertex AI Pricing Table HTML (gemini-4-argon, etc.)
@@ -26,7 +25,6 @@ export function computeLeakDiff(current, baseline) {
       channel1: {
         hasChanges: false,
         newGcpSkus: [],
-        newAzureFoundry: [],
         newBedrockMaster: [],
         newAzureRetail: [],
         newVertexPricingModels: [],
@@ -52,11 +50,7 @@ export function computeLeakDiff(current, baseline) {
   const baselineGcp = new Set((baseline.gcpSkus || []).map((s) => s.skuId));
   const newGcpSkus = (current.gcpSkus || []).filter((s) => !baselineGcp.has(s.skuId));
 
-  // 2. Azure Foundry Models
-  const baselineAzureFoundry = new Set((baseline.azureFoundryModels || []).map((m) => `${m.name}::${m.version}`));
-  const newAzureFoundry = (current.azureFoundryModels || []).filter((m) => !baselineAzureFoundry.has(`${m.name}::${m.version}`));
-
-  // 3. AWS Bedrock Master (AmazonBedrock/current/index.json)
+  // 2. AWS Bedrock Master (AmazonBedrock/current/index.json)
   const baselineBedrockSkus = new Set((baseline.awsBedrockMaster?.products || []).map((p) => p.sku));
   const newBedrockMaster = (current.awsBedrockMaster?.products || []).filter((p) => !baselineBedrockSkus.has(p.sku));
   const bedrockVersionChanged = baseline.awsBedrockMaster?.version !== current.awsBedrockMaster?.version &&
@@ -106,7 +100,6 @@ export function computeLeakDiff(current, baseline) {
 
   const channel1HasChanges =
     newGcpSkus.length > 0 ||
-    newAzureFoundry.length > 0 ||
     newBedrockMaster.length > 0 ||
     newAzureRetail.length > 0 ||
     newVertexPricingModels.length > 0 ||
@@ -126,7 +119,6 @@ export function computeLeakDiff(current, baseline) {
     channel1: {
       hasChanges: channel1HasChanges,
       newGcpSkus,
-      newAzureFoundry,
       newBedrockMaster,
       bedrockVersionChanged,
       newAzureRetail,
