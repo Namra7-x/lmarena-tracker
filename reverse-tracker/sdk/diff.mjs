@@ -14,6 +14,9 @@ export function computeSdkDiff(pkgName, newVersion, newReversed, prevSnapshotPkg
   const prevTools = new Set(prevSnapshotPkg?.toolDefinitions || []);
   const prevParams = new Set(prevSnapshotPkg?.requestParams || []);
   const prevEndpoints = new Set(prevSnapshotPkg?.apiEndpoints || []);
+  const prevEnvVars = new Set(prevSnapshotPkg?.envVars || []);
+  const prevSymbols = new Set(prevSnapshotPkg?.exportedSymbols || []);
+  const prevSignatures = new Set(prevSnapshotPkg?.typeSignatures || []);
 
   const addedModels = (newReversed.models || []).filter((m) => !prevModels.has(m));
   const removedModels = Array.from(prevModels).filter((m) => !(newReversed.models || []).includes(m));
@@ -26,6 +29,9 @@ export function computeSdkDiff(pkgName, newVersion, newReversed, prevSnapshotPkg
   const addedTools = (newReversed.toolDefinitions || []).filter((t) => !prevTools.has(t));
   const addedRequestParams = (newReversed.requestParams || []).filter((p) => !prevParams.has(p));
   const addedEndpoints = (newReversed.apiEndpoints || []).filter((e) => !prevEndpoints.has(e));
+  const addedEnvVars = (newReversed.envVars || []).filter((v) => !prevEnvVars.has(v));
+  const addedSymbols = (newReversed.exportedSymbols || []).filter((s) => !prevSymbols.has(s));
+  const addedSignatures = (newReversed.typeSignatures || []).filter((sig) => !prevSignatures.has(sig));
 
   const isFirstBaseline = !prevSnapshotPkg;
   const isVersionBump = prevSnapshotPkg && prevSnapshotPkg.version !== newVersion;
@@ -38,7 +44,10 @@ export function computeSdkDiff(pkgName, newVersion, newReversed, prevSnapshotPkg
     addedServiceTiers.length > 0 ||
     addedTools.length > 0 ||
     addedRequestParams.length > 0 ||
-    addedEndpoints.length > 0;
+    addedEndpoints.length > 0 ||
+    addedEnvVars.length > 0 ||
+    addedSymbols.length > 0 ||
+    addedSignatures.length > 0;
 
   return {
     packageName: pkgName,
@@ -55,6 +64,9 @@ export function computeSdkDiff(pkgName, newVersion, newReversed, prevSnapshotPkg
     addedTools,
     addedRequestParams,
     addedEndpoints,
+    addedEnvVars,
+    addedSymbols,
+    addedSignatures,
     totalModels: (newReversed.models || []).length,
     totalBetaHeaders: (newReversed.betaHeaders || []).length,
     totalEndpoints: (newReversed.apiEndpoints || []).length,
@@ -67,6 +79,9 @@ export function computeSdkDiff(pkgName, newVersion, newReversed, prevSnapshotPkg
       toolDefinitions: newReversed.toolDefinitions || [],
       requestParams: newReversed.requestParams || [],
       apiEndpoints: newReversed.apiEndpoints || [],
+      envVars: newReversed.envVars || [],
+      exportedSymbols: newReversed.exportedSymbols || [],
+      typeSignatures: newReversed.typeSignatures || [],
       lastUpdated: new Date().toISOString(),
     },
   };
@@ -140,9 +155,28 @@ export function formatSdkTelegramSummary(diff, labDisplayName = '', distTag = 'l
   }
 
   if (diff.addedTools && diff.addedTools.length > 0) {
-    lines.push(`🛠️ <b>New Tool Schemas (${diff.addedTools.length}):</b>`);
+    lines.push(`🛠️ <b>New Tool / Hook Schemas (${diff.addedTools.length}):</b>`);
     for (const t of diff.addedTools.slice(0, 8)) {
       lines.push(`• <code>${t}</code>`);
+    }
+    lines.push('');
+  }
+
+  if (diff.addedEnvVars && diff.addedEnvVars.length > 0) {
+    lines.push(`🔑 <b>New Env Vars (${diff.addedEnvVars.length}):</b>`);
+    for (const ev of diff.addedEnvVars.slice(0, 8)) {
+      lines.push(`• <code>${ev}</code>`);
+    }
+    lines.push('');
+  }
+
+  if (diff.addedSymbols && diff.addedSymbols.length > 0) {
+    lines.push(`🧩 <b>New Exported Types / APIs (${diff.addedSymbols.length}):</b>`);
+    for (const sym of diff.addedSymbols.slice(0, 8)) {
+      lines.push(`• <code>${sym}</code>`);
+    }
+    if (diff.addedSymbols.length > 8) {
+      lines.push(`<i>...and ${diff.addedSymbols.length - 8} more in attached diff</i>`);
     }
     lines.push('');
   }
@@ -155,8 +189,11 @@ export function formatSdkTelegramSummary(diff, labDisplayName = '', distTag = 'l
     lines.push('');
   }
 
+  const pkgLink = diff.packageName.startsWith('pypi:')
+    ? `https://pypi.org/project/${diff.packageName.slice(5)}/`
+    : `https://www.npmjs.com/package/${diff.packageName}`;
   lines.push(`📎 <i>Detailed technical type diff attached as document below.</i>`);
-  lines.push(`🔗 <a href="https://www.npmjs.com/package/${diff.packageName}">NPM Package Link</a>`);
+  lines.push(`🔗 <a href="${pkgLink}">${diff.packageName.startsWith('pypi:') ? 'PyPI' : 'NPM'} Package Link</a>`);
 
   return lines.join('\n');
 }
@@ -240,6 +277,22 @@ export function formatSdkDiffDocument(diff) {
     lines.push(`[8] REASONING EFFORT LEVELS`);
     lines.push(subSep);
     diff.currentSnapshot.reasoningEfforts.forEach((e) => lines.push(`  • ${e}`));
+  }
+
+  if (diff.addedEnvVars?.length || diff.addedSymbols?.length || diff.addedTools?.length) {
+    lines.push('');
+    lines.push(`[9] NEW AGENT TOOLS, ENV VARS & EXPORTED SYMBOLS`);
+    lines.push(subSep);
+    (diff.addedTools || []).forEach((t) => lines.push(`+ tool: ${t}`));
+    (diff.addedEnvVars || []).forEach((ev) => lines.push(`+ env: ${ev}`));
+    (diff.addedSymbols || []).forEach((sym) => lines.push(`+ symbol: ${sym}`));
+  }
+
+  if (diff.addedSignatures?.length > 0) {
+    lines.push('');
+    lines.push(`[10] NEW TYPE DECLARATIONS / SIGNATURES (${diff.addedSignatures.length})`);
+    lines.push(subSep);
+    diff.addedSignatures.slice(0, 150).forEach((sig) => lines.push(`+ ${sig}`));
   }
 
   lines.push('');

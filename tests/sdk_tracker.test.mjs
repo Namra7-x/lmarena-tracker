@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import zlib from 'node:zlib';
 
 import {
   extractUnionLiterals,
@@ -136,7 +137,64 @@ export interface ResponseCreateParams {
     assert.ok(names.includes('@anthropic-ai/claude-agent-sdk'));
     assert.ok(names.includes('@openai/agents'));
     assert.ok(names.includes('@google/adk'));
+    assert.ok(names.includes('pypi:xai-sdk'));
+    assert.ok(!names.some((n) => /mistral/i.test(n)), 'Must exclude Mistral');
+
+    for (const pkg of SDK_CONFIG.packages) {
+      if (/anthropic|claude/i.test(pkg.name)) assert.equal(pkg.family, 'anthropic');
+      if (/openai/i.test(pkg.name)) assert.equal(pkg.family, 'openai');
+      if (/google/i.test(pkg.name)) assert.equal(pkg.family, 'google');
+      if (/xai/i.test(pkg.name)) assert.equal(pkg.family, 'other');
+    }
+
     assert.ok(compareSemverCore('7.63.0', '4.0.0-beta.12') > 0);
     assert.ok(compareSemverCore('8.0.0-beta.1', '7.63.0') > 0);
+  });
+
+  it('should extract arbitrary codenames, 2026+ beta flags, env vars, and Python SDK signals without hardcoded prefix locks', () => {
+    const fakeTarGz = (() => {
+      // Minimal valid tar.gz with a .d.ts and .py file
+      const makeTarEntry = (name, contentStr) => {
+        const content = Buffer.from(contentStr, 'utf8');
+        const header = Buffer.alloc(512, 0);
+        header.write(name, 0, 'utf8');
+        header.write(content.length.toString(8).padStart(11, '0') + ' ', 124, 'ascii');
+        header.write('0', 156, 'ascii');
+        const pad = Buffer.alloc((512 - (content.length % 512)) % 512, 0);
+        return Buffer.concat([header, content, pad]);
+      };
+      const tar = Buffer.concat([
+        makeTarEntry(
+          'package/index.d.ts',
+          `export type Model = 'strawberry-alpha-9' | 'onion-pro';\n` +
+            `export type AnthropicBeta = 'agent-teams-v2' | 'fast-mode-2026';\n` +
+            `export type HookEvent = 'PreToolUse' | 'PostSubagent';\n` +
+            `export declare class AgentHarness {}\n`
+        ),
+        makeTarEntry(
+          'package/client.js',
+          `const flag = process.env.CLAUDE_CODE_EXPERIMENTAL_FLAG; fetch('/v1/agent/sessions');`
+        ),
+        makeTarEntry(
+          'package/types.py',
+          `GrokModel: TypeAlias = Literal['grok-4-7-beta', 'aurora-codename']\n` +
+            `class AgentConfig(BaseModel):\n    sandbox_mode: str\n` +
+            `token = os.getenv('XAI_INTERNAL_PREVIEW')\n`
+        ),
+        Buffer.alloc(1024, 0),
+      ]);
+      return zlib.gzipSync(tar);
+    })();
+
+    const rev = reverseSdkPackage(fakeTarGz, 'test-sdk');
+    assert.ok(rev.models.includes('strawberry-alpha-9'));
+    assert.ok(rev.models.includes('aurora-codename'));
+    assert.ok(rev.betaHeaders.includes('agent-teams-v2'));
+    assert.ok(rev.toolDefinitions.includes('PreToolUse'));
+    assert.ok(rev.envVars.includes('CLAUDE_CODE_EXPERIMENTAL_FLAG'));
+    assert.ok(rev.envVars.includes('XAI_INTERNAL_PREVIEW'));
+    assert.ok(rev.requestParams.includes('sandbox_mode'));
+    assert.ok(rev.exportedSymbols.includes('AgentHarness'));
+    assert.ok(rev.apiEndpoints.includes('/v1/agent/sessions'));
   });
 });

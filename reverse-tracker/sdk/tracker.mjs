@@ -112,6 +112,42 @@ async function fetchNpmMetadata(pkgName, configuredTags = ['latest']) {
 }
 
 /**
+ * Queries PyPI JSON API for the latest Python SDK wheel/sdist release.
+ */
+async function fetchPypiMetadata(pkg) {
+  const url = `${SDK_CONFIG.pypiBase}/${encodeURIComponent(pkg.pypiName)}/json`;
+  const res = await fetch(url, {
+    headers: {
+      Accept: 'application/json',
+      'User-Agent': 'Mozilla/5.0 (compatible; AISDKTracker/1.0)',
+    },
+    signal: AbortSignal.timeout(SDK_CONFIG.timeouts.registry),
+  });
+
+  if (!res.ok) {
+    throw new Error(`Failed to query PyPI for ${pkg.pypiName} (${res.status})`);
+  }
+
+  const json = await res.json();
+  const version = json.info?.version;
+  const files = (version && json.releases?.[version]) || json.urls || [];
+  const wheel = files.find((f) => f.packagetype === 'bdist_wheel' && !f.yanked);
+  const sdist = files.find((f) => f.packagetype === 'sdist' && !f.yanked);
+  const chosen = wheel || sdist;
+  if (!version || !chosen?.url) return [];
+
+  return [
+    {
+      tag: 'pypi',
+      snapshotKey: pkg.name,
+      version,
+      tarballUrl: chosen.url,
+      shasum: chosen.digests?.sha256 || chosen.md5_digest || null,
+    },
+  ];
+}
+
+/**
  * Main execution function.
  */
 export async function runSdkTracker(options = {}) {
@@ -132,7 +168,10 @@ export async function runSdkTracker(options = {}) {
     console.log(`[SDK Tracker] Checking ${pkg.name}...`);
     let targets;
     try {
-      targets = await fetchNpmMetadata(pkg.name, pkg.tags || ['latest']);
+      targets =
+        pkg.registry === 'pypi'
+          ? await fetchPypiMetadata(pkg)
+          : await fetchNpmMetadata(pkg.name, pkg.tags || ['latest']);
     } catch (err) {
       console.warn(`[SDK Tracker] Warning fetching ${pkg.name}: ${err.message}`);
       continue;
