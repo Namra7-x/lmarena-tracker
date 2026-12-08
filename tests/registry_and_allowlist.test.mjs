@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { FAMILIES, COMPONENTS, generateScanId } from '../reverse-tracker/registry/components.mjs';
 import { assertUrlAllowed, assertNpmPackageAllowed, ALLOWED_DOMAINS } from '../reverse-tracker/registry/allowlist.mjs';
 
-test('registry contains all 13 required components', () => {
+test('registry contains all 14 required components', () => {
   const componentKeys = Object.keys(COMPONENTS);
-  assert.equal(componentKeys.length, 13);
+  assert.equal(componentKeys.length, 14);
 
   const expected = [
     'codex-cli', 'codex-desktop',
     'claude-code', 'claude-desktop',
-    'gemini-desktop', 'antigravity-desktop', 'antigravity-cli',
+    'gemini-desktop', 'antigravity-desktop', 'antigravity-insiders', 'antigravity-cli',
     'cursor-desktop', 'cursor-cli',
     'devin-desktop', 'devin-cli',
     'opencode-cli', 'droid-cli',
@@ -29,7 +29,7 @@ test('registry maps components to 6 families', () => {
   for (const fam of Object.values(FAMILIES)) {
     totalMapped += fam.components.length;
   }
-  assert.equal(totalMapped, 13);
+  assert.equal(totalMapped, 14);
 });
 
 test('generateScanId produces canonical PREFIX-YYYYMMDD-SEQ format', () => {

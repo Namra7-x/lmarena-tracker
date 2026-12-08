@@ -8,6 +8,7 @@ import { extractSourceMap } from '../reverse-tracker/extraction/sourcemap.mjs';
 import { fetchCodexCli } from '../reverse-tracker/sources/openai.mjs';
 import { fetchClaudeCode } from '../reverse-tracker/sources/anthropic.mjs';
 import { fetchOpenCodeCli } from '../reverse-tracker/sources/other.mjs';
+import { generateInsidersCandidates, fetchAntigravityInsiders } from '../reverse-tracker/sources/google.mjs';
 import { matchSignalsInText } from '../reverse-tracker/finder/rules.mjs';
 import { scoreFinding, TIERS } from '../reverse-tracker/finder/scorer.mjs';
 
@@ -221,4 +222,29 @@ test('extractBunFs also extracts Node SEA embedded JS payloads', () => {
   const files = extractBunFs(bin, 'node-sea-cli');
   assert.equal(files.length, 1);
   assert.ok(files[0].buffer.toString('utf8').includes('gpt-6-orion'));
+});
+
+test('generateInsidersCandidates & fetchAntigravityInsiders resolve newest GCS Insiders build', async () => {
+  const cands = generateInsidersCandidates(new Date('2026-12-08T12:00:00Z'), '1.0.20261206010054');
+  assert.ok(cands.includes('1.0.20261207010045'));
+  assert.ok(!cands.includes('1.0.20261206010054'));
+
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      if (u.includes('1.0.20261207010045')) {
+        return new Response(null, { status: 200, headers: { 'content-length': '174492688' } });
+      }
+      return new Response(null, { status: 404 });
+    };
+    const res = await fetchAntigravityInsiders();
+    assert.equal(res.componentId, 'antigravity-insiders');
+    assert.equal(res.family, 'google');
+    assert.equal(res.version, '1.0.20261207010045');
+    assert.ok(res.artifacts.some((a) => a.target === 'darwin-arm64' && a.format === 'zip'));
+    assert.ok(res.artifacts.some((a) => a.target === 'win32-x64' && a.format === 'exe'));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

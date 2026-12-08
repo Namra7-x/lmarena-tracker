@@ -3,9 +3,12 @@
  * Discovers Gemini Desktop, Antigravity Desktop, and Antigravity CLI
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
 import { assertUrlAllowed } from '../registry/allowlist.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const INSIDERS_BASE = 'https://storage.googleapis.com/antigravity-public/insiders';
 
 export async function fetchGeminiDesktop() {
   const routes = [
@@ -247,6 +250,160 @@ export async function fetchAntigravityCli() {
     metadata: {
       source: 'antigravity-cli-auto-updater/manifests',
       versionSkew: seenVersions.size > 1 ? Array.from(seenVersions) : undefined,
+    },
+  };
+}
+
+export function generateInsidersCandidates(now = new Date(), minStamp = null) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const formatDay = (d) =>
+    `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
+
+  const candidates = new Set();
+  const minNum = minStamp ? Number(String(minStamp).replace(/^1\.0\./, '')) : 0;
+
+  // 1. Primary daily cron window (01:00:00..01:01:59 UTC) across the last 5 days
+  for (let offset = 0; offset < 5; offset++) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - offset));
+    const day = formatDay(d);
+    for (const mm of ['00', '01']) {
+      for (let ss = 0; ss < 60; ss++) {
+        const stamp = `${day}01${mm}${pad(ss)}`;
+        if (Number(stamp) > minNum) candidates.add(`1.0.${stamp}`);
+      }
+    }
+  }
+
+  // 2. Rolling top-of-hour fallback (HH:00:35..59 UTC) for today & yesterday
+  for (let offset = 0; offset < 2; offset++) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - offset));
+    const day = formatDay(d);
+    const maxHour = offset === 0 ? now.getUTCHours() : 23;
+    for (let hh = 0; hh <= maxHour; hh++) {
+      for (let ss = 35; ss < 60; ss++) {
+        const stamp = `${day}${pad(hh)}00${pad(ss)}`;
+        if (Number(stamp) > minNum) candidates.add(`1.0.${stamp}`);
+      }
+    }
+  }
+
+  return Array.from(candidates).sort().reverse();
+}
+
+function readInsidersBaselineVersion() {
+  try {
+    const stateDir = process.env.STATE_DIR || path.resolve(process.cwd(), 'state');
+    const filePath = path.join(stateDir, 'antigravity-insiders.json');
+    if (!fs.existsSync(filePath)) return null;
+    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    return parsed?.version || null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchAntigravityInsiders() {
+  const baselineVer = readInsidersBaselineVersion();
+  const candidates = generateInsidersCandidates(new Date(), baselineVer);
+  const CONCURRENCY = 48;
+  const hits = [];
+
+  let cursor = 0;
+  async function worker() {
+    while (cursor < candidates.length) {
+      const ver = candidates[cursor++];
+      const exeUrl = `${INSIDERS_BASE}/${ver}/Antigravity-x64.exe`;
+      assertUrlAllowed(exeUrl);
+      try {
+        const res = await fetch(exeUrl, {
+          method: 'HEAD',
+          headers: { 'User-Agent': 'curl/8.5.0' },
+          signal: AbortSignal.timeout(4500),
+        });
+        if (res.ok) {
+          hits.push({
+            ver,
+            exeUrl,
+            contentLength: res.headers.get('content-length') || null,
+            lastModified: res.headers.get('last-modified') || null,
+          });
+        }
+      } catch {
+        // Ignore transient timeouts on individual probe slots
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, Math.max(1, candidates.length)) }, () => worker()));
+
+  hits.sort((a, b) => b.ver.localeCompare(a.ver));
+  const best = hits[0];
+
+  if (!best && baselineVer) {
+    const exeUrl = `${INSIDERS_BASE}/${baselineVer}/Antigravity-x64.exe`;
+    assertUrlAllowed(exeUrl);
+    return {
+      componentId: 'antigravity-insiders',
+      family: 'google',
+      version: baselineVer,
+      stableVersion: baselineVer,
+      versionScheme: 'semver',
+      releaseId: `antigravity-insiders@${baselineVer}`,
+      channel: 'insiders',
+      artifacts: [{ target: 'win32-x64', url: exeUrl, format: 'exe', type: 'exe' }],
+      metadata: { source: 'gcs-insiders-baseline-retained' },
+    };
+  }
+
+  if (!best) {
+    throw new Error('Antigravity Insiders probe found no active build in the last 5 days');
+  }
+
+  const artifacts = [
+    {
+      target: 'win32-x64',
+      url: best.exeUrl,
+      checksum: best.lastModified && best.contentLength ? `build:${best.lastModified}:${best.contentLength}` : null,
+      format: 'exe',
+      type: 'exe',
+      contentLength: best.contentLength,
+    },
+  ];
+
+  // Check if Antigravity-arm64-mac.zip also exists for this build (unpacks directly on Ubuntu too)
+  const macZipUrl = `${INSIDERS_BASE}/${best.ver}/Antigravity-arm64-mac.zip`;
+  assertUrlAllowed(macZipUrl);
+  try {
+    const macRes = await fetch(macZipUrl, {
+      method: 'HEAD',
+      headers: { 'User-Agent': 'curl/8.5.0' },
+      signal: AbortSignal.timeout(4500),
+    });
+    if (macRes.ok) {
+      artifacts.unshift({
+        target: 'darwin-arm64',
+        url: macZipUrl,
+        format: 'zip',
+        type: 'zip',
+        contentLength: macRes.headers.get('content-length') || null,
+      });
+    }
+  } catch {
+    // Optional mac zip check failed cleanly
+  }
+
+  return {
+    componentId: 'antigravity-insiders',
+    family: 'google',
+    version: best.ver,
+    stableVersion: best.ver,
+    versionScheme: 'semver',
+    releaseId: `antigravity-insiders@${best.ver}`,
+    channel: 'insiders',
+    artifacts,
+    metadata: {
+      lastModified: best.lastModified,
+      source: 'gcs-insiders-timestamp-probe',
     },
   };
 }

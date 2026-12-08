@@ -17,7 +17,7 @@ export const FAMILIES = {
   google: {
     id: 'google',
     displayName: 'Google',
-    components: ['gemini-desktop', 'antigravity-desktop', 'antigravity-cli'],
+    components: ['gemini-desktop', 'antigravity-desktop', 'antigravity-insiders', 'antigravity-cli'],
   },
   cursor: {
     id: 'cursor',
@@ -112,6 +112,17 @@ export const COMPONENTS = {
     primaryTargets: ['darwin-arm64', 'win32-x64'],
     sources: [
       { type: 'api', url: 'https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/releases' },
+    ],
+  },
+  'antigravity-insiders': {
+    id: 'antigravity-insiders',
+    name: 'Antigravity Insiders',
+    family: 'google',
+    scanPrefix: 'AI',
+    type: 'desktop',
+    primaryTargets: ['darwin-arm64', 'win32-x64'],
+    sources: [
+      { type: 'gcs_probe', url: 'https://storage.googleapis.com/antigravity-public/insiders/' },
     ],
   },
   'antigravity-cli': {

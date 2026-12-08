@@ -5,7 +5,7 @@
 
 import { fetchCodexCli, fetchCodexDesktop } from './openai.mjs';
 import { fetchClaudeCode, fetchClaudeDesktop } from './anthropic.mjs';
-import { fetchGeminiDesktop, fetchAntigravityDesktop, fetchAntigravityCli } from './google.mjs';
+import { fetchGeminiDesktop, fetchAntigravityDesktop, fetchAntigravityInsiders, fetchAntigravityCli } from './google.mjs';
 import { fetchCursorDesktop, fetchCursorCli } from './cursor.mjs';
 import { fetchDevinDesktop, fetchDevinCli } from './devin.mjs';
 import { fetchOpenCodeCli, fetchDroidCli } from './other.mjs';
@@ -17,6 +17,7 @@ export const FETCHERS = {
   'claude-desktop': fetchClaudeDesktop,
   'gemini-desktop': fetchGeminiDesktop,
   'antigravity-desktop': fetchAntigravityDesktop,
+  'antigravity-insiders': fetchAntigravityInsiders,
   'antigravity-cli': fetchAntigravityCli,
   'cursor-desktop': fetchCursorDesktop,
   'cursor-cli': fetchCursorCli,
