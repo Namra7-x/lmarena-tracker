@@ -95,15 +95,63 @@ function loadSnapshot() {
   }
 }
 
-function saveSnapshot(models, providers, pricing) {
+function saveSnapshot(models, providers, pricing, missCounts = { models: {}, pricing: {} }) {
   fs.writeFileSync(
     SNAPSHOT,
-    JSON.stringify({ models, providers, pricing }, null, 2) + '\n',
+    JSON.stringify({ models, providers, pricing, missCounts }, null, 2) + '\n',
     'utf8'
   );
 }
 
-function diff(oldData, newData) {
+const REMOVAL_MISS_THRESHOLD = 3;
+
+/**
+ * Debounces CDN replica-skew removals: a model or pricing entry missing for < 3
+ * consecutive runs is preserved in state (preventing removed -> added spam loops)
+ * while still alerting immediately on every genuine addition or update.
+ */
+export function applyAntiFlapMerge(oldData, newData, threshold = REMOVAL_MISS_THRESHOLD) {
+  const prevModels = oldData?.models || {};
+  const prevProviders = oldData?.providers || {};
+  const prevPricing = oldData?.pricing || {};
+  const prevModelMiss = oldData?.missCounts?.models || {};
+  const prevPriceMiss = oldData?.missCounts?.pricing || {};
+
+  const mergedModels = { ...(newData.models || {}) };
+  const nextModelMiss = {};
+  for (const [mid, info] of Object.entries(prevModels)) {
+    if (!(mid in mergedModels)) {
+      const count = (prevModelMiss[mid] || 0) + 1;
+      if (count < threshold) {
+        mergedModels[mid] = info;
+        nextModelMiss[mid] = count;
+      }
+    }
+  }
+
+  const mergedPricing = { ...(newData.pricing || {}) };
+  const nextPriceMiss = {};
+  for (const [mid, pInfo] of Object.entries(prevPricing)) {
+    if (!(mid in mergedPricing)) {
+      const count = (prevPriceMiss[mid] || 0) + 1;
+      if (count < threshold) {
+        mergedPricing[mid] = pInfo;
+        nextPriceMiss[mid] = count;
+      }
+    }
+  }
+
+  const mergedProviders = { ...prevProviders, ...(newData.providers || {}) };
+
+  return {
+    models: mergedModels,
+    providers: mergedProviders,
+    pricing: mergedPricing,
+    missCounts: { models: nextModelMiss, pricing: nextPriceMiss },
+  };
+}
+
+export function diff(oldData, newData) {
   const om = oldData.models || {};
   const nm = newData.models || {};
   const op = oldData.providers || {};
@@ -331,15 +379,19 @@ export async function runDesignTracker() {
     return;
   }
 
-  const d = diff(old, { models: newModels, providers: newProviders, pricing: newPricing });
+  const merged = applyAntiFlapMerge(old, { models: newModels, providers: newProviders, pricing: newPricing });
+  const d = diff(old, merged);
   if (!hasChanges(d)) {
+    if (JSON.stringify(old.missCounts || {}) !== JSON.stringify(merged.missCounts)) {
+      saveSnapshot(merged.models, merged.providers, merged.pricing, merged.missCounts);
+    }
     console.log('DesignArena: no changes.');
     return;
   }
 
   const msg = buildMessage(d);
   await notifyDiscord(msg);
-  saveSnapshot(newModels, newProviders, newPricing);
+  saveSnapshot(merged.models, merged.providers, merged.pricing, merged.missCounts);
   console.log('DesignArena snapshot updated.');
 }
 

@@ -205,6 +205,34 @@ export async function runLeakTracker(options = {}) {
     }
   }
 
+  // Monotonically retain seen cloud SKUs/products after computing diff so a transient
+  // CDN replica miss never causes an already-seen SKU to re-alert as "new" later.
+  if (baseline) {
+    const mergeByKey = (currArr = [], prevArr = [], keyFn) => {
+      const map = new Map();
+      for (const item of currArr) map.set(keyFn(item), item);
+      for (const item of prevArr) {
+        const k = keyFn(item);
+        if (!map.has(k)) map.set(k, item);
+      }
+      return Array.from(map.values());
+    };
+    current.gcpSkus = mergeByKey(current.gcpSkus, baseline.gcpSkus, (s) => s.skuId);
+    current.azureRetailPrices = mergeByKey(
+      current.azureRetailPrices,
+      baseline.azureRetailPrices,
+      (p) => `${p.productName}::${p.skuName}`
+    );
+    current.awsBedrockMaster = {
+      ...current.awsBedrockMaster,
+      products: mergeByKey(
+        current.awsBedrockMaster?.products,
+        baseline.awsBedrockMaster?.products,
+        (p) => p.sku
+      ),
+    };
+  }
+
   // 1. Initial Baseline Run
   if (diff.isFirstRun && !isForceAlert) {
     console.log('[Leak Tracker] Baseline snapshot calibrated with zero spam:');

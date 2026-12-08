@@ -18,6 +18,7 @@ import {
   getWebhookUrl,
 } from '../leak-tracker/notifier.mjs';
 import { LEAK_CONFIG } from '../leak-tracker/config.mjs';
+import { applyAntiFlapMerge, diff as diffDesignArena } from '../design-arena/design_tracker.mjs';
 
 describe('Leak Tracker — Diffing Engine', () => {
   it('should initialize baseline with zero noise and no alert flags', () => {
@@ -259,5 +260,39 @@ describe('Leak Tracker — Notifier & Embed Formatter Verification', () => {
     } finally {
       globalThis.fetch = originalFetch;
     }
+  });
+
+  it('prevents DesignArena CDN replica-skew flapping while still catching real additions immediately', () => {
+    const oldState = {
+      models: {
+        kentucky: { displayName: 'Manus 2.0', provider: 'manus', active: true, openSource: false, router: false, vision: false, inputModalities: [], arenas: { models: ['slides'] } },
+      },
+      providers: { manus: 'Manus' },
+      pricing: {},
+      missCounts: { models: {}, pricing: {} },
+    };
+
+    // Replica B drops kentucky for 1 run, while also leaking a brand-new model "new-codename"
+    const replicaB = {
+      models: {
+        'new-codename': { displayName: 'New Codename', provider: 'openai', active: true, openSource: false, router: false, vision: false, inputModalities: [], arenas: {} },
+      },
+      providers: { manus: 'Manus', openai: 'OpenAI' },
+      pricing: {},
+    };
+
+    const merged1 = applyAntiFlapMerge(oldState, replicaB, 3);
+    const d1 = diffDesignArena(oldState, merged1);
+    assert.equal(d1.added.length, 1);
+    assert.equal(d1.added[0][0], 'new-codename');
+    assert.equal(d1.removed.length, 0, 'Must suppress 1-run CDN replica removal');
+    assert.ok('kentucky' in merged1.models);
+
+    // Run 3 consecutive misses actually removes kentucky
+    const merged2 = applyAntiFlapMerge(merged1, { models: replicaB.models, providers: replicaB.providers, pricing: {} }, 3);
+    const merged3 = applyAntiFlapMerge(merged2, { models: replicaB.models, providers: replicaB.providers, pricing: {} }, 3);
+    const d3 = diffDesignArena(merged2, merged3);
+    assert.equal(d3.removed.length, 1);
+    assert.equal(d3.removed[0][0], 'kentucky');
   });
 });
