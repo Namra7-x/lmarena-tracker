@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "codex-cli",
-  "version": "0.176.0-alpha.40",
+  "version": "0.176.0-alpha.41",
   "observedVersion": "0.176.0-alpha.41",
-  "scannedVersion": "0.176.0-alpha.40",
-  "deliveredVersion": "0.176.0-alpha.40",
+  "scannedVersion": "0.176.0-alpha.41",
+  "deliveredVersion": "0.176.0-alpha.41",
   "alertedVersion": "0.176.0-alpha.41",
-  "releaseId": "@openai/codex@0.176.0-alpha.40",
-  "releaseKey": "9edc0c19d7e1fe89427bd4da970b7e9c",
+  "releaseId": "@openai/codex@0.176.0-alpha.41",
+  "releaseKey": "9b97c15f7199482bf583f078031b98b6",
   "channel": "alpha",
   "versionScheme": null,
-  "identityFingerprint": "4c47e63d6af65d7634dc22b8199d038e9ee22be9f39dda5228b9211a1e60f92e",
-  "diagnosticFingerprint": "97bf6b949b3aa3c5dd3bf4b150a37a31132b4ae40d335958f8638fb931df5a2f",
-  "scanId": "CX-20261208-002",
+  "identityFingerprint": "362b6214ac4d2722fdba912ede543c35496419f29514f6e38773aae95fef22ef",
+  "diagnosticFingerprint": null,
+  "scanId": "CX-20261208-003",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-08T08:16:41.752Z",
+  "lastSuccessfulScan": "2026-12-08T12:22:27.670Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "skipped"
   },
-  "pendingDelivery": {
-    "scanId": "CX-20261208-003",
-    "version": "0.176.0-alpha.41",
-    "releaseKey": "9b97c15f7199482bf583f078031b98b6",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 1306,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-08T12:22:19.302Z",
-    "updatedAt": "2026-12-08T12:22:19.302Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CX-20261208-003",
+      "version": "0.176.0-alpha.41",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-08T12:22:27.670Z"
+    },
     {
       "scanId": "CX-20261208-002",
       "version": "0.176.0-alpha.40",
@@ -157,6 +161,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "0.176.0-alpha.41",
+      "releaseKey": "9b97c15f7199482bf583f078031b98b6",
+      "scanId": "CX-20261208-003",
+      "scannedAt": "2026-12-08T12:22:27.670Z",
+      "deliveredAt": "2026-12-08T12:22:27.670Z",
+      "artifactSha256": "997816be4e64ac7f0c1fbae9747c635387e88447342be56a1842f10c32ffa072",
+      "stringCount": 243,
+      "urlCount": 9
+    },
+    {
       "version": "0.176.0-alpha.40",
       "releaseKey": "9edc0c19d7e1fe89427bd4da970b7e9c",
       "scanId": "CX-20261208-002",
@@ -211,35 +225,15 @@
   "recentSignals": [],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 4091,
-    "peakMemoryMb": 101
+    "executionTimeMs": 2711,
+    "peakMemoryMb": 127
   },
   "knownSignals": {}
 }
