@@ -117,23 +117,42 @@ export function selectArtifacts(candidate, component) {
   const artifacts = Array.isArray(candidate.artifacts) ? candidate.artifacts : [];
   if (artifacts.length === 0) return [];
 
-  // 1. Look for darwin-arm64 (Apple Silicon / M-series - primary macOS target)
-  const darwinArm = artifacts.find((a) =>
-    /darwin.*(?:arm64|aarch64|universal)|mac.*(?:arm64|universal)/i.test(`${a.target || ''} ${a.url || ''}`)
-  );
-  if (darwinArm) return [darwinArm];
+  const isDmg = (a) => /\.dmg(?:$|\?)/i.test(a.url || '') || String(a.format || '').toLowerCase() === 'dmg';
 
-  // 2. Look for general darwin / macOS (e.g. darwin-x64, mac-x64, Codex.dmg)
-  const darwin = artifacts.find((a) =>
-    /darwin|mac|\.dmg/i.test(`${a.target || ''} ${a.url || ''}`)
+  // 1. Prefer fast non-DMG darwin-arm64 (CLIs, .zip desktop bundles like Claude Desktop)
+  const darwinArmFast = artifacts.find(
+    (a) =>
+      !isDmg(a) &&
+      /darwin.*(?:arm64|aarch64|universal)|mac.*(?:arm64|universal)/i.test(`${a.target || ''} ${a.url || ''}`)
   );
+  if (darwinArmFast) return [darwinArmFast];
+
+  // 2. For desktop apps whose macOS build is a slow APFS .dmg, prefer fast Ubuntu-unpackable builds
+  //    (linux-x64 .tar.gz/.tgz -> linux-x64 .AppImage -> win32-x64 .exe/.zip) containing the same app.asar.
+  const linuxTar = artifacts.find(
+    (a) => /linux/i.test(a.target || '') && /\.(?:tar\.gz|tgz)(?:$|\?)/i.test(a.url || '')
+  );
+  if (linuxTar) return [linuxTar];
+
+  const linuxAppImage = artifacts.find(
+    (a) => /linux/i.test(a.target || '') && /\.appimage(?:$|\?)/i.test(a.url || '')
+  );
+  if (linuxAppImage) return [linuxAppImage];
+
+  const winFast = artifacts.find(
+    (a) => /win32-x64|windows.*x64/i.test(a.target || '') && /\.(?:exe|zip|nupkg)(?:$|\?)/i.test(a.url || '')
+  );
+  if (winFast) return [winFast];
+
+  // 3. Look for general darwin / macOS (e.g. Codex.dmg when no Linux/Windows build exists)
+  const darwin = artifacts.find((a) => /darwin|mac|\.dmg/i.test(`${a.target || ''} ${a.url || ''}`));
   if (darwin) return [darwin];
 
-  // 3. For platform-agnostic npm packages (e.g. codex-cli, claude-code with target: 'all' or .tgz)
-  const universal = artifacts.find((a) => a.target === 'all' || /\.(?:tgz|tar\.gz)$/i.test(a.url || ''));
+  // 4. For platform-agnostic npm packages (e.g. target: 'all' or .tgz)
+  const universal = artifacts.find((a) => a.target === 'all' || /\.(?:tgz|tar\.gz)(?:$|\?)/i.test(a.url || ''));
   if (universal) return [universal];
 
-  // 4. Fallback if a component has no macOS build
+  // 5. Fallback
   return [artifacts[0]];
 }
 

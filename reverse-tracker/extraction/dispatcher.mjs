@@ -313,6 +313,46 @@ function walkExtractedFiles(dir, options = {}) {
   return { files, truncated };
 }
 
+function extractAppImage(buffer, filename, options = {}) {
+  const sqfsMagic = Buffer.from('hsqs', 'ascii');
+  const offset = buffer.indexOf(sqfsMagic);
+  if (offset === -1) return { success: false, files: [], truncated: false, tmpDir: null };
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'appimage-extract-'));
+  const tmpInput = path.join(tmpDir, filename || 'app.AppImage');
+  const tmpOut = path.join(tmpDir, 'out');
+  let preserveTmpDir = false;
+
+  try {
+    fs.writeFileSync(tmpInput, buffer);
+    const proc = spawnSync(
+      'unsquashfs',
+      ['-n', '-no-xattrs', '-o', String(offset), '-d', tmpOut, tmpInput],
+      { timeout: SEVEN_ZIP_TIMEOUT_MS, maxBuffer: 50 * 1024 * 1024 }
+    );
+    const walked = walkExtractedFiles(tmpOut, { lazyDisk: Boolean(options.streamFromDisk) });
+    if (walked.files.length > 0) {
+      if (options.streamFromDisk) {
+        preserveTmpDir = true;
+        try { fs.unlinkSync(tmpInput); } catch {}
+      }
+      return {
+        success: true,
+        files: walked.files,
+        truncated: walked.truncated || Boolean(proc.error || proc.signal),
+        tmpDir: preserveTmpDir ? tmpDir : null,
+      };
+    }
+    return { success: false, files: [], truncated: false, tmpDir: null };
+  } catch {
+    return { success: false, files: [], truncated: false, tmpDir: null };
+  } finally {
+    if (!preserveTmpDir) {
+      try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
+    }
+  }
+}
+
 /**
  * Automatically unpacks nested .hfs or raw disk partition images directly on disk
  * using 7-Zip, then purges the multi-gigabyte raw image so it is never loaded into
@@ -711,6 +751,19 @@ export function extractArtifact(buffer, format, target, artifactUrl = '', option
           if (hdiRes.truncated) {
             status.coverageState = 'PARTIAL';
             status.error = 'hdiutil extraction exceeded safety caps; some files were not analyzed';
+          }
+        }
+      }
+
+      if (format === 'appimage') {
+        const sqfsRes = extractAppImage(buffer, filename, options);
+        if (sqfsRes.success && sqfsRes.files.length > 0) {
+          if (sqfsRes.tmpDir) tempDirsToCleanup.push(sqfsRes.tmpDir);
+          status.analyzers.sevenZip = 'completed';
+          installerFiles = sqfsRes.files;
+          if (sqfsRes.truncated) {
+            status.coverageState = 'PARTIAL';
+            status.error = 'AppImage extraction exceeded safety caps; some files were not analyzed';
           }
         }
       }

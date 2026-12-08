@@ -342,7 +342,7 @@ test('failed acquisition keeps the alert checkpoint and resumes without alerting
   }
 });
 
-test('selectArtifacts prioritizes macOS Apple Silicon across desktop and CLI components', () => {
+test('selectArtifacts prioritizes fast Ubuntu desktop builds over DMG and darwin-arm64 for CLIs', () => {
   const desktopCandidate = {
     artifacts: [
       { target: 'darwin-arm64', url: 'https://example.com/Devin-darwin-arm64.dmg' },
@@ -354,7 +354,12 @@ test('selectArtifacts prioritizes macOS Apple Silicon across desktop and CLI com
   };
   const selectedDesktop = selectArtifacts(desktopCandidate, { type: 'desktop' });
   assert.equal(selectedDesktop.length, 1);
-  assert.equal(selectedDesktop[0].target, 'darwin-arm64');
+  assert.equal(selectedDesktop[0].target, 'linux-x64');
+
+  const dmgOnlyDesktop = {
+    artifacts: [{ target: 'darwin-universal', url: 'https://example.com/Codex.dmg' }],
+  };
+  assert.equal(selectArtifacts(dmgOnlyDesktop, { type: 'desktop' })[0].target, 'darwin-universal');
 
   const cliCandidate = {
     artifacts: [
