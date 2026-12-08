@@ -231,6 +231,7 @@ export function scoreFinding(finding, context = {}) {
   // low-confidence-candidates.txt instead of polluting high-signal leaks.txt / Telegram).
   const hasStrongEvidence = Boolean(
     isAstStructural ||
+    finding.discoveryMethod === 'context_model_slot' ||
     finding.discoveryMethod === 'ast_call_gate' ||
     finding.discoveryMethod === 'ast_config_object' ||
     effectiveDormant ||

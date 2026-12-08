@@ -8,6 +8,8 @@ import { extractSourceMap } from '../reverse-tracker/extraction/sourcemap.mjs';
 import { fetchCodexCli } from '../reverse-tracker/sources/openai.mjs';
 import { fetchClaudeCode } from '../reverse-tracker/sources/anthropic.mjs';
 import { fetchOpenCodeCli } from '../reverse-tracker/sources/other.mjs';
+import { matchSignalsInText } from '../reverse-tracker/finder/rules.mjs';
+import { scoreFinding, TIERS } from '../reverse-tracker/finder/scorer.mjs';
 
 test('isSafeRelativePath prevents path traversal (zip-slip)', () => {
   assert.equal(isSafeRelativePath('package.json'), true);
@@ -195,4 +197,15 @@ test('CLI source adapters resolve early channels and optionalDependencies native
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test('context_model_slot promotes unknown codenames out of WEAK SIGNAL without hardcoded prefixes', () => {
+  const hits = matchSignalsInText('const cfg = { default_model: "strawberry-9" };', 'cli.js', 'js');
+  const found = hits.find((h) => h.value === 'strawberry-9');
+  assert.ok(found);
+  assert.equal(found.discoveryMethod, 'context_model_slot');
+
+  const scored = scoreFinding(found, { isNewInDiff: true, isFirstEverSeen: true });
+  assert.notEqual(scored.tier, TIERS.WEAK_SIGNAL);
+  assert.notEqual(scored.tier, TIERS.HIDDEN);
 });

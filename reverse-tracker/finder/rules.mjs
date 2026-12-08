@@ -560,6 +560,7 @@ export function matchSignalsInText(text, filePath = '', artifactClass = 'text') 
               category: CATEGORIES.MODEL_ID,
               value: val,
               context: fullContext,
+              discoveryMethod: isSlot ? 'context_model_slot' : null,
               hasDormantMarker: Boolean(matchedMarker),
               dormantMarker: matchedMarker,
               activationStatus: defaultActivation,
