@@ -34,43 +34,53 @@ async function fetchSafe(url, options = {}) {
 }
 
 /**
- * 1. Google Cloud SKU Catalog Fetcher (parallel across all AI model/vendor filters)
+ * 1. Google Cloud SKU Catalog Fetcher (bounded concurrency + retry to avoid 429 rate limits)
  */
 export async function fetchGcpSkus() {
   const allSkus = new Map();
+  const queue = [...LEAK_CONFIG.endpoints.gcpSkus];
+  const CONCURRENCY = 3;
 
-  const results = await Promise.allSettled(
-    LEAK_CONFIG.endpoints.gcpSkus.map(async (item) => {
-      const res = await fetchSafe(item.url);
-      let text = await res.text();
-      if (text.startsWith(")]}'")) {
-        text = text.substring(text.indexOf('\n') + 1);
-      }
-      return { filter: item.filter, data: JSON.parse(text) };
-    })
-  );
-
-  for (const res of results) {
-    if (res.status !== 'fulfilled') continue;
-    const { filter, data } = res.value;
-    const groups = data.skus || [];
-    for (const grp of groups) {
-      const category = grp.category || 'General';
-      const service = grp.cloud_service_id || 'GCP';
-      for (const s of grp.skus || []) {
-        if (s.sku_id && !allSkus.has(s.sku_id)) {
-          allSkus.set(s.sku_id, {
-            skuId: s.sku_id,
-            description: s.description || 'Unknown SKU',
-            category,
-            service,
-            filter,
-          });
+  async function worker() {
+    while (queue.length > 0) {
+      const item = queue.shift();
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const res = await fetchSafe(item.url);
+          let text = await res.text();
+          if (text.startsWith(")]}'")) {
+            text = text.substring(text.indexOf('\n') + 1);
+          }
+          const data = JSON.parse(text);
+          const groups = data.skus || [];
+          for (const grp of groups) {
+            const category = grp.category || 'General';
+            const service = grp.cloud_service_id || 'GCP';
+            for (const s of grp.skus || []) {
+              if (s.sku_id && !allSkus.has(s.sku_id)) {
+                allSkus.set(s.sku_id, {
+                  skuId: s.sku_id,
+                  description: s.description || 'Unknown SKU',
+                  category,
+                  service,
+                  filter: item.filter,
+                });
+              }
+            }
+          }
+          break;
+        } catch (err) {
+          if (attempt === 2) {
+            console.warn(`[Leak Tracker] GCP SKU filter '${item.filter}' failed:`, err.message);
+          } else {
+            await new Promise((r) => setTimeout(r, 400));
+          }
         }
       }
     }
   }
 
+  await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
   return Array.from(allSkus.values());
 }
 
