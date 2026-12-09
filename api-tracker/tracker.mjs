@@ -226,6 +226,53 @@ async function runPreleakTrack(cliWebhook) {
         merged[key] = {
           models: { ...(previous[key]?.models || {}), ...(val?.models || {}) },
         };
+      } else if (key === 'arenaCatalog') {
+        merged[key] = {
+          catalogModels: { ...(previous[key]?.catalogModels || {}), ...(val?.catalogModels || {}) },
+          platformModels: { ...(previous[key]?.platformModels || {}), ...(val?.platformModels || {}) },
+        };
+      } else if (key === 'opencodeModels' || key === 'kimiApi') {
+        merged[key] = {
+          models: { ...(previous[key]?.models || {}), ...(val?.models || {}) },
+        };
+      } else if (key === 'claudeBootstrap') {
+        merged[key] = {
+          features: { ...(previous[key]?.features || {}), ...(val?.features || {}) },
+          statsigKeys: unionSorted(previous[key]?.statsigKeys, val?.statsigKeys),
+        };
+      } else if (key === 'higgsfieldApi') {
+        merged[key] = {
+          jobTypes: { ...(previous[key]?.jobTypes || {}), ...(val?.jobTypes || {}) },
+          costTables: { ...(previous[key]?.costTables || {}), ...(val?.costTables || {}) },
+          promoDates: { ...(previous[key]?.promoDates || {}), ...(val?.promoDates || {}) },
+          noticeTitles: unionSorted(previous[key]?.noticeTitles, val?.noticeTitles),
+          privateRoutes: unionSorted(previous[key]?.privateRoutes, val?.privateRoutes),
+        };
+      } else if (key === 'zaiApi') {
+        merged[key] = {
+          ...(val || {}),
+          features: { ...(previous[key]?.features || {}), ...(val?.features || {}) },
+          opModels: unionSorted(previous[key]?.opModels, val?.opModels),
+        };
+      } else if (key === 'volcengineConfig') {
+        merged[key] = mergeMonotonicSection(previous[key], val, ['modelRefs', 'paths']);
+      } else if (key === 'openaiAdsStaging') {
+        merged[key] = mergeMonotonicSection(previous[key], val, ['routes']);
+      } else if (key === 'frontierBenchmarks') {
+        merged[key] = {
+          epochModels: { ...(previous[key]?.epochModels || {}), ...(val?.epochModels || {}) },
+          epochBenchmarks: unionSorted(previous[key]?.epochBenchmarks, val?.epochBenchmarks),
+          cognitionModels: unionSorted(previous[key]?.cognitionModels, val?.cognitionModels),
+        };
+      } else if (key === 'antigravityUpdater') {
+        merged[key] = {
+          ...(val || {}),
+          releaseVersions: unionSorted(previous[key]?.releaseVersions, val?.releaseVersions),
+        };
+      } else if (key === 'deepseekDocs') {
+        merged[key] = {
+          docs: { ...(previous[key]?.docs || {}), ...(val?.docs || {}) },
+        };
       } else {
         merged[key] = val;
       }

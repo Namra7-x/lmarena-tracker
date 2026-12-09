@@ -30,6 +30,17 @@ import {
   extractFlowithWebAndSitemap,
   parsePerplexityModelsConfig,
   parseFalModels,
+  parseArenaCatalogAndPlatform,
+  parseOpencodeExperimental,
+  parseClaudeBootstrap,
+  parseHiggsfieldApi,
+  parseKimiAvailableModels,
+  parseZaiConfigAndOps,
+  parseVolcengineConfigs,
+  extractOpenAiAdsStagingSignals,
+  parseFrontierBenchmarks,
+  parseAntigravityUpdater,
+  parseDeepseekSearchIndex,
   diffPreleakState,
 } from '../api-tracker/preleak.mjs';
 
@@ -453,5 +464,140 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
         assert.ok(f.value.length <= 1024);
       }
     }
+  });
+
+  it('parses and diffs Tier-S/A frontier sources and DeepSeek docs search index', () => {
+    const arenaPrev = parseArenaCatalogAndPlatform(
+      [{ arena: 'text', models: [{ id: '1', publicName: 'gpt-6.2-sol', organization: 'OpenAI' }] }],
+      { models: [{ id: 'claude-fable-5-2', provider: 'anthropic', pricing: { input: 5, output: 25 } }] }
+    );
+    const arenaCurr = parseArenaCatalogAndPlatform(
+      [
+        {
+          arena: 'text',
+          models: [
+            { id: '1', publicName: 'gpt-6.2-sol', organization: 'OpenAI' },
+            { id: '2', publicName: 'gemini-4-carbon-high', organization: 'Google' },
+          ],
+        },
+      ],
+      {
+        models: [
+          { id: 'claude-fable-5-2', provider: 'anthropic', pricing: { input: 5, output: 25 } },
+          { id: 'qwen4-max', provider: 'alibaba', pricing: { input: 2, output: 6 } },
+        ],
+      }
+    );
+
+    const ocPrev = parseOpencodeExperimental({ p: { models: { m1: { id: 'm1', family: 'f1' } } } });
+    const ocCurr = parseOpencodeExperimental({
+      p: { models: { m1: { id: 'm1', family: 'f1' }, m2: { id: 'opus-5.5', family: 'claude', cost: { input: 5, output: 25 } } } },
+    });
+
+    const cbPrev = parseClaudeBootstrap({ growthbook: { features: { memory_tools: { defaultValue: false } } } });
+    const cbCurr = parseClaudeBootstrap({
+      growthbook: { features: { memory_tools: { defaultValue: true }, cncf_ultra: { defaultValue: true } } },
+    });
+
+    const hfPrev = parseHiggsfieldApi({
+      access: { items: [{ job_set_type: 'wan3_0', available_to_guests: false }] },
+      costs: { data: [{ job_set_type: 'wan3_0', cost: [{ resolution: '720p', cost_per_second: 1.5 }] }] },
+      datetimes: [],
+      notices: {},
+      manifest: { '/_private/ads-studio': {} },
+    });
+    const hfCurr = parseHiggsfieldApi({
+      access: {
+        items: [
+          { job_set_type: 'wan3_0', available_to_guests: false },
+          { job_set_type: 'nano_banana_3', available_to_guests: false },
+        ],
+      },
+      costs: {
+        data: [
+          { job_set_type: 'wan3_0', cost: [{ resolution: '720p', cost_per_second: 1.5 }] },
+          { job_set_type: 'nano_banana_3', cost: [{ resolution: 'default', cost_per_second: 0.5 }] },
+        ],
+      },
+      datetimes: [{ source: 'seedance_2_5', datetimes: ['2026-12-10'] }],
+      notices: { job_set_notices: [{ job_set_type: 'veo_3_1' }] },
+      manifest: { '/_private/ads-studio': {}, '/_private/supercomputer': {} },
+    });
+
+    const kimiPrev = parseKimiAvailableModels({ availableModels: [{ kimiPlusId: 'ok-computer', displayName: 'K3' }] });
+    const kimiCurr = parseKimiAvailableModels({
+      availableModels: [
+        { kimiPlusId: 'ok-computer', displayName: 'K3' },
+        { kimiPlusId: 'k3d1-agent', displayName: 'K3.1 Pro' },
+      ],
+    });
+
+    const zaiPrev = parseZaiConfigAndOps({ features: { enable_mcp: false }, default_ppt_model: 'glm-5.3' }, {});
+    const zaiCurr = parseZaiConfigAndOps(
+      { features: { enable_mcp: true }, default_ppt_model: 'glm-5.4' },
+      { data: { title: 'GLM-5.4 Launch' } }
+    );
+
+    const volcPrev = parseVolcengineConfigs({ data: [{ title: 'Seed-2.1 Pro' }] }, {});
+    const volcCurr = parseVolcengineConfigs({ data: [{ title: 'Seed-2.1 Pro' }, { title: 'Seedance 2.5' }] }, {});
+
+    const adsPrev = extractOpenAiAdsStagingSignals('<a href="/api/campaigns">c</a>', []);
+    const adsCurr = extractOpenAiAdsStagingSignals('<a href="/api/campaigns">c</a><a href="/api/ads/v2">a</a>', []);
+
+    const benchPrev = parseFrontierBenchmarks(
+      { models: { 'Claude Fable 5.2': { slug: 'claude-fable-5-2', organization: ['Anthropic'], eci: 172.87 } }, benchmarks: ['FrontierMath'] },
+      { models: ['SWE-2.1'] }
+    );
+    const benchCurr = parseFrontierBenchmarks(
+      {
+        models: {
+          'Claude Fable 5.2': { slug: 'claude-fable-5-2', organization: ['Anthropic'], eci: 172.87 },
+          'Gemini 4 Neon': { slug: 'gemini-4-neon', organization: ['Google'], eci: 175.1 },
+        },
+        benchmarks: ['FrontierMath', 'FrontierMath-Private'],
+      },
+      { models: ['SWE-2.1', 'GPT-6.2-Astra'] }
+    );
+
+    const agPrev = parseAntigravityUpdater({ version: '2.10.0', ideVersion: '1.100.0' }, [{ version: '2.10.0' }]);
+    const agCurr = parseAntigravityUpdater({ version: '2.11.0', ideVersion: '1.101.0' }, [{ version: '2.10.0' }, { version: '2.11.0' }]);
+
+    const dsPrev = parseDeepseekSearchIndex([{ documents: [{ u: '/api/asr/', t: 'ASR API' }] }]);
+    const dsCurr = parseDeepseekSearchIndex([
+      { documents: [{ u: '/api/asr/', t: 'ASR API' }, { u: '/api/v4-reasoner/', t: 'DeepSeek V4 Reasoner' }] },
+    ]);
+
+    const events = diffPreleakState(
+      {
+        arenaCatalog: arenaCurr,
+        opencodeModels: ocCurr,
+        claudeBootstrap: cbCurr,
+        higgsfieldApi: hfCurr,
+        kimiApi: kimiCurr,
+        zaiApi: zaiCurr,
+        volcengineConfig: volcCurr,
+        openaiAdsStaging: adsCurr,
+        frontierBenchmarks: benchCurr,
+        antigravityUpdater: agCurr,
+        deepseekDocs: dsCurr,
+      },
+      {
+        arenaCatalog: arenaPrev,
+        opencodeModels: ocPrev,
+        claudeBootstrap: cbPrev,
+        higgsfieldApi: hfPrev,
+        kimiApi: kimiPrev,
+        zaiApi: zaiPrev,
+        volcengineConfig: volcPrev,
+        openaiAdsStaging: adsPrev,
+        frontierBenchmarks: benchPrev,
+        antigravityUpdater: agPrev,
+        deepseekDocs: dsPrev,
+      }
+    );
+
+    assert.equal(events.length, 11);
+    const embeds = buildPreleakEmbeds(events);
+    assert.equal(embeds.length, 11);
   });
 });
