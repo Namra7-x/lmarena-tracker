@@ -11,6 +11,7 @@ import { fetchOpenCodeCli } from '../reverse-tracker/sources/other.mjs';
 import { generateInsidersCandidates, fetchAntigravityInsiders } from '../reverse-tracker/sources/google.mjs';
 import { matchSignalsInText } from '../reverse-tracker/finder/rules.mjs';
 import { scoreFinding, TIERS } from '../reverse-tracker/finder/scorer.mjs';
+import { isRelevantLabUrl, mergeUrlRecords } from '../reverse-tracker/pipeline/dump_urls.mjs';
 
 test('isSafeRelativePath prevents path traversal (zip-slip)', () => {
   assert.equal(isSafeRelativePath('package.json'), true);
@@ -266,4 +267,42 @@ test('extractTar preserves extensionless native binaries under package/vendor/',
   ]);
   const files = extractTar(zlib.gzipSync(tar));
   assert.ok(files.some((f) => f.path === 'package/vendor/aarch64-apple-darwin/codex/codex'));
+});
+
+test('dump_urls filters noise and merges/groups lab URLs cleanly', () => {
+  assert.equal(isRelevantLabUrl('https://api.openai.com/v1/responses'), true);
+  assert.equal(isRelevantLabUrl('https://www.w3.org/2000/svg'), false);
+  assert.equal(isRelevantLabUrl('https://example.com/logo.png'), false);
+  assert.equal(isRelevantLabUrl('http://localhost:3000/api'), false);
+
+  const merged = mergeUrlRecords([
+    {
+      url: 'https://api.openai.com/v1/responses',
+      family: 'openai',
+      source: 'codex-cli',
+      file: 'dist/cli.js',
+      version: '0.1.0',
+    },
+    {
+      url: 'https://api.openai.com/v1/responses',
+      family: 'openai',
+      source: 'codex-cli',
+      file: 'dist/other.js',
+      version: '0.1.0',
+    },
+    {
+      url: 'https://claude.ai/api/internal/flags',
+      family: 'anthropic',
+      source: 'claude-code',
+      file: 'cli.js',
+      version: '2.0.0',
+    },
+  ]);
+
+  assert.equal(merged.flatUrls.length, 2);
+  assert.ok(merged.flatUrls.includes('https://api.openai.com/v1/responses'));
+  assert.ok(merged.flatUrls.includes('https://claude.ai/api/internal/flags'));
+  assert.ok(merged.grouped && typeof merged.grouped === 'object');
+  assert.ok(merged.grouped.openai);
+  assert.ok(merged.grouped.anthropic);
 });

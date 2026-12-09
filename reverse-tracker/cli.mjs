@@ -215,8 +215,27 @@ async function main() {
     return;
   }
 
+  if (command === 'dump-urls') {
+    const { runUrlDump } = await import('./pipeline/dump_urls.mjs');
+    const familyArg = parseOption(args, 'family') || null;
+    const outArg = parseOption(args, 'out') || 'reports/url_dump';
+    const includeDmg = args.includes('--include-dmg');
+    const res = await runUrlDump({ family: familyArg, outDir: outArg, includeDmg });
+    console.log(`\n🎉 [Dump URLs] Saved ${res.totalUniqueUrls} unique URLs to ${res.outDir}`);
+    return;
+  }
+
+  if (command === 'merge-urls') {
+    const { mergeUrlDumpDirs } = await import('./pipeline/dump_urls.mjs');
+    const inArg = parseOption(args, 'in') || 'reports/partial_dumps';
+    const outArg = parseOption(args, 'out') || 'urls_dump';
+    const res = mergeUrlDumpDirs(inArg, outArg);
+    console.log(`\n🎉 [Merge URLs] Merged ${res.totalUniqueUrls} unique URLs to ${res.outDir}`);
+    return;
+  }
+
   console.log(
-    `Unknown command: ${command}. Usage: node cli.mjs [detect|scan|run|test-run|sdk] [--family=<id>] [--component=<id>] [--force]`,
+    `Unknown command: ${command}. Usage: node cli.mjs [detect|scan|run|test-run|sdk|dump-urls|merge-urls] [--family=<id>] [--component=<id>] [--force]`,
   );
 }
 
