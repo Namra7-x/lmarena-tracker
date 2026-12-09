@@ -95,15 +95,16 @@ function loadSnapshot() {
   }
 }
 
-function saveSnapshot(models, providers, pricing, missCounts = { models: {}, pricing: {} }) {
+function saveSnapshot(models, providers, pricing, missCounts = { models: {}, pricing: {} }, seenModels = []) {
+  const mergedSeen = Array.from(new Set([...(seenModels || []), ...Object.keys(models || {})])).sort();
   fs.writeFileSync(
     SNAPSHOT,
-    JSON.stringify({ models, providers, pricing, missCounts }, null, 2) + '\n',
+    JSON.stringify({ models, providers, pricing, missCounts, seenModels: mergedSeen }, null, 2) + '\n',
     'utf8'
   );
 }
 
-const REMOVAL_MISS_THRESHOLD = 3;
+const REMOVAL_MISS_THRESHOLD = 24;
 
 /**
  * Debounces CDN replica-skew removals: a model or pricing entry missing for < 3
@@ -142,12 +143,16 @@ export function applyAntiFlapMerge(oldData, newData, threshold = REMOVAL_MISS_TH
   }
 
   const mergedProviders = { ...prevProviders, ...(newData.providers || {}) };
+  const seenModels = Array.from(
+    new Set([...(oldData?.seenModels || []), ...Object.keys(prevModels), ...Object.keys(mergedModels)])
+  ).sort();
 
   return {
     models: mergedModels,
     providers: mergedProviders,
     pricing: mergedPricing,
     missCounts: { models: nextModelMiss, pricing: nextPriceMiss },
+    seenModels,
   };
 }
 
@@ -176,8 +181,9 @@ export function diff(oldData, newData) {
 
   const oldMids = new Set(Object.keys(om));
   const newMids = new Set(Object.keys(nm));
+  const prevSeen = new Set(oldData.seenModels || []);
 
-  for (const mid of [...newMids].filter((x) => !oldMids.has(x)).sort()) {
+  for (const mid of [...newMids].filter((x) => !oldMids.has(x) && !prevSeen.has(x)).sort()) {
     const m = nm[mid];
     const catList = Object.entries(m.arenas).map(([k, v]) => `${k}: ${v.join(', ')}`).join(' • ') || 'none';
     d.added.push([mid, m, catList]);
@@ -383,7 +389,7 @@ export async function runDesignTracker() {
   const d = diff(old, merged);
   if (!hasChanges(d)) {
     if (JSON.stringify(old.missCounts || {}) !== JSON.stringify(merged.missCounts)) {
-      saveSnapshot(merged.models, merged.providers, merged.pricing, merged.missCounts);
+      saveSnapshot(merged.models, merged.providers, merged.pricing, merged.missCounts, merged.seenModels);
     }
     console.log('DesignArena: no changes.');
     return;
@@ -391,7 +397,7 @@ export async function runDesignTracker() {
 
   const msg = buildMessage(d);
   await notifyDiscord(msg);
-  saveSnapshot(merged.models, merged.providers, merged.pricing, merged.missCounts);
+  saveSnapshot(merged.models, merged.providers, merged.pricing, merged.missCounts, merged.seenModels);
   console.log('DesignArena snapshot updated.');
 }
 

@@ -311,5 +311,10 @@ describe('Leak Tracker — Notifier & Embed Formatter Verification', () => {
     const d3 = diffDesignArena(merged2, merged3);
     assert.equal(d3.removed.length, 1);
     assert.equal(d3.removed[0][0], 'kentucky');
+
+    // Re-appearing kentucky later must NOT trigger a duplicate "New model" alert when seenModels tracks it
+    const merged4 = applyAntiFlapMerge(merged3, oldState, 3);
+    const d4 = diffDesignArena(merged3, merged4);
+    assert.equal(d4.added.length, 0, 'Must never re-alert on already-seen model reappearing');
   });
 });
