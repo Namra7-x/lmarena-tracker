@@ -3,7 +3,7 @@
   "componentId": "cursor-desktop",
   "version": "3.33.34",
   "observedVersion": "3.33.38",
-  "scannedVersion": "3.33.34",
+  "scannedVersion": "3.33.38",
   "deliveredVersion": "3.33.34",
   "alertedVersion": "3.33.38",
   "releaseId": "cursor-desktop@3.33.34-da7d658efea8",
@@ -11,12 +11,12 @@
   "channel": "stable",
   "versionScheme": "semver",
   "identityFingerprint": "8e3651da9a6302a85d91c878db17544d07eaefca93890d35b1fe1ddc42b85add",
-  "diagnosticFingerprint": "4456031c4ce757a5b540d2223ca5ce76490e88580a9c25151c8ac261c2277716",
-  "scanId": "CR-20261208-001",
+  "diagnosticFingerprint": null,
+  "scanId": "CR-20261209-001",
   "coverageState": "PARTIAL",
   "lastSuccessfulScan": "2026-12-05T02:11:25.342Z",
-  "lastFailureTime": "2026-12-08T17:46:58.118Z",
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastFailureTime": "2026-12-09T04:08:39.497Z",
+  "lastDeliveryStatus": "PARTIAL",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -32,16 +32,47 @@
     "scanId": "CR-20261209-001",
     "version": "3.33.38",
     "releaseKey": "886ad5e28c999296b90b994fad1ffeaf",
-    "status": "ALERTED",
+    "status": "PARTIAL",
     "alertSent": true,
     "alertMessageId": 878,
-    "expectedFiles": [],
-    "deliveredFiles": [],
+    "expectedFiles": [
+      "leaks.txt",
+      "diff.txt",
+      "strings.txt.gz",
+      "urls.txt",
+      "models-and-pricing.txt",
+      "scan-summary.txt"
+    ],
+    "deliveredFiles": [
+      "leaks.txt",
+      "diff.txt",
+      "strings.txt.gz",
+      "urls.txt",
+      "models-and-pricing.txt",
+      "scan-summary.txt"
+    ],
     "failedFiles": [],
-    "createdAt": "2026-12-09T04:06:16.691Z",
-    "updatedAt": "2026-12-09T04:06:16.691Z"
+    "coverageState": "PARTIAL",
+    "createdAt": "2026-12-09T04:08:39.497Z",
+    "updatedAt": "2026-12-09T04:08:39.497Z"
   },
   "deliveryLedger": [
+    {
+      "scanId": "CR-20261209-001",
+      "version": "3.33.38",
+      "status": "PARTIAL",
+      "coverageState": "PARTIAL",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt.gz",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-09T04:08:39.497Z"
+    },
     {
       "scanId": "CR-20261208-001",
       "version": "3.33.34",
@@ -7201,37 +7232,17 @@
   ],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [
     "linux-x64: extraction partial (APPIMAGE extraction failed)"
   ],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 164696,
-    "peakMemoryMb": 2812
+    "executionTimeMs": 121402,
+    "peakMemoryMb": 2806
   },
   "knownSignals": {}
 }
