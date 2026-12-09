@@ -3,7 +3,7 @@
   "componentId": "droid-cli",
   "version": "1.29.0",
   "observedVersion": "1.30.0",
-  "scannedVersion": "1.29.0",
+  "scannedVersion": "1.30.0",
   "deliveredVersion": "1.29.0",
   "alertedVersion": "1.30.0",
   "releaseId": "droid@1.29.0",
@@ -12,36 +12,53 @@
   "versionScheme": "semver",
   "identityFingerprint": "679add5834174457d139db4fa28b9cc51063df80232b39c633ce6ae23f6aaa28",
   "diagnosticFingerprint": null,
-  "scanId": "DR-20261208-001",
-  "coverageState": "COMPLETE",
+  "scanId": "DR-20261209-001",
+  "coverageState": "FAILED",
   "lastSuccessfulScan": "2026-12-08T06:21:46.546Z",
-  "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastFailureTime": "2026-12-09T02:53:08.842Z",
+  "lastDeliveryStatus": "PARTIAL",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
-    "acornAst": "completed",
+    "acornAst": "skipped",
     "goReSym": "skipped",
     "sourceMap": "skipped",
     "sevenZip": "skipped",
     "asar": "skipped",
     "tar": "skipped",
     "zip": "skipped",
-    "multiEncodingScanner": "completed"
+    "multiEncodingScanner": "skipped"
   },
   "pendingDelivery": {
     "scanId": "DR-20261209-001",
     "version": "1.30.0",
     "releaseKey": "f8f07270985ebcbd1539077ccf3564c4",
-    "status": "ALERTED",
+    "status": "PARTIAL",
     "alertSent": true,
     "alertMessageId": 870,
-    "expectedFiles": [],
+    "expectedFiles": [
+      "leaks.txt",
+      "diff.txt",
+      "strings.txt",
+      "urls.txt",
+      "models-and-pricing.txt",
+      "scan-summary.txt"
+    ],
     "deliveredFiles": [],
     "failedFiles": [],
-    "createdAt": "2026-12-09T02:53:04.972Z",
-    "updatedAt": "2026-12-09T02:53:04.972Z"
+    "coverageState": "FAILED",
+    "createdAt": "2026-12-09T02:53:08.842Z",
+    "updatedAt": "2026-12-09T02:53:08.842Z"
   },
   "deliveryLedger": [
+    {
+      "scanId": "DR-20261209-001",
+      "version": "1.30.0",
+      "status": "PARTIAL",
+      "coverageState": "FAILED",
+      "deliveredFiles": [],
+      "failedFiles": [],
+      "at": "2026-12-09T02:53:08.842Z"
+    },
     {
       "scanId": "DR-20261208-001",
       "version": "1.29.0",
@@ -720,34 +737,6 @@
     },
     {
       "category": "model_id",
-      "value": "o1",
-      "score": 35,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "droid/bunfs-module-6.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "o3",
-      "score": 35,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "droid/bunfs-module-6.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
       "value": "glob-preview",
       "score": 34,
       "tier": "WEAK SIGNAL",
@@ -1234,20 +1223,6 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "droid",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "cli",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "droid/bunfs-module-6.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6941,35 +6916,17 @@
   ],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "lastCoverageGaps": [],
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
+  "lastCoverageGaps": [
+    "darwin-arm64: Failed to download https://downloads.factory.ai/factory-cli/releases/1.30.0/darwin/arm64/droid: HTTP 403 client error downloading https://downloads.factory.ai/factory-cli/releases/1.30.0/darwin/arm64/droid"
+  ],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 20039,
-    "peakMemoryMb": 442
+    "executionTimeMs": 4715,
+    "peakMemoryMb": 319
   },
   "knownSignals": {}
 }
