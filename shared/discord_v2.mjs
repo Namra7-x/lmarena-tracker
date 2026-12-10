@@ -1,11 +1,10 @@
 /**
- * Shared Discord Components V2 Builder & Webhook Dispatcher
- * Converts rich tracker events/embeds into modern Discord Components V2 cards
- * (Container + Section + Real Brand Logo Thumbnail + Separators + Link Buttons + Subtext)
- * with automatic fallback to legacy embeds if Discord rejects a V2 payload.
+ * Shared Discord Rich Embed & Mobile-Notification Webhook Dispatcher (Option A)
+ * Formats clean embeds with real brand logos, compact HF/spec layouts, clickable links,
+ * and a 1-line root `content` summary so iOS/Android push notifications never appear blank.
  */
 
-export const COMPONENTS_V2_FLAG = 32768; // 1 << 15 (IS_COMPONENTS_V2)
+export const COMPONENTS_V2_FLAG = 32768; // Retained for backwards-compat exports
 
 export const LAB_LOGOS = {
   qwen: 'https://avatars.githubusercontent.com/u/141221163?s=200&v=4',
@@ -75,146 +74,71 @@ function truncateText(text, maxLen) {
   return s.slice(0, Math.max(0, maxLen - 3)) + '...';
 }
 
-function extractInlineLinks(fields = []) {
-  const links = [];
-  for (const f of fields) {
-    if (/quick\s*links|links/i.test(f?.name || '')) {
-      const matches = [...String(f.value || '').matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)];
-      for (const m of matches) {
-        links.push({ label: m[1].slice(0, 80), url: m[2] });
-      }
+/**
+ * Builds a concise 1-line push notification `content` summary from an embed batch
+ * so mobile iOS/Android lock screens show readable leak headlines immediately.
+ */
+export function buildPushContentSummary(embeds = []) {
+  if (!Array.isArray(embeds) || embeds.length === 0) return '';
+  const first = embeds[0] || {};
+  const title = String(first.title || 'Signal Update').trim();
+
+  // Extract first 2-3 bullet/item previews from fields if present
+  const samples = [];
+  for (const f of first.fields || []) {
+    if (/quick\s*links/i.test(f?.name || '')) continue;
+    const lines = String(f?.value || '')
+      .split('\n')
+      .map((l) => l.replace(/^[•\-\s]+/, '').replace(/[`*]/g, '').trim())
+      .filter(Boolean);
+    for (const line of lines) {
+      samples.push(line.slice(0, 48));
+      if (samples.length >= 2) break;
     }
+    if (samples.length >= 2) break;
   }
-  return links.slice(0, 5);
+
+  const extraCount = embeds.length > 1 ? ` (+${embeds.length - 1} more)` : '';
+  const samplePart = samples.length > 0 ? ` — ${samples.join(', ')}` : '';
+  return truncateText(`**${title}**${samplePart}${extraCount}`, 220);
 }
 
 /**
- * Converts a legacy Discord embed object into a Components V2 Container (type: 17).
+ * Enhances a legacy embed with a verified brand logo thumbnail and optional compact layout
+ * (folding inline fields into description so HF cards stay tight and scannable).
  */
-export function buildV2ContainerFromEmbed(embed = {}, options = {}) {
-  const title = embed.title ? `## ${embed.title}` : '## Update';
-  const desc = embed.description ? truncateText(embed.description, 1200) : '';
-  const headerText = desc ? `${title}\n${desc}` : title;
-
-  const logoHint = `${embed.title || ''} ${embed.url || ''} ${embed.footer?.text || ''} ${embed.author?.name || ''}`;
+export function enhanceEmbed(embed = {}, options = {}) {
+  const out = { ...embed };
+  const logoHint = `${out.title || ''} ${out.url || ''} ${out.footer?.text || ''} ${out.author?.name || ''}`;
   const logoUrl = resolveBrandLogo(
     logoHint,
-    embed.thumbnail?.url || embed.author?.icon_url || options.fallbackLogo
+    out.thumbnail?.url || out.author?.icon_url || options.fallbackLogo
   );
 
-  const containerChildren = [];
-
-  // Top Section (Header + Right-Side Brand Logo Thumbnail)
-  if (logoUrl) {
-    containerChildren.push({
-      type: 9, // Section
-      components: [{ type: 10, content: truncateText(headerText, 1800) }],
-      accessory: {
-        type: 11, // Thumbnail
-        media: { url: logoUrl },
-        description: truncateText(embed.author?.name || embed.title || 'Logo', 100),
-      },
-    });
-  } else {
-    containerChildren.push({
-      type: 10,
-      content: truncateText(headerText, 1800),
-    });
+  if (logoUrl && !out.thumbnail?.url) {
+    out.thumbnail = { url: logoUrl };
   }
 
-  // Body Fields (skip redundant Quick Links field since we render native ActionRow buttons)
-  const rawBodyFields = (embed.fields || []).filter((f) => !/^🔗?\s*Quick\s*Links$/i.test(String(f?.name || '').trim()));
-  const inlineFields = options.compact ? rawBodyFields.filter((f) => f?.inline) : [];
-  const bodyFields = options.compact ? rawBodyFields.filter((f) => !f?.inline) : rawBodyFields;
-
-  if (inlineFields.length > 0) {
-    const compactLine = inlineFields
-      .map((f) => `${String(f.name || '').replace(/^[^\w]+/, '').trim()}: ${String(f.value || '').trim()}`)
-      .join(' • ');
-    containerChildren[0].components[0].content = truncateText(
-      `${containerChildren[0].components[0].content}\n${compactLine}`,
-      1800
-    );
-  }
-
-  if (bodyFields.length > 0) {
-    containerChildren.push({ type: 14, divider: true, spacing: 1 });
-
-    // Combine compact inline fields or render clean markdown sections
-    let remainingBudget = 1900;
-    const chunks = [];
-    let currentChunk = '';
-
-    for (const f of bodyFields) {
-      const name = String(f?.name || '').trim();
-      const val = String(f?.value || '').trim();
-      if (!val) continue;
-      const block = name ? `**${name}**\n${val}` : val;
-      if (currentChunk && currentChunk.length + block.length + 2 > 950) {
-        chunks.push(currentChunk);
-        currentChunk = block;
-      } else {
-        currentChunk = currentChunk ? `${currentChunk}\n\n${block}` : block;
-      }
-    }
-    if (currentChunk) chunks.push(currentChunk);
-
-    for (const chunk of chunks.slice(0, 6)) {
-      if (remainingBudget <= 80) break;
-      const clipped = truncateText(chunk, remainingBudget);
-      containerChildren.push({ type: 10, content: clipped });
-      remainingBudget -= clipped.length;
+  if (options.compact && Array.isArray(out.fields) && out.fields.length > 0) {
+    const inlineFields = out.fields.filter((f) => f?.inline);
+    const nonInlineFields = out.fields.filter((f) => !f?.inline);
+    if (inlineFields.length > 0) {
+      const compactLine = inlineFields
+        .map((f) => `${String(f.name || '').replace(/^[^\w]+/, '').trim()}: ${String(f.value || '').trim()}`)
+        .join(' • ');
+      out.description = out.description ? `${out.description}\n${compactLine}` : compactLine;
+      out.fields = nonInlineFields;
     }
   }
 
-  // Action Row Link Buttons (style: 5)
-  const extractedLinks = extractInlineLinks(embed.fields || []);
-  const buttons = options.buttons?.length
-    ? options.buttons
-    : extractedLinks.length
-    ? extractedLinks
-    : embed.url
-    ? [{ label: options.buttonLabel || 'Open Source', url: embed.url }]
-    : [];
-
-  const validButtons = buttons
-    .filter((b) => b?.url && b.url.startsWith('https://'))
-    .slice(0, 5)
-    .map((b) => ({
-      type: 2,
-      style: 5,
-      label: truncateText(b.label || 'Open', 80),
-      url: b.url,
-    }));
-
-  if (validButtons.length > 0) {
-    containerChildren.push({ type: 14, divider: false, spacing: 1 });
-    containerChildren.push({ type: 1, components: validButtons });
-  }
-
-  // Dimmed Subtext Footer + Live Relative Timestamp
-  const unixSec = embed.timestamp
-    ? Math.floor(new Date(embed.timestamp).getTime() / 1000)
-    : Math.floor(Date.now() / 1000);
-  const footerBase = embed.footer?.text || 'Early Signal Tracker';
-  containerChildren.push({
-    type: 10,
-    content: `-# ${truncateText(footerBase, 140)} • <t:${unixSec}:R>`,
-  });
-
-  return {
-    type: 17, // Container
-    accent_color: typeof embed.color === 'number' ? embed.color : 0x5865f2,
-    spoiler: false,
-    components: containerChildren,
-  };
+  return out;
 }
 
-export function buildV2WebhookPayload(embeds = [], options = {}) {
-  const containers = embeds.map((e) => buildV2ContainerFromEmbed(e, options));
+export function buildRichWebhookPayload(embeds = [], options = {}) {
+  const enhanced = embeds.map((e) => enhanceEmbed(e, options));
   const payload = {
-    flags: COMPONENTS_V2_FLAG,
-    components: containers,
+    content: buildPushContentSummary(enhanced),
+    embeds: enhanced,
   };
   if (options.username) payload.username = options.username;
   if (options.avatarUrl && isValidRasterImageUrl(options.avatarUrl)) {
@@ -224,51 +148,41 @@ export function buildV2WebhookPayload(embeds = [], options = {}) {
 }
 
 /**
- * Dispatches embeds as Discord Components V2 (one container per message or compact pairs <= 3800 chars),
- * automatically falling back to legacy `{ embeds }` if Discord rejects Components V2.
+ * Dispatches rich embeds in batches of up to 10 with a 1-line root `content` push headline
+ * so mobile notifications always display clear preview text while keeping clean Discord cards.
  */
 export async function sendDiscordV2Embeds(webhookUrl, embeds = [], options = {}) {
   if (!webhookUrl || !Array.isArray(embeds) || embeds.length === 0) {
     return { sent: 0, total: embeds?.length || 0 };
   }
 
-  const v2Url = withComponentsQuery(webhookUrl);
+  const BATCH_SIZE = 10;
   let sentCount = 0;
 
-  for (const embed of embeds) {
-    const v2Payload = buildV2WebhookPayload([embed], options);
+  for (let i = 0; i < embeds.length; i += BATCH_SIZE) {
+    const batch = embeds.slice(i, i + BATCH_SIZE);
+    const payload = buildRichWebhookPayload(batch, options);
+
     try {
-      const res = await fetch(v2Url, {
+      const res = await fetch(webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(v2Payload),
+        body: JSON.stringify(payload),
         signal: AbortSignal.timeout(options.timeoutMs || 10000),
       });
 
       if (res.ok) {
-        sentCount += 1;
+        sentCount += batch.length;
       } else {
         const errText = await res.text().catch(() => '');
-        console.warn(`[Discord V2] Fallback to legacy embed (${res.status}): ${errText.slice(0, 180)}`);
-        const legacyPayload = {
-          embeds: [embed],
-          ...(options.username ? { username: options.username } : {}),
-          ...(options.avatarUrl ? { avatar_url: options.avatarUrl } : {}),
-        };
-        const legRes = await fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(legacyPayload),
-          signal: AbortSignal.timeout(options.timeoutMs || 10000),
-        });
-        if (legRes.ok) sentCount += 1;
+        console.warn(`[Discord] Webhook HTTP ${res.status}: ${errText.slice(0, 180)}`);
       }
     } catch (err) {
-      console.error(`[Discord V2] Webhook send error: ${err.message}`);
+      console.error(`[Discord] Webhook send error: ${err.message}`);
     }
 
-    if (embeds.length > 1) {
-      await new Promise((r) => setTimeout(r, 350));
+    if (i + BATCH_SIZE < embeds.length) {
+      await new Promise((r) => setTimeout(r, 400));
     }
   }
 
