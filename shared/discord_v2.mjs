@@ -123,6 +123,23 @@ export function enhanceEmbed(embed = {}, options = {}) {
     out.thumbnail = { url: logoUrl };
   }
 
+  // Ensure every embed has a clean description inside the box so mobile push notifications
+  // show the headline + top items without floating text outside the embed box.
+  if (!out.description && Array.isArray(out.fields) && out.fields.length > 0) {
+    const firstNonLink = out.fields.find((f) => !/quick\s*links/i.test(f?.name || ''));
+    if (firstNonLink) {
+      const preview = String(firstNonLink.value || '')
+        .split('\n')
+        .slice(0, 2)
+        .map((l) => l.replace(/^[•\-\s]+/, '').trim())
+        .filter(Boolean)
+        .join(', ');
+      if (preview) {
+        out.description = truncateText(`**${firstNonLink.name}:** ${preview}`, 220);
+      }
+    }
+  }
+
   if (options.compact && Array.isArray(out.fields) && out.fields.length > 0) {
     const inlineFields = out.fields.filter((f) => f?.inline);
     const nonInlineFields = out.fields.filter((f) => !f?.inline);
@@ -141,7 +158,6 @@ export function enhanceEmbed(embed = {}, options = {}) {
 export function buildRichWebhookPayload(embeds = [], options = {}) {
   const enhanced = embeds.map((e) => enhanceEmbed(e, options));
   const payload = {
-    content: buildPushContentSummary(enhanced),
     embeds: enhanced,
   };
   if (options.username) payload.username = options.username;

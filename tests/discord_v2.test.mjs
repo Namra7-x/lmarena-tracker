@@ -39,11 +39,10 @@ describe('Discord Rich Embed & Mobile Push Notification Builder', () => {
     );
   });
 
-  it('builds 1-line mobile push notification content summary and folds compact HF inline fields', () => {
+  it('keeps everything cleanly inside the embed box (no outside content) and populates description for push previews', () => {
     const embed = {
       title: '🚨 Arena.ai — New Stealth Models',
       url: 'https://arena.ai/nextjs-api/model-catalog',
-      description: 'Detected new unannounced models.',
       color: 0xf59e0b,
       fields: [
         { name: '📂 Resource Type', value: '`Model`', inline: true },
@@ -54,8 +53,7 @@ describe('Discord Rich Embed & Mobile Push Notification Builder', () => {
     };
 
     const payload = buildRichWebhookPayload([embed], { username: 'API Tracker', compact: true });
-    assert.ok(payload.content.includes('Arena.ai — New Stealth Models'));
-    assert.ok(payload.content.length <= 220);
+    assert.equal(payload.content, undefined, 'Must NOT render floating text outside the embed box');
     assert.equal(payload.flags, undefined, 'Must NOT set IS_COMPONENTS_V2 so mobile push notifications render');
     assert.equal(payload.embeds.length, 1);
     assert.equal(payload.embeds[0].thumbnail.url, LAB_LOGOS.arena);
@@ -63,7 +61,7 @@ describe('Discord Rich Embed & Mobile Push Notification Builder', () => {
     assert.equal(payload.embeds[0].fields.length, 1);
   });
 
-  it('dispatches embeds with mobile push content via webhook', async () => {
+  it('dispatches clean embeds via webhook without floating outside content', async () => {
     const origFetch = globalThis.fetch;
     const calls = [];
     globalThis.fetch = async (url, init) => {
@@ -79,7 +77,7 @@ describe('Discord Rich Embed & Mobile Push Notification Builder', () => {
       );
       assert.equal(res.sent, 1);
       assert.equal(calls.length, 1);
-      assert.ok(calls[0].body.content.includes('Qwen3.8-Max'));
+      assert.equal(calls[0].body.content, undefined);
       assert.equal(calls[0].body.embeds[0].thumbnail.url, LAB_LOGOS.qwen);
     } finally {
       globalThis.fetch = origFetch;
