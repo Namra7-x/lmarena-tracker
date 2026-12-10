@@ -25740,7 +25740,7 @@
     "family": "openai"
   },
   "@ai-sdk/google": {
-    "version": "4.0.137",
+    "version": "4.0.138",
     "models": [
       "decision",
       "embedding",
@@ -25931,9 +25931,9 @@
       "type UrlContextMetadataSchema = NonNullable<CandidateSchema['urlContextMetadata']>",
       "type UsageMetadataSchema = NonNullable<InferSchema<typeof responseSchema>['usageMetadata']>"
     ],
-    "lastUpdated": "2026-12-09T18:58:59.991Z",
+    "lastUpdated": "2026-12-10T21:52:25.912Z",
     "tag": "latest",
-    "shasum": "1e3630e4146d2894afbf0376238690248520a3d8",
+    "shasum": "0e9796e292e7a0c00117962059dd28070762bfa3",
     "displayName": "Vercel AI SDK — Google Provider",
     "family": "google"
   },
@@ -31637,7 +31637,7 @@
     "family": "google"
   },
   "@ai-sdk/xai": {
-    "version": "5.0.60",
+    "version": "5.0.61",
     "models": [
       "grok-3",
       "grok-3-mini",
@@ -31728,15 +31728,15 @@
       "type XaiSpeechModelOptions = InferSchema<typeof xaiSpeechModelOptionsSchema>",
       "type XaiTranscriptionModelId = XaiModelIds['transcription'] | (string & {})",
       "type XaiTranscriptionModelOptions = InferSchema<typeof xaiTranscriptionModelOptionsSchema>",
-      "type XaiVideoKeyframe = z.infer<ReturnType<typeof keyframeSchema>>",
+      "type XaiVideoKeyframe = ZodInfer<ReturnType<typeof keyframeSchema>>",
       "type XaiVideoModelId = XaiModelIds['video'] | (string & {})",
       "type XaiVideoModelOptions = XaiVideoGenerationOptions | XaiVideoEditModeOptions | XaiVideoExtendModeOptions | XaiVideoReferenceToVideoOptions | XaiLegacyEditVideoOptions | XaiLegacyReferenceToVideoOptions",
-      "type XaiVideoResolution = z.infer<ReturnType<typeof resolutionSchema>>",
-      "type XaiVideoStorageOptions = z.infer<ReturnType<typeof storageOptionsSchema>>"
+      "type XaiVideoResolution = ZodInfer<ReturnType<typeof resolutionSchema>>",
+      "type XaiVideoStorageOptions = ZodInfer<ReturnType<typeof storageOptionsSchema>>"
     ],
-    "lastUpdated": "2026-12-09T19:00:55.164Z",
+    "lastUpdated": "2026-12-10T21:52:27.622Z",
     "tag": "latest",
-    "shasum": "68b1fb5fb98f33d6805cf9e142f8355df3aa9bc8",
+    "shasum": "f65664349562c9347187f62c3b200f6214d2b69b",
     "displayName": "Vercel AI SDK — xAI Provider",
     "family": "other"
   },
