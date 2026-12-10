@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "codex-cli",
-  "version": "0.177.0-alpha.3",
+  "version": "0.177.0-alpha.4",
   "observedVersion": "0.177.0-alpha.4",
-  "scannedVersion": "0.177.0-alpha.3",
-  "deliveredVersion": "0.177.0-alpha.3",
+  "scannedVersion": "0.177.0-alpha.4",
+  "deliveredVersion": "0.177.0-alpha.4",
   "alertedVersion": "0.177.0-alpha.4",
-  "releaseId": "@openai/codex@0.177.0-alpha.3",
-  "releaseKey": "ed4879763e0a2f0a9c133740e5c582d4",
+  "releaseId": "@openai/codex@0.177.0-alpha.4",
+  "releaseKey": "f2aa63a53bcf92f36dfabd35b6c1c819",
   "channel": "alpha",
   "versionScheme": null,
-  "identityFingerprint": "b881a4d2800c132596bda55ec18a35793d54065d707980128d95600aadaa9ddf",
-  "diagnosticFingerprint": "1e1f5b8c145b33a8049a891a125b3a3c4cfec27a9416ef0773cce7bb64ba2aac",
-  "scanId": "CX-20261209-004",
+  "identityFingerprint": "c4113262f78d35abad478168689927d5faed440c99ec9f20bef6e2a17ff4020f",
+  "diagnosticFingerprint": null,
+  "scanId": "CX-20261210-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-09T20:22:10.037Z",
+  "lastSuccessfulScan": "2026-12-10T02:48:25.704Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "skipped"
   },
-  "pendingDelivery": {
-    "scanId": "CX-20261210-001",
-    "version": "0.177.0-alpha.4",
-    "releaseKey": "f2aa63a53bcf92f36dfabd35b6c1c819",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 1394,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-10T02:48:17.235Z",
-    "updatedAt": "2026-12-10T02:48:17.235Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CX-20261210-001",
+      "version": "0.177.0-alpha.4",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-10T02:48:25.704Z"
+    },
     {
       "scanId": "CX-20261209-004",
       "version": "0.177.0-alpha.3",
@@ -285,6 +289,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "0.177.0-alpha.4",
+      "releaseKey": "f2aa63a53bcf92f36dfabd35b6c1c819",
+      "scanId": "CX-20261210-001",
+      "scannedAt": "2026-12-10T02:48:25.704Z",
+      "deliveredAt": "2026-12-10T02:48:25.704Z",
+      "artifactSha256": "e1e6fb4c27bf777f39a18d41bb55fb7623f9db54cdb8933b666d43d5f2d77979",
+      "stringCount": 246,
+      "urlCount": 9
+    },
+    {
       "version": "0.177.0-alpha.3",
       "releaseKey": "ed4879763e0a2f0a9c133740e5c582d4",
       "scanId": "CX-20261209-004",
@@ -416,63 +430,18 @@
     }
   ],
   "hotSignals": [],
-  "recentSignals": [
-    {
-      "category": "env_var",
-      "value": "OSC7577_TOKEN",
-      "score": 12,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "package/bin/codex.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "env_var",
-      "value": "PROGRAM_RESUME_TOKEN",
-      "score": 12,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "package/bin/codex.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    }
-  ],
+  "recentSignals": [],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 3329,
-    "peakMemoryMb": 113
+    "executionTimeMs": 2732,
+    "peakMemoryMb": 119
   },
   "knownSignals": {}
 }
