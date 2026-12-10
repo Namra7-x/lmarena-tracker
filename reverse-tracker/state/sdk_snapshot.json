@@ -13227,7 +13227,7 @@
     "family": "google"
   },
   "@anthropic-ai/claude-agent-sdk#next": {
-    "version": "0.3.341",
+    "version": "0.3.345",
     "models": [
       "PostModelSwitch",
       "PreModelSwitch",
@@ -13342,6 +13342,7 @@
       "allowLocalBinding",
       "allowMachLookup",
       "allowManagedDomainsOnly",
+      "allowManagedExcludedCommandsOnly",
       "allowManagedHooksOnly",
       "allowManagedMcpServersOnly",
       "allowManagedPermissionRulesOnly",
@@ -13764,6 +13765,7 @@
       "vimInsertModeRemaps",
       "voice",
       "voiceEnabled",
+      "webFetchAllowRulesSkipAsk",
       "wheelScrollAccelerationEnabled",
       "workflowKeywordTriggerEnabled",
       "workflowSizeGuideline",
@@ -14163,6 +14165,7 @@
       "SessionStartHookSpecificOutput",
       "SessionState",
       "SessionStore",
+      "SessionStoreConformanceOptions",
       "SessionStoreEntry",
       "SessionStoreFlush",
       "SessionSummaryEntry",
@@ -14257,6 +14260,7 @@
       "renameSession",
       "resolveSettings",
       "resumeSseStream",
+      "runSessionStoreConformance",
       "startup",
       "suspendSseStream",
       "tagSession",
@@ -14520,6 +14524,7 @@
       "type SessionStartHookInput = BaseHookInput & { hook_event_name: 'SessionStart'",
       "type SessionStartHookSpecificOutput = { hookEventName: 'SessionStart'",
       "type SessionState = 'idle' | 'running' | 'requires_action'",
+      "type SessionStoreConformanceOptions = { /** Your test runner's `test` function, from bun:test, Vitest, Jest or node:test. */ test: (name: string, run: () => Promise<void>) => unknown",
       "type SessionStoreEntry = { type: string",
       "type SessionStoreFlush = 'batched' | 'eager'",
       "type SessionSummaryEntry = { sessionId: string",
@@ -14552,9 +14557,9 @@
       "type WorktreeCreateHookSpecificOutput = { hookEventName: 'WorktreeCreate'",
       "type WorktreeRemoveHookInput = BaseHookInput & { hook_event_name: 'WorktreeRemove'"
     ],
-    "lastUpdated": "2026-12-09T18:22:41.216Z",
+    "lastUpdated": "2026-12-10T19:03:42.698Z",
     "tag": "next",
-    "shasum": "e283a1bb292d530dfe3f5f29e4533951fc51fc3b",
+    "shasum": "7e4ed61656be50863d80dbe7560aed2c3c2ab465",
     "displayName": "Anthropic Claude Agent SDK (JS/TS)",
     "family": "anthropic"
   },
