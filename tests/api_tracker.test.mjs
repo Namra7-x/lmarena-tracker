@@ -41,6 +41,10 @@ import {
   parseFrontierBenchmarks,
   parseAntigravityUpdater,
   parseDeepseekSearchIndex,
+  parsePerplexityCdnFlags,
+  parseAntigravityReleases,
+  generateDevinLaunchCandidates,
+  parseDevinFrontier,
   diffPreleakState,
 } from '../api-tracker/preleak.mjs';
 
@@ -599,5 +603,46 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     assert.equal(events.length, 11);
     const embeds = buildPreleakEmbeds(events);
     assert.equal(embeds.length, 11);
+  });
+
+  it('parses and diffs Perplexity CDN flags, Antigravity releases/hub/marketplace, and dynamic Devin Frontier *-launch.json', () => {
+    const pxPrev = parsePerplexityCdnFlags({ groups: { core: { flags: { a: true } } } });
+    const pxCurr = parsePerplexityCdnFlags({ groups: { core: { flags: { a: false, b: 'v2' } } } });
+
+    const agPrev = parseAntigravityReleases(
+      { latest: { cli: '1.5.27' }, releases: [{ product: 'cli', version: '1.5.27' }] },
+      [{ version: '2.39.0' }],
+      { plugins: [{ pluginId: 'android-cli' }] }
+    );
+    const agCurr = parseAntigravityReleases(
+      { latest: { cli: '1.6.0', models: 'gemini-4-neon' }, releases: [{ product: 'cli', version: '1.5.27' }, { product: 'models', version: 'gemini-4-neon' }] },
+      [{ version: '2.39.0' }, { version: '2.40.0' }],
+      { plugins: [{ pluginId: 'android-cli' }, { pluginId: 'gemini-api' }] }
+    );
+
+    const candidates = generateDevinLaunchCandidates(['Claude Fable 5.2', 'Gemini 4 Neon', 'GPT-6.2 Astra']);
+    assert.ok(candidates.includes('https://devin.ai/data/frontier-code-2.0/fable-5.3-launch.json'));
+    assert.ok(candidates.includes('https://devin.ai/data/frontier-code-2.0/gemini-4-argon-launch.json'));
+    assert.ok(candidates.includes('https://devin.ai/data/frontier-code-2.0/gpt-6.3-astra-launch.json'));
+
+    const dvPrev = parseDevinFrontier({
+      dataJson: { models: ['Claude Fable 5.2'] },
+      launchPayloads: { 'https://devin.ai/data/frontier-code-2.0/fable-5.2-launch.json': { models: ['Claude Fable 5.2'] } },
+    });
+    const dvCurr = parseDevinFrontier({
+      dataJson: { models: ['Claude Fable 5.2', 'GPT-6.3 Sol'] },
+      launchPayloads: {
+        'https://devin.ai/data/frontier-code-2.0/fable-5.2-launch.json': { models: ['Claude Fable 5.2'] },
+        'https://devin.ai/data/frontier-code-2.0/gpt-6.3-sol-launch.json': { models: ['GPT-6.3 Sol'] },
+      },
+    });
+
+    const events = diffPreleakState(
+      { perplexityCdnFlags: pxCurr, antigravityReleases: agCurr, devinFrontier: dvCurr },
+      { perplexityCdnFlags: pxPrev, antigravityReleases: agPrev, devinFrontier: dvPrev }
+    );
+    assert.equal(events.length, 3);
+    const embeds = buildPreleakEmbeds(events);
+    assert.equal(embeds.length, 3);
   });
 });

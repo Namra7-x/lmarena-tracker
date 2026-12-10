@@ -51,6 +51,7 @@ export const PRELEAK_ENDPOINTS = {
   // Tier-S / Tier-A Ultra-Elite Frontier Sources
   arenaModelCatalog: 'https://arena.ai/nextjs-api/model-catalog',
   arenaPlatformModels: 'https://platform.arena.ai/api/models',
+  arenaPreviewModels: 'https://portal.api.preview.arena.ai/api/models',
   opencodeExperimental: 'https://models.opencode.ai/experimental/v2.0/api.json',
   claudeBootstrap:
     'https://claude.ai/edge-api/bootstrap?statsig_hashing_algorithm=djb2&growthbook_format=sdk&cache_bust=1&include_system_prompts=false',
@@ -59,6 +60,9 @@ export const PRELEAK_ENDPOINTS = {
   higgsfieldDatetimes: 'https://fnf-api-gw.higgsfield.ai/fnf/datetime-settings',
   higgsfieldNotices: 'https://cms.higgsfield.ai/notices?lang=en',
   higgsfieldRouteManifest: 'https://higgsfield.ai/api/route-preload-manifest',
+  higgsfieldPlanBenefits: 'https://fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plan-benefits',
+  higgsfieldBusinessState: 'https://fnf-api-gw.higgsfield.ai/fnf/business-unlim/state',
+  higgsfieldPricingConfig: 'https://pricing.higgsfield.ai/v2/pricing-config?planVersion=latest&locale=en',
   kimiAvailableModels: 'https://www.kimi.ai/apiv2/kimi.gateway.config.v1.ConfigService/GetAvailableModels',
   zaiConfig: 'https://chat.z.ai/api/config',
   zaiOpsQuery: 'https://api.z.ai/api/biz/operation/query?ids=1167',
@@ -72,6 +76,15 @@ export const PRELEAK_ENDPOINTS = {
     'https://antigravity-ide-auto-updater-974169037036.us-central1.run.app/api/update/darwin/stable/latest',
   antigravityUpdaterReleases:
     'https://antigravity-ide-auto-updater-974169037036.us-central1.run.app/releases',
+  antigravityReleasesJson: 'https://antigravity.google/api/releases.json',
+  antigravityHubUpdaterReleases:
+    'https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/releases',
+  antigravityMarketplace: 'https://antigravity.google/api/marketplace',
+  perplexityCdnFlags:
+    'https://experimentation-cdn.perplexity.ai/_feature-flags/web/v3/2f2fc7f2e9ce13b09b84f63d54d0b4a5/63049ba1b9ba27e51fe4c01c0291faba/latest.json',
+  devinHome: 'https://devin.ai/',
+  devinFrontierData: 'https://devin.ai/data/frontier-code-2.0/data.json',
+  devinCurrentModels: 'https://devin.ai/data/frontier-code-1.1/current-models.json',
   deepseekSearchIndex: 'https://api-docs.deepseek.com/search-index.json',
 };
 
@@ -1041,7 +1054,7 @@ export async function fetchFalModels() {
 // ---------------------------------------------------------------------------
 // 15. Arena Model Catalog + Platform Arena Models
 // ---------------------------------------------------------------------------
-export function parseArenaCatalogAndPlatform(catalogPayload = [], platformPayload = {}) {
+export function parseArenaCatalogAndPlatform(catalogPayload = [], platformPayload = {}, previewPayload = {}) {
   const catalogModels = {};
   if (Array.isArray(catalogPayload)) {
     for (const arenaEntry of catalogPayload) {
@@ -1059,33 +1072,43 @@ export function parseArenaCatalogAndPlatform(catalogPayload = [], platformPayloa
     }
   }
 
-  const platformModels = {};
-  for (const m of platformPayload?.models || []) {
-    const id = m?.id || m?.name;
-    if (!id) continue;
-    const priceIn = m?.pricing?.input ?? m?.pricing?.prompt ?? null;
-    const priceOut = m?.pricing?.output ?? m?.pricing?.completion ?? null;
-    platformModels[id] = {
-      name: m?.name || id,
-      provider: m?.provider || '',
-      modality: m?.modality || '',
-      pricing: priceIn != null || priceOut != null ? `${priceIn ?? '?'}/${priceOut ?? '?'}` : '',
-    };
-  }
-  return { catalogModels, platformModels };
+  const mapModels = (payload) => {
+    const out = {};
+    for (const m of payload?.models || []) {
+      const id = m?.id || m?.name;
+      if (!id) continue;
+      const priceIn = m?.pricing?.input ?? m?.pricing?.prompt ?? null;
+      const priceOut = m?.pricing?.output ?? m?.pricing?.completion ?? null;
+      out[id] = {
+        name: m?.name || id,
+        provider: m?.provider || '',
+        modality: m?.modality || '',
+        pricing: priceIn != null || priceOut != null ? `${priceIn ?? '?'}/${priceOut ?? '?'}` : '',
+      };
+    }
+    return out;
+  };
+
+  return {
+    catalogModels,
+    platformModels: mapModels(platformPayload),
+    previewModels: mapModels(previewPayload),
+  };
 }
 
 export async function fetchArenaCatalog() {
-  const [catRes, platRes] = await Promise.allSettled([
+  const [catRes, platRes, prevRes] = await Promise.allSettled([
     fetchJson(PRELEAK_ENDPOINTS.arenaModelCatalog),
     fetchJson(PRELEAK_ENDPOINTS.arenaPlatformModels),
+    fetchJson(PRELEAK_ENDPOINTS.arenaPreviewModels),
   ]);
   const cat = catRes.status === 'fulfilled' ? catRes.value : [];
   const plat = platRes.status === 'fulfilled' ? platRes.value : {};
-  if (catRes.status === 'rejected' && platRes.status === 'rejected') {
-    throw new Error('Arena catalog & platform endpoints both failed');
+  const prev = prevRes.status === 'fulfilled' ? prevRes.value : {};
+  if (catRes.status === 'rejected' && platRes.status === 'rejected' && prevRes.status === 'rejected') {
+    throw new Error('Arena catalog, platform & preview endpoints all failed');
   }
-  return parseArenaCatalogAndPlatform(cat, plat);
+  return parseArenaCatalogAndPlatform(cat, plat, prev);
 }
 
 // ---------------------------------------------------------------------------
@@ -1151,6 +1174,9 @@ export function parseHiggsfieldApi({
   datetimes = [],
   notices = {},
   manifest = {},
+  planBenefits = {},
+  businessState = {},
+  pricingConfig = {},
 } = {}) {
   const jobTypes = {};
   for (const item of access?.items || []) {
@@ -1190,16 +1216,28 @@ export function parseHiggsfieldApi({
     )
   );
 
-  return { jobTypes, costTables, promoDates, noticeTitles, privateRoutes };
+  const planRaw = JSON.stringify({ planBenefits, businessState, pricingConfig });
+  const planHeadlines = uniqueSorted(
+    (
+      planRaw.match(
+        /(?:30-day unlimited[^"'\\]{2,60}|(?:Seedance|Seedream|Kling|Veo|Sora|Flux|Nano\s*Banana|Wan)\s*[0-9.]+(?:\s*(?:Pro|Lite|Max|Ultra|Fast))?)/gi
+      ) || []
+    ).map((s) => s.trim())
+  );
+
+  return { jobTypes, costTables, promoDates, noticeTitles, privateRoutes, planHeadlines };
 }
 
 export async function fetchHiggsfieldApi() {
-  const [accessR, costsR, dtR, noticesR, manR] = await Promise.allSettled([
+  const [accessR, costsR, dtR, noticesR, manR, benR, bizR, prR] = await Promise.allSettled([
     fetchJson(PRELEAK_ENDPOINTS.higgsfieldJobAccess),
     fetchJson(PRELEAK_ENDPOINTS.higgsfieldJobCosts),
     fetchJson(PRELEAK_ENDPOINTS.higgsfieldDatetimes),
     fetchJson(PRELEAK_ENDPOINTS.higgsfieldNotices),
     fetchJson(PRELEAK_ENDPOINTS.higgsfieldRouteManifest),
+    fetchJson(PRELEAK_ENDPOINTS.higgsfieldPlanBenefits),
+    fetchJson(PRELEAK_ENDPOINTS.higgsfieldBusinessState),
+    fetchJson(PRELEAK_ENDPOINTS.higgsfieldPricingConfig),
   ]);
   return parseHiggsfieldApi({
     access: accessR.status === 'fulfilled' ? accessR.value : {},
@@ -1207,6 +1245,9 @@ export async function fetchHiggsfieldApi() {
     datetimes: dtR.status === 'fulfilled' ? dtR.value : [],
     notices: noticesR.status === 'fulfilled' ? noticesR.value : {},
     manifest: manR.status === 'fulfilled' ? manR.value : {},
+    planBenefits: benR.status === 'fulfilled' ? benR.value : {},
+    businessState: bizR.status === 'fulfilled' ? bizR.value : {},
+    pricingConfig: prR.status === 'fulfilled' ? prR.value : {},
   });
 }
 
@@ -1403,6 +1444,196 @@ export function parseDeepseekSearchIndex(payload = []) {
 export async function fetchDeepseekDocsIndex() {
   const json = await fetchJson(PRELEAK_ENDPOINTS.deepseekSearchIndex);
   return parseDeepseekSearchIndex(json);
+}
+
+// ---------------------------------------------------------------------------
+// 26. Perplexity CDN Feature Flags (Bypasses Cloudflare 403)
+// ---------------------------------------------------------------------------
+export function parsePerplexityCdnFlags(payload = {}) {
+  const flags = {};
+  const groups = payload?.groups || {};
+  for (const [groupName, groupObj] of Object.entries(groups)) {
+    const rawFlags = groupObj?.flags;
+    if (Array.isArray(rawFlags)) {
+      for (const f of rawFlags) {
+        const key = f?.key || f?.name || f?.id;
+        if (!key) continue;
+        flags[`${groupName}.${key}`] = JSON.stringify(f?.value ?? f?.defaultValue ?? f?.enabled ?? true);
+      }
+    } else if (rawFlags && typeof rawFlags === 'object') {
+      for (const [key, val] of Object.entries(rawFlags)) {
+        flags[`${groupName}.${key}`] = typeof val === 'string' ? val : JSON.stringify(val);
+      }
+    }
+  }
+  return {
+    revision: payload?.revision ?? null,
+    flags,
+  };
+}
+
+export async function fetchPerplexityCdnFlags() {
+  const json = await fetchJson(PRELEAK_ENDPOINTS.perplexityCdnFlags);
+  return parsePerplexityCdnFlags(json);
+}
+
+// ---------------------------------------------------------------------------
+// 27. Antigravity Official Releases JSON + Hub Updater + Marketplace
+// ---------------------------------------------------------------------------
+export function parseAntigravityReleases(releasesDoc = {}, hubReleases = [], marketplaceDoc = {}) {
+  const latestByProduct = {};
+  for (const [prod, val] of Object.entries(releasesDoc?.latest || {})) {
+    latestByProduct[prod] = typeof val === 'string' ? val : JSON.stringify(val);
+  }
+  const releaseEntries = uniqueSorted(
+    (releasesDoc?.releases || []).map((r) => `${r?.product || 'unknown'}:${r?.version || ''}`).filter((s) => !s.endsWith(':'))
+  );
+  const hubVersions = uniqueSorted(
+    (Array.isArray(hubReleases) ? hubReleases : []).map((r) => r?.version).filter(Boolean)
+  );
+  const marketplacePlugins = uniqueSorted(
+    (marketplaceDoc?.plugins || []).map((p) => p?.pluginId || p?.name).filter(Boolean)
+  );
+  return { latestByProduct, releaseEntries, hubVersions, marketplacePlugins };
+}
+
+export async function fetchAntigravityReleases() {
+  const [relR, hubR, mktR] = await Promise.allSettled([
+    fetchJson(PRELEAK_ENDPOINTS.antigravityReleasesJson),
+    fetchJson(PRELEAK_ENDPOINTS.antigravityHubUpdaterReleases),
+    fetchJson(PRELEAK_ENDPOINTS.antigravityMarketplace),
+  ]);
+  return parseAntigravityReleases(
+    relR.status === 'fulfilled' ? relR.value : {},
+    hubR.status === 'fulfilled' ? hubR.value : [],
+    mktR.status === 'fulfilled' ? mktR.value : {}
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 28. Devin Frontier Code 2.0 + Dynamic *-launch.json Discovery
+// ---------------------------------------------------------------------------
+const GEMINI_ELEMENTS = [
+  'hydrogen', 'helium', 'lithium', 'beryllium', 'boron', 'carbon', 'nitrogen', 'oxygen', 'fluorine', 'neon',
+  'sodium', 'magnesium', 'aluminum', 'silicon', 'phosphorus', 'sulfur', 'chlorine', 'argon', 'potassium', 'calcium',
+  'scandium', 'titanium', 'vanadium', 'chromium', 'manganese', 'iron', 'cobalt', 'nickel', 'copper', 'zinc',
+  'gallium', 'germanium', 'arsenic', 'selenium', 'bromine', 'krypton', 'rubidium', 'strontium', 'yttrium', 'zirconium',
+  'niobium', 'molybdenum', 'technetium', 'ruthenium', 'rhodium', 'palladium', 'silver', 'cadmium', 'indium', 'tin',
+  'antimony', 'tellurium', 'iodine', 'xenon', 'cesium', 'barium', 'lanthanum', 'platinum', 'gold', 'mercury',
+];
+
+export function generateDevinLaunchCandidates(knownModels = [], extraPaths = []) {
+  const base = 'https://devin.ai/data/frontier-code-2.0';
+  const urls = new Set();
+
+  for (const p of extraPaths || []) {
+    if (typeof p === 'string' && p.includes('frontier-code-')) {
+      urls.add(p.startsWith('http') ? p : `https://devin.ai${p.startsWith('/') ? '' : '/'}${p}`);
+    }
+  }
+
+  for (const raw of knownModels || []) {
+    const slug = String(raw)
+      .toLowerCase()
+      .replace(/^claude\s+/i, '')
+      .replace(/[^a-z0-9.]+/g, '-')
+      .replace(/^-|-$/g, '');
+    if (slug) urls.add(`${base}/${slug}-launch.json`);
+
+    // Increment minor/major versions dynamically (+0.1, +0.5, +1)
+    const verMatch = slug.match(/^(.*?)(\d+)(?:\.(\d+))?(.*)$/);
+    if (verMatch) {
+      const [, prefix, majStr, minStr, suffix] = verMatch;
+      const maj = Number(majStr);
+      const min = minStr != null ? Number(minStr) : null;
+      if (min != null) {
+        urls.add(`${base}/${prefix}${maj}.${min + 1}${suffix}-launch.json`);
+        if (min < 5) urls.add(`${base}/${prefix}${maj}.5${suffix}-launch.json`);
+        urls.add(`${base}/${prefix}${maj + 1}${suffix}-launch.json`);
+      } else {
+        urls.add(`${base}/${prefix}${maj}.1${suffix}-launch.json`);
+        urls.add(`${base}/${prefix}${maj}.5${suffix}-launch.json`);
+        urls.add(`${base}/${prefix}${maj + 1}${suffix}-launch.json`);
+      }
+    }
+  }
+
+  // Dynamic Gemini periodic-table candidates + frontier codename ladders
+  for (const el of GEMINI_ELEMENTS) {
+    urls.add(`${base}/gemini-4-${el}-launch.json`);
+    urls.add(`${base}/gemini-4.5-${el}-launch.json`);
+  }
+  for (const v of ['5.2', '5.3', '5.5', '5.6', '6', '6.1', '6.2', '6.3', '6.5']) {
+    for (const f of ['fable', 'opus', 'sonnet', 'haiku', 'mythos']) {
+      urls.add(`${base}/${f}-${v}-launch.json`);
+    }
+    for (const c of ['astra', 'sol', 'luna', 'terra']) {
+      urls.add(`${base}/gpt-${v}-${c}-launch.json`);
+    }
+  }
+
+  return Array.from(urls).sort();
+}
+
+export function parseDevinFrontier({
+  dataJson = {},
+  currentModelsJson = {},
+  launchPayloads = {},
+} = {}) {
+  const models = uniqueSorted([
+    ...(Array.isArray(dataJson?.models) ? dataJson.models : []),
+    ...(Array.isArray(currentModelsJson?.models) ? currentModelsJson.models : []),
+    ...Object.values(launchPayloads || {}).flatMap((lp) => (Array.isArray(lp?.models) ? lp.models : [])),
+  ]);
+  const launchFiles = uniqueSorted(Object.keys(launchPayloads || {}));
+  return { models, launchFiles };
+}
+
+export async function fetchDevinFrontier(previous = null) {
+  const [dataR, currR, homeR] = await Promise.allSettled([
+    fetchJson(PRELEAK_ENDPOINTS.devinFrontierData),
+    fetchJson(PRELEAK_ENDPOINTS.devinCurrentModels),
+    fetchText(PRELEAK_ENDPOINTS.devinHome).catch(() => ''),
+  ]);
+  const dataJson = dataR.status === 'fulfilled' ? dataR.value : {};
+  const currentModelsJson = currR.status === 'fulfilled' ? currR.value : {};
+  const html = homeR.status === 'fulfilled' ? homeR.value : '';
+
+  const extraPaths = [];
+  const pathMatches = html.match(/\/data\/frontier-code-[^"'\s\\]+\.json/g) || [];
+  extraPaths.push(...pathMatches);
+
+  const candidates = generateDevinLaunchCandidates(
+    [...(dataJson?.models || []), ...(previous?.models || [])],
+    [...extraPaths, ...(previous?.launchFiles || [])]
+  );
+
+  // Bounded HEAD check across dynamic candidates (fast, ~2s total)
+  const liveUrls = [];
+  await mapBounded(candidates, 20, async (u) => {
+    try {
+      const res = await fetch(u, {
+        method: 'HEAD',
+        headers: { 'User-Agent': USER_AGENT },
+        signal: AbortSignal.timeout(4000),
+      });
+      if (res.ok) liveUrls.push(u);
+    } catch {
+      // Ignore 404/timeout on speculative probes
+    }
+  });
+
+  const launchPayloads = {};
+  await mapBounded(liveUrls, 6, async (u) => {
+    try {
+      launchPayloads[u] = await fetchJson(u, {}, 8000);
+    } catch {
+      // Keep record of live URL even if parse skipped
+      launchPayloads[u] = { models: [] };
+    }
+  });
+
+  return parseDevinFrontier({ dataJson, currentModelsJson, launchPayloads });
 }
 
 // ---------------------------------------------------------------------------
@@ -1801,13 +2032,19 @@ export function diffPreleakState(current = {}, previous = {}) {
         newPlatformModels.push(`${id} (${info.provider}${info.pricing ? ` · $${info.pricing}` : ''})`);
       }
     }
-    if (newCatalogModels.length || newPlatformModels.length) {
+    const newPreviewModels = [];
+    for (const [id, info] of Object.entries(current.arenaCatalog.previewModels || {})) {
+      if (!previous.arenaCatalog.previewModels?.[id]) {
+        newPreviewModels.push(`${id} (${info.provider}${info.pricing ? ` · $${info.pricing}` : ''})`);
+      }
+    }
+    if (newCatalogModels.length || newPlatformModels.length || newPreviewModels.length) {
       events.push({
         source: 'arenaCatalog',
-        title: 'Arena.ai — New Stealth / Catalog Models',
+        title: 'Arena.ai — New Stealth / Catalog / Preview Models',
         url: PRELEAK_ENDPOINTS.arenaModelCatalog,
         color: 0xf59e0b,
-        details: { newCatalogModels, newPlatformModels },
+        details: { newCatalogModels, newPlatformModels, newPreviewModels },
       });
     }
   }
@@ -1871,13 +2108,21 @@ export function diffPreleakState(current = {}, previous = {}) {
       .map((k) => `${k}: ${c.promoDates[k]}`);
     const newNotices = addedItems(c.noticeTitles, p.noticeTitles);
     const newPrivateRoutes = addedItems(c.privateRoutes, p.privateRoutes);
-    if (newJobTypes.length || costUpdates.length || newPromoDates.length || newNotices.length || newPrivateRoutes.length) {
+    const newPlanHeadlines = addedItems(c.planHeadlines, p.planHeadlines);
+    if (
+      newJobTypes.length ||
+      costUpdates.length ||
+      newPromoDates.length ||
+      newNotices.length ||
+      newPrivateRoutes.length ||
+      newPlanHeadlines.length
+    ) {
       events.push({
         source: 'higgsfieldApi',
         title: 'Higgsfield 1st-Party APIs — Job Types / Costs / Notices / Private Routes',
         url: 'https://higgsfield.ai/',
         color: 0xf43f5e,
-        details: { newJobTypes, costUpdates, newPromoDates, newNotices, newPrivateRoutes },
+        details: { newJobTypes, costUpdates, newPromoDates, newNotices, newPrivateRoutes, newPlanHeadlines },
       });
     }
   }
@@ -2008,6 +2253,69 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
+  // 26. Perplexity CDN Feature Flags
+  if (current.perplexityCdnFlags && previous.perplexityCdnFlags) {
+    const newFlags = [];
+    const changedFlags = [];
+    for (const [k, v] of Object.entries(current.perplexityCdnFlags.flags || {})) {
+      if (!(k in (previous.perplexityCdnFlags.flags || {}))) {
+        newFlags.push(`${k}=${v}`);
+      } else if (previous.perplexityCdnFlags.flags[k] !== v) {
+        changedFlags.push(`${k}: ${previous.perplexityCdnFlags.flags[k]} -> ${v}`);
+      }
+    }
+    if (newFlags.length || changedFlags.length) {
+      events.push({
+        source: 'perplexityCdnFlags',
+        title: 'Perplexity CDN — Feature Flags Delta',
+        url: PRELEAK_ENDPOINTS.perplexityCdnFlags,
+        color: 0x20b8cd,
+        details: { newFlags, changedFlags },
+      });
+    }
+  }
+
+  // 27. Antigravity Official Releases + Hub Updater + Marketplace
+  if (current.antigravityReleases && previous.antigravityReleases) {
+    const c = current.antigravityReleases;
+    const p = previous.antigravityReleases;
+    const newReleases = addedItems(c.releaseEntries, p.releaseEntries);
+    const newHubVersions = addedItems(c.hubVersions, p.hubVersions);
+    const newMarketplacePlugins = addedItems(c.marketplacePlugins, p.marketplacePlugins);
+    const productUpdates = [];
+    for (const [prod, ver] of Object.entries(c.latestByProduct || {})) {
+      if (p.latestByProduct?.[prod] && p.latestByProduct[prod] !== ver) {
+        productUpdates.push(`${prod}: ${p.latestByProduct[prod]} -> ${ver}`);
+      } else if (!p.latestByProduct?.[prod]) {
+        productUpdates.push(`+ ${prod}: ${ver}`);
+      }
+    }
+    if (newReleases.length || newHubVersions.length || newMarketplacePlugins.length || productUpdates.length) {
+      events.push({
+        source: 'antigravityReleases',
+        title: 'Antigravity — Releases, Hub Updater & Marketplace',
+        url: PRELEAK_ENDPOINTS.antigravityReleasesJson,
+        color: 0x4285f4,
+        details: { productUpdates, newReleases, newHubVersions, newMarketplacePlugins },
+      });
+    }
+  }
+
+  // 28. Devin Frontier Code 2.0 + *-launch.json Datasets
+  if (current.devinFrontier && previous.devinFrontier) {
+    const newModels = addedItems(current.devinFrontier.models, previous.devinFrontier.models);
+    const newLaunchFiles = addedItems(current.devinFrontier.launchFiles, previous.devinFrontier.launchFiles);
+    if (newModels.length || newLaunchFiles.length) {
+      events.push({
+        source: 'devinFrontier',
+        title: 'Devin Frontier Code — New Models & Launch Datasets',
+        url: PRELEAK_ENDPOINTS.devinFrontierData,
+        color: 0x10b981,
+        details: { newModels, newLaunchFiles },
+      });
+    }
+  }
+
   return events;
 }
 
@@ -2037,6 +2345,9 @@ export async function collectAllPreleakSources(previous = {}) {
     ['frontierBenchmarks', () => fetchFrontierBenchmarks()],
     ['antigravityUpdater', () => fetchAntigravityUpdater()],
     ['deepseekDocs', () => fetchDeepseekDocsIndex()],
+    ['perplexityCdnFlags', () => fetchPerplexityCdnFlags()],
+    ['antigravityReleases', () => fetchAntigravityReleases()],
+    ['devinFrontier', () => fetchDevinFrontier(previous.devinFrontier)],
   ];
 
   const settled = await Promise.allSettled(tasks.map(([, fn]) => fn()));

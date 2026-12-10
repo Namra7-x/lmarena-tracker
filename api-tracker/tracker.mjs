@@ -230,6 +230,7 @@ async function runPreleakTrack(cliWebhook) {
         merged[key] = {
           catalogModels: { ...(previous[key]?.catalogModels || {}), ...(val?.catalogModels || {}) },
           platformModels: { ...(previous[key]?.platformModels || {}), ...(val?.platformModels || {}) },
+          previewModels: { ...(previous[key]?.previewModels || {}), ...(val?.previewModels || {}) },
         };
       } else if (key === 'opencodeModels' || key === 'kimiApi') {
         merged[key] = {
@@ -247,6 +248,7 @@ async function runPreleakTrack(cliWebhook) {
           promoDates: { ...(previous[key]?.promoDates || {}), ...(val?.promoDates || {}) },
           noticeTitles: unionSorted(previous[key]?.noticeTitles, val?.noticeTitles),
           privateRoutes: unionSorted(previous[key]?.privateRoutes, val?.privateRoutes),
+          planHeadlines: unionSorted(previous[key]?.planHeadlines, val?.planHeadlines),
         };
       } else if (key === 'zaiApi') {
         merged[key] = {
@@ -273,6 +275,20 @@ async function runPreleakTrack(cliWebhook) {
         merged[key] = {
           docs: { ...(previous[key]?.docs || {}), ...(val?.docs || {}) },
         };
+      } else if (key === 'perplexityCdnFlags') {
+        merged[key] = {
+          ...(val || {}),
+          flags: { ...(previous[key]?.flags || {}), ...(val?.flags || {}) },
+        };
+      } else if (key === 'antigravityReleases') {
+        merged[key] = {
+          latestByProduct: { ...(previous[key]?.latestByProduct || {}), ...(val?.latestByProduct || {}) },
+          releaseEntries: unionSorted(previous[key]?.releaseEntries, val?.releaseEntries),
+          hubVersions: unionSorted(previous[key]?.hubVersions, val?.hubVersions),
+          marketplacePlugins: unionSorted(previous[key]?.marketplacePlugins, val?.marketplacePlugins),
+        };
+      } else if (key === 'devinFrontier') {
+        merged[key] = mergeMonotonicSection(previous[key], val, ['models', 'launchFiles']);
       } else {
         merged[key] = val;
       }
