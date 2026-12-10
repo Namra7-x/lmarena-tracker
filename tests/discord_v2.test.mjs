@@ -17,6 +17,10 @@ describe('Discord Rich Embed & Mobile Push Notification Builder', () => {
     assert.equal(resolveBrandLogo('OpenAI ChatGPT StatSig'), LAB_LOGOS.openai);
     assert.equal(resolveBrandLogo('Qwen3.8-Max Alibaba Cloud'), LAB_LOGOS.qwen);
     assert.equal(resolveBrandLogo('DeepSeek API Docs'), LAB_LOGOS.deepseek);
+    assert.equal(resolveBrandLogo('Perplexity CDN Feature Flags'), LAB_LOGOS.perplexity);
+    assert.equal(resolveBrandLogo('fal.ai /v1/models'), LAB_LOGOS.fal);
+    assert.equal(resolveBrandLogo('DesignArena Tracker Update'), LAB_LOGOS.designarena);
+    assert.equal(resolveBrandLogo('Arena.ai — New Stealth Models'), LAB_LOGOS.arena);
     assert.equal(
       resolveBrandLogo('Qwen', 'https://example.com/custom-logo.png'),
       'https://example.com/custom-logo.png'

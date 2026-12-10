@@ -4,9 +4,9 @@
  */
 
 import { LABS } from './config.mjs';
-import { sendDiscordV2Embeds } from '../shared/discord_v2.mjs';
+import { LAB_LOGOS, sendDiscordV2Embeds } from '../shared/discord_v2.mjs';
 
-const HF_LOGO = 'https://huggingface.co/front/assets/huggingface_logo-noborder.png';
+const HF_LOGO = LAB_LOGOS.huggingface;
 
 const EVENT_STYLES = {
   NEW_MODEL: {

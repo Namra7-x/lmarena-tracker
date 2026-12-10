@@ -7,40 +7,43 @@
 export const COMPONENTS_V2_FLAG = 32768; // Retained for backwards-compat exports
 
 export const LAB_LOGOS = {
-  qwen: 'https://avatars.githubusercontent.com/u/141221163?s=200&v=4',
-  alibaba: 'https://avatars.githubusercontent.com/u/141221163?s=200&v=4',
-  openai: 'https://avatars.githubusercontent.com/u/14957082?s=200&v=4',
-  chatgpt: 'https://avatars.githubusercontent.com/u/14957082?s=200&v=4',
-  anthropic: 'https://avatars.githubusercontent.com/u/76263028?s=200&v=4',
-  claude: 'https://avatars.githubusercontent.com/u/76263028?s=200&v=4',
-  google: 'https://avatars.githubusercontent.com/u/1342004?s=200&v=4',
-  gemini: 'https://avatars.githubusercontent.com/u/1342004?s=200&v=4',
+  designarena: 'https://avatars.githubusercontent.com/u/43725873?s=200&v=4',
+  huggingface: 'https://avatars.githubusercontent.com/u/25720743?s=200&v=4',
   antigravity: 'https://avatars.githubusercontent.com/u/1342004?s=200&v=4',
-  aistudio: 'https://avatars.githubusercontent.com/u/1342004?s=200&v=4',
-  vertex: 'https://avatars.githubusercontent.com/u/1342004?s=200&v=4',
-  deepseek: 'https://avatars.githubusercontent.com/u/148330874?s=200&v=4',
-  kimi: 'https://avatars.githubusercontent.com/u/129152888?s=200&v=4',
-  moonshot: 'https://avatars.githubusercontent.com/u/129152888?s=200&v=4',
-  zai: 'https://avatars.githubusercontent.com/u/75577952?s=200&v=4',
-  zhipu: 'https://avatars.githubusercontent.com/u/75577952?s=200&v=4',
-  glm: 'https://avatars.githubusercontent.com/u/75577952?s=200&v=4',
-  volcengine: 'https://avatars.githubusercontent.com/u/4158466?s=200&v=4',
-  bytedance: 'https://avatars.githubusercontent.com/u/4158466?s=200&v=4',
-  perplexity: 'https://avatars.githubusercontent.com/u/110052398?s=200&v=4',
-  cursor: 'https://avatars.githubusercontent.com/u/126759922?s=200&v=4',
-  devin: 'https://avatars.githubusercontent.com/u/160796030?s=200&v=4',
-  cognition: 'https://avatars.githubusercontent.com/u/160796030?s=200&v=4',
-  huggingface: 'https://huggingface.co/front/assets/huggingface_logo-noborder.png',
-  hf: 'https://huggingface.co/front/assets/huggingface_logo-noborder.png',
-  fal: 'https://avatars.githubusercontent.com/u/54621931?s=200&v=4',
-  arena: 'https://avatars.githubusercontent.com/u/156603940?s=200&v=4',
-  designarena: 'https://avatars.githubusercontent.com/u/156603940?s=200&v=4',
-  opencode: 'https://avatars.githubusercontent.com/u/164207394?s=200&v=4',
+  perplexity: 'https://avatars.githubusercontent.com/u/185426709?s=200&v=4',
   higgsfield: 'https://higgsfield.ai/apple-touch-icon.png',
-  epoch: 'https://avatars.githubusercontent.com/u/105992599?s=200&v=4',
-  azure: 'https://avatars.githubusercontent.com/u/6844498?s=200&v=4',
-  aws: 'https://avatars.githubusercontent.com/u/2232217?s=200&v=4',
+  volcengine: 'https://avatars.githubusercontent.com/u/67365215?s=200&v=4',
+  bytedance: 'https://avatars.githubusercontent.com/u/67365215?s=200&v=4',
+  anthropic: 'https://avatars.githubusercontent.com/u/76263028?s=200&v=4',
+  cognition: 'https://avatars.githubusercontent.com/u/163493330?s=200&v=4',
+  deepseek: 'https://avatars.githubusercontent.com/u/148330874?s=200&v=4',
+  moonshot: 'https://avatars.githubusercontent.com/u/129152888?s=200&v=4',
+  opencode: 'https://avatars.githubusercontent.com/u/66570915?s=200&v=4',
+  aistudio: 'https://avatars.githubusercontent.com/u/1342004?s=200&v=4',
+  alibaba: 'https://avatars.githubusercontent.com/u/141221163?s=200&v=4',
+  chatgpt: 'https://avatars.githubusercontent.com/u/14957082?s=200&v=4',
+  minimax: 'https://avatars.githubusercontent.com/u/194880281?s=200&v=4',
+  mistral: 'https://avatars.githubusercontent.com/u/132372032?s=200&v=4',
   bedrock: 'https://avatars.githubusercontent.com/u/2232217?s=200&v=4',
+  claude: 'https://avatars.githubusercontent.com/u/76263028?s=200&v=4',
+  cursor: 'https://avatars.githubusercontent.com/u/217993994?s=200&v=4',
+  gemini: 'https://avatars.githubusercontent.com/u/1342004?s=200&v=4',
+  google: 'https://avatars.githubusercontent.com/u/1342004?s=200&v=4',
+  openai: 'https://avatars.githubusercontent.com/u/14957082?s=200&v=4',
+  vertex: 'https://avatars.githubusercontent.com/u/1342004?s=200&v=4',
+  zhipu: 'https://avatars.githubusercontent.com/u/223098841?s=200&v=4',
+  arena: 'https://avatars.githubusercontent.com/u/126381704?s=200&v=4',
+  azure: 'https://avatars.githubusercontent.com/u/6844498?s=200&v=4',
+  devin: 'https://avatars.githubusercontent.com/u/163493330?s=200&v=4',
+  epoch: 'https://avatars.githubusercontent.com/u/99500622?s=200&v=4',
+  kimi: 'https://avatars.githubusercontent.com/u/129152888?s=200&v=4',
+  qwen: 'https://avatars.githubusercontent.com/u/141221163?s=200&v=4',
+  aws: 'https://avatars.githubusercontent.com/u/2232217?s=200&v=4',
+  fal: 'https://avatars.githubusercontent.com/u/74778219?s=200&v=4',
+  glm: 'https://avatars.githubusercontent.com/u/223098841?s=200&v=4',
+  xai: 'https://avatars.githubusercontent.com/u/130314967?s=200&v=4',
+  zai: 'https://avatars.githubusercontent.com/u/223098841?s=200&v=4',
+  hf: 'https://avatars.githubusercontent.com/u/25720743?s=200&v=4',
 };
 
 export function isValidRasterImageUrl(url) {
@@ -55,8 +58,9 @@ export function isValidRasterImageUrl(url) {
 export function resolveBrandLogo(hint = '', explicitUrl = null) {
   if (isValidRasterImageUrl(explicitUrl)) return explicitUrl;
   const hay = String(hint || '').toLowerCase();
-  for (const [key, logo] of Object.entries(LAB_LOGOS)) {
-    if (hay.includes(key)) return logo;
+  const sortedKeys = Object.keys(LAB_LOGOS).sort((a, b) => b.length - a.length);
+  for (const key of sortedKeys) {
+    if (hay.includes(key)) return LAB_LOGOS[key];
   }
   return LAB_LOGOS.qwen;
 }
