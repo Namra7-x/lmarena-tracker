@@ -4,6 +4,7 @@
  */
 
 import { CLAUDE_CONFIG } from './config.mjs';
+import { LAB_LOGOS, sendDiscordV2Embeds } from '../shared/discord_v2.mjs';
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -248,21 +249,17 @@ export function formatClaudeTelegramSummary(diff, catalog) {
  * Sends embeds to Discord via webhook matching Early Signal Radar branding.
  */
 async function sendDiscordWebhook(url, embed) {
-  const body = {
-    username: 'Early Signal Radar',
-    avatar_url: 'https://raw.githubusercontent.com/google/material-design-icons/master/png/action/bolt/materialicons/48dp/2x/baseline_bolt_black_48dp.png',
-    embeds: [embed],
+  const enriched = {
+    ...embed,
+    thumbnail: embed.thumbnail || { url: LAB_LOGOS.claude },
+    url: embed.url || 'https://claude.ai/',
   };
-
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(10000),
+  const res = await sendDiscordV2Embeds(url, [enriched], {
+    username: 'Claude Model Catalog',
+    avatarUrl: LAB_LOGOS.claude,
   });
-
-  if (!res.ok) {
-    throw new Error(`Discord returned HTTP ${res.status}`);
+  if (res.sent === 0) {
+    throw new Error('Discord V2 & fallback delivery both failed');
   }
 }
 

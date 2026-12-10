@@ -4,6 +4,7 @@
  */
 
 import { RADAR_CONFIG } from './config.mjs';
+import { sendDiscordV2Embeds } from '../shared/discord_v2.mjs';
 
 /**
  * Builds a Discord embed for an Artificial Analysis new model release with a formatted JSON block.
@@ -225,31 +226,10 @@ export function buildRadarShowcaseEmbeds() {
 export async function sendDiscordEmbeds(webhookUrl, embeds) {
   if (!webhookUrl || embeds.length === 0) return;
 
-  const BATCH_SIZE = 10;
-  for (let i = 0; i < embeds.length; i += BATCH_SIZE) {
-    const batch = embeds.slice(i, i + BATCH_SIZE);
-    const payload = {
-      username: 'Early Signal Radar',
-      avatar_url: 'https://raw.githubusercontent.com/google/material-design-icons/master/png/action/bolt/materialicons/48dp/2x/baseline_bolt_black_48dp.png',
-      embeds: batch,
-    };
-
-    try {
-      const res = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(10000),
-      });
-
-      if (!res.ok) {
-        const errText = await res.text();
-        console.warn(`Discord webhook warning: HTTP ${res.status}: ${errText}`);
-      } else {
-        console.log(`[DISCORD] Successfully delivered ${batch.length} embed cards in 1 message.`);
-      }
-    } catch (err) {
-      console.warn(`[DISCORD] Failed to deliver embed batch: ${err.message}`);
-    }
-  }
+  const res = await sendDiscordV2Embeds(webhookUrl, embeds, {
+    username: 'Early Signal Radar',
+    avatarUrl:
+      'https://raw.githubusercontent.com/google/material-design-icons/master/png/action/bolt/materialicons/48dp/2x/baseline_bolt_black_48dp.png',
+  });
+  console.log(`[DISCORD] Delivered ${res.sent}/${res.total} Components V2 card(s).`);
 }

@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LAB_LOGOS, sendDiscordV2Embeds } from '../shared/discord_v2.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const URL = 'https://www.designarena.ai/api/registry';
@@ -339,28 +340,19 @@ function buildMessage(d) {
 
 async function notifyDiscord(msg) {
   if (!DISCORD_WEBHOOK_URL) return;
-  const payload = {
-    embeds: [
-      {
-        title: '🎨 DesignArena Tracker Update',
-        description: msg.slice(0, 4000),
-        color: 0x9b59b6,
-        timestamp: new Date().toISOString(),
-        footer: { text: 'DesignArena Tracker • designarena.ai' },
-      },
-    ],
+  const embed = {
+    title: '🎨 DesignArena Tracker Update',
+    url: 'https://www.designarena.ai/',
+    description: msg.slice(0, 3500),
+    color: 0x9b59b6,
+    thumbnail: { url: LAB_LOGOS.designarena },
+    timestamp: new Date().toISOString(),
+    footer: { text: 'DesignArena Tracker • designarena.ai' },
   };
-
-  try {
-    await fetch(DISCORD_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(10000),
-    });
-  } catch (err) {
-    console.error('DesignArena discord error:', err.message);
-  }
+  await sendDiscordV2Embeds(DISCORD_WEBHOOK_URL, [embed], {
+    username: 'DesignArena Tracker',
+    avatarUrl: LAB_LOGOS.designarena,
+  });
 }
 
 export async function runDesignTracker() {

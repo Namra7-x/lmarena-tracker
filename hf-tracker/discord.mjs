@@ -4,6 +4,7 @@
  */
 
 import { LABS } from './config.mjs';
+import { sendDiscordV2Embeds } from '../shared/discord_v2.mjs';
 
 const HF_LOGO = 'https://huggingface.co/front/assets/huggingface_logo-noborder.png';
 
@@ -93,13 +94,13 @@ export function buildEmbed(event) {
   if (type === 'GATING_CHANGED') {
     fields.push({
       name: '🔓 Access Change',
-      value: details?.change || (item.gated ? '🔒 Gated' : '🌐 Public / Open Weights'),
+      value: details?.change || (item.gated ? '🔒 Gated' : '🌐 Public'),
       inline: true
     });
   } else if (item.gated !== undefined) {
     fields.push({
       name: '🔒 Access',
-      value: item.gated ? '🔒 Gated Form' : '🌐 Open Weights',
+      value: item.gated ? '🔒 Gated' : '🌐 Open Weights',
       inline: true
     });
   }
@@ -107,8 +108,8 @@ export function buildEmbed(event) {
   // Collection Items count
   if (isCollection && item.items) {
     fields.push({
-      name: '📚 Items Count',
-      value: `${item.items.length} models/papers`,
+      name: '📚 Items',
+      value: `${item.items.length}`,
       inline: true
     });
   }
@@ -136,7 +137,7 @@ export function buildEmbed(event) {
     });
   }
 
-  // Quick Action Links
+  // Quick Action Links (rendered as clickable V2 ActionRow buttons)
   const quickLinks = [];
   if (isCollection) {
     quickLinks.push(`[Open Collection](${targetUrl})`);
@@ -156,14 +157,12 @@ export function buildEmbed(event) {
     inline: false
   });
 
-  // Description
+  // Compact Description
   let description = `**${lab.name}** published a new ${style.badge.toLowerCase()} to Hugging Face.`;
   if (details?.summary) {
-    description = details.summary;
+    description = details.summary.length > 140 ? details.summary.slice(0, 137) + '...' : details.summary;
   } else if (item.description) {
-    description = item.description.length > 250
-      ? item.description.slice(0, 247) + '...'
-      : item.description;
+    description = item.description.length > 140 ? item.description.slice(0, 137) + '...' : item.description;
   }
 
   return {
@@ -206,40 +205,11 @@ export async function sendDiscordAlerts(
   }
 
   const embeds = events.map(buildEmbed);
-  const CHUNK_SIZE = 10;
-  let sentCount = 0;
-
-  for (let i = 0; i < embeds.length; i += CHUNK_SIZE) {
-    const chunk = embeds.slice(i, i + CHUNK_SIZE);
-    const payload = {
-      username: 'Hugging Face Radar',
-      avatar_url: HF_LOGO,
-      embeds: chunk
-    };
-
-    try {
-      const res = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(10000),
-      });
-
-      if (!res.ok) {
-        const errText = await res.text();
-        console.error(`[HF Tracker] Discord webhook failed (${res.status}): ${errText}`);
-      } else {
-        sentCount += chunk.length;
-      }
-    } catch (err) {
-      console.error(`[HF Tracker] Failed to send Discord webhook:`, err.message);
-    }
-
-    // Gentle delay between chunks to respect Discord rate limits
-    if (i + CHUNK_SIZE < embeds.length) {
-      await new Promise(r => setTimeout(r, 600));
-    }
-  }
-
-  return { sent: sentCount, total: events.length };
+  const res = await sendDiscordV2Embeds(webhookUrl, embeds, {
+    username: 'Hugging Face Radar',
+    avatarUrl: HF_LOGO,
+    compact: true,
+  });
+  console.log(`[HF Tracker] Dispatched ${res.sent}/${res.total} compact Components V2 alert(s).`);
+  return { sent: res.sent, total: events.length };
 }

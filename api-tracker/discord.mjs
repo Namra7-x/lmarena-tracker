@@ -4,6 +4,7 @@
  */
 
 import { QWEN_CONFIG } from './config.mjs';
+import { resolveBrandLogo, sendDiscordV2Embeds } from '../shared/discord_v2.mjs';
 
 /**
  * Resolves an image URL suitable for Discord embeds (must be raster like PNG/JPG/WebP, not SVG).
@@ -213,42 +214,13 @@ export async function sendDiscordEmbeds(embeds, webhookUrl = null) {
     return { sent: 0, total: embeds.length };
   }
 
-  const BATCH_SIZE = 10;
-  let sentCount = 0;
-
-  for (let i = 0; i < embeds.length; i += BATCH_SIZE) {
-    const batch = embeds.slice(i, i + BATCH_SIZE);
-    const payload = {
-      username: 'API Tracker',
-      avatar_url: QWEN_CONFIG.qwenAvatar,
-      embeds: batch,
-    };
-
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(QWEN_CONFIG.timeouts.discord),
-      });
-
-      if (!res.ok) {
-        const errText = await res.text();
-        console.warn(`[Qwen Discord] Webhook HTTP ${res.status}: ${errText}`);
-      } else {
-        sentCount += batch.length;
-        console.log(`[Qwen Discord] Successfully delivered ${batch.length} embed(s) to Discord.`);
-      }
-    } catch (err) {
-      console.warn(`[Qwen Discord] Webhook delivery error: ${err.message}`);
-    }
-
-    if (i + BATCH_SIZE < embeds.length) {
-      await new Promise((r) => setTimeout(r, 600));
-    }
-  }
-
-  return { sent: sentCount, total: embeds.length };
+  const res = await sendDiscordV2Embeds(url, embeds, {
+    username: 'API Tracker',
+    avatarUrl: QWEN_CONFIG.qwenAvatar,
+    timeoutMs: QWEN_CONFIG.timeouts.discord,
+  });
+  console.log(`[Qwen Discord] Delivered ${res.sent}/${res.total} Components V2 card(s) to Discord.`);
+  return res;
 }
 
 /**
@@ -322,12 +294,14 @@ export function buildPreleakEmbeds(events = []) {
     if (pageFields.length > 0) pages.push(pageFields);
 
     const totalPages = pages.length;
+    const brandLogo = resolveBrandLogo(`${ev.source} ${ev.title} ${ev.url}`);
     pages.forEach((fields, idx) => {
       const suffix = totalPages > 1 ? ` (${idx + 1}/${totalPages})` : '';
       embeds.push({
         title: `🚨 ${ev.title}${suffix}`,
         url: ev.url,
         color: ev.color || QWEN_CONFIG.colors.info,
+        thumbnail: { url: brandLogo },
         fields,
         footer: { text: `Pre-Leak Tracker • ${ev.source}` },
         timestamp: new Date().toISOString(),

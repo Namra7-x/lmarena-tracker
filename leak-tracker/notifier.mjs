@@ -5,6 +5,7 @@
  */
 
 import { LEAK_CONFIG } from './config.mjs';
+import { sendDiscordV2Embeds } from '../shared/discord_v2.mjs';
 
 export const CHUNK_SIZE = 15;
 
@@ -81,36 +82,11 @@ export async function sendDiscordWebhook(channelType, payload) {
     }
   }
 
-  let allSuccess = true;
-  for (let i = 0; i < flatEmbeds.length; i += 10) {
-    const chunk = flatEmbeds.slice(i, i + 10);
-    const postBody = {
-      ...(typeof payload === 'object' && !Array.isArray(payload) ? payload : {}),
-      embeds: chunk,
-    };
-
-    try {
-      const res = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(postBody),
-      });
-
-      if (!res.ok) {
-        console.warn(`[Leak Tracker] Discord webhook error (${channelType}): HTTP ${res.status}`);
-        allSuccess = false;
-      }
-    } catch (err) {
-      console.warn(`[Leak Tracker] Failed to dispatch webhook (${channelType}):`, err.message);
-      allSuccess = false;
-    }
-
-    if (i + 10 < flatEmbeds.length) {
-      await new Promise((resolve) => setTimeout(resolve, 300));
-    }
-  }
-
-  return allSuccess;
+  const res = await sendDiscordV2Embeds(webhookUrl, flatEmbeds, {
+    username: payload?.username || 'Leak Tracker',
+    avatarUrl: payload?.avatar_url,
+  });
+  return res.sent === flatEmbeds.length;
 }
 
 // ==========================================
