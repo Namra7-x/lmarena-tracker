@@ -271,7 +271,7 @@ async function runPreleakTrack(cliWebhook) {
           ...(val || {}),
           releaseVersions: unionSorted(previous[key]?.releaseVersions, val?.releaseVersions),
         };
-      } else if (key === 'deepseekDocs') {
+      } else if (key === 'deepseekDocs' || key === 'claudeDocsIndex') {
         merged[key] = {
           docs: { ...(previous[key]?.docs || {}), ...(val?.docs || {}) },
         };

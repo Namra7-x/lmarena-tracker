@@ -85,6 +85,7 @@ export const PRELEAK_ENDPOINTS = {
   devinHome: 'https://devin.ai/',
   devinFrontierData: 'https://devin.ai/data/frontier-code-2.0/data.json',
   devinCurrentModels: 'https://devin.ai/data/frontier-code-1.1/current-models.json',
+  claudeDocsManifest: 'https://platform.claude.com/docs/search-data/en/manifest.json',
   deepseekSearchIndex: 'https://api-docs.deepseek.com/search-index.json',
 };
 
@@ -1637,6 +1638,29 @@ export async function fetchDevinFrontier(previous = null) {
 }
 
 // ---------------------------------------------------------------------------
+// 29. Claude Platform Docs Search Index (Dynamic manifest.json -> 16 shards)
+// ---------------------------------------------------------------------------
+export function parseClaudeDocsShards(shards = []) {
+  const docs = {};
+  for (const shard of shards || []) {
+    if (!Array.isArray(shard)) continue;
+    for (const p of shard) {
+      if (p?.path) docs[p.path] = p.title || p.slug || p.path;
+    }
+  }
+  return { docs };
+}
+
+export async function fetchClaudeDocsIndex() {
+  const manifest = await fetchJson(PRELEAK_ENDPOINTS.claudeDocsManifest);
+  const bucketUrls = (manifest?.bucketUrls || []).map((b) =>
+    b.startsWith('http') ? b : `https://platform.claude.com${b.startsWith('/') ? '' : '/'}${b}`
+  );
+  const shards = await mapBounded(bucketUrls, 6, (u) => fetchJson(u, {}, 10000).catch(() => []));
+  return parseClaudeDocsShards(shards);
+}
+
+// ---------------------------------------------------------------------------
 // Diff Engine (Zero-Noise: Baseline first run per-source, alert only on real deltas)
 // ---------------------------------------------------------------------------
 function addedItems(currArr = [], prevArr = []) {
@@ -2316,6 +2340,22 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
+  // 29. Claude Platform Docs Search Index
+  if (current.claudeDocsIndex && previous.claudeDocsIndex) {
+    const newDocs = Object.entries(current.claudeDocsIndex.docs || {})
+      .filter(([p]) => !previous.claudeDocsIndex.docs?.[p])
+      .map(([p, t]) => `${p} (${t})`);
+    if (newDocs.length) {
+      events.push({
+        source: 'claudeDocsIndex',
+        title: 'Claude Platform Docs — New Indexed Pages',
+        url: 'https://platform.claude.com/docs/en/release-notes/overview',
+        color: 0xd97757,
+        details: { newDocs },
+      });
+    }
+  }
+
   return events;
 }
 
@@ -2348,6 +2388,7 @@ export async function collectAllPreleakSources(previous = {}) {
     ['perplexityCdnFlags', () => fetchPerplexityCdnFlags()],
     ['antigravityReleases', () => fetchAntigravityReleases()],
     ['devinFrontier', () => fetchDevinFrontier(previous.devinFrontier)],
+    ['claudeDocsIndex', () => fetchClaudeDocsIndex()],
   ];
 
   const settled = await Promise.allSettled(tasks.map(([, fn]) => fn()));

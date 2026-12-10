@@ -45,6 +45,7 @@ import {
   parseAntigravityReleases,
   generateDevinLaunchCandidates,
   parseDevinFrontier,
+  parseClaudeDocsShards,
   diffPreleakState,
 } from '../api-tracker/preleak.mjs';
 
@@ -644,5 +645,16 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     assert.equal(events.length, 3);
     const embeds = buildPreleakEmbeds(events);
     assert.equal(embeds.length, 3);
+
+    const cdPrev = parseClaudeDocsShards([[{ path: '/docs/en/models/opus-5-5/overview', title: 'Claude Opus 5.5' }]]);
+    const cdCurr = parseClaudeDocsShards([
+      [
+        { path: '/docs/en/models/opus-5-5/overview', title: 'Claude Opus 5.5' },
+        { path: '/docs/en/models/opus-6/overview', title: 'Claude Opus 6' },
+      ],
+    ]);
+    const cdEvents = diffPreleakState({ claudeDocsIndex: cdCurr }, { claudeDocsIndex: cdPrev });
+    assert.equal(cdEvents.length, 1);
+    assert.ok(cdEvents[0].details.newDocs[0].includes('/docs/en/models/opus-6/overview'));
   });
 });
