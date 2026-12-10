@@ -149,6 +149,8 @@ async function runPreleakTrack(cliWebhook) {
   delete merged.llmsTxt;
   delete merged.anthropicFlags;
   delete merged.geminiV1Alpha;
+  delete merged.claudeBootstrap;
+  delete merged.perplexityCdnFlags;
 
   let newlyBaselined = 0;
 
@@ -236,11 +238,6 @@ async function runPreleakTrack(cliWebhook) {
         merged[key] = {
           models: { ...(previous[key]?.models || {}), ...(val?.models || {}) },
         };
-      } else if (key === 'claudeBootstrap') {
-        merged[key] = {
-          features: { ...(previous[key]?.features || {}), ...(val?.features || {}) },
-          statsigKeys: unionSorted(previous[key]?.statsigKeys, val?.statsigKeys),
-        };
       } else if (key === 'higgsfieldApi') {
         merged[key] = {
           jobTypes: { ...(previous[key]?.jobTypes || {}), ...(val?.jobTypes || {}) },
@@ -274,11 +271,6 @@ async function runPreleakTrack(cliWebhook) {
       } else if (key === 'deepseekDocs' || key === 'claudeDocsIndex') {
         merged[key] = {
           docs: { ...(previous[key]?.docs || {}), ...(val?.docs || {}) },
-        };
-      } else if (key === 'perplexityCdnFlags') {
-        merged[key] = {
-          ...(val || {}),
-          flags: { ...(previous[key]?.flags || {}), ...(val?.flags || {}) },
         };
       } else if (key === 'antigravityReleases') {
         merged[key] = {

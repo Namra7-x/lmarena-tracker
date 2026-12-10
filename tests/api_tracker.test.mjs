@@ -32,7 +32,6 @@ import {
   parseFalModels,
   parseArenaCatalogAndPlatform,
   parseOpencodeExperimental,
-  parseClaudeBootstrap,
   parseHiggsfieldApi,
   parseKimiAvailableModels,
   parseZaiConfigAndOps,
@@ -41,7 +40,6 @@ import {
   parseFrontierBenchmarks,
   parseAntigravityUpdater,
   parseDeepseekSearchIndex,
-  parsePerplexityCdnFlags,
   parseAntigravityReleases,
   generateDevinLaunchCandidates,
   parseDevinFrontier,
@@ -499,11 +497,6 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
       p: { models: { m1: { id: 'm1', family: 'f1' }, m2: { id: 'opus-5.5', family: 'claude', cost: { input: 5, output: 25 } } } },
     });
 
-    const cbPrev = parseClaudeBootstrap({ growthbook: { features: { memory_tools: { defaultValue: false } } } });
-    const cbCurr = parseClaudeBootstrap({
-      growthbook: { features: { memory_tools: { defaultValue: true }, cncf_ultra: { defaultValue: true } } },
-    });
-
     const hfPrev = parseHiggsfieldApi({
       access: { items: [{ job_set_type: 'wan3_0', available_to_guests: false }] },
       costs: { data: [{ job_set_type: 'wan3_0', cost: [{ resolution: '720p', cost_per_second: 1.5 }] }] },
@@ -576,7 +569,6 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
       {
         arenaCatalog: arenaCurr,
         opencodeModels: ocCurr,
-        claudeBootstrap: cbCurr,
         higgsfieldApi: hfCurr,
         kimiApi: kimiCurr,
         zaiApi: zaiCurr,
@@ -589,7 +581,6 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
       {
         arenaCatalog: arenaPrev,
         opencodeModels: ocPrev,
-        claudeBootstrap: cbPrev,
         higgsfieldApi: hfPrev,
         kimiApi: kimiPrev,
         zaiApi: zaiPrev,
@@ -601,15 +592,12 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
       }
     );
 
-    assert.equal(events.length, 11);
+    assert.equal(events.length, 10);
     const embeds = buildPreleakEmbeds(events);
-    assert.equal(embeds.length, 11);
+    assert.equal(embeds.length, 10);
   });
 
-  it('parses and diffs Perplexity CDN flags, Antigravity releases/hub/marketplace, and dynamic Devin Frontier *-launch.json', () => {
-    const pxPrev = parsePerplexityCdnFlags({ groups: { core: { flags: { a: true } } } });
-    const pxCurr = parsePerplexityCdnFlags({ groups: { core: { flags: { a: false, b: 'v2' } } } });
-
+  it('parses and diffs Antigravity releases/hub/marketplace and dynamic Devin Frontier *-launch.json', () => {
     const agPrev = parseAntigravityReleases(
       { latest: { cli: '1.5.27' }, releases: [{ product: 'cli', version: '1.5.27' }] },
       [{ version: '2.39.0' }],
@@ -639,12 +627,12 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     });
 
     const events = diffPreleakState(
-      { perplexityCdnFlags: pxCurr, antigravityReleases: agCurr, devinFrontier: dvCurr },
-      { perplexityCdnFlags: pxPrev, antigravityReleases: agPrev, devinFrontier: dvPrev }
+      { antigravityReleases: agCurr, devinFrontier: dvCurr },
+      { antigravityReleases: agPrev, devinFrontier: dvPrev }
     );
-    assert.equal(events.length, 3);
+    assert.equal(events.length, 2);
     const embeds = buildPreleakEmbeds(events);
-    assert.equal(embeds.length, 3);
+    assert.equal(embeds.length, 2);
 
     const cdPrev = parseClaudeDocsShards([[{ path: '/docs/en/models/opus-5-5/overview', title: 'Claude Opus 5.5' }]]);
     const cdCurr = parseClaudeDocsShards([

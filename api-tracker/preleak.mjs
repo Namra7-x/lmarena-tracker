@@ -53,8 +53,6 @@ export const PRELEAK_ENDPOINTS = {
   arenaPlatformModels: 'https://platform.arena.ai/api/models',
   arenaPreviewModels: 'https://portal.api.preview.arena.ai/api/models',
   opencodeExperimental: 'https://models.opencode.ai/experimental/v2.0/api.json',
-  claudeBootstrap:
-    'https://claude.ai/edge-api/bootstrap?statsig_hashing_algorithm=djb2&growthbook_format=sdk&cache_bust=1&include_system_prompts=false',
   higgsfieldJobAccess: 'https://fnf-api-gw.higgsfield.ai/fnf/job-set-types/sign-up-access',
   higgsfieldJobCosts: 'https://fnf-api-gw.higgsfield.ai/fnf/job-sets/costs',
   higgsfieldDatetimes: 'https://fnf-api-gw.higgsfield.ai/fnf/datetime-settings',
@@ -80,8 +78,6 @@ export const PRELEAK_ENDPOINTS = {
   antigravityHubUpdaterReleases:
     'https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/releases',
   antigravityMarketplace: 'https://antigravity.google/api/marketplace',
-  perplexityCdnFlags:
-    'https://experimentation-cdn.perplexity.ai/_feature-flags/web/v3/2f2fc7f2e9ce13b09b84f63d54d0b4a5/63049ba1b9ba27e51fe4c01c0291faba/latest.json',
   devinHome: 'https://devin.ai/',
   devinFrontierData: 'https://devin.ai/data/frontier-code-2.0/data.json',
   devinCurrentModels: 'https://devin.ai/data/frontier-code-1.1/current-models.json',
@@ -1143,30 +1139,6 @@ export async function fetchOpencodeExperimental() {
 }
 
 // ---------------------------------------------------------------------------
-// 17. Claude.ai Edge Bootstrap (GrowthBook + StatSig Feature Flags)
-// ---------------------------------------------------------------------------
-export function parseClaudeBootstrap(payload = {}) {
-  const features = {};
-  const rawFeatures = payload?.growthbook?.features || {};
-  for (const [k, v] of Object.entries(rawFeatures)) {
-    const val = v && typeof v === 'object' && 'defaultValue' in v ? v.defaultValue : v;
-    features[k] = typeof val === 'string' ? val : JSON.stringify(val);
-  }
-  const statsigKeys = uniqueSorted(Object.keys(payload?.statsig?.values || {}));
-  return { features, statsigKeys };
-}
-
-export async function fetchClaudeBootstrap() {
-  const json = await fetchJson(PRELEAK_ENDPOINTS.claudeBootstrap, {
-    headers: {
-      Accept: 'application/json',
-      Referer: 'https://claude.ai/',
-    },
-  });
-  return parseClaudeBootstrap(json);
-}
-
-// ---------------------------------------------------------------------------
 // 18. Higgsfield Direct 1st-Party APIs (Job Types, Costs, Dates, Notices, Routes)
 // ---------------------------------------------------------------------------
 export function parseHiggsfieldApi({
@@ -1445,37 +1417,6 @@ export function parseDeepseekSearchIndex(payload = []) {
 export async function fetchDeepseekDocsIndex() {
   const json = await fetchJson(PRELEAK_ENDPOINTS.deepseekSearchIndex);
   return parseDeepseekSearchIndex(json);
-}
-
-// ---------------------------------------------------------------------------
-// 26. Perplexity CDN Feature Flags (Bypasses Cloudflare 403)
-// ---------------------------------------------------------------------------
-export function parsePerplexityCdnFlags(payload = {}) {
-  const flags = {};
-  const groups = payload?.groups || {};
-  for (const [groupName, groupObj] of Object.entries(groups)) {
-    const rawFlags = groupObj?.flags;
-    if (Array.isArray(rawFlags)) {
-      for (const f of rawFlags) {
-        const key = f?.key || f?.name || f?.id;
-        if (!key) continue;
-        flags[`${groupName}.${key}`] = JSON.stringify(f?.value ?? f?.defaultValue ?? f?.enabled ?? true);
-      }
-    } else if (rawFlags && typeof rawFlags === 'object') {
-      for (const [key, val] of Object.entries(rawFlags)) {
-        flags[`${groupName}.${key}`] = typeof val === 'string' ? val : JSON.stringify(val);
-      }
-    }
-  }
-  return {
-    revision: payload?.revision ?? null,
-    flags,
-  };
-}
-
-export async function fetchPerplexityCdnFlags() {
-  const json = await fetchJson(PRELEAK_ENDPOINTS.perplexityCdnFlags);
-  return parsePerplexityCdnFlags(json);
 }
 
 // ---------------------------------------------------------------------------
@@ -2092,29 +2033,6 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
-  // 17. Claude.ai Edge Bootstrap (GrowthBook)
-  if (current.claudeBootstrap && previous.claudeBootstrap) {
-    const newFeatures = [];
-    const flippedFeatures = [];
-    for (const [k, v] of Object.entries(current.claudeBootstrap.features || {})) {
-      if (!(k in (previous.claudeBootstrap.features || {}))) {
-        newFeatures.push(`${k}=${v}`);
-      } else if (previous.claudeBootstrap.features[k] !== v) {
-        flippedFeatures.push(`${k}: ${previous.claudeBootstrap.features[k]} -> ${v}`);
-      }
-    }
-    const newStatsigKeys = addedItems(current.claudeBootstrap.statsigKeys, previous.claudeBootstrap.statsigKeys);
-    if (newFeatures.length || flippedFeatures.length || newStatsigKeys.length) {
-      events.push({
-        source: 'claudeBootstrap',
-        title: 'Claude.ai Edge Bootstrap — GrowthBook Feature Flags',
-        url: 'https://claude.ai/',
-        color: 0xd97757,
-        details: { newFeatures, flippedFeatures, newStatsigKeys },
-      });
-    }
-  }
-
   // 18. Higgsfield Direct 1st-Party APIs
   if (current.higgsfieldApi && previous.higgsfieldApi) {
     const c = current.higgsfieldApi;
@@ -2277,28 +2195,6 @@ export function diffPreleakState(current = {}, previous = {}) {
     }
   }
 
-  // 26. Perplexity CDN Feature Flags
-  if (current.perplexityCdnFlags && previous.perplexityCdnFlags) {
-    const newFlags = [];
-    const changedFlags = [];
-    for (const [k, v] of Object.entries(current.perplexityCdnFlags.flags || {})) {
-      if (!(k in (previous.perplexityCdnFlags.flags || {}))) {
-        newFlags.push(`${k}=${v}`);
-      } else if (previous.perplexityCdnFlags.flags[k] !== v) {
-        changedFlags.push(`${k}: ${previous.perplexityCdnFlags.flags[k]} -> ${v}`);
-      }
-    }
-    if (newFlags.length || changedFlags.length) {
-      events.push({
-        source: 'perplexityCdnFlags',
-        title: 'Perplexity CDN — Feature Flags Delta',
-        url: PRELEAK_ENDPOINTS.perplexityCdnFlags,
-        color: 0x20b8cd,
-        details: { newFlags, changedFlags },
-      });
-    }
-  }
-
   // 27. Antigravity Official Releases + Hub Updater + Marketplace
   if (current.antigravityReleases && previous.antigravityReleases) {
     const c = current.antigravityReleases;
@@ -2376,7 +2272,6 @@ export async function collectAllPreleakSources(previous = {}) {
     ['fal', () => fetchFalModels()],
     ['arenaCatalog', () => fetchArenaCatalog()],
     ['opencodeModels', () => fetchOpencodeExperimental()],
-    ['claudeBootstrap', () => fetchClaudeBootstrap()],
     ['higgsfieldApi', () => fetchHiggsfieldApi()],
     ['kimiApi', () => fetchKimiAvailableModels()],
     ['zaiApi', () => fetchZaiApi()],
@@ -2385,7 +2280,6 @@ export async function collectAllPreleakSources(previous = {}) {
     ['frontierBenchmarks', () => fetchFrontierBenchmarks()],
     ['antigravityUpdater', () => fetchAntigravityUpdater()],
     ['deepseekDocs', () => fetchDeepseekDocsIndex()],
-    ['perplexityCdnFlags', () => fetchPerplexityCdnFlags()],
     ['antigravityReleases', () => fetchAntigravityReleases()],
     ['devinFrontier', () => fetchDevinFrontier(previous.devinFrontier)],
     ['claudeDocsIndex', () => fetchClaudeDocsIndex()],
