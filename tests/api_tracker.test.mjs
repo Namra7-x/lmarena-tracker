@@ -16,6 +16,7 @@ import {
   parseStatusComponents,
   parseAnthropicFlags,
   extractAnthropicCodenameMap,
+  extractAnthropicComponentContext,
   extractPlatformClaudeKeys,
   extractAiStudioBundleUrls,
   extractAiStudioModelsFromBundle,
@@ -644,5 +645,18 @@ describe('1st-Party Pre-Leak Extractors & Diffing', () => {
     const cdEvents = diffPreleakState({ claudeDocsIndex: cdCurr }, { claudeDocsIndex: cdPrev });
     assert.equal(cdEvents.length, 1);
     assert.ok(cdEvents[0].details.newDocs[0].includes('/docs/en/models/opus-6/overview'));
+
+    const ctx = extractAnthropicComponentContext(
+      '<div data-component="ProjectKazooTakeover"><h2>Inside<br/>Anthropic</h2><p>A podcast about making AI</p><a href="/podcast">Listen</a></div>',
+      ['featureProjectTusk -> claude-opus-5-5']
+    );
+    assert.ok(ctx.domMappings.some((m) => m.includes('ProjectKazooTakeover -> Inside Anthropic')));
+    const flagDiff = diffPreleakState(
+      { anthropicDeep: { flags: { projectKazoo: true, projectTusk: true }, mappings: [], slugs: [], componentLabels: ctx.labels } },
+      { anthropicDeep: { flags: { projectTusk: false }, mappings: [], slugs: [] } }
+    );
+    assert.equal(flagDiff.length, 1);
+    assert.ok(flagDiff[0].details.addedFlags[0].includes('[→ Inside Anthropic'));
+    assert.ok(flagDiff[0].details.flippedFlags[0].includes('[→ claude-opus-5-5]'));
   });
 });

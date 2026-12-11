@@ -191,6 +191,7 @@ async function runPreleakTrack(cliWebhook) {
           flags: { ...(previous[key]?.flags || {}), ...(val?.flags || {}) },
           mappings: unionSorted(previous[key]?.mappings, val?.mappings),
           slugs: unionSorted(previous[key]?.slugs, val?.slugs),
+          componentLabels: { ...(previous[key]?.componentLabels || {}), ...(val?.componentLabels || {}) },
         };
       } else if (key === 'platformClaude') {
         merged[key] = mergeMonotonicSection(previous[key], val, ['keys']);

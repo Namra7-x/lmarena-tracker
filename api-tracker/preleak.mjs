@@ -329,6 +329,57 @@ export function extractAnthropicCodenameMap(js) {
   };
 }
 
+function stripHtmlTags(str = '') {
+  return String(str)
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function extractAnthropicComponentContext(html = '', mappings = []) {
+  const labels = {};
+  const domMappings = [];
+
+  for (const mp of mappings || []) {
+    const parts = String(mp).split('->').map((s) => s.trim());
+    if (parts.length === 2 && parts[0] && parts[1]) {
+      const norm = parts[0].replace(/^feature/i, '').toLowerCase();
+      labels[norm] = parts[1];
+      labels[parts[0].toLowerCase()] = parts[1];
+    }
+  }
+
+  const compRe = /data-component=["'](Project[A-Za-z0-9_-]{2,50})["']/g;
+  let m;
+  while ((m = compRe.exec(html)) !== null) {
+    const compName = m[1];
+    const windowHtml = html.slice(m.index, m.index + 1200);
+    const headingM = windowHtml.match(/<h[1-4][^>]*>([\s\S]{1,200}?)<\/h[1-4]>/i);
+    const bodyM = windowHtml.match(/<p[^>]*>([\s\S]{1,300}?)<\/p>/i);
+    const hrefM = windowHtml.match(/href=["']([^"']{2,120})["']/i);
+    const title = headingM ? stripHtmlTags(headingM[1]) : '';
+    const overview = bodyM ? stripHtmlTags(bodyM[1]).slice(0, 120) : '';
+    const href = hrefM ? hrefM[1] : '';
+
+    const summary = [title, overview ? `— ${overview}` : '', href ? `(${href})` : '']
+      .filter(Boolean)
+      .join(' ')
+      .trim();
+    if (summary) {
+      domMappings.push(`${compName} -> ${summary}`);
+      const baseKey = compName.replace(/Takeover$/i, '').toLowerCase();
+      labels[baseKey] = summary;
+      labels[compName.toLowerCase()] = summary;
+    }
+  }
+
+  return {
+    labels,
+    domMappings: uniqueSorted(domMappings),
+  };
+}
+
 export async function fetchAnthropicDeep(previous = null) {
   const html = await fetchText(PRELEAK_ENDPOINTS.anthropicHome);
   const flags = parseAnthropicFlags(html);
@@ -345,7 +396,14 @@ export async function fetchAnthropicDeep(previous = null) {
     JSON.stringify(previous.chunkUrls) === JSON.stringify(chunkUrls) &&
     previous.mappings
   ) {
-    return { flags, chunkUrls, mappings: previous.mappings, slugs: previous.slugs };
+    const ctx = extractAnthropicComponentContext(html, previous.mappings);
+    return {
+      flags,
+      chunkUrls,
+      mappings: uniqueSorted([...previous.mappings, ...ctx.domMappings]),
+      slugs: previous.slugs,
+      componentLabels: { ...(previous.componentLabels || {}), ...ctx.labels },
+    };
   }
 
   const contents = await mapBounded(chunkUrls, 8, (u) => fetchText(u, {}, 12000));
@@ -357,11 +415,15 @@ export async function fetchAnthropicDeep(previous = null) {
     for (const sl of ext.slugs) slugs.add(sl);
   }
 
+  const mappingList = uniqueSorted([...mappings]);
+  const ctx = extractAnthropicComponentContext(html, mappingList);
+
   return {
     flags,
     chunkUrls,
-    mappings: uniqueSorted([...mappings]),
+    mappings: uniqueSorted([...mappingList, ...ctx.domMappings]),
     slugs: uniqueSorted([...slugs]),
+    componentLabels: ctx.labels,
   };
 }
 
@@ -1673,11 +1735,19 @@ export function diffPreleakState(current = {}, previous = {}) {
   if (current.anthropicDeep && previous.anthropicDeep) {
     const cFlags = current.anthropicDeep.flags || {};
     const pFlags = previous.anthropicDeep.flags || {};
+    const labels = current.anthropicDeep.componentLabels || {};
+    const resolveFlagLabel = (flagName) => {
+      const low = String(flagName || '').toLowerCase();
+      const hint = labels[low] || labels[low.replace(/^feature/, '')];
+      return hint ? ` [→ ${hint}]` : '';
+    };
     const addedFlags = [];
     const flippedFlags = [];
     for (const [k, v] of Object.entries(cFlags)) {
-      if (!(k in pFlags)) addedFlags.push(`${k}: ${JSON.stringify(v)}`);
-      else if (pFlags[k] !== v) flippedFlags.push(`${k}: ${JSON.stringify(pFlags[k])} -> ${JSON.stringify(v)}`);
+      if (!(k in pFlags)) addedFlags.push(`${k}: ${JSON.stringify(v)}${resolveFlagLabel(k)}`);
+      else if (pFlags[k] !== v) {
+        flippedFlags.push(`${k}: ${JSON.stringify(pFlags[k])} -> ${JSON.stringify(v)}${resolveFlagLabel(k)}`);
+      }
     }
     const newCodenameMappings = addedItems(current.anthropicDeep.mappings, previous.anthropicDeep.mappings);
     const newRouteSlugs = addedItems(current.anthropicDeep.slugs, previous.anthropicDeep.slugs);
