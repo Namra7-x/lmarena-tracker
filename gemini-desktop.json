@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "gemini-desktop",
-  "version": "build-20261211-172126",
+  "version": "build-20261212-064905",
   "observedVersion": "build-20261212-064905",
-  "scannedVersion": "build-20261211-172126",
-  "deliveredVersion": "build-20261211-172126",
+  "scannedVersion": "build-20261212-064905",
+  "deliveredVersion": "build-20261212-064905",
   "alertedVersion": "build-20261212-064905",
-  "releaseId": "gemini-desktop-build-20261211-172126",
-  "releaseKey": "418aff8ce543ac28fa47ab2145289563",
+  "releaseId": "gemini-desktop-build-20261212-064905",
+  "releaseKey": "8cecb0b21c5708bf96a9264401443193",
   "channel": "stable",
   "versionScheme": "build",
-  "identityFingerprint": "f67b9940a487bd672798e3e178ac9879956213c27c7777fcac2448f99e2a1b9b",
-  "diagnosticFingerprint": "3a35faf50fa071aebf2a558274c2c8df351ed76df5cd559178d19fb88e1e0fcc",
-  "scanId": "GD-20261211-002",
+  "identityFingerprint": "2ea849f45432713bbddaa5f76ae6b20bcc2b877230c062ba81797bae0eee21df",
+  "diagnosticFingerprint": null,
+  "scanId": "GD-20261212-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-11T17:27:56.528Z",
+  "lastSuccessfulScan": "2026-12-12T06:55:25.183Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "skipped"
   },
-  "pendingDelivery": {
-    "scanId": "GD-20261212-001",
-    "version": "build-20261212-064905",
-    "releaseKey": "8cecb0b21c5708bf96a9264401443193",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 1173,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-12T06:55:14.683Z",
-    "updatedAt": "2026-12-12T06:55:14.683Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "GD-20261212-001",
+      "version": "build-20261212-064905",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-12T06:55:25.183Z"
+    },
     {
       "scanId": "GD-20261211-002",
       "version": "build-20261211-172126",
@@ -77,6 +81,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "build-20261212-064905",
+      "releaseKey": "8cecb0b21c5708bf96a9264401443193",
+      "scanId": "GD-20261212-001",
+      "scannedAt": "2026-12-12T06:55:25.183Z",
+      "deliveredAt": "2026-12-12T06:55:25.183Z",
+      "artifactSha256": "7f05acc06dcb7ed4223c8af5f3a642fe56419cfd8c0666fd14a00b9f05c47284",
+      "stringCount": 0,
+      "urlCount": 17
+    },
+    {
       "version": "build-20261211-172126",
       "releaseKey": "418aff8ce543ac28fa47ab2145289563",
       "scanId": "GD-20261211-002",
@@ -101,34 +115,14 @@
   "recentSignals": [],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 4482,
+    "executionTimeMs": 4459,
     "peakMemoryMb": 258
   },
   "knownSignals": {}
