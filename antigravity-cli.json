@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "antigravity-cli",
-  "version": "1.5.29",
+  "version": "1.5.30",
   "observedVersion": "1.5.30",
-  "scannedVersion": "1.5.29",
-  "deliveredVersion": "1.5.29",
+  "scannedVersion": "1.5.30",
+  "deliveredVersion": "1.5.30",
   "alertedVersion": "1.5.30",
-  "releaseId": "antigravity-cli@1.5.29",
-  "releaseKey": "f2a29f030c2d9dbf29d8b87e4b743abb",
+  "releaseId": "antigravity-cli@1.5.30",
+  "releaseKey": "482e2464cd4c951e7e2beba2b69ecdc4",
   "channel": "stable",
   "versionScheme": "semver",
-  "identityFingerprint": "1c8ba0c2c17bd3cafffebdbb0759a1e75e379ceed6ec9bd7fb2452dc8d893147",
+  "identityFingerprint": "2ad130f0b2cb14538191bf8765c0e35c9824ae98995afa060457645c0cf3ff3f",
   "diagnosticFingerprint": null,
-  "scanId": "AC-20261211-001",
+  "scanId": "AC-20261212-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-11T07:14:05.718Z",
+  "lastSuccessfulScan": "2026-12-12T08:02:55.745Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -28,20 +28,24 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "AC-20261212-001",
-    "version": "1.5.30",
-    "releaseKey": "482e2464cd4c951e7e2beba2b69ecdc4",
-    "status": "ALERTED",
-    "alertSent": true,
-    "alertMessageId": 1181,
-    "expectedFiles": [],
-    "deliveredFiles": [],
-    "failedFiles": [],
-    "createdAt": "2026-12-12T08:02:39.999Z",
-    "updatedAt": "2026-12-12T08:02:39.999Z"
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "AC-20261212-001",
+      "version": "1.5.30",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-12T08:02:55.745Z"
+    },
     {
       "scanId": "AC-20261211-001",
       "version": "1.5.29",
@@ -317,6 +321,16 @@
   ],
   "releaseHistory": [
     {
+      "version": "1.5.30",
+      "releaseKey": "482e2464cd4c951e7e2beba2b69ecdc4",
+      "scanId": "AC-20261212-001",
+      "scannedAt": "2026-12-12T08:02:55.745Z",
+      "deliveredAt": "2026-12-12T08:02:55.745Z",
+      "artifactSha256": "08ba3d4d78712bd0b8c1c2fec2bf512277607a48f8245e0404ae2a1fdae8417c",
+      "stringCount": 104987,
+      "urlCount": 147
+    },
+    {
       "version": "1.5.29",
       "releaseKey": "f2a29f030c2d9dbf29d8b87e4b743abb",
       "scanId": "AC-20261211-001",
@@ -487,11 +501,40 @@
       "urlCount": 172
     }
   ],
-  "hotSignals": [],
+  "hotSignals": [
+    {
+      "category": "model_id",
+      "value": "gemini-2.5-progemini-4-argongemini",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    }
+  ],
   "recentSignals": [
     {
+      "category": "model_id",
+      "value": "gemini-2.5-progemini-4-argongemini",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
       "category": "feature_flag",
-      "value": "enable_and_catch_unwind",
+      "value": "enable_multimodal_read_file",
       "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -505,7 +548,49 @@
     },
     {
       "category": "feature_flag",
-      "value": "enable_cli_builtin_browser",
+      "value": "enable_multimodal_read_fileB",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_parallel_policy_embeddings_calls",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMultimodalReadFile",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableParallelPolicyEmbeddingsCalls",
       "score": 40,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -519,7 +604,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "agent_corp_",
+      "value": "AGENT_REMOTE_SESSION_AUTHOR_GUEST_AGENT",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -533,7 +618,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "agent_default",
+      "value": "agent_remote_session_read_receipts",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -547,7 +632,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_DISABLED",
+      "value": "AGENT_REMOTE_SESSION_TOPIC_READ_RECEIPTS",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -561,7 +646,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "agent_message_chunk",
+      "value": "agent_to_corp_agent",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -575,7 +660,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_REMOTE_SESSION_PARENT_REPORT_STATUS_DONE",
+      "value": "AGENT_TURN_OUTCOME_BLOCKED",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -589,21 +674,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_STOPPED",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_TOPIC_MERGE_SUGGESTION_ACTION_ACCEPT",
+      "value": "AGENT_TURN_OUTCOME_COMPLETED",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
@@ -616,11 +687,39 @@
       ]
     },
     {
-      "category": "plan_entitlement",
-      "value": "available for enterprise SSO sign-insync",
-      "score": 37,
+      "category": "agent_mode",
+      "value": "AGENT_TURN_OUTCOME_FAILED",
+      "score": 39,
       "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_TURN_OUTCOME_UNSPECIFIED",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_browser_recording_stitchenable",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
       "diffStatus": "NEW",
       "filePath": "antigravity",
       "discoveryMethod": null,
@@ -631,7 +730,77 @@
     },
     {
       "category": "model_id",
-      "value": "sgemini-pro",
+      "value": "gemini-3.1-flash-lite-preview",
+      "score": 35,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "CHANGED",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-3.8-flash-high",
+      "score": 35,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "CHANGED",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "poolgemini-3-1-pro-lowreason",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "qgroupagent-jr-poolgemini-3-1-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "sonnet-4-5",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "sonnet-4gemini-4-carbonje",
       "score": 34,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -658,34 +827,6 @@
       ]
     },
     {
-      "category": "hidden_command",
-      "value": "--experimental-loaderPackage",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search",
-      "score": 29,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "model_id",
       "value": "canceledgemini-3.1-ultra",
       "score": 25,
@@ -701,7 +842,57 @@
     },
     {
       "category": "model_id",
+      "value": "claude-github",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "claude-reviewer",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "contract-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
       "value": "elementcopy_lengthg1-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-3.5-flash-liteinvalid",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -729,6 +920,58 @@
     },
     {
       "category": "model_id",
+      "value": "gemini-dir--add-dir",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-enterprise-agent-platform",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-format",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-pluginits",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
       "value": "gpt-oss-120b-maasapplication",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -743,7 +986,7 @@
     },
     {
       "category": "model_id",
-      "value": "lighter-thinking",
+      "value": "impersonator-pro",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -751,9 +994,7 @@
       "filePath": "antigravity",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
+      "platforms": []
     },
     {
       "category": "model_id",
@@ -771,7 +1012,73 @@
     },
     {
       "category": "model_id",
+      "value": "lowgemini-3-pro-imagegemini",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "module-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "neon-highgemini-4-argon-lowgemini-3-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "non-lite",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
       "value": "opus-4-5",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "opus-5-5-highgemini",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -799,7 +1106,43 @@
     },
     {
       "category": "model_id",
-      "value": "sonnet-4gemini-4-carbonjetski_service",
+      "value": "port-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "retry-max",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "syntax-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "model_id",
+      "value": "tokengemini-3-flash",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -855,7 +1198,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "mcp_protected",
+      "value": "AGENT_STOPPED",
       "score": 24,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -869,7 +1212,7 @@
     },
     {
       "category": "experiment",
-      "value": "exp_score",
+      "value": "EXP_MODEL_TRAINING_FOR_PRODUCTION",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -906,6 +1249,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_debug_string_fingerprint",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "experiment",
@@ -1021,6 +1376,18 @@
     },
     {
       "category": "experiment",
+      "value": "experiment_server",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "experiment",
       "value": "EXPERIMENT_SOURCE_API_SERVER",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1046,6 +1413,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "experiment",
+      "value": "EXPERIMENT_SOURCE_LANGUAGE_SERVER",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "experiment",
@@ -1161,6 +1540,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowAgentAccessNonWorkspaceFiles",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowAlias",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1231,6 +1622,30 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowBrokenJavaUnsignedDeserializationBehavior",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowBrowserExperimentalFeatures",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowBrowserUse",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1242,6 +1657,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowCascadeAccessGitignoreFiles",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -1413,6 +1840,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "allowMissing",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "allowMultiple",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1522,6 +1961,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "allowUnprefixedPath",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -1777,6 +2228,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "ENABLE_AUTOCOMPLETE_DURING_INTELLISENSE",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "ENABLE_AUTOMATED_MEMORIES",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -1875,7 +2338,33 @@
     },
     {
       "category": "feature_flag",
+      "value": "ENABLE_CAIS_INTEGRATION",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "ENABLE_CARRAY",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_cli_builtin_browser",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1928,6 +2417,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_command_cascade_modeR",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -2617,6 +3118,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_low_level_tools_instructions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enable_low_level_tools_instructionsB",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -2701,6 +3214,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_model_based_auto_executionR",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "ENABLE_MORE_LOGGING",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -2757,7 +3282,7 @@
     },
     {
       "category": "feature_flag",
-      "value": "enable_multidexinvoker",
+      "value": "enable_notifications_for_special_events",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -2765,9 +3290,7 @@
       "filePath": "antigravity",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -2995,6 +3518,20 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_product_api",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
       "value": "enable_profiling",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -3020,6 +3557,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_prompt_injection_detection",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -3149,6 +3698,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_reversibility_adjudication",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enable_reversibility_adjudicationB",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -3202,6 +3763,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_RUN_COMMAND",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -3331,6 +3904,30 @@
     },
     {
       "category": "feature_flag",
+      "value": "enable_separate_recognition_per_channel",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_SHELL_COMMAND_TRAJECTORY",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enable_smallest_repo_first",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -3454,6 +4051,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_SUPERCOMPLETE",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -3849,6 +4458,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enableAgentA",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enableAiCredits",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4045,6 +4666,20 @@
     },
     {
       "category": "feature_flag",
+      "value": "enableEnhancedCivicAnswers",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
       "value": "enableEnvironmentTools",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4157,6 +4792,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enableIndividualUserAnalytics",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enableInputDetection",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4210,6 +4857,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLatencyTelemetry",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -4308,6 +4967,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableNotificationsForSpecialEvents",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -4521,6 +5192,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "enableRoundRobin",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "enableSandbox",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -4574,6 +5257,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSeparateRecognitionPerChannel",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -4969,6 +5664,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "experimentGroup",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "experimentJson",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5081,6 +5788,30 @@
     },
     {
       "category": "feature_flag",
+      "value": "featureElements",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "featureElementsOnStack",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "featureName",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5151,7 +5882,7 @@
     },
     {
       "category": "feature_flag",
-      "value": "GATE_RESULT",
+      "value": "featureViewResourceName",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -5159,9 +5890,55 @@
       "filePath": "antigravity",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "GATE_SETTLE_MS",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "GATE_SPAM_MS",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "gate_verdict",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "gate_verdict_path",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -5333,6 +6110,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "shouldGetLocalContextForChatLatencyMs",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "shouldInlineFim",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5375,6 +6164,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "shouldRefetch",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "shouldShowModel",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5398,6 +6199,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "shouldUploadImmediately",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -5454,6 +6267,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "showGifModal",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -5527,6 +6352,42 @@
     },
     {
       "category": "feature_flag",
+      "value": "showRoleSub",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "showThinking",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "showToModelOnRejection",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "showToModelOnWrittenFeedback",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5555,6 +6416,30 @@
     },
     {
       "category": "feature_flag",
+      "value": "showView",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "toggleConversation",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "useAdvancedPdfParsing",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5566,6 +6451,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "useAggressivePrompt",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -5611,6 +6508,30 @@
     },
     {
       "category": "feature_flag",
+      "value": "useAntigravityAsBrowserPrompting",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "useBrokenJavaUnsignedSerializationBehavior",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "useCases",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5653,6 +6574,18 @@
     },
     {
       "category": "feature_flag",
+      "value": "useCharacterPosition",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
       "value": "useClipboardForCompletions",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -5678,6 +6611,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "useCloudLongUpdate",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -5762,6 +6707,18 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "useDefaults",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -5930,6 +6887,30 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "useHostStyles",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
+    },
+    {
+      "category": "feature_flag",
+      "value": "useIntentAlignmentForDestruction",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "antigravity",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": []
     },
     {
       "category": "feature_flag",
@@ -6255,18 +7236,6 @@
     },
     {
       "category": "agent_mode",
-      "value": "AGENT_ACCESS_STATE_JOIN_REQUESTED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
       "value": "AGENT_ACCESS_STATE_UNSPECIFIED",
       "score": 14,
       "tier": "HIDDEN",
@@ -6408,957 +7377,19 @@
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_BEHAVIOR_MINIMAL",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_BEHAVIOR_UNSPECIFIED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_BRAIN_STYLE_ONESWARM",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_BRAIN_STYLE_OTTO",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_BRAIN_STYLE_UNSPECIFIED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_browser_tools",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_BROWSER_TOOLS_DISABLED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_BROWSER_TOOLS_ENABLED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_BROWSER_TOOLS_UNSPECIFIED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_capsule_inbox",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_CHAT",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_CHECKPOINTER",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_CONFIG",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_config_absolute_uri",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_config_adjustment",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_CONFIG_PAGE_OPENED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_config_resolution",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_CONFIGURATION",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_configured_plugins",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_CONSOLE",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_controls",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_conversations",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_coordination",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_costs",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_count",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_credential_expire_time",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_credential_refresh_required",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_customizations",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_descriptor",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_display_name",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_DUMMY",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_effort",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "Agent_Environment",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_ENVIRONMENT_BACKGROUND_CITC_WORKSPACE",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_ENVIRONMENT_BACKGROUND_WORKTREE",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_ENVIRONMENT_LOCAL",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_ENVIRONMENT_UNSPECIFIED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_experiences",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_FEED_VIEW_MENTION_SOURCE_UNSPECIFIED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_FEED_VIEW_SCOPE_PERSONAL",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_FEED_VIEW_SCOPE_TEAM",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_FEED_VIEW_SCOPE_UNSPECIFIED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_FEED_VIEW_TOPIC_FILTER_ALL",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_FEED_VIEW_TOPIC_FILTER_CLOSED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_FEED_VIEW_TOPIC_FILTER_OPEN",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_FEED_VIEW_TOPIC_FILTER_UNSPECIFIED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_FORK",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_GATEWAY",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_HARNESS_CORTEX",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_HARNESS_ONEHARNESS",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_HARNESS_UNSPECIFIED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_icon",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_identities",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_identity",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_interaction",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_IOS",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_IOS_PRIMES",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_kind",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_KIND_DEDICATED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_KIND_PERSONAL",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_KIND_UNSPECIFIED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_LOOP",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MARKETPLACE",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_ACCEPT_INVITE",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_APPROVE_REQUEST",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_CANCEL_INVITE",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_DECLINE_INVITE",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_DECLINE_REQUEST",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_INVITE",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_LEAVE",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_REMOVE_MEMBER",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_REQUEST_ACCESS",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_UNSPECIFIED",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_ACTION_UPDATE_ROLE",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_MANAGEMENT_MODE_DIRECT",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
-    },
-    {
-      "category": "agent_mode",
-      "value": "AGENT_MEMBERSHIP_MANAGEMENT_MODE_EXTERNAL",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "antigravity",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": []
     }
   ],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 9118,
-    "peakMemoryMb": 426
+    "executionTimeMs": 9005,
+    "peakMemoryMb": 428
   },
   "knownSignals": {}
 }
