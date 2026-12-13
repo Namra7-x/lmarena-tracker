@@ -191,8 +191,7 @@ test('completion and leaks.txt suppress persistent signals and emit NEW leaks on
       telegramClient: first,
       downloadArtifact: makeDownloader(),
       extractArtifact: makeExtractor(),
-      isTestRun: true,
-      bypassDedup: true,
+      baselineOnly: true,
     });
 
     const second = new FakeTelegram();
@@ -265,6 +264,7 @@ test('failed document upload pauses advancement and retries without a second ale
       extractArtifact: makeExtractor(),
     });
     assert.equal(second.delivery.status, 'DELIVERED');
+    assert.equal(tg.documents.length, 6, 'only the missing file should be retried');
     assert.equal(second.pendingDelivery, null);
     assert.equal(
       tg.messages.filter((m) => m.text.includes('Version Change')).length,
@@ -382,4 +382,109 @@ test('selectArtifacts prioritizes fast Ubuntu desktop builds over DMG and darwin
   const selectedUniversal = selectArtifacts(universalCandidate, { type: 'cli' });
   assert.equal(selectedUniversal.length, 1);
   assert.equal(selectedUniversal[0].target, 'all');
+});
+
+test('baseline, unfamiliar catalogs, moved files, removal and return stay distinct', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('catalog');
+  t.after(() => cleanup(root));
+  const tg = new FakeTelegram();
+  const name = 'Moonflower Q';
+  const run = (version, paths, options = {}) => performScan(COMPONENT, {
+    stateDir, reportsDir, candidate: makeCandidate(version), telegramClient: tg,
+    downloadArtifact: makeDownloader(),
+    extractArtifact: () => ({
+      files: ['metadata.json', ...paths].map((file, i) => ({
+        path: file, priority: 1,
+        buffer: Buffer.from(JSON.stringify(i ? { models: [{ id: name }] } : { displayName: 'Example app', version })),
+      })),
+      status: { coverageState: 'COMPLETE' },
+    }),
+    ...options,
+  });
+  const [initial] = await initBaseline(stateDir);
+  assert.ok(initial.baselineOnly);
+  await run('0.1.0', [], { baselineOnly: true });
+  assert.equal(tg.messages.length + tg.documents.length, 0);
+  const first = await run('0.2.0', ['a.json', 'b.json']);
+  assert.equal(first.coverage.duplicateFiles, 1);
+  const report = fs.readFileSync(path.join(reportsDir, first.scanId, 'leaks.txt'), 'utf8');
+  assert.match(report, /Moonflower Q/);
+  assert.match(report, /File: +a.json/);
+  assert.match(report, /File: +b.json/);
+  assert.equal(first.reportBundle.leaksCount, 1);
+  const moved = await run('0.3.0', ['elsewhere.json']);
+  assert.equal(moved.reportBundle.leaksCount, 0);
+  assert.ok(moved.diffResults.persistentFindings.some(f => f.value === name));
+  const removed = await run('0.4.0', []);
+  assert.ok(removed.diffResults.removedFindings.some(f => f.value === name));
+  const returned = await run('0.5.0', ['catalog.json']);
+  assert.ok(returned.diffResults.reintroducedFindings.some(f => f.value === name));
+  assert.equal(returned.reportBundle.leaksCount, 0);
+  const before = fs.readdirSync(stateDir).map(f => fs.readFileSync(path.join(stateDir, f)));
+  const manual = await run('0.5.0', ['catalog.json'], { isTestRun: true, bypassDedup: true });
+  assert.equal(manual.reportBundle.leaksCount, 0);
+  assert.equal(manual.diffResults.removedFindings.length, 0);
+  assert.deepEqual(fs.readdirSync(stateDir).map(f => fs.readFileSync(path.join(stateDir, f))), before);
+});
+
+test('a failed package falls back to a clean build and records actual coverage', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('alt');
+  t.after(() => cleanup(root));
+  const candidate = makeCandidate('1.0.0');
+  candidate.artifacts = ['darwin-arm64', 'linux-x64'].map(target => ({
+    target, url: 'https://example.com/' + target + '.tgz', format: 'tgz',
+  }));
+  const tg = new FakeTelegram();
+  const result = await performScan(COMPONENT, {
+    stateDir, reportsDir, candidate, telegramClient: tg,
+    downloadArtifact: makeDownloader(),
+    extractArtifact: (data, fmt, target) => target === 'darwin-arm64'
+      ? { status: { coverageState: 'PARTIAL', error: 'fixture error', analyzers: { sevenZip: 'failed' } },
+          files: [{ path: 'bad.json', buffer: Buffer.from('enable_wrong_feature'), priority: 1 }] }
+      : makeExtractor()(),
+  });
+  assert.equal(result.coverageState, 'COMPLETE');
+  assert.deepEqual(result.coverage.selectedTargets, ['linux-x64']);
+  assert.equal(result.coverage.attempts.length, 1);
+  assert.ok(!result.stringDiff.added.includes('enable_wrong_feature'));
+  assert.equal(tg.documents.length, 6);
+  const summary = fs.readFileSync(path.join(reportsDir, result.scanId, 'scan-summary.txt'), 'utf8');
+  assert.match(summary, /Fallback reason: .*fixture error/);
+  assert.match(summary, /Selected: +linux-x64/);
+});
+
+test('partial extraction sends no files and remains retryable', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('partial');
+  t.after(() => cleanup(root));
+  const tg = new FakeTelegram();
+  await initBaseline(stateDir);
+  const candidate = makeCandidate('0.2.0');
+  for (let i = 0; i < 3; i++) {
+    const result = await performScan(COMPONENT, {
+      stateDir, reportsDir, candidate, telegramClient: tg, downloadArtifact: makeDownloader(),
+      extractArtifact: () => ({ files: [], status: { coverageState: 'PARTIAL' } }),
+    });
+    assert.equal(result.coverage.percentage, 0);
+    assert.equal(tg.documents.length, 0);
+    const [next] = await detectChanges(null, { stateDir, components: [COMPONENT], fetcher: async () => candidate });
+    assert.equal(next.resume, true);
+  }
+  assert.equal(tg.messages.length, 1);
+  assert.equal(loadComponentState(stateDir, COMPONENT).version, '0.1.0');
+});
+
+test('an isolated source error is surfaced while other releases remain runnable', async t => {
+  const { root, stateDir } = makeTempDirs('discovery');
+  t.after(() => cleanup(root));
+  const errors = [];
+  const changes = await detectChanges(null, {
+    stateDir, components: [COMPONENT, 'cursor-cli'],
+    fetcher: async id => {
+      if (id !== COMPONENT) throw new Error('source unavailable');
+      return makeCandidate('0.1.0');
+    },
+    onError: id => errors.push(id),
+  });
+  assert.deepEqual(errors, ['cursor-cli']);
+  assert.equal(changes[0].componentId, COMPONENT);
 });

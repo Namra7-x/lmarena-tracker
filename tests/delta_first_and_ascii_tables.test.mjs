@@ -184,7 +184,7 @@ test('4. Report Bundle outputs formidable ASCII tables in leaks.txt, diff.txt, m
 
   // 1. leaks.txt check: strictly NEW high-confidence leaks only (zero old/persistent bloat)
   const leaksContent = fs.readFileSync(path.join(tmpDir, 'leaks.txt'), 'utf8');
-  assert.ok(leaksContent.includes('NEW VERIFIED LEAKS IN THIS RELEASE'));
+  assert.ok(leaksContent.includes('NEW PRODUCT REFERENCES IN THIS RELEASE'));
   assert.ok(!leaksContent.includes('SECTION 2: KNOWN BASELINE SIGNALS'), 'Old persistent baseline section must be omitted from leaks.txt');
   assert.ok(leaksContent.includes('hydrogen-preview'));
   assert.ok(leaksContent.includes('enable_canvas_v2'));

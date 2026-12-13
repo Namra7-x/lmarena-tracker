@@ -1,6 +1,6 @@
 /**
  * Component Registry
- * Defines all 13 components, their families, scan prefixes, and platform matrices.
+ * Defines all 14 components, their families, scan prefixes, and platform matrices.
  */
 
 export const FAMILIES = {
@@ -167,7 +167,7 @@ export const COMPONENTS = {
     type: 'desktop',
     primaryTargets: ['darwin-arm64', 'win32-x64'],
     sources: [
-      { type: 'homebrew_cask', cask: 'devin-desktop' },
+      { type: 'redirect_url', url: 'https://windsurf.com/api/windsurf/download-redirect?build={build}&isNext=false' },
     ],
   },
   'devin-cli': {

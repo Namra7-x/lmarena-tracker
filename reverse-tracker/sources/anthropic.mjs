@@ -122,7 +122,7 @@ export async function fetchClaudeCode() {
   }
 
   // 3. Final fallback: main npm tarball
-  const verData = npmData?.versions?.[chosen.version] || npmData?.versions?.[tags.latest];
+  const verData = npmData?.versions?.[chosen.version];
   if (artifacts.length === 0 && verData?.dist?.tarball) {
     assertUrlAllowed(verData.dist.tarball);
     artifacts.push({
@@ -162,10 +162,11 @@ export async function fetchClaudeDesktop() {
 
   if (!res.ok) throw new Error(`Claude Desktop RELEASES.json returned HTTP ${res.status}`);
   const data = await res.json();
-  const currentRelease = data.currentRelease || data.releases?.[0]?.version;
+  const currentRelease = data.currentRelease || data.releases?.[0]?.updateTo?.version || data.releases?.[0]?.version;
   if (!currentRelease) throw new Error('No currentRelease found in Claude Desktop RELEASES.json');
 
-  const releaseInfo = data.releases?.[0]?.updateTo;
+  const releaseInfo = data.releases?.find(entry =>
+    (entry.updateTo?.version || entry.version) === currentRelease)?.updateTo;
   const downloadUrl = releaseInfo?.url;
   if (!downloadUrl) throw new Error('No download URL found in Claude Desktop RELEASES.json');
   assertUrlAllowed(downloadUrl);

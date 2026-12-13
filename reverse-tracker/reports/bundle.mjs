@@ -79,6 +79,7 @@ function formatLeakDetailBlock(item) {
   const occStr = item.occurrences > 1 ? ` (${item.occurrences}x)` : '';
   lines.push(`• [${badge}] (${item.score || 0} pts) [${item.category}] [Status: ${status}]${diffTag}${occStr}`);
   lines.push(`  Finding:   ${item.value}`);
+  if (item.confidenceExplanation) lines.push(`  Evidence:  ${item.confidenceExplanation}`);
   if (item.discoveryMethod && item.discoveryMethod !== 'heuristic') {
     lines.push(`  Discovery: ${item.discoveryMethod}`);
   }
@@ -95,8 +96,8 @@ function formatLeakDetailBlock(item) {
   if (item.relatedSignals && item.relatedSignals.length > 0) {
     lines.push(`  Linked:    ${item.relatedSignals.map((r) => `[${r.category}] ${r.value}`).join(' | ')}`);
   }
-  if (item.filePath) {
-    lines.push(`  File:      ${item.filePath}`);
+  for (const file of item.filePaths || [item.filePath].filter(Boolean)) {
+    lines.push(`  File:      ${file}`);
   }
   lines.push(`  Platforms: ${plat}`);
   return lines.join('\n') + '\n';
@@ -173,7 +174,8 @@ export function generateReportBundle(outputDir, scanData) {
     analyzerStatus = null,
     delivery = null,
     versionScheme = null,
-    isTestRun = false,
+    inventory = [],
+    fileDiff = null,
   } = scanData;
 
   const {
@@ -195,15 +197,11 @@ export function generateReportBundle(outputDir, scanData) {
   }
 
   // Strictly NEW leaks only (zero old/persistent/historical baseline bloat).
-  // Supports unit-test fixtures that pass scoredFindings without diffStatus.
+  // Legacy callers supply an already curated list without diffStatus.
   const rawNewOrUnscored = validLeaks.filter((f) => f.diffStatus === 'NEW' || !f.diffStatus);
-  const testRunPool = isTestRun && rawNewOrUnscored.length === 0 ? validLeaks : rawNewOrUnscored;
-  const highSignalNewLeaks = testRunPool.filter(
-    (f) => f.category !== 'model_id' || f.score == null || f.score >= 35,
-  );
-  const weakCandidateLeaks = testRunPool.filter(
-    (f) => f.category === 'model_id' && f.score != null && f.score > 0 && f.score < 35,
-  );
+  const isWeak = f => f.score != null && f.score < 35 && (f.diffStatus || f.category === 'model_id');
+  const highSignalNewLeaks = rawNewOrUnscored.filter(f => !isWeak(f));
+  const weakCandidateLeaks = rawNewOrUnscored.filter(isWeak);
 
   // -------------------------------------------------------------
   // 1. `leaks.txt`: Ultra-clean NEW leaks only (no old/persistent dump)
@@ -213,10 +211,10 @@ export function generateReportBundle(outputDir, scanData) {
     `Version:   ${oldVersion} ➔ ${version}`,
     `Scan ID:   ${scanId}`,
     `Timestamp: ${generatedAt}`,
-    `Total Leaks Found: ${highSignalNewLeaks.length} (New Verified Only · Low-Conf Sidecar: ${weakCandidateLeaks.length})`,
+    `Total Leaks Found: ${highSignalNewLeaks.length} (New references · Review separately: ${weakCandidateLeaks.length})`,
   ], '🚨 NEW LEAKS REPORT (ZERO NOISE · DELTA ONLY)') + '\n\n';
 
-  leaksContent += `🔥 [NEW VERIFIED LEAKS IN THIS RELEASE] (${highSignalNewLeaks.length})\n`;
+  leaksContent += `🔥 [NEW PRODUCT REFERENCES IN THIS RELEASE] (${highSignalNewLeaks.length})\n`;
   if (highSignalNewLeaks.length > 0) {
     const newHeaders = ['CATEGORY', 'IDENTIFIER', 'SCORE', 'ACTIVATION', 'EVIDENCE / LOCATION'];
     const newRows = highSignalNewLeaks.map((item) => [
@@ -301,7 +299,9 @@ export function generateReportBundle(outputDir, scanData) {
   const expectedPlatforms = Array.isArray(coverage.expectedPlatforms) ? coverage.expectedPlatforms : [];
   const isSingleMacScan = expectedPlatforms.includes('darwin') && !expectedPlatforms.includes('win32');
   diffContent += `🎯 PLATFORM ASYMMETRY:\n`;
-  if (isSingleMacScan) {
+  if (expectedPlatforms.length && !expectedPlatforms.includes('darwin')) {
+    diffContent += '  No macOS comparison available.\n';
+  } else if (isSingleMacScan) {
     diffContent += `  • Target Mode:                   macOS-only fast scan\n`;
   } else {
     diffContent += `  • macOS Only Features:           ${macOnly.length}\n`;
@@ -314,6 +314,7 @@ export function generateReportBundle(outputDir, scanData) {
     for (const ch of changedFindings) {
       const reasons = ch.changeReasons?.length ? ` (${ch.changeReasons.join(', ')})` : '';
       diffContent += `  * [${ch.category}] ${ch.value}${reasons}\n`;
+      if (ch.previousValue && ch.previousValue !== ch.value) diffContent += `      Previously: ${ch.previousValue}\n`;
       if (ch.contextDeltaSummary) diffContent += `      Delta: ${ch.contextDeltaSummary}\n`;
     }
     diffContent += '\n';
@@ -336,6 +337,23 @@ export function generateReportBundle(outputDir, scanData) {
     }
   }
 
+  for (const [label, records] of [['RETURNED', reintroducedFindings], ['REMOVED', removedFindings]]) {
+    diffContent += `\n${label} (${records.length})\n`;
+    for (const f of records) diffContent += `  [${f.category}] ${f.value}\n`;
+  }
+  diffContent += '\nFILE CHANGES (analyzed resources)\n';
+  if (fileDiff) {
+    for (const [kind, paths] of Object.entries(fileDiff)) {
+      diffContent += `  ${kind}: ${paths.length}\n`;
+      for (const file of paths) diffContent += `    ${file}\n`;
+    }
+  } else {
+    diffContent += '  No previous inventory for the selected target.\n';
+  }
+  diffContent += `\nUNCONFIRMED CANDIDATES (${weakCandidateLeaks.length}) - excluded from new alerts\n`;
+  for (const f of weakCandidateLeaks) {
+    diffContent += `  [${f.category}] ${f.value} (${f.score} pts)  ${f.filePath || ''}\n`;
+  }
   const diffFilePath = path.join(outputDir, 'diff.txt');
   fs.writeFileSync(diffFilePath, diffContent, 'utf8');
 
@@ -452,6 +470,7 @@ export function generateReportBundle(outputDir, scanData) {
     activationStatus: f.activationStatus || 'UNKNOWN',
     discoveryMethod: f.discoveryMethod || f.origin || 'heuristic',
     filePath: f.filePath || '',
+    filePaths: f.filePaths || [],
     offset: f.offset || { line: 0, column: 0 },
     context: f.context || '',
     rawExpression: f.rawExpression || f.value,
@@ -512,12 +531,12 @@ export function generateReportBundle(outputDir, scanData) {
   const checkNew = stringCounts ? stringCounts.added : newFindings.length;
   const checkPersistent = stringCounts ? stringCounts.persistent : persistentFindings.length;
   const countCheckPassed = (
-    checkTotal >= (checkNew + checkPersistent) &&
+    (!stringCounts || checkTotal === checkNew + checkPersistent + (stringCounts.reintroduced || 0)) &&
     validLeaks.length <= scoredFindings.length
   );
 
   const platformStatus = expectedPlatforms.includes('all')
-    ? 'all platforms'
+    ? 'platform-neutral package'
     : expectedPlatforms.length > 0
       ? [
           expectedPlatforms.includes('darwin') ? `macOS ${coverage.macOk !== false ? '✓' : '✗'}` : null,
@@ -526,12 +545,12 @@ export function generateReportBundle(outputDir, scanData) {
         ].filter(Boolean).join(' · ')
       : `macOS ${coverage.macOk !== false ? '✓' : '✗'} Windows ${coverage.winOk !== false ? '✓' : '✗'}`;
   const checkReintroduced = stringCounts ? stringCounts.reintroduced : reintroducedFindings.length;
-  const listedLeaks = validLeaks.length;
-  const listedOk = listedLeaks <= scoredFindings.length;
+  const listedLeaks = highSignalNewLeaks.length;
+  const listedOk = listedLeaks + weakCandidateLeaks.length === rawNewOrUnscored.length;
   const countCheckText = [
     `Extracted ${checkTotal} = New ${checkNew} + Persistent ${checkPersistent} + Reintroduced ${checkReintroduced}`,
     `Listed in files ${listedLeaks} / ${scoredFindings.length}${listedOk ? ' ✓' : ' ⚠️'}`,
-    `Coverage ${coverage.percentage ?? 100}% (${platformStatus})`,
+    `${coverage.selectedTargets ? "Selected build " : ""}Coverage ${coverage.percentage ?? 100}% (${platformStatus})`,
     `Signals: +${newFindings.length} / *${persistentFindings.length} / -${removedFindings.length} / ~${reintroducedFindings.length}`,
     `Artifacts: ${coverage.downloadedArtifacts ?? '?'}/${coverage.expectedArtifacts ?? '?'} · Analyzer: ${coverage.coverageState || 'UNKNOWN'}`,
   ].join('\n');
@@ -594,8 +613,8 @@ export function generateReportBundle(outputDir, scanData) {
   // -------------------------------------------------------------
   // 5. `models-and-pricing.txt`: clean NEW-only model & pricing delta (no old baseline bloat)
   // -------------------------------------------------------------
-  const modelFindings = testRunPool.filter((f) => f.category === 'model_id');
-  const pricingFindings = testRunPool.filter((f) => f.category === 'pricing');
+  const modelFindings = highSignalNewLeaks.filter((f) => f.category === 'model_id');
+  const pricingFindings = highSignalNewLeaks.filter((f) => f.category === 'pricing');
 
   let modelsContent = renderAsciiBox([
     `Component: ${componentId}`,
@@ -669,7 +688,7 @@ export function generateReportBundle(outputDir, scanData) {
     ? artifactInventory.map((art) => {
         const sizeMb = art.size ? `${(art.size / (1024 * 1024)).toFixed(2)} MB` : 'unknown size';
         const sha = art.sha256 ? ` · sha256 ${art.sha256}` : '';
-        return `  • ${art.target || 'target'} (${art.format || 'bin'}) · ${sizeMb}${sha}`;
+        return `  • ${art.target || 'target'} (${art.format || 'bin'}) · ${sizeMb}${sha} · ${art.verified ? 'publisher digest matched' : 'local hash only'}`;
       }).join('\n')
     : '  • no artifacts recorded';
   const deliveryStatusText = delivery
@@ -685,6 +704,13 @@ export function generateReportBundle(outputDir, scanData) {
   summaryContent += `Scan ID:   ${scanId}\n`;
   summaryContent += `Timestamp: ${generatedAt}\n`;
   summaryContent += `======================================================================\n\n`;
+  summaryContent += `BUILD COVERAGE (selected build only)\n`;
+  summaryContent += `Available: ${(coverage.availableTargets || []).join(', ')}\n`;
+  summaryContent += `Selected:  ${(coverage.selectedTargets || []).join(', ')}\n`;
+  summaryContent += `Analyzed: ${coverage.analyzedFiles || 0} unique files, ${coverage.duplicateFiles || 0} duplicates, ${coverage.ignoredFiles || 0} excluded resources\n`;
+  for (const attempt of coverage.attempts || []) summaryContent += `Fallback reason: ${attempt}\n`;
+  summaryContent += 'Product references do not establish public availability.\n\n';
+  fs.writeFileSync(path.join(outputDir, 'file-inventory.jsonl'), inventory.map(f => JSON.stringify(f)).join('\n'));
   summaryContent += `🔥 NEW LEAKS HIGHLIGHT (${highSignalNewLeaks.length})\n`;
   if (highSignalNewLeaks.length === 0) {
     summaryContent += `  • No high-confidence new leaks detected in this release delta.\n\n`;
@@ -703,7 +729,7 @@ export function generateReportBundle(outputDir, scanData) {
   summaryContent += `  • Files analyzed: ${coverage.analyzedFiles ?? '?'}\n`;
   summaryContent += `  • Coverage percentage: ${coverage.percentage ?? '?'}%\n`;
   const platformSummary = expectedPlatforms.includes('all')
-    ? 'all platforms'
+    ? 'platform-neutral package'
     : expectedPlatforms.length > 0
       ? [
           expectedPlatforms.includes('darwin') ? `macOS: ${coverage.macOk === false ? 'missing' : 'ok'}` : null,
@@ -767,7 +793,7 @@ export function generateReportBundle(outputDir, scanData) {
       passed: countCheckPassed,
       text: countCheckText,
     },
-    leaksCount: validLeaks.length,
+    leaksCount: highSignalNewLeaks.length,
     newStringsCount: uniqueCleanNewStrings.length,
     urlsCount: urlsInventory.length,
     newUrlsCount: newUrls.length,

@@ -302,9 +302,9 @@ function readInsidersBaselineVersion() {
   }
 }
 
-export async function fetchAntigravityInsiders() {
+export async function fetchAntigravityInsiders(now = new Date()) {
   const baselineVer = readInsidersBaselineVersion();
-  const candidates = generateInsidersCandidates(new Date(), baselineVer);
+  const candidates = generateInsidersCandidates(now, baselineVer);
   const CONCURRENCY = 48;
   const hits = [];
 

@@ -932,6 +932,7 @@ export function extractJsonPricingFindings(text, filePath = '', artifactClass = 
           category: CATEGORIES.PRICING,
           value: findingValue,
           model,
+          inputPrice, outputPrice,
           pricingValue: inputPrice,
           related: { inputPrice, outputPrice },
           context: JSON.stringify(value).slice(0, 300),

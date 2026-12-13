@@ -456,7 +456,10 @@ export class TelegramClient {
 
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
-        const res = await fetch(url, fetchOptions);
+        const res = await fetch(url, {
+          ...fetchOptions,
+          signal: fetchOptions.signal ?? AbortSignal.timeout(endpoint === 'sendDocument' ? 120000 : 30000),
+        });
 
         if (res.status === 429) {
           const data = await res.json().catch(() => ({}));

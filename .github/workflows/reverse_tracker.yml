@@ -1,4 +1,4 @@
-name: Reverse Signal Tracker (macOS)
+name: Reverse Signal Tracker
 
 on:
   push:
@@ -15,14 +15,22 @@ on:
         description: 'One-time test scan on latest versions and send leaks to Telegram'
         required: false
         type: boolean
-        default: true
+        default: false
       family:
         description: 'Optional target family (e.g. openai, anthropic, google, cursor, devin, other)'
         required: false
         type: string
         default: ''
   schedule:
-    - cron: '*/1 * * * *'
+    # Backup for missed Cloudflare ticks. GitHub's minimum interval is five minutes.
+    - cron: '*/5 * * * *'
+
+concurrency:
+  group: reverse-tracker
+  cancel-in-progress: false
+
+env:
+  TRACKER_SPARSE_STATE: 'true'
 
 permissions:
   contents: write
@@ -31,10 +39,7 @@ jobs:
   track-signals:
     name: Track Signals (Ubuntu Fast + Detect)
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    concurrency:
-      group: reverse-tracker
-      cancel-in-progress: false
+    timeout-minutes: 45
     outputs:
       needs_macos: ${{ steps.detect_run.outputs.needs_macos }}
       macos_components: ${{ steps.detect_run.outputs.macos_components }}
@@ -43,16 +48,18 @@ jobs:
       - name: Checkout Code Repository
         uses: actions/checkout@v5
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 1
           show-progress: false
 
       - name: Checkout State Branch
         uses: actions/checkout@v5
-        continue-on-error: true
         with:
           ref: state/all
           path: state
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.json
           fetch-depth: 1
           show-progress: false
 
@@ -85,7 +92,7 @@ jobs:
           fi
           if [ -n "$PKGS" ]; then
             echo "Installing:$PKGS..."
-            sudo apt-get update -qq && sudo apt-get install -qq -y --no-install-recommends $PKGS || true
+            sudo apt-get update -qq && sudo apt-get install -qq -y --no-install-recommends $PKGS
           else
             echo "✅ 7-Zip, binutils, and squashfs-tools are available"
           fi
@@ -93,10 +100,11 @@ jobs:
       - name: Run Tracker Detection & Deep Scan
         id: detect_run
         env:
+          TARGET_FAMILY: ${{ github.event.inputs.family || github.event.client_payload.family }}
           NODE_OPTIONS: "--max-old-space-size=4096"
           STATE_DIR: state
           REPORTS_DIR: reports
-          SCAN_CONCURRENCY: "2"
+          SCAN_CONCURRENCY: "1"
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_TOKEN_OPENAI: ${{ secrets.TELEGRAM_TOKEN_OPENAI || secrets.TELEGRAM_TOKEN_CHATGPT }}
@@ -121,58 +129,26 @@ jobs:
           TELEGRAM_TOPIC_OPENCODE: ${{ secrets.TELEGRAM_TOPIC_OPENCODE }}
           TELEGRAM_TOPIC_OTHER: ${{ secrets.TELEGRAM_TOPIC_OTHER || secrets.TELEGRAM_TOPIC_OPENCODE }}
         run: |
-          TARGET_FAMILY="${{ github.event.inputs.family || github.event.client_payload.family }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.test_run }}" = "true" ]; then
             echo "🧪 Workflow dispatch manual test requested..."
             if [ -n "$TARGET_FAMILY" ]; then
-              node reverse-tracker/cli.mjs test-run --family=$TARGET_FAMILY --bypass-dedup
+              node reverse-tracker/cli.mjs test-run --family="$TARGET_FAMILY" --bypass-dedup
             else
               node reverse-tracker/cli.mjs test-run --bypass-dedup
             fi
           elif [ -n "$TARGET_FAMILY" ]; then
             echo "🎯 Targeted dispatch scan for family: $TARGET_FAMILY..."
-            node reverse-tracker/cli.mjs run --family=$TARGET_FAMILY --defer-apfs-dmg
+            node reverse-tracker/cli.mjs run --family="$TARGET_FAMILY" --defer-apfs-dmg
           else
             echo "⚡ Unified scan across all components..."
             node reverse-tracker/cli.mjs run --defer-apfs-dmg
-          fi
-
-      - name: Persist State to State Branch
-        if: always()
-        run: |
-          if [ ! -d "state" ] || [ -z "$(ls -A state/*.json state/*.json.gz 2>/dev/null)" ]; then
-            echo "No state files to persist."
-            exit 0
-          fi
-
-          cd state
-          git config user.name "early-signal-tracker-bot"
-          git config user.email "actions@github.com"
-          git add *.json *.json.gz 2>/dev/null || git add *.json
-
-          if ! git diff --cached --quiet; then
-            echo "State changes detected. Committing..."
-            git commit -m "Update compact state for all components (macOS) [skip ci]"
-            for attempt in 1 2 3; do
-              echo "Pushing state (attempt $attempt)..."
-              if git push origin HEAD:refs/heads/state/all; then
-                echo "Successfully pushed state/all"
-                break
-              else
-                echo "Push failed, pulling remote changes..."
-                git pull --rebase origin state/all || true
-                sleep 2
-              fi
-            done
-          else
-            echo "No state differences detected; skipping push."
           fi
 
       - name: Upload Scan Evidence Artifacts
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: reports-macos
+          name: reports-linux
           path: reports/
           if-no-files-found: ignore
           retention-days: 14
@@ -180,23 +156,26 @@ jobs:
   scan-macos-dmg:
     name: Native APFS DMG Scan (macOS hdiutil)
     needs: track-signals
-    if: needs.track-signals.outputs.needs_macos == 'true' && needs.track-signals.outputs.macos_components != ''
+    if: >-
+      !cancelled() && needs.track-signals.outputs.needs_macos == 'true' && needs.track-signals.outputs.macos_components != ''
     runs-on: macos-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout Code Repository
         uses: actions/checkout@v5
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 1
           show-progress: false
 
       - name: Checkout State Branch
         uses: actions/checkout@v5
-        continue-on-error: true
         with:
           ref: state/all
           path: state
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.json
           fetch-depth: 1
           show-progress: false
 
@@ -226,28 +205,6 @@ jobs:
         run: |
           echo "🍎 Native macOS hdiutil scan for: ${{ needs.track-signals.outputs.macos_components }}"
           node reverse-tracker/cli.mjs run --components=${{ needs.track-signals.outputs.macos_components }}
-
-      - name: Persist State to State Branch
-        if: always()
-        run: |
-          if [ ! -d "state" ] || [ -z "$(ls -A state/*.json state/*.json.gz 2>/dev/null)" ]; then
-            exit 0
-          fi
-          cd state
-          git config user.name "early-signal-tracker-bot"
-          git config user.email "actions@github.com"
-          git add *.json *.json.gz 2>/dev/null || git add *.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update native macOS APFS state [skip ci]"
-            for attempt in 1 2 3; do
-              if git push origin HEAD:refs/heads/state/all; then
-                break
-              else
-                git pull --rebase origin state/all || true
-                sleep 2
-              fi
-            done
-          fi
 
       - name: Upload macOS DMG Evidence Artifacts
         if: always()

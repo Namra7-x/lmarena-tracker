@@ -82,6 +82,13 @@ export function compareVersions(a, b) {
     if (va > vb) return 1;
     if (va < vb) return -1;
   }
+  // Compare prerelease numbers numerically without ordering opaque commit IDs.
+  const pre = v => /^\d+\.\d+\.\d+-(alpha|beta|rc|next|preview)[.-]?(\d+)?$/i.exec(v);
+  const ap = pre(a);
+  const bp = pre(b);
+  if (ap && bp && ap[1] === bp[1]) return Math.sign(Number(ap[2] || 0) - Number(bp[2] || 0));
+  if (ap && !b.includes('-')) return -1;
+  if (bp && !a.includes('-')) return 1;
   return 0;
 }
 

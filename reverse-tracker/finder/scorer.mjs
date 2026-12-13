@@ -26,7 +26,7 @@ export const TIERS = {
 export function scoreFinding(finding, context = {}) {
   const isAstStructural = Boolean(
     finding.discoveryMethod &&
-    ['ast_array_peer_cluster', 'ast_hyperparam_object', 'ast_property_model', 'ast_property_model_array', 'ast_switch_case_model', 'ast_variable_model', 'ast_variable_array_model', 'ast_pricing_catalog_model'].includes(finding.discoveryMethod)
+    ['json_model_catalog', 'ast_array_peer_cluster', 'ast_hyperparam_object', 'ast_property_model', 'ast_property_model_array', 'ast_switch_case_model', 'ast_variable_model', 'ast_variable_array_model', 'ast_pricing_catalog_model'].includes(finding.discoveryMethod)
   );
   // Defense in depth: strictly reject invalid model identifiers, flags, and Dark UI noise
   // (also automatically purges stale polluted entries loaded from legacy state/all baselines).
@@ -243,6 +243,14 @@ export function scoreFinding(finding, context = {}) {
   if (finding.category === CATEGORIES.MODEL_ID && !hasStrongEvidence && score > 34) {
     score = 34;
     breakdown.push({ rule: 'Capped (unanchored raw token -> low-confidence sidecar)', points: 0 });
+  }
+
+  // Native builds can concatenate unrelated string literals without separators.
+  // Keep such fragments reviewable without treating a guessed boundary as proof.
+  if (finding.binaryFragment && (finding.independentFiles || 1) < 2 &&
+      !finding.sourceMapAgreement && !isAstStructural && score > 34) {
+    breakdown.push({ rule: 'Uncorroborated fragment from a long binary string', points: 34 - score });
+    score = 34;
   }
 
   // 6. Tier assignment

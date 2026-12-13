@@ -60,6 +60,11 @@ export function verifyChecksum(data, expectedChecksum) {
     return { verified: true, computed: actualHex, matched: actualHex === expectedHex, expected: expectedHex };
   }
 
+  // Some registry records only provide npm's legacy shasum.
+  if (/^[a-f0-9]{40}$/i.test(trimmed)) {
+    const actual = createHash('sha1').update(data).digest('hex');
+    return { verified: true, computed: actual, matched: actual === trimmed.toLowerCase(), expected: trimmed };
+  }
   // Bare hex
   if (trimmed.length === 64) {
     const actualHex = computeSha256(data).toLowerCase();

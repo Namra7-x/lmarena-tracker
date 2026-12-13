@@ -17,7 +17,9 @@ import {
  */
 export function hashFindingRecord(record) {
   const cat = String(record?.category || '').trim().toLowerCase();
-  const val = String(record?.value || '').trim().toLowerCase();
+  // A rate change should not look like a freshly introduced product.
+  const identity = cat === 'pricing' && record?.model ? record.model : record?.value;
+  const val = String(identity || '').trim().toLowerCase();
   return createHash('sha256').update(`${cat}:${val}`, 'utf8').digest('hex');
 }
 
@@ -84,17 +86,21 @@ export function computeExactDiff(
          (prev.outputPrice != null && finding.outputPrice != null && prev.outputPrice !== finding.outputPrice))
       );
 
-      if (statusChanged || priceChanged) {
+      const defaultChanged = typeof prev.defaultEnabled === 'boolean' &&
+        typeof finding.defaultEnabled === 'boolean' && prev.defaultEnabled !== finding.defaultEnabled;
+      if (statusChanged || priceChanged || defaultChanged) {
         const ctxDelta = summarizeContextDelta(prev.context, finding.context);
         changedFindings.push({
           ...finding,
           diffStatus: 'changed',
           previousContext: prev.context,
+          previousValue: prev.value,
           previousStatus: prev.activationStatus,
           previousFilePath: prev.filePath,
           changeReasons: [
             statusChanged ? `status: ${prev.activationStatus} -> ${finding.activationStatus}` : null,
             priceChanged ? 'pricing updated' : null,
+            defaultChanged ? `bundled default: ${prev.defaultEnabled} -> ${finding.defaultEnabled}` : null,
           ].filter(Boolean),
           contextDeltaSummary: ctxDelta?.summary || null,
         });

@@ -8,36 +8,35 @@
 
 import path from 'node:path';
 import fs from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+import { needsMac } from './pipeline/targets.mjs';
 import { FAMILIES, COMPONENTS } from './registry/components.mjs';
 import { detectChanges } from './pipeline/detect.mjs';
 import { performScan } from './pipeline/scan.mjs';
 
-function syncComponentStateToRemote(componentId) {
-  if (!process.env.GITHUB_ACTIONS) return;
-  const stateDir = path.resolve(process.cwd(), 'state');
-  const candidates = [`${componentId}.json`, `${componentId}_master.json.gz`]
-    .filter((file) => fs.existsSync(path.join(stateDir, file)));
-  if (candidates.length === 0) return;
+function requireFamily(id) {
+  if (id && !Object.hasOwn(FAMILIES, id)) throw new Error('Invalid tracker family');
+}
 
-  try {
-    spawnSync('git', ['config', 'user.name', 'early-signal-tracker-bot'], { cwd: stateDir });
-    spawnSync('git', ['config', 'user.email', 'actions@github.com'], { cwd: stateDir });
-    spawnSync('git', ['add', ...candidates], { cwd: stateDir });
-    const diff = spawnSync('git', ['diff', '--cached', '--quiet'], { cwd: stateDir });
-    if (diff.status !== 0) {
-      spawnSync('git', ['commit', '-m', `Auto-persist state for ${componentId} [skip ci]`, '--no-verify'], { cwd: stateDir });
-      for (let attempt = 1; attempt <= 3; attempt++) {
-        const push = spawnSync('git', ['push', 'origin', 'HEAD:refs/heads/state/all'], { cwd: stateDir });
-        if (push.status === 0) {
-          console.log(`[Auto-Sync] Successfully pushed state (${candidates.join(', ')}) for ${componentId} to state/all.`);
-          break;
-        }
-        spawnSync('git', ['pull', '--rebase', 'origin', 'state/all'], { cwd: stateDir });
-      }
-    }
-  } catch (err) {
-    console.warn(`[Auto-Sync] Warning syncing ${componentId}:`, err.message);
+function prepareHistory(id) {
+  if (!Object.hasOwn(COMPONENTS, id)) throw new Error('Invalid component');
+  if (process.env.TRACKER_SPARSE_STATE === 'true') {
+    // Actions initially downloads compact metadata only. Materialize just
+    // the archive required for this scan, and abort if Git cannot read it.
+    execFileSync('git', ['sparse-checkout', 'add', `/${id}_master.json.gz`], {
+      cwd: process.env.STATE_DIR || 'state', stdio: 'inherit',
+    });
+  }
+}
+
+function onError(component, error) {
+  console.error(`Tracker failed for ${component}: ${error.message}`);
+  process.exitCode = 1;
+}
+
+function checkResult(result) {
+  if (result.pendingDelivery || result.coverageState && result.coverageState !== 'COMPLETE') {
+    process.exitCode = 1;
   }
 }
 
@@ -59,15 +58,20 @@ function parseOption(args, name) {
 }
 
 async function handleDetect(familyId = null) {
-  return detectChanges(familyId);
+  requireFamily(familyId);
+  return detectChanges(familyId, { onError });
 }
 
 async function handleScan(componentId, options = {}) {
-  return performScan(componentId, options);
+  prepareHistory(componentId);
+  const result = await performScan(componentId, options);
+  checkResult(result);
+  return result;
 }
 
 async function handleTestRun(familyId = null, specificCompId = null, options = {}) {
   console.log(`\n🧪 [Test Run] One-time pipeline test (Family: ${familyId || 'ALL'})...`);
+  requireFamily(familyId);
   const componentsToTest = specificCompId
     ? [specificCompId]
     : familyId
@@ -85,9 +89,10 @@ async function handleTestRun(familyId = null, specificCompId = null, options = {
         isTestRun: true,
         bypassDedup: Boolean(options.bypassDedup),
       });
-      results.push({ componentId: compId, success: true, scanRes });
+      results.push({ componentId: compId, scanId: scanRes.scanId, coverage: scanRes.coverageState });
     } catch (err) {
       console.error(`✗ [Test Run Error] Failed testing ${compId}: ${err.message}`);
+      process.exitCode = 1;
       results.push({ componentId: compId, success: false, error: err.message });
     }
   }
@@ -98,7 +103,7 @@ async function handleTestRun(familyId = null, specificCompId = null, options = {
 
 function printChanges(changes) {
   if (changes.length === 0) {
-    console.log('\nAll components up-to-date.');
+    console.log(process.exitCode ? 'No changes from responding sources. Some checks failed.' : 'All components up-to-date.');
     return;
   }
 
@@ -149,7 +154,7 @@ async function main() {
     const familyArg = parseOption(args, 'family');
     const componentsArg = parseOption(args, 'components');
     const deferApfsDmg = args.includes('--defer-apfs-dmg');
-    const APFS_DMG_COMPONENTS = new Set(['gemini-desktop', 'codex-desktop']);
+    const deferredToMac = c => needsMac(c.candidate, COMPONENTS[c.componentId]);
     const explicitComponents = componentsArg
       ? componentsArg.split(',').map((s) => s.trim()).filter(Boolean)
       : null;
@@ -161,15 +166,16 @@ async function main() {
       return;
     }
 
-    const changes = await detectChanges(familyArg, explicitComponents ? { components: explicitComponents } : {});
+    requireFamily(familyArg);
+    const changes = await detectChanges(familyArg, { components: explicitComponents, onError });
     printChanges(changes);
 
     let runnableChanges = changes;
     if (deferApfsDmg) {
       const deferred = changes
-        .filter((c) => APFS_DMG_COMPONENTS.has(c.componentId))
+        .filter((c) => deferredToMac(c))
         .map((c) => c.componentId);
-      runnableChanges = changes.filter((c) => !APFS_DMG_COMPONENTS.has(c.componentId));
+      runnableChanges = changes.filter((c) => !deferredToMac(c));
       if (process.env.GITHUB_OUTPUT) {
         fs.appendFileSync(
           process.env.GITHUB_OUTPUT,
@@ -183,28 +189,18 @@ async function main() {
     }
 
     const scanConcurrency = Number.parseInt(process.env.SCAN_CONCURRENCY || '2', 10);
-    let syncChain = Promise.resolve();
-    const enqueueSync = (componentId) => {
-      syncChain = syncChain.then(() => {
-        syncComponentStateToRemote(componentId);
-      }).catch(() => {});
-      return syncChain;
-    };
-
     await runWithConcurrency(runnableChanges, scanConcurrency, async (change) => {
       try {
         await handleScan(change.componentId, {
           candidate: change.candidate,
           isTestRun: false,
+          baselineOnly: change.baselineOnly,
           skipAlert: Boolean(change.skipAlert),
         });
       } catch (scanErr) {
-        console.error(`✗ Error processing ${change.componentId}: ${scanErr.message}`);
-      } finally {
-        await enqueueSync(change.componentId);
+        onError(change.componentId, scanErr);
       }
     });
-    await syncChain;
     return;
   }
 

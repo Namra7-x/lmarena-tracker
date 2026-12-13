@@ -9,6 +9,9 @@
  *  - Every report is generated and uploaded, including empty reports.
  */
 
+import { rankedArtifacts } from './targets.mjs';
+export { selectArtifacts } from './targets.mjs';
+import { catalogFindings } from '../extraction/catalog.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -31,8 +34,6 @@ import {
   urlHistoryFromState,
   computeReleaseKey,
   diffStringSets,
-  encodeStringSet,
-  encodeUrlSet,
   mergeStringSets,
 } from '../state/baseline.mjs';
 import { checkpointState } from '../state/checkpoint.mjs';
@@ -46,7 +47,8 @@ import { extractSourceMapMetadata, extractInlineSourceMaps } from '../extraction
 import { matchSignalsInText, extractJsonPricingFindings, isValidModelIdentifier, isValidFeatureFlag, isValidAgentTool, isDarkUiNoise, CATEGORIES } from '../finder/rules.mjs';
 import { evaluateNoise, isHumanReadableString, isThirdPartyPath } from '../finder/noise.mjs';
 import { detectPlatformAsymmetry } from '../finder/asymmetry.mjs';
-import { scoreFinding, sortFindings, deduplicateFindings, deduplicateAndClusterFindings } from '../finder/scorer.mjs';
+import { scoreFinding, sortFindings, deduplicateAndClusterFindings } from '../finder/scorer.mjs';
+import { compareFiles } from '../diff/files.mjs';
 import { computeExactDiff } from '../diff/engine.mjs';
 import { generateReportBundle } from '../reports/bundle.mjs';
 import { TelegramClient } from '../telegram/client.mjs';
@@ -56,7 +58,6 @@ const STATE_DIR = process.env.STATE_DIR || path.resolve(process.cwd(), 'state');
 const REPORTS_DIR = process.env.REPORTS_DIR || path.resolve(process.cwd(), 'reports');
 const DOWNLOAD_TIMEOUT_MS = Number.parseInt(process.env.DOWNLOAD_TIMEOUT_MS || '300000', 10);
 const MAX_ARTIFACT_BYTES = Number.parseInt(process.env.MAX_ARTIFACT_BYTES || String(1536 * 1024 * 1024), 10);
-const MAX_BINARY_SCAN_BYTES = Number.parseInt(process.env.MAX_BINARY_SCAN_BYTES || String(512 * 1024 * 1024), 10);
 const MAX_STRING_LENGTH = 4000;
 
 function sleep(ms) {
@@ -78,14 +79,6 @@ function platformFromTarget(target) {
   return 'all';
 }
 
-function artifactFileName(artifact) {
-  try {
-    return decodeURIComponent(new URL(artifact.url).pathname.split('/').pop() || 'artifact');
-  } catch {
-    return 'artifact';
-  }
-}
-
 /**
  * Pick the next scan sequence for today. Two scans of the same component on
  * the same day (for example a retry followed by a new release) must not
@@ -105,55 +98,6 @@ function nextScanId(componentId, baseline) {
     if (match) maxSequence = Math.max(maxSequence, Number.parseInt(match[1], 10));
   }
   return generateScanId(componentId, now, maxSequence + 1);
-}
-
-/**
- * Select the optimal target artifact to download and scan.
- * macOS-Only Strategy:
- * macOS is the primary target for all AI models, experimental features, and dark UI.
- * Single target selection cuts download bandwidth by 75% and ensures blazing fast execution.
- */
-export function selectArtifacts(candidate, component) {
-  const artifacts = Array.isArray(candidate.artifacts) ? candidate.artifacts : [];
-  if (artifacts.length === 0) return [];
-
-  const isDmg = (a) => /\.dmg(?:$|\?)/i.test(a.url || '') || String(a.format || '').toLowerCase() === 'dmg';
-
-  // 1. Prefer fast non-DMG darwin-arm64 (CLIs, .zip desktop bundles like Claude Desktop)
-  const darwinArmFast = artifacts.find(
-    (a) =>
-      !isDmg(a) &&
-      /darwin.*(?:arm64|aarch64|universal)|mac.*(?:arm64|universal)/i.test(`${a.target || ''} ${a.url || ''}`)
-  );
-  if (darwinArmFast) return [darwinArmFast];
-
-  // 2. For desktop apps whose macOS build is a slow APFS .dmg, prefer fast Ubuntu-unpackable builds
-  //    (linux-x64 .tar.gz/.tgz -> linux-x64 .AppImage -> win32-x64 .exe/.zip) containing the same app.asar.
-  const linuxTar = artifacts.find(
-    (a) => /linux/i.test(a.target || '') && /\.(?:tar\.gz|tgz)(?:$|\?)/i.test(a.url || '')
-  );
-  if (linuxTar) return [linuxTar];
-
-  const linuxAppImage = artifacts.find(
-    (a) => /linux/i.test(a.target || '') && /\.appimage(?:$|\?)/i.test(a.url || '')
-  );
-  if (linuxAppImage) return [linuxAppImage];
-
-  const winFast = artifacts.find(
-    (a) => /win32-x64|windows.*x64/i.test(a.target || '') && /\.(?:exe|zip|nupkg)(?:$|\?)/i.test(a.url || '')
-  );
-  if (winFast) return [winFast];
-
-  // 3. Look for general darwin / macOS (e.g. Codex.dmg when no Linux/Windows build exists)
-  const darwin = artifacts.find((a) => /darwin|mac|\.dmg/i.test(`${a.target || ''} ${a.url || ''}`));
-  if (darwin) return [darwin];
-
-  // 4. For platform-agnostic npm packages (e.g. target: 'all' or .tgz)
-  const universal = artifacts.find((a) => a.target === 'all' || /\.(?:tgz|tar\.gz)(?:$|\?)/i.test(a.url || ''));
-  if (universal) return [universal];
-
-  // 5. Fallback
-  return [artifacts[0]];
 }
 
 function mergeAnalyzerStatus(target, source) {
@@ -283,9 +227,13 @@ function dedupeRawFindings(findings) {
         ...finding,
         value,
         platforms: Array.from(new Set(finding.platforms || [])),
+        filePaths: [...new Set([...(finding.filePaths || []), finding.filePath].filter(Boolean))],
         contexts: finding.context ? [finding.context] : [],
       });
       continue;
+    }
+    for (const file of finding.filePaths || [finding.filePath]) {
+      if (file && !existing.filePaths.includes(file)) existing.filePaths.push(file);
     }
     existing.platforms = Array.from(new Set([...(existing.platforms || []), ...(finding.platforms || [])]));
     if (finding.context && !existing.contexts.includes(finding.context)) {
@@ -371,16 +319,18 @@ async function sendReportFile({ tg, file, scanId, componentName = '', version = 
   await sleep(350);
 }
 
-async function deliverReports({ tg, files, scanId, componentName, version, topicId, delivery, summaryPath }) {
+async function deliverReports({ tg, files, scanId, componentName, version, topicId, delivery, summaryPath, onReceipt }) {
   const allFiles = files.filter(Boolean);
   const reportFiles = allFiles.filter((file) => path.basename(file) !== 'scan-summary.txt');
 
   for (const file of reportFiles) {
+    const sent = delivery.deliveredFiles.length;
     await sendReportFile({ tg, file, scanId, componentName, version, topicId, delivery });
+    if (delivery.deliveredFiles.length > sent) onReceipt();
   }
 
   // Rewrite the summary with the actual delivery outcome, then upload it last.
-  if (summaryPath && fs.existsSync(summaryPath)) {
+  if (!delivery.failedFiles.length && summaryPath && fs.existsSync(summaryPath)) {
     try {
       let content = fs.readFileSync(summaryPath, 'utf8');
       const delivered = delivery.deliveredFiles.map((item) => item.name).join(', ') || 'none';
@@ -394,6 +344,7 @@ async function deliverReports({ tg, files, scanId, componentName, version, topic
       // Summary rewrite is best-effort; the report set is still valid.
     }
     await sendReportFile({ tg, file: summaryPath, scanId, componentName, version, topicId, delivery });
+    if (!delivery.failedFiles.length) onReceipt();
   }
 }
 
@@ -419,8 +370,9 @@ export async function performScan(componentId, options = {}) {
     throw new Error(`No downloadable artifacts discovered for ${componentId} ${candidate.version}`);
   }
 
+  const masterState = loadMasterState(stateDir, componentId);
   const releaseKey = computeReleaseKey(componentId, candidate);
-  const pending = baseline.pendingDelivery;
+  const pending = isTestRun ? null : baseline.pendingDelivery;
   const samePending = Boolean(
     pending &&
     (pending.releaseKey === releaseKey || pending.version === candidate.version) &&
@@ -447,7 +399,13 @@ export async function performScan(componentId, options = {}) {
   const tg = options.telegramClient || new TelegramClient(null, null, comp.family, componentId);
   const topicId = typeof tg.getTopicId === 'function' ? tg.getTopicId(comp.family, componentId) : undefined;
 
-  const skipAlert = Boolean(options.skipAlert);
+  const baselineOnly = Boolean(options.baselineOnly);
+  if (!baselineOnly && process.env.GITHUB_ACTIONS === 'true' && !options.telegramClient && !tg.isConfigured()) {
+    throw new Error(`Telegram delivery is not configured for ${componentId}`);
+  }
+  const skipAlert = baselineOnly || Boolean(options.skipAlert);
+  const ranked = rankedArtifacts(candidate, comp);
+  if (!ranked.length) throw new Error('No compatible build for this version');
   const shouldAlert = skipAlert
     ? false
     : isTestRun
@@ -466,8 +424,8 @@ export async function performScan(componentId, options = {}) {
       oldVersion: baseline.version || 'none',
       newVersion: candidate.version,
       scanId,
-      targets: (candidate.artifacts || []).map((artifact) => artifact.target),
-      releaseUrl: candidate.artifacts?.[0]?.url,
+      targets: [ranked[0].target],
+      releaseUrl: ranked[0].url,
       isTestRun,
     });
 
@@ -477,7 +435,7 @@ export async function performScan(componentId, options = {}) {
       alertMessageId = alertRes.result?.message_id || null;
       console.log(`   ✓ Immediate alert sent (message ${alertMessageId || 'unknown'}).`);
     } else {
-      console.error(`   ✗ Immediate alert failed: ${alertRes?.error || 'unknown Telegram error'}`);
+      throw new Error(`Immediate alert failed: ${alertRes?.error || 'unknown Telegram error'}`);
     }
 
     // Checkpoint immediately. This is the line that prevents duplicate alerts
@@ -504,17 +462,22 @@ export async function performScan(componentId, options = {}) {
       },
       lastDeliveryStatus: alertSent ? 'ALERT_SENT' : 'ALERT_FAILED',
     };
-    saveComponentState(stateDir, componentId, alertCheckpoint);
-    checkpointState(stateDir, comp.family, `Alert sent for ${componentId} ${candidate.version}`);
+    if (!isTestRun) {
+      saveComponentState(stateDir, componentId, alertCheckpoint);
+      checkpointState(stateDir, comp.family, `Alert sent for ${componentId} ${candidate.version}`);
+    }
     baseline = alertCheckpoint;
   } else {
-    console.log(`ℹ️ No new alert for ${componentId} (${candidate.version}); resuming report delivery.`);
+    console.log(`ℹ️ No new alert for ${componentId} (${candidate.version}).`);
   }
 
   // STEP 2: acquisition and extraction.
-  const selectedArtifacts = selectArtifacts(candidate, comp);
-  console.log(`📦 Acquiring ${selectedArtifacts.length}/${candidate.artifacts?.length || 0} target artifacts...`);
-
+  const selectedArtifacts = [];
+  const attempts = [];
+  // Limit retries to one build per OS and avoid repeatedly fetching alternate CPUs.
+  const alternatives = ranked.filter((a, i) =>
+    ranked.findIndex(b => platformFromTarget(b.target) === platformFromTarget(a.target)) === i
+  ).slice(0, 3);
   const collector = makeStringCollector();
   const allExtractedUrls = new Map();
   const directFindings = [];
@@ -534,9 +497,13 @@ export async function performScan(componentId, options = {}) {
     multiEncodingScanner: 'skipped',
   };
   let binaryFilesScanned = 0;
-  const analyzedFileDigests = new Set();
+  const filesByDigest = new Map();
+  const aliases = new Map();
+  const inventory = [];
+  let ignoredFiles = 0;
 
-  for (const artifact of selectedArtifacts) {
+  for (const artifact of alternatives) {
+    selectedArtifacts.push(artifact);
     let extractCleanup = null;
     try {
       console.log(`   Downloading ${artifact.target} (${artifact.format})...`);
@@ -547,7 +514,8 @@ export async function performScan(componentId, options = {}) {
       });
       dl.sha256 = dl.sha256 || crypto.createHash('sha256').update(dl.buffer).digest('hex');
       acquired.push({
-        target: dl.target,
+        target: artifact.target,
+        verified: dl.verified === true,
         format: dl.format,
         size: dl.size ?? dl.buffer?.length,
         sha256: dl.sha256,
@@ -560,13 +528,14 @@ export async function performScan(componentId, options = {}) {
       extractCleanup = typeof extractResult.cleanup === 'function' ? extractResult.cleanup : null;
       dl.buffer = null; // Release downloaded compressed artifact buffer immediately to avoid runner OOM
       if (extractStatus?.analyzers) mergeAnalyzerStatus(analyzerStatus, extractStatus.analyzers);
-      if (extractStatus?.coverageState === 'PARTIAL') {
+      if (['PARTIAL', 'FAILED'].includes(extractStatus?.coverageState)) {
         extractionGaps.push(`${artifact.target}: extraction partial${extractStatus.error ? ` (${extractStatus.error})` : ''}`);
       }
       if (!files || files.length === 0) {
         extractionGaps.push(`${artifact.target}: no analyzable files extracted`);
       }
 
+      if (extractionGaps.length) throw new Error(extractionGaps.pop());
       const platform = platformFromTarget(artifact.target);
 
       for (const file of files || []) {
@@ -575,21 +544,11 @@ export async function performScan(componentId, options = {}) {
           try {
             fileBuf = fs.readFileSync(file.fullPath);
           } catch {
+            extractionGaps.push(`Unreadable file: ${file.path}`);
             continue;
           }
         }
         if (!fileBuf || fileBuf.length === 0) continue;
-
-        platformsWithFiles.add(platform);
-        analyzedFileCount++;
-
-        // Deduplicate identical file contents within a scan so duplicate copies aren't analyzed twice
-        const fileDigest = crypto.createHash('sha256').update(fileBuf).digest('hex');
-        if (analyzedFileDigests.has(fileDigest)) {
-          fileBuf = null;
-          continue;
-        }
-        analyzedFileDigests.add(fileDigest);
 
         const lowerPath = String(file.path || '').toLowerCase();
         const isChromiumFrameworkBin = (
@@ -606,9 +565,23 @@ export async function performScan(componentId, options = {}) {
           lowerPath.endsWith('v8_context_snapshot.bin')
         );
         if (isChromiumFrameworkBin) {
+          ignoredFiles++;
           fileBuf = null;
           continue;
         }
+
+        const digest = crypto.createHash('sha256').update(fileBuf).digest('hex');
+        inventory.push({ path: file.path, bytes: fileBuf.length, sha256: digest, target: artifact.target });
+        const key = [digest, file.priority, path.extname(lowerPath), isThirdPartyPath(file.path)].join(':');
+        const original = filesByDigest.get(key);
+        if (original) {
+          aliases.get(original).push(file.path);
+          continue;
+        }
+        aliases.set(file.path, []);
+        filesByDigest.set(key, file.path);
+        platformsWithFiles.add(platform);
+        analyzedFileCount++;
 
         // URL / endpoint scanner works on text and binary buffers.
         try {
@@ -619,7 +592,10 @@ export async function performScan(componentId, options = {}) {
             if (!existing) {
               allExtractedUrls.set(item.url, { ...item, platforms: [platform] });
             } else {
-              existing.platforms = Array.from(new Set([...(existing.platforms || []), platform]));
+              for (const file of finding.filePaths || [finding.filePath]) {
+      if (file && !existing.filePaths.includes(file)) existing.filePaths.push(file);
+    }
+    existing.platforms = Array.from(new Set([...(existing.platforms || []), platform]));
             }
           }
         } catch {
@@ -632,7 +608,8 @@ export async function performScan(componentId, options = {}) {
           addTextLines(collector, text, platform, file.path, 'text');
           addStringsFromOverlongText(collector, text, fileBuf, platform, file.path, 'text');
           if (/\.json$/i.test(file.path)) {
-            for (const finding of extractJsonPricingFindings(text, file.path, 'json')) {
+            const catalog = isThirdPartyPath(file.path) ? [] : catalogFindings(text, file.path);
+            for (const finding of [...catalog, ...extractJsonPricingFindings(text, file.path, 'json')]) {
               finding.platforms = [platform];
               finding.artifactSha256 = dl.sha256;
               directFindings.push(finding);
@@ -717,9 +694,19 @@ export async function performScan(componentId, options = {}) {
         fileBuf = null;
         if (file.lazyDisk) file.buffer = null;
       }
+      if (analyzedFileCount === 0) throw new Error('No readable product files');
+      break;
     } catch (err) {
-      extractionGaps.push(`${artifact.target}: ${err.message}`);
-      console.error(`   ✗ Target ${artifact.target} failed: ${err.message}`);
+      const reason = err.message.startsWith(`${artifact.target}:`) ? err.message : `${artifact.target}: ${err.message}`;
+      console.warn(reason);
+      attempts.push(reason);
+      // Never merge half-analyzed data with another platform's history.
+      if (analyzedFileCount || artifact === alternatives.at(-1)) {
+        extractionGaps.push(reason);
+        break;
+      }
+      selectedArtifacts.length = acquired.length = extractionGaps.length = 0;
+      for (const name of Object.keys(analyzerStatus)) analyzerStatus[name] = 'skipped';
     } finally {
       if (extractCleanup) extractCleanup();
     }
@@ -738,15 +725,14 @@ export async function performScan(componentId, options = {}) {
   }
   currentCleanStrings.sort();
 
-  // Load dedicated product master state (.json.gz) BEFORE string/URL diff so it acts as resilient fallback
-  const masterState = loadMasterState(stateDir, componentId);
+
   const rawMasterSignals = masterState?.knownSignals || {};
   // Purge stale polluted findings stored in legacy state/all baselines before diffing.
   const isPlausibleStoredSignal = (f) => {
     if (!f || !f.value || !f.category) return false;
     if (String(f.filePath || '').toLowerCase().includes('_codesignature/')) return false;
     if (evaluateNoise(f.value).isNoise) return false;
-    if (f.category === CATEGORIES.MODEL_ID && !isValidModelIdentifier(f.value, { isStructuralCatalog: Boolean(f.discoveryMethod && f.discoveryMethod.startsWith('ast_')) })) {
+    if (f.category === CATEGORIES.MODEL_ID && !isValidModelIdentifier(f.value, { isStructuralCatalog: f.discoveryMethod === 'json_model_catalog' || f.discoveryMethod?.startsWith('ast_') })) {
       return false;
     }
     if ((f.category === CATEGORIES.FEATURE_FLAG || f.category === CATEGORIES.EXPERIMENT) && !isValidFeatureFlag(f.value)) {
@@ -799,6 +785,12 @@ export async function performScan(componentId, options = {}) {
   const newUrls = currentUrls.filter((item) => addedUrlSet.has(item.url));
   console.log(`   Endpoints discovered: ${currentUrls.length} (${newUrls.length} new)`);
 
+  const artifactSha256 = acquired.length > 0
+    ? crypto.createHash('sha256').update(acquired.map((artifact) => artifact.sha256).sort().join(',')).digest('hex')
+    : null;
+  const identicalBuild = Boolean(artifactSha256 && artifactSha256 === baseline.releaseHistory?.[0]?.artifactSha256 &&
+    !stringDiff.added.length && !stringDiff.removed.length && !stringDiff.reintroduced.length);
+
   // STEP 4: Delta-First signal matching.
   const isFirstBaselineRun = previousStrings.length === 0;
   const stringsToScan = (isFirstBaselineRun || (isTestRun && stringDiff.added.length === 0) || options.fullScan)
@@ -813,6 +805,9 @@ export async function performScan(componentId, options = {}) {
     const filePath = meta?.filePaths?.values().next().value || '';
     const matches = matchSignalsInText(value, filePath, 'string');
     for (const match of matches) {
+      match.sourceText = value;
+      match.binaryFragment = meta?.source === 'binary' && value.length > 160 && value !== match.value;
+      match.filePaths = Array.from(meta?.filePaths || []);
       match.platforms = Array.from(meta?.platforms || [platform]);
       if (collector.sourceMapStrings.has(value)) match.sourceMapAgreement = true;
       textFindings.push(match);
@@ -820,18 +815,19 @@ export async function performScan(componentId, options = {}) {
   }
 
   // Load and re-validate previous baseline signals (automatically strips historical noise)
-  const previousFindings = dedupeRawFindings([
+  const activeKeys = masterState.activeKeys;
+  const previousFindings = dedupeRawFindings(Array.isArray(activeKeys)
+    ? activeKeys.map(key => masterSignals[key]).filter(Boolean) : [
+    ...Object.values(masterSignals).filter(f => !f.lastSeenVersion || f.lastSeenVersion === baseline.version),
     ...(baseline.recentSignals || []),
     ...(baseline.hotSignals || []),
     ...(baseline.knownSignals ? Object.values(baseline.knownSignals) : []),
-    ...Object.values(masterSignals),
   ]).filter(isPlausibleStoredSignal);
 
   // Track historical finding keys (normalized lowercase)
   const historicalFindingValues = new Set([
+    ...Object.keys(rawMasterSignals),
     ...stringHistory,
-    ...(masterState.knownStrings || []),
-    ...(baseline.historicalSeenHashes || []),
     ...previousFindings.map((f) => `${String(f.category || '').toLowerCase()}:${String(f.value || '').toLowerCase()}`),
     ...previousFindings.map((f) => String(f.value || '').toLowerCase()),
   ]);
@@ -842,25 +838,37 @@ export async function performScan(componentId, options = {}) {
   const directKeyLookup = new Set(
     [...textFindings, ...directFindings].map((f) => `${String(f.category || '').toLowerCase()}:${String(f.value || '').toLowerCase()}`)
   );
-  const removedLowerSet = new Set((stringDiff.removed || []).map((s) => s.toLowerCase()));
+
   const activePreviousFindings = [];
   for (const prev of previousFindings) {
     const prevKey = `${String(prev.category || '').toLowerCase()}:${String(prev.value || '').toLowerCase()}`;
     const prevValLower = String(prev.value || '').toLowerCase();
     const isStillActive = (
+      identicalBuild || (prev.sourceText && currentStringLookup.has(prev.sourceText)) ||
       directKeyLookup.has(prevKey) ||
       currentStringLookup.has(prev.value) ||
       currentLowerLookup.has(prevValLower) ||
-      (prev.context && (currentStringLookup.has(prev.context) || currentLowerLookup.has(String(prev.context).toLowerCase()))) ||
-      (prev.origin === 'ast' && !removedLowerSet.has(prevValLower) && !stringDiff.removed.includes(prev.value))
+      (prev.context && (currentStringLookup.has(prev.context) || currentLowerLookup.has(String(prev.context).toLowerCase())))
     );
     if (isStillActive) {
-      activePreviousFindings.push({ ...prev, diffStatus: 'persistent' });
+      if (!directKeyLookup.has(prevKey)) {
+        const meta = collector.stringMeta.get(prev.sourceText) || collector.stringMeta.get(prev.value) || collector.stringMeta.get(prev.context);
+        activePreviousFindings.push({ ...prev, filePath: meta?.filePaths.values().next().value,
+          filePaths: [...(meta?.filePaths || [])], platforms: [...(meta?.platforms || [])] });
+      }
     }
   }
 
-  const allCandidateFindings = dedupeRawFindings([...textFindings, ...directFindings, ...activePreviousFindings]);
-  const diffResults = computeExactDiff(previousFindings, allCandidateFindings, historicalFindingValues, masterSignals);
+  // Identical bytes cannot constitute a product change even if a parser
+  // upgrade now recognizes additional names. Keep those for future history.
+  const allCandidateFindings = dedupeRawFindings(identicalBuild
+    ? [...previousFindings, ...directFindings, ...textFindings]
+    : [...directFindings, ...textFindings, ...activePreviousFindings]);
+  for (const f of allCandidateFindings) {
+    f.independentFiles = f.filePaths.length;
+    f.filePaths = [...new Set(f.filePaths.flatMap(file => [file, ...(aliases.get(file) || [])]))].sort();
+  }
+  const diffResults = computeExactDiff(identicalBuild ? allCandidateFindings : previousFindings, allCandidateFindings, historicalFindingValues);
   const allFindings = allCandidateFindings;
 
   // STEP 5: score, rank, deduplicate, and cluster related findings.
@@ -898,14 +906,12 @@ export async function performScan(componentId, options = {}) {
 
   // Strictly NEW-only filtering: alerts and leaks.txt show genuinely NEW clean discoveries only
   // (excluding persistent baseline noise and chunk/context MODIFIED chatter).
-  const displayFindings = isTestRun
-    ? dedupedFindings.filter((finding) => finding.score >= 35 || finding.diffStatus === 'NEW')
-    : dedupedFindings.filter((finding) => finding.diffStatus === 'NEW' && finding.score >= 35);
+  const displayFindings = dedupedFindings.filter(f => f.diffStatus === 'NEW' && f.score >= 35);
   const majorSignals = displayFindings.filter((finding) => finding.isMajorEarlySignal);
   const highSignals = displayFindings.filter(
     (finding) => finding.tier === 'HIGH-CONFIDENCE SIGNAL' && !finding.isMajorEarlySignal,
   );
-  const changedSignals = [];
+  const changedSignals = diffResults.changedFindings.filter(f => f.changeReasons?.length);
   const moreFindings = displayFindings.filter(
     (finding) => finding.tier === 'EARLY SIGNAL' && !finding.isMajorEarlySignal,
   );
@@ -915,7 +921,8 @@ export async function performScan(componentId, options = {}) {
   // Platform asymmetry from the actual per-platform findings.
   const macFindings = allFindings.filter((finding) => (finding.platforms || []).includes('darwin'));
   const winFindings = allFindings.filter((finding) => (finding.platforms || []).includes('win32'));
-  const platformAsymmetry = detectPlatformAsymmetry(macFindings, winFindings);
+  const platformAsymmetry = platformsWithFiles.has('darwin') && platformsWithFiles.has('win32')
+    ? detectPlatformAsymmetry(macFindings, winFindings) : {};
 
   // STEP 6: coverage. A successful HTTP download is not complete coverage.
   analyzerStatus.multiEncodingScanner = binaryFilesScanned > 0 ? 'completed' : 'skipped';
@@ -929,13 +936,21 @@ export async function performScan(componentId, options = {}) {
     analyzerStatus,
   });
 
+  coverage.availableTargets = candidate.artifacts.map(a => a.target);
+  coverage.selectedTargets = selectedArtifacts.map(a => a.target);
+  coverage.attempts = attempts;
+  coverage.ignoredFiles = ignoredFiles;
+  coverage.duplicateFiles = inventory.length - analyzedFileCount;
+  if (!currentCleanStrings.length && !directFindings.length) {
+    extractionGaps.push('No usable strings or structured product data');
+    if (coverage.coverageState === 'COMPLETE') coverage.state = coverage.coverageState = 'PARTIAL';
+  }
+  if (coverage.coverageState !== 'COMPLETE') coverage.percentage = 0;
+
   // STEP 7: reports.
   const executionTimeMs = Math.round(performance.now() - scanStartTime);
   const heapUsage = process.memoryUsage();
   const totalExtractedBytes = acquired.reduce((sum, artifact) => sum + (artifact.size || 0), 0);
-  const artifactSha256 = acquired.length > 0
-    ? crypto.createHash('sha256').update(acquired.map((artifact) => artifact.sha256).sort().join(',')).digest('hex')
-    : null;
   const benchmark = {
     executionTimeMs,
     peakMemoryMb: Math.round(heapUsage.heapUsed / 1024 / 1024),
@@ -965,8 +980,11 @@ export async function performScan(componentId, options = {}) {
     platformAsymmetry,
     coverage,
     totalExtractedStrings: allExtractedStringCount,
+    inventory,
+    fileDiff: compareFiles(masterState.inventory, inventory),
     artifactInventory: acquired.map((artifact) => ({
       target: artifact.target,
+      verified: artifact.verified,
       format: artifact.format || '',
       size: artifact.size,
       sha256: artifact.sha256,
@@ -985,7 +1003,7 @@ export async function performScan(componentId, options = {}) {
 
   console.log(`\n📊 Count Check Result:\n${reportBundle.countCheck.text}`);
 
-  // STEP 8: upload reports ONLY if at least 1 artifact was actually acquired & scanned.
+  // STEP 8: Only publish complete representative builds.
   // When download fails completely (e.g. transient npm CDN 404), hold pendingDelivery
   // quietly for the next tick instead of spamming 6 empty placeholder files to Telegram.
   const delivery = {
@@ -995,19 +1013,42 @@ export async function performScan(componentId, options = {}) {
     completionSent: false,
     completionError: null,
   };
-  if (coverage.coverageState === 'FAILED' || acquired.length === 0) {
+  if (reportBundle.telegramFiles.length !== 6 || !reportBundle.countCheck.passed) {
+    throw new Error('Report bundle is incomplete or inconsistent');
+  }
+  if (baselineOnly) {
+    delivery.status = 'BASELINE';
+  } else if (coverage.coverageState !== 'COMPLETE') {
     delivery.status = 'DOWNLOAD_FAILED';
-    console.warn(`⚠️ Skipping Telegram delivery for ${componentId} (${candidate.version}): 0 artifacts acquired (will retry next run).`);
+    console.warn(`⚠️ Skipping Telegram delivery for ${componentId} (${candidate.version}): incomplete build (will retry next run).`);
   } else {
+    const receipts = new Set(samePending && pending.artifactSha256 === artifactSha256
+      ? pending.deliveredFiles : []);
+    delivery.deliveredFiles = reportBundle.telegramFiles.filter(file => receipts.has(path.basename(file)))
+      .map(file => ({ name: path.basename(file), path: file }));
+    const remaining = reportBundle.telegramFiles.filter(file => !receipts.has(path.basename(file)));
     await deliverReports({
       tg,
-      files: reportBundle.telegramFiles,
+      files: remaining,
+      onReceipt() {
+        if (isTestRun) return;
+        saveComponentState(stateDir, componentId, {
+          ...baseline,
+          pendingDelivery: {
+            scanId, version: candidate.version, releaseKey, artifactSha256,
+            status: 'UPLOADING', alertSent: true, alertMessageId, completionSent: false,
+            deliveredFiles: delivery.deliveredFiles.map(item => item.name),
+            failedFiles: delivery.failedFiles.map(item => item.name),
+          },
+        });
+        checkpointState(stateDir, comp.family, `Receipt ${scanId} ${delivery.deliveredFiles.length}`);
+      },
       scanId,
       componentName: comp.name,
       version: candidate.version,
       topicId,
       delivery,
-      summaryPath: reportBundle.telegramFiles.find((file) => path.basename(file) === 'scan-summary.txt'),
+      summaryPath: remaining.find((file) => path.basename(file) === 'scan-summary.txt'),
     });
 
     delivery.status = delivery.failedFiles.length === 0 ? 'DELIVERED' : 'PARTIAL';
@@ -1038,7 +1079,7 @@ export async function performScan(componentId, options = {}) {
     });
 
     let completionError = null;
-    for (let attempt = 1; attempt <= 3; attempt++) {
+    for (let attempt = 1; attempt <= 3 && !delivery.failedFiles.length; attempt++) {
       try {
         const completionRes = alertMessageId
           ? await tg.sendMessage(completionText, { replyToMessageId: alertMessageId, topicId })
@@ -1054,54 +1095,54 @@ export async function performScan(componentId, options = {}) {
       await sleep(750 * attempt);
     }
     delivery.completionError = completionError;
-    if (!delivery.completionSent) console.warn(`Could not send completion message: ${completionError}`);
+    if (!delivery.failedFiles.length && !delivery.completionSent) console.warn(`Could not send completion message: ${completionError}`);
   }
 
-  // STEP 9: state transaction. Advance only when the scan was complete and
-  // every report was actually delivered.
+  // STEP 9: Bootstrap silently or advance after complete delivery.
   const allFilesDelivered = delivery.failedFiles.length === 0;
   const canAdvance = (
     coverage.coverageState === 'COMPLETE' &&
     allFilesDelivered &&
-    delivery.completionSent &&
+    (baselineOnly || delivery.completionSent) &&
     (alertSent || alreadyAlerted || skipAlert)
   );
 
   const scannedAt = new Date().toISOString();
-  const pendingDelivery = canAdvance ? null : {
+  const pendingDelivery = canAdvance || baselineOnly ? null : {
+    artifactSha256: coverage.coverageState !== 'COMPLETE' && samePending ? pending.artifactSha256 : artifactSha256,
     scanId,
     version: candidate.version,
     releaseKey,
     status: coverage.coverageState !== 'COMPLETE'
       ? 'PARTIAL'
-      : (!delivery.completionSent ? 'COMPLETION_FAILED' : 'DELIVERY_FAILED'),
+      : (delivery.failedFiles.length ? 'DELIVERY_FAILED' : 'COMPLETION_FAILED'),
     alertSent: alertSent || alreadyAlerted || skipAlert,
     alertMessageId,
     expectedFiles: reportBundle.telegramFiles.map((file) => path.basename(file)),
-    deliveredFiles: delivery.deliveredFiles.map((item) => item.name),
+    deliveredFiles: coverage.coverageState !== 'COMPLETE' && samePending
+      ? pending.deliveredFiles : delivery.deliveredFiles.map((item) => item.name),
     failedFiles: delivery.failedFiles.map((item) => item.name),
     coverageState: coverage.coverageState,
     createdAt: pending?.createdAt || scannedAt,
     updatedAt: scannedAt,
   };
 
-  const updatedHistoricalStrings = mergeStringSets(
-    baseline.historicalSeenHashes || [],
-    currentCleanStrings,
-  );
-  const updatedHistoricalUrls = mergeStringSets(
-    baseline.historicalSeenUrls || [],
-    currentUrlValues,
-  );
-
-  // Rebuild cleaned knownSignals (automatically strips poisoned historical junk)
-  const updatedKnownSignals = { ...masterSignals };
+  // Keep all historical keys separate from the immediately preceding inventory.
+  const updatedKnownSignals = { ...rawMasterSignals };
+  const nextActiveKeys = [];
   for (const f of dedupedFindings) {
     if (f.category && f.value && f.score > 0 && f.status !== 'rejected') {
       const k = `${f.category}:${f.value.toLowerCase()}`;
+      nextActiveKeys.push(k);
       updatedKnownSignals[k] = {
+        defaultEnabled: f.defaultEnabled,
+        model: f.model,
+        binaryFragment: f.binaryFragment,
+        sourceText: f.sourceText,
         category: f.category,
         value: f.value,
+        inputPrice: f.inputPrice ?? f.related?.inputPrice,
+        outputPrice: f.outputPrice ?? f.related?.outputPrice,
         score: f.score,
         tier: f.tier,
         activationStatus: f.activationStatus,
@@ -1122,14 +1163,14 @@ export async function performScan(componentId, options = {}) {
         releaseKey,
         scanId,
         scannedAt,
-        deliveredAt: scannedAt,
+        deliveredAt: baselineOnly ? null : scannedAt,
         artifactSha256,
         stringCount: stringDiff.counts.current,
         urlCount: currentUrls.length,
       }, ...(baseline.releaseHistory || [])].slice(0, 100)
     : (baseline.releaseHistory || []);
 
-  // Store lightweight compact entries in <componentId>.json (<100 KB total) while keeping
+  // Store compact entries in <componentId>.json while keeping
   // complete string baselines, URL history, and signal archive inside gzipped _master.json.gz.
   const shrinkForState = (sig) => ({
     category: sig.category,
@@ -1155,9 +1196,11 @@ export async function performScan(componentId, options = {}) {
     componentId,
     version: canAdvance ? candidate.version : (baseline.version || candidate.version),
     observedVersion: candidate.version,
-    scannedVersion: candidate.version,
-    deliveredVersion: canAdvance ? candidate.version : (baseline.deliveredVersion || null),
-    alertedVersion: (alertSent || alreadyAlerted) ? candidate.version : (baseline.alertedVersion || null),
+    scannedVersion: canAdvance ? candidate.version : baseline.scannedVersion,
+    analyzedTarget: canAdvance ? selectedArtifacts[0].target : baseline.analyzedTarget,
+    analyzedChecksum: canAdvance ? selectedArtifacts[0].checksum : baseline.analyzedChecksum,
+    deliveredVersion: canAdvance && !baselineOnly ? candidate.version : (baseline.deliveredVersion || null),
+    alertedVersion: baselineOnly ? null : (alertSent || alreadyAlerted) ? candidate.version : (baseline.alertedVersion || null),
     releaseId: canAdvance ? candidate.releaseId : (baseline.releaseId || candidate.releaseId),
     releaseKey: canAdvance ? releaseKey : (baseline.releaseKey || releaseKey),
     channel: candidate.channel || baseline.channel || 'stable',
@@ -1171,12 +1214,12 @@ export async function performScan(componentId, options = {}) {
     analyzerStatus,
     lastSuccessfulScan: canAdvance ? scannedAt : (baseline.lastSuccessfulScan || null),
     lastFailureTime: canAdvance ? null : scannedAt,
-    lastDeliveryStatus: canAdvance ? 'DELIVERED' : pendingDelivery?.status || 'FAILED',
+    lastDeliveryStatus: baselineOnly ? 'BASELINE' : canAdvance ? 'DELIVERED' : pendingDelivery?.status || 'FAILED',
     lastTestAlertVersion: isTestRun && (alertSent || alreadyAlerted)
       ? candidate.version
       : (baseline.lastTestAlertVersion || null),
     pendingDelivery,
-    deliveryLedger: appendDeliveryLedger(baseline, {
+    deliveryLedger: baselineOnly ? baseline.deliveryLedger : appendDeliveryLedger(baseline, {
       scanId,
       version: candidate.version,
       status: pendingDelivery?.status || 'DELIVERED',
@@ -1199,8 +1242,9 @@ export async function performScan(componentId, options = {}) {
     benchmark: { executionTimeMs, peakMemoryMb: benchmark.peakMemoryMb },
   };
 
-  saveComponentState(stateDir, componentId, nextState);
-  if (canAdvance) {
+  if (canAdvance && !isTestRun) {
+    masterState.inventory = inventory;
+    masterState.activeKeys = nextActiveKeys;
     masterState.knownSignals = updatedKnownSignals;
     masterState.lastVersionStrings = currentCleanStrings;
     masterState.knownStrings = mergeStringSets(masterState.knownStrings || [], currentCleanStrings);
@@ -1219,9 +1263,14 @@ export async function performScan(componentId, options = {}) {
     ].slice(0, 100);
     saveMasterState(stateDir, componentId, masterState);
   }
-  checkpointState(stateDir, comp.family, `Scan ${scanId} ${canAdvance ? 'delivered' : 'pending'}`);
+  if (!isTestRun) {
+    saveComponentState(stateDir, componentId, nextState);
+    checkpointState(stateDir, comp.family, `Scan ${scanId} ${canAdvance ? 'delivered' : 'pending'}`);
+  }
 
-  if (canAdvance) {
+  if (isTestRun) {
+    console.log('Test scan complete. Production history unchanged.');
+  } else if (canAdvance) {
     console.log(`✅ Deep scan complete for ${componentId} (${scanId}). Baseline advanced (COMPLETE).`);
   } else {
     console.warn(`⚠️ Scan for ${componentId} did not advance baseline: coverage=${coverage.coverageState}, filesFailed=${delivery.failedFiles.length}, completion=${delivery.completionSent}.`);

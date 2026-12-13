@@ -29,27 +29,20 @@ export async function downloadArtifact(artifact, options = {}) {
   const maxSizeBytes = options.maxSizeBytes || DEFAULT_MAX_SIZE_BYTES;
   const maxRetries = options.maxRetries || 2;
 
-  // If a separate checksumUrl is provided (like Factory .sha256), fetch it first
-  let expectedChecksum = checksum;
-  if (!expectedChecksum && checksumUrl) {
-    try {
-      const cRes = await fetch(checksumUrl, {
-        headers: { 'User-Agent': UA },
-        signal: AbortSignal.timeout(10000),
-      });
-      if (cRes.ok) {
-        const text = await cRes.text();
-        expectedChecksum = text.trim().split(/\s+/)[0];
-      }
-    } catch (e) {
-      // Continue if checksum url fails transiently
-    }
-  }
-
+  // Build dates and commit IDs identify releases but cannot authenticate bytes.
+  let expectedChecksum = /^(build|commit):/.test(checksum) ? null : checksum;
   let lastError = null;
-
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
+      if (!expectedChecksum && checksumUrl) {
+        const sidecar = await fetch(checksumUrl, {
+          headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(10000),
+        });
+        if (!sidecar.ok) throw new Error(`Checksum HTTP ${sidecar.status}`);
+        const digest = (await sidecar.text()).trim().split(/\s+/)[0];
+        if (!/^[a-f0-9]{64}$/i.test(digest)) throw new Error('Invalid SHA-256 sidecar');
+        expectedChecksum = digest;
+      }
       const res = await fetch(url, {
         headers: { 'User-Agent': UA },
         signal: AbortSignal.timeout(timeoutMs),
@@ -58,7 +51,7 @@ export async function downloadArtifact(artifact, options = {}) {
       if (!res.ok) {
         // npm registry metadata often updates 1-10 minutes before edge CDN nodes replicate the .tgz tarball.
         const isTransientNpm404 = res.status === 404 && url.includes('registry.npmjs.org');
-        if (!isTransientNpm404 && res.status >= 400 && res.status < 500) {
+        if (!isTransientNpm404 && ![408, 429].includes(res.status) && res.status >= 400 && res.status < 500) {
           throw new Error(`HTTP ${res.status} client error downloading ${url}`);
         }
         throw new Error(`HTTP ${res.status} ${isTransientNpm404 ? 'transient npm CDN error' : 'server error'} downloading ${url}`);
@@ -70,6 +63,9 @@ export async function downloadArtifact(artifact, options = {}) {
         throw new Error(`Artifact exceeds max size limit: ${cl} > ${maxSizeBytes} bytes`);
       }
 
+      if (/^text\/html/i.test(res.headers.get('content-type') || '')) {
+        throw new Error('Download returned a web page instead of an application');
+      }
       const arrayBuffer = await res.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
 
@@ -82,6 +78,7 @@ export async function downloadArtifact(artifact, options = {}) {
       // Verify checksum if available
       if (expectedChecksum) {
         const check = verifyChecksum(buffer, expectedChecksum);
+        if (!check.verified) throw new Error('Unsupported publisher digest');
         if (!check.matched) {
           throw new Error(`Checksum mismatch! Expected: ${check.expected}, Got: ${check.computed}`);
         }

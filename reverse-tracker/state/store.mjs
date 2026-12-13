@@ -28,7 +28,7 @@ export function loadComponentState(stateDir, componentId) {
     const raw = fs.readFileSync(filePath, 'utf8');
     return JSON.parse(raw);
   } catch (err) {
-    console.warn(`Failed to read state for ${componentId}: ${err.message}`);
+    throw new Error(`Failed to read state for ${componentId}: ${err.message}`);
     return null;
   }
 }
@@ -48,7 +48,7 @@ export function loadMasterState(stateDir, componentId) {
       const unzipped = zlib.gunzipSync(buffer).toString('utf8');
       parsed = JSON.parse(unzipped);
     } catch (err) {
-      console.warn(`Failed to read gzip master state for ${componentId}: ${err.message}`);
+      throw new Error(`Failed to read gzip master state for ${componentId}: ${err.message}`);
     }
   }
 
@@ -57,7 +57,7 @@ export function loadMasterState(stateDir, componentId) {
       const raw = fs.readFileSync(jsonPath, 'utf8');
       parsed = JSON.parse(raw);
     } catch (err) {
-      console.warn(`Failed to read json master state for ${componentId}: ${err.message}`);
+      throw new Error(`Failed to read json master state for ${componentId}: ${err.message}`);
     }
   }
 

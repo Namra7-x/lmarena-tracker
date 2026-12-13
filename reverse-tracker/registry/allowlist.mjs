@@ -74,6 +74,9 @@ export const ALLOWED_NPM_PACKAGES = new Set([
 export function assertUrlAllowed(urlString) {
   try {
     const parsed = new URL(urlString);
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+      throw new Error('Expected HTTPS without embedded credentials');
+    }
     const hostname = parsed.hostname.toLowerCase();
 
     // Check exact domain or subdomain of allowed domains

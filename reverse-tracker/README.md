@@ -1,0 +1,30 @@
+# Reverse tracker
+
+The Cloudflare Worker sends one unfiltered `reverse_tracker` repository dispatch per scheduled minute. The Worker needs a GitHub token with permission to dispatch events on this repository. The checked-in Worker has no KV dependency. A repository push updates the Actions workflow. Deploying the Worker is separate. From `reverse-tracker/worker`, use `wrangler deploy` with the existing Worker account and secret binding if this is the scheduler you use.
+
+GitHub Actions checks registered sources and has a five-minute backup schedule. The workflow serializes state writers. GitHub can delay runs or replace pending ticks while a scan is running. A poll sees the newest version offered by each adapter and cannot guarantee capture of every intermediate release.
+
+## Build selection
+
+- Codex Desktop uses its published universal Mac DMG on a macOS runner. Claude Desktop uses the release ZIP matching the selected manifest version.
+- CLIs prefer a native Apple Silicon package, then Linux x64 and Windows x64. Ubuntu can read these archives and binary data without running the downloaded applications.
+- Desktop clients prefer a Mac archive or Linux tarball. Cursor prefers a Windows installer over an AppImage when no higher-ranked archive is available.
+- If unpacking fails before analysis, the tracker tries alternatives from the same release, up to three operating systems. A partial analysis cannot replace the prior baseline. Only one successful build is analyzed. A platform change can introduce differences unrelated to a product release.
+
+The pipeline inspects supported archive contents, Electron resources, JavaScript structure, source maps, JSON catalogs and readable strings from compiled files. A reference or a bundled default does not establish that a feature is live. Server-only functionality and unsupported formats may be invisible.
+
+## Results and retries
+
+A new component is scanned silently to establish history. Subsequent changes produce a Telegram update and six attachments. Check `leaks.txt` for new findings, `diff.txt` for changed, removed and returning findings and file comparisons, and `scan-summary.txt` for actual coverage and fallback attempts. The remaining files cover strings, URLs and model pricing. GitHub artifacts include the per-file SHA-256 inventory and lower-confidence candidates. File comparisons begin after a complete inventory exists for the same target.
+
+The state branch is `state/all`. Compact JSON is loaded for detection. Only selected components need their compressed history fetched. Failed checks set a failing exit status while healthy components continue. Successful attachment receipts are checkpointed and reused when the same build is retried. A crash between Telegram acceptance and a checkpoint can still duplicate a message. Avoid deleting history to recover a failed download.
+
+## Local verification
+
+From the repository root with Node 22, run `npm ci` and then
+
+```sh
+node --test tests/pipeline_delivery.test.mjs tests/release_workflow.test.mjs
+```
+
+These tests use simulated downloads and Telegram delivery. Manual workflow tests use real Telegram credentials and leave production history untouched. Keep test mode off for routine runs.

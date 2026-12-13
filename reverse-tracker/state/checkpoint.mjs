@@ -1,16 +1,5 @@
-/**
- * Mid-run state checkpoint.
- *
- * The workflow persists the state branch at the end of the job. That means a
- * job killed during a 900 MB download/extraction can lose the fact that the
- * immediate Telegram alert was already sent, causing a duplicate alert on the
- * next run. This helper commits just the component JSON right after the alert
- * (and after delivery state transitions) so the next run can resume instead of
- * re-alerting.
- *
- * It is a no-op outside GitHub Actions or when state is not a git worktree.
- */
-
+// Checkpoint compact metadata and any materialized archives together.
+// The Actions workflow serializes writers across both operating systems.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,7 +26,8 @@ export function checkpointState(stateDir, family, message = 'Checkpoint tracker 
   try {
     git(['config', 'user.name', 'early-signal-tracker-bot'], stateDir);
     git(['config', 'user.email', 'actions@github.com'], stateDir);
-    git(['add', '--all', '.'], stateDir);
+    const files = fs.readdirSync(stateDir).filter(name => /^[a-z0-9_-]+\.json(?:\.gz)?$/i.test(name));
+    if (files.length) git(['add', '--', ...files], stateDir);
 
     try {
       git(['diff', '--cached', '--quiet'], stateDir);
@@ -55,26 +45,11 @@ export function checkpointState(stateDir, family, message = 'Checkpoint tracker 
         git(['push', 'origin', `HEAD:refs/heads/${targetBranch}`], stateDir);
         return { committed: true, pushed: true, attempt };
       } catch {
-        try {
-          git(['pull', '--rebase', 'origin', targetBranch], stateDir);
-        } catch {
-          // If rebase fails, the final workflow persistence step can still try.
-        }
+        if (attempt === 3) throw new Error('State push failed after three attempts');
+        git(['pull', '--rebase', 'origin', targetBranch], stateDir);
       }
     }
-
-    // The final workflow step only commits when `git diff --cached` is
-    // non-empty. If the checkpoint commit cannot be pushed, undo it (keeping
-    // the changes staged) so the workflow's own persistence step can retry.
-    try {
-      git(['reset', '--soft', 'HEAD~1'], stateDir);
-    } catch {
-      // If reset fails, leave the commit; the next checkpoint/final step may
-      // still recover it.
-    }
-    return { committed: false, pushed: false, resetForWorkflowPush: true };
   } catch (err) {
-    console.warn(`State checkpoint skipped: ${err.message}`);
-    return { skipped: true, error: err.message };
+    throw new Error(`State checkpoint failed: ${err.message}`, { cause: err });
   }
 }

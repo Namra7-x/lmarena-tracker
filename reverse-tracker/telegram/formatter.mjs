@@ -164,6 +164,9 @@ export function formatCompletionMessage({
   msg += `🏷️ <b>Scan:</b> <code>${sId}</code> · 📅 <i>${timeStr}</i>\n`;
   if (coverage?.coverageState) {
     msg += `🧭 <b>Coverage:</b> ${escapeHtml(coverage.coverageState)}`;
+    if (coverage.selectedTargets?.length) {
+      msg += ` · selected build ${escapeHtml(coverage.selectedTargets.join(', '))} of ${coverage.availableTargets.length}`;
+    }
     if (coverage.downloadedArtifacts !== undefined && coverage.expectedArtifacts !== undefined) {
       msg += ` · artifacts ${coverage.downloadedArtifacts}/${coverage.expectedArtifacts}`;
     }
@@ -213,7 +216,7 @@ export function formatCompletionMessage({
       return `• <b>${escapeHtml(sig.category)}:</b> <code>${escapeHtml(sig.value)}</code>${statusShift}`;
     });
     if (changedSignals.length > 12) {
-      lines.push(`<i>…plus ${changedSignals.length - 12} more modified signals in leaks.txt</i>`);
+      lines.push(`<i>…plus ${changedSignals.length - 12} more modified signals in diff.txt</i>`);
     }
     msg += wrapBlock(lines, 4) + '\n';
   } else if (majorSignals.length === 0 && highSignals.length === 0 && totalLeaks === 0 && pricingSignals.length === 0) {

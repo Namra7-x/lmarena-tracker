@@ -239,7 +239,7 @@ test('generateInsidersCandidates & fetchAntigravityInsiders resolve newest GCS I
       }
       return new Response(null, { status: 404 });
     };
-    const res = await fetchAntigravityInsiders();
+    const res = await fetchAntigravityInsiders(new Date('2026-12-08T12:00:00Z'));
     assert.equal(res.componentId, 'antigravity-insiders');
     assert.equal(res.family, 'google');
     assert.equal(res.version, '1.0.20261207010045');
