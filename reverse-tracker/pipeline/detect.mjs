@@ -141,7 +141,7 @@ export async function detectChanges(familyId = null, options = {}) {
         saveComponentState(stateDir, compId, baseline);
       }
 
-      const candidate = await fetcher(compId);
+      const candidate = await fetcher(compId, { baseline });
       if (!candidate || !candidate.version) {
         throw new Error('Discovery returned no version');
       }
@@ -177,6 +177,23 @@ export async function detectChanges(familyId = null, options = {}) {
           ['BASELINE_ONLY', 'PARTIAL', 'FAILED'].includes(baseline.coverageState)) {
         queue({ baselineOnly: true, skipAlert: true });
         return;
+      }
+
+      if (compId === 'antigravity-desktop' && baseline?.version === candidate.version) {
+        if (!COMPONENTS[compId].primaryTargets.includes(baseline.analyzedTarget)) {
+          // The previous scanner compared the Linux tarball. Seed the new
+          // platform without publishing platform-only differences as news.
+          queue({ baselineOnly: true, skipAlert: true });
+          return;
+        }
+        if (baseline.releaseId !== candidate.releaseId) {
+          // A new execution can replace an installer under the same version.
+          // Do not replay an older execution during CDN propagation.
+          if (!baseline.releaseHistory?.some(entry => entry.releaseKey === releaseKey)) {
+            queue({ skipAlert: true, rebuild: true });
+          }
+          return;
+        }
       }
 
       // Compare publisher digests for the previously analyzed target only.

@@ -109,7 +109,7 @@ export const COMPONENTS = {
     family: 'google',
     scanPrefix: 'AD',
     type: 'desktop',
-    primaryTargets: ['darwin-arm64', 'win32-x64'],
+    primaryTargets: ['darwin-arm64', 'win32-x64', 'darwin-x64', 'win32-arm64'],
     sources: [
       { type: 'api', url: 'https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/releases' },
     ],

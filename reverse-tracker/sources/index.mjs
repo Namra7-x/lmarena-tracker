@@ -30,12 +30,12 @@ export const FETCHERS = {
 /**
  * Fetch candidate release data for a component.
  */
-export async function discoverComponent(componentId) {
+export async function discoverComponent(componentId, options = {}) {
   const fetcher = FETCHERS[componentId];
   if (!fetcher) {
     throw new Error(`Unknown component ID '${componentId}'`);
   }
-  return await fetcher();
+  return componentId === 'antigravity-desktop' ? fetcher(options) : fetcher();
 }
 
 /**

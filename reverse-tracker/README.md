@@ -1,6 +1,6 @@
 # Reverse tracker
 
-The Cloudflare Worker sends one unfiltered `reverse_tracker` repository dispatch per scheduled minute. The Worker needs a GitHub token with permission to dispatch events on this repository. The checked-in Worker has no KV dependency. A repository push updates the Actions workflow. Deploying the Worker is separate. From `reverse-tracker/worker`, use `wrangler deploy` with the existing Worker account and secret binding if this is the scheduler you use.
+The external scheduler already sends a repository dispatch every minute. Release checks, build selection and analysis run in GitHub Actions. No changes to that scheduler are required.
 
 GitHub Actions checks registered sources and has a five-minute backup schedule. The workflow serializes state writers. GitHub can delay runs or replace pending ticks while a scan is running. A poll sees the newest version offered by each adapter and cannot guarantee capture of every intermediate release.
 
@@ -8,7 +8,8 @@ GitHub Actions checks registered sources and has a five-minute backup schedule. 
 
 - Codex Desktop uses its published universal Mac DMG on a macOS runner. Claude Desktop uses the release ZIP matching the selected manifest version.
 - CLIs prefer a native Apple Silicon package, then Linux x64 and Windows x64. Ubuntu can read these archives and binary data without running the downloaded applications.
-- Desktop clients prefer a Mac archive or Linux tarball. Cursor prefers native Mac extraction because its Windows installer can yield only setup resources and some AppImages fail to unpack.
+- Antigravity Desktop checks the newest stable Hub release. It checks Mac and Windows installers for that exact build in parallel, preferring Apple Silicon, Windows x64, Intel Mac and Windows ARM64 in that order. It never waits for Linux. If neither platform is available, the next tick retries. The first switch from Linux refreshes the comparison history silently.
+- Other desktop clients prefer a Mac archive or Linux tarball. Cursor prefers native Mac extraction because its Windows installer can yield only setup resources and some AppImages fail to unpack.
 - If unpacking fails before analysis, the tracker tries alternatives from the same release, up to three operating systems. A partial analysis cannot replace the prior baseline. Only one successful build is analyzed. A platform change can introduce differences unrelated to a product release.
 
 The pipeline inspects supported archive contents, Electron resources, JavaScript structure, source maps, JSON catalogs and readable strings from compiled files. A reference or a bundled default does not establish that a feature is live. Server-only functionality and unsupported formats may be invisible.

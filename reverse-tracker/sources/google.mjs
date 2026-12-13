@@ -5,6 +5,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { compareVersions } from '../fingerprint/classifier.mjs';
 import { assertUrlAllowed } from '../registry/allowlist.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -96,7 +97,26 @@ export async function fetchGeminiDesktop() {
   };
 }
 
-export async function fetchAntigravityDesktop() {
+// The official Hub feed identifies a build by version AND execution ID.
+// Publication can be staggered, so a version alone does not guarantee that
+// every platform's installer is already available.
+async function publishedInstaller(artifact) {
+  assertUrlAllowed(artifact.url);
+  try {
+    const response = await fetch(artifact.url, {
+      method: 'HEAD', redirect: 'error', signal: AbortSignal.timeout(8000),
+    });
+    const size = response.headers.get('content-length');
+    const type = response.headers.get('content-type') || '';
+    if (response.status !== 200 || (size !== null && Number(size) <= 0) ||
+        /^(text\/|application\/(?:json|xml))/i.test(type)) return null;
+    return artifact;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchAntigravityDesktop({ baseline } = {}) {
   const apiUrl = 'https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/releases';
   assertUrlAllowed(apiUrl);
 
@@ -111,47 +131,34 @@ export async function fetchAntigravityDesktop() {
     throw new Error('Antigravity Desktop releases list is empty');
   }
 
-  const latest = releases[0];
-  const { version, execution_id } = latest;
-  if (!version) throw new Error('Antigravity Desktop release has no version');
-  if (!execution_id) throw new Error('Antigravity Desktop release has no execution id');
+  // Preserve the publisher's order for ties, but never take an older row
+  // just because it is listed first. Insiders has its own tracker.
+  const versions = releases.filter(row => /^\d+\.\d+\.\d+$/.test(String(row?.version).trim()));
+  if (!versions.length) throw new Error('No stable Antigravity Desktop version in the release feed');
+  const latest = versions.sort((a, b) => compareVersions(String(b.version).trim(), String(a.version).trim()))[0];
+  const version = String(latest.version).trim();
+  const execution_id = String(latest.execution_id ?? '').trim();
+  if (!/^[A-Za-z0-9_-]+$/.test(execution_id)) throw new Error('Missing or invalid execution ID for Antigravity Desktop');
+  const releaseId = `antigravity-desktop@${version}-${execution_id}`;
   const base = `https://storage.googleapis.com/antigravity-public/antigravity-hub/${version}-${execution_id}`;
+  const builds = [
+    ['darwin-arm64', 'darwin-arm/Antigravity.dmg', 'dmg'],
+    ['win32-x64', 'windows-x64/Antigravity-x64.exe', 'exe'],
+    ['darwin-x64', 'darwin-x64/Antigravity.dmg', 'dmg'],
+    ['win32-arm64', 'windows-arm/Antigravity-arm64.exe', 'exe'],
+  ].map(([target, file, format]) => ({
+    target, url: `${base}/${file}`, format, type: format, manifestVersion: version,
+  }));
 
-  const artifacts = [
-    {
-      target: 'darwin-arm64',
-      url: `${base}/darwin-arm/Antigravity.dmg`,
-      format: 'dmg',
-      type: 'dmg',
-    },
-    {
-      target: 'darwin-x64',
-      url: `${base}/darwin-x64/Antigravity.dmg`,
-      format: 'dmg',
-      type: 'dmg',
-    },
-    {
-      target: 'win32-x64',
-      url: `${base}/windows-x64/Antigravity-x64.exe`,
-      format: 'exe',
-      type: 'exe',
-    },
-    {
-      target: 'win32-arm64',
-      url: `${base}/windows-arm/Antigravity-arm64.exe`,
-      format: 'exe',
-      type: 'exe',
-    },
-    {
-      target: 'linux-x64',
-      url: `${base}/linux-x64/Antigravity.tar.gz`,
-      format: 'tgz',
-      type: 'tarball',
-    },
-  ];
-
-  for (const a of artifacts) {
-    assertUrlAllowed(a.url);
+  // A completed build needs only one feed request on subsequent ticks.
+  const reuse = baseline?.releaseId === releaseId && baseline.coverageState === 'COMPLETE' &&
+    !baseline.pendingDelivery && baseline.availableTargets?.includes(baseline.analyzedTarget) &&
+    builds.some(a => a.target === baseline.analyzedTarget);
+  const artifacts = reuse
+    ? builds.filter(a => baseline.availableTargets.includes(a.target))
+    : (await Promise.all(builds.map(publishedInstaller))).filter(Boolean);
+  if (!artifacts.length) {
+    throw new Error(`No Mac or Windows installer is available yet for ${releaseId}. Will retry next tick.`);
   }
 
   return {
@@ -160,7 +167,7 @@ export async function fetchAntigravityDesktop() {
     version: String(version || '').trim(),
     stableVersion: String(version || '').trim(),
     versionScheme: 'semver',
-    releaseId: `antigravity-desktop@${version}-${execution_id}`,
+    releaseId,
     channel: 'stable',
     artifacts,
     metadata: {

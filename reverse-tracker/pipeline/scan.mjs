@@ -474,8 +474,9 @@ export async function performScan(componentId, options = {}) {
   // STEP 2: acquisition and extraction.
   const selectedArtifacts = [];
   const attempts = [];
-  // Limit retries to one build per OS and avoid repeatedly fetching alternate CPUs.
-  const alternatives = ranked.filter((a, i) =>
+  // Prefer one build per OS. Antigravity Desktop may publish only one
+  // architecture at first, so exhaust the confirmed alternatives for it.
+  const alternatives = componentId === 'antigravity-desktop' ? ranked : ranked.filter((a, i) =>
     ranked.findIndex(b => platformFromTarget(b.target) === platformFromTarget(a.target)) === i
   ).slice(0, 3);
   let collector = makeStringCollector();
@@ -1205,6 +1206,7 @@ export async function performScan(componentId, options = {}) {
     version: canAdvance ? candidate.version : (baseline.version || candidate.version),
     observedVersion: candidate.version,
     scannedVersion: canAdvance ? candidate.version : baseline.scannedVersion,
+    availableTargets: canAdvance ? coverage.availableTargets : baseline.availableTargets,
     analyzedTarget: canAdvance ? selectedArtifacts[0].target : baseline.analyzedTarget,
     analyzedChecksum: canAdvance ? selectedArtifacts[0].checksum : baseline.analyzedChecksum,
     deliveredVersion: canAdvance && !baselineOnly ? candidate.version : (baseline.deliveredVersion || null),
@@ -1222,7 +1224,7 @@ export async function performScan(componentId, options = {}) {
     analyzerStatus,
     lastSuccessfulScan: canAdvance ? scannedAt : (baseline.lastSuccessfulScan || null),
     lastFailureTime: canAdvance ? null : scannedAt,
-    lastDeliveryStatus: baselineOnly ? 'BASELINE' : canAdvance ? 'DELIVERED' : pendingDelivery?.status || 'FAILED',
+    lastDeliveryStatus: baselineOnly ? (canAdvance ? 'BASELINE' : 'BASELINE_INCOMPLETE') : canAdvance ? 'DELIVERED' : pendingDelivery?.status || 'FAILED',
     lastTestAlertVersion: isTestRun && (alertSent || alreadyAlerted)
       ? candidate.version
       : (baseline.lastTestAlertVersion || null),
