@@ -22,15 +22,16 @@ test('each Worker tick sends one unfiltered GitHub dispatch even after a failed 
   await assert.rejects(dispatchTick({}, fake), /Missing/);
 });
 
-test('desktop priority avoids AppImage if Windows exists, DMG-only requests a Mac', () => {
+test('Cursor prefers native Mac extraction and retains Windows as a fallback', () => {
   const artifacts = [
     { url: 'a.AppImage', format: 'appimage', target: 'linux-x64' },
     { url: 'b.exe', format: 'exe', target: 'win32-x64' },
     { url: 'c.dmg', format: 'dmg', target: 'darwin-arm64' },
   ];
   const cursor = COMPONENTS['cursor-desktop'];
-  assert.equal(rankedArtifacts({ artifacts }, cursor)[0].target, 'win32-x64');
-  assert.equal(needsMac({ artifacts }, cursor), false);
+  assert.equal(rankedArtifacts({ artifacts }, cursor)[0].target, 'darwin-arm64');
+  assert.equal(needsMac({ artifacts }, cursor), true);
+  assert.equal(rankedArtifacts({ artifacts: artifacts.slice(0, 2) }, cursor)[0].target, 'win32-x64');
   assert.equal(needsMac({ artifacts: [artifacts[2]] }, COMPONENTS['codex-desktop']), true);
 });
 

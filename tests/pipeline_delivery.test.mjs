@@ -488,3 +488,24 @@ test('an isolated source error is surfaced while other releases remain runnable'
   assert.deepEqual(errors, ['cursor-cli']);
   assert.equal(changes[0].componentId, COMPONENT);
 });
+
+test('an installer with only empty setup resources falls back without leaking stale evidence', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('setup-only');
+  t.after(() => cleanup(root));
+  const candidate = makeCandidate('2.0.0');
+  candidate.artifacts = ['darwin-arm64', 'linux-x64'].map(target => ({
+    target, url: 'https://example.com/' + target + '.tgz', format: 'tgz',
+  }));
+  const result = await performScan(COMPONENT, {
+    stateDir, reportsDir, candidate, baselineOnly: true, telegramClient: {},
+    downloadArtifact: makeDownloader(),
+    extractArtifact: (_, __, os) => os === 'darwin-arm64'
+      ? { files: [{ path: 'setup.dat', priority: 3, buffer: Buffer.from('installer only') }], status: { coverageState: 'COMPLETE' } }
+      : makeExtractor()(),
+  });
+  assert.equal(result.coverageState, 'COMPLETE');
+  assert.deepEqual(result.coverage.selectedTargets, ['linux-x64']);
+  assert.equal(result.coverage.analyzedFiles, 1);
+  assert.equal(result.coverage.attempts.length, 1);
+  assert.doesNotMatch(fs.readFileSync(path.join(reportsDir, result.scanId, 'file-inventory.jsonl'), 'utf8'), /setup.dat/);
+});

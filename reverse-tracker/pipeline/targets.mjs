@@ -13,6 +13,8 @@ export function rankedArtifacts(candidate, component) {
       if (target === 'win32-x64') return 2;
       return mac ? 3 : 4;
     }
+    // Cursor's Windows installer can expose only setup metadata to 7-Zip.
+    if (component.id === 'cursor-desktop' && mac && arm) return -1;
     if (mac && archive && arm) return 0;
     if (target === 'linux-x64' && archive) return 1;
     if (archive) return 2;

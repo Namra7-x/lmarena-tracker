@@ -31,12 +31,15 @@ function prepareHistory(id) {
 
 function onError(component, error) {
   console.error(`Tracker failed for ${component}: ${error.message}`);
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    console.error(`::error::${component} failed. Inspect source and extraction diagnostics.`);
+  }
   process.exitCode = 1;
 }
 
 function checkResult(result) {
   if (result.pendingDelivery || result.coverageState && result.coverageState !== 'COMPLETE') {
-    process.exitCode = 1;
+    onError(result.candidate.componentId, new Error(result.pendingDelivery?.status || result.coverageState));
   }
 }
 

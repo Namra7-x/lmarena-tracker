@@ -197,11 +197,26 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_TOKEN_OPENAI: ${{ secrets.TELEGRAM_TOKEN_OPENAI || secrets.TELEGRAM_TOKEN_CHATGPT }}
+          TELEGRAM_TOKEN_ANTHROPIC: ${{ secrets.TELEGRAM_TOKEN_ANTHROPIC || secrets.TELEGRAM_TOKEN_CLAUDE }}
           TELEGRAM_TOKEN_GOOGLE: ${{ secrets.TELEGRAM_TOKEN_GOOGLE || secrets.TELEGRAM_TOKEN_GEMINI }}
+          TELEGRAM_TOKEN_CURSOR: ${{ secrets.TELEGRAM_TOKEN_CURSOR || secrets.TELEGRAM_TOKEN_OPENCODE }}
+          TELEGRAM_TOKEN_DEVIN: ${{ secrets.TELEGRAM_TOKEN_DEVIN }}
+          TELEGRAM_TOKEN_OPENCODE: ${{ secrets.TELEGRAM_TOKEN_OPENCODE }}
+          TELEGRAM_TOKEN_OTHER: ${{ secrets.TELEGRAM_TOKEN_OTHER || secrets.TELEGRAM_TOKEN_OPENCODE }}
           TELEGRAM_CHAT_ID_OPENAI: ${{ secrets.TELEGRAM_CHAT_ID_OPENAI || secrets.TELEGRAM_CHAT_ID_CHATGPT || secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID_ANTHROPIC: ${{ secrets.TELEGRAM_CHAT_ID_ANTHROPIC || secrets.TELEGRAM_CHAT_ID_CLAUDE || secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_CHAT_ID_GOOGLE: ${{ secrets.TELEGRAM_CHAT_ID_GOOGLE || secrets.TELEGRAM_CHAT_ID_GEMINI || secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID_CURSOR: ${{ secrets.TELEGRAM_CHAT_ID_CURSOR || secrets.TELEGRAM_CHAT_ID_OPENCODE || secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID_DEVIN: ${{ secrets.TELEGRAM_CHAT_ID_DEVIN || secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID_OPENCODE: ${{ secrets.TELEGRAM_CHAT_ID_OPENCODE || secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID_OTHER: ${{ secrets.TELEGRAM_CHAT_ID_OTHER || secrets.TELEGRAM_CHAT_ID_OPENCODE || secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_TOPIC_OPENAI: ${{ secrets.TELEGRAM_TOPIC_OPENAI || secrets.TELEGRAM_TOPIC_CHATGPT }}
+          TELEGRAM_TOPIC_ANTHROPIC: ${{ secrets.TELEGRAM_TOPIC_ANTHROPIC || secrets.TELEGRAM_TOPIC_CLAUDE }}
           TELEGRAM_TOPIC_GOOGLE: ${{ secrets.TELEGRAM_TOPIC_GOOGLE || secrets.TELEGRAM_TOPIC_GEMINI }}
+          TELEGRAM_TOPIC_CURSOR: ${{ secrets.TELEGRAM_TOPIC_CURSOR || secrets.TELEGRAM_TOPIC_OPENCODE }}
+          TELEGRAM_TOPIC_DEVIN: ${{ secrets.TELEGRAM_TOPIC_DEVIN }}
+          TELEGRAM_TOPIC_OPENCODE: ${{ secrets.TELEGRAM_TOPIC_OPENCODE }}
+          TELEGRAM_TOPIC_OTHER: ${{ secrets.TELEGRAM_TOPIC_OTHER || secrets.TELEGRAM_TOPIC_OPENCODE }}
         run: |
           echo "🍎 Native macOS hdiutil scan for: ${{ needs.track-signals.outputs.macos_components }}"
           node reverse-tracker/cli.mjs run --components=${{ needs.track-signals.outputs.macos_components }}

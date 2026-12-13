@@ -478,7 +478,7 @@ export async function performScan(componentId, options = {}) {
   const alternatives = ranked.filter((a, i) =>
     ranked.findIndex(b => platformFromTarget(b.target) === platformFromTarget(a.target)) === i
   ).slice(0, 3);
-  const collector = makeStringCollector();
+  let collector = makeStringCollector();
   const allExtractedUrls = new Map();
   const directFindings = [];
   const unknownCandidates = [];
@@ -694,18 +694,26 @@ export async function performScan(componentId, options = {}) {
         fileBuf = null;
         if (file.lazyDisk) file.buffer = null;
       }
-      if (analyzedFileCount === 0) throw new Error('No readable product files');
+      if (extractionGaps.length) throw new Error(extractionGaps.pop());
+      if (!directFindings.length && !Array.from(collector.allStrings).some(value =>
+          isHumanReadableString(value) && !evaluateNoise(value).isNoise)) {
+        throw new Error('No usable product data in extracted files');
+      }
       break;
     } catch (err) {
       const reason = err.message.startsWith(`${artifact.target}:`) ? err.message : `${artifact.target}: ${err.message}`;
       console.warn(reason);
       attempts.push(reason);
       // Never merge half-analyzed data with another platform's history.
-      if (analyzedFileCount || artifact === alternatives.at(-1)) {
+      if (artifact === alternatives.at(-1)) {
         extractionGaps.push(reason);
         break;
       }
       selectedArtifacts.length = acquired.length = extractionGaps.length = 0;
+      directFindings.length = unknownCandidates.length = inventory.length = 0;
+      analyzedFileCount = binaryFilesScanned = ignoredFiles = 0;
+      collector = makeStringCollector();
+      for (const index of [filesByDigest, aliases, platformsWithFiles, allExtractedUrls]) index.clear();
       for (const name of Object.keys(analyzerStatus)) analyzerStatus[name] = 'skipped';
     } finally {
       if (extractCleanup) extractCleanup();

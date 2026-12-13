@@ -8,7 +8,7 @@ GitHub Actions checks registered sources and has a five-minute backup schedule. 
 
 - Codex Desktop uses its published universal Mac DMG on a macOS runner. Claude Desktop uses the release ZIP matching the selected manifest version.
 - CLIs prefer a native Apple Silicon package, then Linux x64 and Windows x64. Ubuntu can read these archives and binary data without running the downloaded applications.
-- Desktop clients prefer a Mac archive or Linux tarball. Cursor prefers a Windows installer over an AppImage when no higher-ranked archive is available.
+- Desktop clients prefer a Mac archive or Linux tarball. Cursor prefers native Mac extraction because its Windows installer can yield only setup resources and some AppImages fail to unpack.
 - If unpacking fails before analysis, the tracker tries alternatives from the same release, up to three operating systems. A partial analysis cannot replace the prior baseline. Only one successful build is analyzed. A platform change can introduce differences unrelated to a product release.
 
 The pipeline inspects supported archive contents, Electron resources, JavaScript structure, source maps, JSON catalogs and readable strings from compiled files. A reference or a bundled default does not establish that a feature is live. Server-only functionality and unsupported formats may be invisible.
