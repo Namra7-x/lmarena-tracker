@@ -4,6 +4,7 @@
  */
 
 import fs from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
 import path from 'node:path';
 import { compareVersions } from '../fingerprint/classifier.mjs';
 import { assertUrlAllowed } from '../registry/allowlist.mjs';
@@ -116,29 +117,84 @@ async function publishedInstaller(artifact) {
   }
 }
 
-export async function fetchAntigravityDesktop({ baseline } = {}) {
+// Keep the original cold-start allowance, but leave time for recovery
+// within a minute. Retry only the read, never the scan or Telegram delivery.
+const FEED_TIMEOUTS = [15000, 7000, 7000];
+
+function feedFailure(reason, cause) {
+  // Only publish controlled diagnostic text, never response bodies or URLs.
+  const error = new Error(`Antigravity Desktop release feed: ${reason}`, { cause });
+  error.actionSummary = error.message;
+  return error;
+}
+
+function retryDelay(header, attempt) {
+  const fallback = 500 * 2 ** attempt;
+  if (!header) return fallback;
+  const ms = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - Date.now();
+  return Number.isNaN(ms) ? fallback : Math.max(fallback, ms);
+}
+
+async function getHubReleases(wait) {
   const apiUrl = 'https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/releases';
   assertUrlAllowed(apiUrl);
+  const failures = [];
+  for (const [attempt, timeout] of FEED_TIMEOUTS.entries()) {
+    let retryAfter;
+    let cause;
+    const signal = AbortSignal.timeout(timeout);
+    try {
+      const res = await fetch(apiUrl, {
+        headers: { 'User-Agent': UA, Accept: 'application/json' },
+        signal,
+      });
+      if (res.ok) {
+        const releases = await res.json();
+        if (Array.isArray(releases) && releases.length) return releases;
+        failures.push('empty or invalid release list');
+      } else {
+        const reason = `HTTP ${res.status}`;
+        await res.body?.cancel().catch(() => {});
+        if (![408, 429].includes(res.status) && res.status < 500) throw feedFailure(reason);
+        failures.push(reason);
+        retryAfter = res.headers.get('retry-after');
+      }
+    } catch (err) {
+      cause = err;
+      if (signal.aborted || err.name === 'TimeoutError') {
+        failures.push(`timeout after ${timeout / 1000}s`);
+      } else if (err instanceof SyntaxError) {
+        failures.push('invalid JSON');
+      } else if (err instanceof TypeError && err.message === 'fetch failed' ||
+                 ['ECONNRESET', 'ETIMEDOUT', 'EAI_AGAIN', 'UND_ERR_SOCKET', 'UND_ERR_CONNECT_TIMEOUT']
+                   .includes(err.cause?.code ?? err.code)) {
+        failures.push('network error');
+      } else {
+        throw err;
+      }
+    }
 
-  const res = await fetch(apiUrl, {
-    headers: { 'User-Agent': UA, Accept: 'application/json' },
-    signal: AbortSignal.timeout(15000),
-  });
-
-  if (!res.ok) throw new Error(`Antigravity Desktop updater API returned HTTP ${res.status}`);
-  const releases = await res.json();
-  if (!Array.isArray(releases) || releases.length === 0) {
-    throw new Error('Antigravity Desktop releases list is empty');
+    const delay = retryDelay(retryAfter, attempt);
+    const summary = failures.join(' → ');
+    if (attempt === FEED_TIMEOUTS.length - 1 || delay > 5000) {
+      throw feedFailure(delay > 5000 ? `${summary}, retry deferred by server` : summary, cause);
+    }
+    console.warn(`Antigravity Desktop release feed: ${failures.at(-1)}. Retrying in ${delay}ms.`);
+    await wait(delay);
   }
+}
+
+export async function fetchAntigravityDesktop({ baseline, wait = sleep } = {}) {
+  const releases = await getHubReleases(wait);
 
   // Preserve the publisher's order for ties, but never take an older row
   // just because it is listed first. Insiders has its own tracker.
   const versions = releases.filter(row => /^\d+\.\d+\.\d+$/.test(String(row?.version).trim()));
-  if (!versions.length) throw new Error('No stable Antigravity Desktop version in the release feed');
+  if (!versions.length) throw feedFailure('no stable version');
   const latest = versions.sort((a, b) => compareVersions(String(b.version).trim(), String(a.version).trim()))[0];
   const version = String(latest.version).trim();
   const execution_id = String(latest.execution_id ?? '').trim();
-  if (!/^[A-Za-z0-9_-]+$/.test(execution_id)) throw new Error('Missing or invalid execution ID for Antigravity Desktop');
+  if (!/^[A-Za-z0-9_-]+$/.test(execution_id)) throw feedFailure('missing or invalid execution ID');
   const releaseId = `antigravity-desktop@${version}-${execution_id}`;
   const base = `https://storage.googleapis.com/antigravity-public/antigravity-hub/${version}-${execution_id}`;
   const builds = [
@@ -158,7 +214,7 @@ export async function fetchAntigravityDesktop({ baseline } = {}) {
     ? builds.filter(a => baseline.availableTargets.includes(a.target))
     : (await Promise.all(builds.map(publishedInstaller))).filter(Boolean);
   if (!artifacts.length) {
-    throw new Error(`No Mac or Windows installer is available yet for ${releaseId}. Will retry next tick.`);
+    throw feedFailure(`No Mac or Windows installer is available yet for ${releaseId}. Will retry next tick.`);
   }
 
   return {

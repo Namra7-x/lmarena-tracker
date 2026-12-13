@@ -32,7 +32,8 @@ function prepareHistory(id) {
 function onError(component, error) {
   console.error(`Tracker failed for ${component}: ${error.message}`);
   if (process.env.GITHUB_ACTIONS === 'true') {
-    console.error(`::error::${component} failed. Inspect source and extraction diagnostics.`);
+    const detail = error.actionSummary || 'Inspect source and extraction diagnostics.';
+    console.error(`::error::${component} failed. ${detail}`);
   }
   process.exitCode = 1;
 }
