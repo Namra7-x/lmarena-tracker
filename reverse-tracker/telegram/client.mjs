@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const TELEGRAM_TEXT_LIMIT = 4096;
 const TELEGRAM_SAFE_TEXT_LIMIT = 3900;
-const TELEGRAM_DOCUMENT_LIMIT = 50 * 1024 * 1024;
+export const TELEGRAM_DOCUMENT_LIMIT = 50 * 1024 * 1024;
 
 /**
  * Split long HTML text at line boundaries so a large report summary is sent as

@@ -20,13 +20,14 @@ test('Google builds have readable timestamps and show at most three escaped refe
     highlights: Array.from({ length: 500 }, (_, i) => ({
       category: 'model_id', value: 'model <' + i + '> & preview',
     })),
-    reportUrl: 'https://github.com/example/tracker/actions/runs/1',
+    fileCount: 7,
   });
   assert.match(msg, /Build 13 Dec 2026 · 23:21:27 UTC/);
   assert.match(msg, /model &lt;0&gt; &amp; preview/);
   assert.match(msg, /497 more in changes.txt/);
   assert.equal(msg.match(/•/g).length, 3);
-  assert.match(msg, /Full reports/);
+  assert.match(msg, /7 files attached/);
+  assert.doesNotMatch(msg, /github|href|Full reports/i);
   assert.ok(msg.length < 450);
   assert.doesNotMatch(msg, /ANALYSIS COMPLETE|Scan ID|Coverage|blockquote/);
 });

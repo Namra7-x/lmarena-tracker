@@ -16,13 +16,15 @@ The pipeline inspects supported archive contents, Electron resources, JavaScript
 
 ## Results and retries
 
-A new component is scanned silently to establish history. A new version sends one Telegram alert. Same-version rebuilds without supported changes stay quiet. The bot edits it in place with up to three findings and a link to the Actions run. Longer lists and long entries get one silent `changes.txt` attachment with the source paths. If the original message was deleted or cannot be edited, the bot sends a replacement.
+A new component is scanned silently to establish history. A new version sends one Telegram alert. Same-version rebuilds without supported changes stay quiet. The bot edits it in place with up to three findings. Every completed release sends six separate Telegram documents, even when there are no highlights. They are `leaks.txt`, `diff.txt`, `strings.txt`, `urls.txt`, `models-and-pricing.txt` and `scan-summary.txt`. A highlighted release also includes `changes.txt` with source paths. The bot compresses the strings report only when it exceeds the Telegram document limit. Larger reports that still exceed the limit arrive as numbered text files. If the original message was deleted or cannot be edited, the bot sends a replacement.
 
 Highlights require evidence such as a model catalog, a structured price, a bundled default or a feature check in multiple independent files. A keyword score alone never qualifies. Other matches remain in the Actions artifacts for review. The run retains the full reports for 14 days, including `leaks.txt` for new references, `diff.txt` for detailed changes and `scan-summary.txt` for coverage.
 
 A missing previous text inventory, unknown or changed build target, or a greater than fivefold text inventory change with at least 10,000 strings on one side starts a fresh comparison. The bot explains why it skipped the comparison. The new inventory becomes the reference only after successful analysis and delivery.
 
 The state branch is `state/all`. Compact JSON is loaded for detection. Only selected components need their compressed history fetched. Failed checks set a failing exit status while healthy components continue. Successful attachment receipts are checkpointed and reused when the same build is retried. A crash between Telegram acceptance and a checkpoint can still duplicate a message. Avoid deleting history to recover a failed download.
+
+To recover a missed attachment during the 14-day retention period, manually run Reverse Signal Tracker with both `recovery_run` and `recovery_scan`. The workflow checks the source run, component, version, scan ID and build hash against completed delivery history. It sends only missing documents to the original component’s configured Telegram destination. It never advances release history in recovery mode.
 
 ## Local verification
 

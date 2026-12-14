@@ -136,7 +136,7 @@ function cleanup(root) {
   }
 }
 
-test('scan archives six reports, edits one message, advances state, and does not re-alert', async () => {
+test('scan sends six separate reports, edits one message, advances state, and does not re-alert', async () => {
   const { root, stateDir, reportsDir } = makeTempDirs('happy');
   try {
     await initBaseline(stateDir, '0.1.0');
@@ -153,7 +153,9 @@ test('scan archives six reports, edits one message, advances state, and does not
     assert.equal(result.coverageState, 'COMPLETE');
     assert.equal(result.delivery.status, 'DELIVERED');
     assert.equal(result.pendingDelivery, null);
-    assert.equal(tg.documents.length, 0);
+    assert.equal(tg.documents.length, 6);
+    assert.deepEqual(tg.documents.map(d => d.name), result.reportBundle.reportFiles.map(file => path.basename(file)));
+    assert.match(tg.edits[0].text, /6 files attached/);
     assert.equal(tg.messages.length, 1);
     assert.equal(tg.edits.length, 1);
     assert.equal(tg.edits[0].id, 1);
@@ -250,7 +252,7 @@ test('failed document upload pauses advancement and retries without a second ale
       candidate: makeCandidate('0.1.0'), baselineOnly: true, stateDir, reportsDir,
       telegramClient: tg, downloadArtifact: makeDownloader(), extractArtifact: makeExtractor(),
     });
-    tg.failDocuments.add('changes.txt');
+    tg.failDocuments.add('strings.txt');
 
     const first = await performScan(COMPONENT, {
       candidate: makeCandidate('0.2.0'),
@@ -262,6 +264,7 @@ test('failed document upload pauses advancement and retries without a second ale
     });
     assert.equal(first.coverageState, 'COMPLETE');
     assert.equal(first.delivery.status, 'PARTIAL');
+    assert.deepEqual(first.pendingDelivery.deliveredFiles, ['changes.txt', 'leaks.txt', 'diff.txt']);
     assert.ok(first.pendingDelivery);
     assert.equal(first.pendingDelivery.status, 'DELIVERY_FAILED');
 
@@ -284,7 +287,7 @@ test('failed document upload pauses advancement and retries without a second ale
       extractArtifact: makeExtractor({ withFlag: 'many' }),
     });
     assert.equal(second.delivery.status, 'DELIVERED');
-    assert.deepEqual(tg.documents.map(doc => doc.name), ['changes.txt']);
+    assert.deepEqual(tg.documents.map(doc => doc.name), ['changes.txt', 'leaks.txt', 'diff.txt', 'strings.txt', 'urls.txt', 'models-and-pricing.txt', 'scan-summary.txt']);
     assert.match(fs.readFileSync(tg.documents[0].filePath, 'utf8'), /package\/catalog.json/);
     assert.match(tg.edits[0].text, /Retrying/);
     assert.match(tg.edits.at(-1).text, /more in changes.txt/);
@@ -471,7 +474,7 @@ test('a failed package falls back to a clean build and records actual coverage',
   assert.deepEqual(result.coverage.selectedTargets, ['linux-x64']);
   assert.equal(result.coverage.attempts.length, 1);
   assert.ok(!result.stringDiff.added.includes('enable_wrong_feature'));
-  assert.equal(tg.documents.length, 0);
+  assert.equal(tg.documents.length, 6);
   assert.match(tg.edits[0].text, /Linux/);
   const summary = fs.readFileSync(path.join(reportsDir, result.scanId, 'scan-summary.txt'), 'utf8');
   assert.match(summary, /Fallback reason: .*fixture error/);
@@ -582,7 +585,7 @@ test('Antigravity Insiders resets across platforms, then reports a genuine defau
   assert.doesNotMatch(tg.edits.at(-1).text, /Aurora/);
   await scan('1.0.20261216010035', 'darwin-arm64', true);
   assert.doesNotMatch(tg.edits.at(-1).text, /agentic flow/);
-  assert.equal(tg.documents.length, 0);
+  assert.equal(tg.documents.length, 6 + 7 + 6);
 });
 
 test('failed final edit resumes on the original message without repeating the document', async t => {
@@ -604,7 +607,8 @@ test('failed final edit resumes on the original message without repeating the do
   };
   assert.equal((await update()).pendingDelivery, null);
   assert.equal(tg.messages.length, 1);
-  assert.equal(tg.documents.length, 1);
+  assert.equal(tg.documents.length, 7);
+  assert.equal(new Set(tg.documents.map(d => d.name)).size, 7);
 });
 
 test('a same-version rebuild without evidence of changes stays quiet', async t => {
@@ -619,4 +623,51 @@ test('a same-version rebuild without evidence of changes stays quiet', async t =
   assert.equal(result.delivery.status, 'UNCHANGED');
   assert.equal(tg.messages.length + tg.edits.length + tg.documents.length, 0);
   assert.equal(loadComponentState(stateDir, COMPONENT).releaseId, 'replacement');
+});
+
+test('archived delivery restores only missing reports and verifies the original release', async t => {
+  const { recoverReports } = await import('../reverse-tracker/pipeline/recover.mjs');
+  const { saveComponentState } = await import('../reverse-tracker/state/store.mjs');
+  const { root, stateDir, reportsDir } = makeTempDirs('restore');
+  t.after(() => cleanup(root));
+  const { scanId } = await performScan(COMPONENT, {
+    candidate: makeCandidate('3.17.19'), stateDir, reportsDir,
+    telegramClient: new FakeTelegram(), downloadArtifact: makeDownloader(), extractArtifact: makeExtractor(),
+  });
+  const state = loadComponentState(stateDir, COMPONENT);
+  state.deliveryLedger[0].deliveredFiles = [];
+  saveComponentState(stateDir, COMPONENT, state);
+  const tg = new FakeTelegram();
+  const restore = () => recoverReports({ stateDir, archiveDir: reportsDir, scanId, telegramClient: tg });
+  const manifestFile = path.join(reportsDir, scanId, 'manifest.json');
+  const manifest = fs.readFileSync(manifestFile, 'utf8');
+  fs.writeFileSync(manifestFile, JSON.stringify({ ...JSON.parse(manifest), artifactSha256: 'wrong' }));
+  await assert.rejects(restore(), /does not match/);
+  assert.equal(tg.documents.length, 0);
+  fs.writeFileSync(manifestFile, manifest);
+  tg.failDocuments.add('urls.txt');
+  await assert.rejects(restore(), /Failed to restore urls.txt/);
+  assert.deepEqual(tg.documents.map(d => d.name), ['leaks.txt', 'diff.txt', 'strings.txt']);
+  tg.failDocuments.clear();
+  assert.deepEqual(await restore(), ['urls.txt', 'models-and-pricing.txt', 'scan-summary.txt']);
+  assert.deepEqual(await restore(), []);
+  assert.equal(tg.documents.length, 6);
+  assert.equal(tg.messages.length + tg.edits.length, 0);
+  const restored = loadComponentState(stateDir, COMPONENT);
+  assert.deepEqual(restored.releaseHistory, state.releaseHistory);
+  assert.deepEqual(restored.deliveryLedger[0].deliveredFiles, tg.documents.map(d => d.name));
+});
+
+test('large reports remain separate, complete UTF-8 documents within the upload limit', async t => {
+  const { telegramReports } = await import('../reverse-tracker/telegram/reports.mjs');
+  const { root } = makeTempDirs('parts');
+  t.after(() => cleanup(root));
+  const content = 'Line one\n' + 'é🙂'.repeat(30);
+  for (const name of ['leaks', 'diff', 'urls', 'models-and-pricing', 'scan-summary', 'strings']) {
+    fs.writeFileSync(path.join(root, name + '.txt'), name === 'diff' ? content : 'ordinary text');
+  }
+  const files = telegramReports(root, 32);
+  assert.ok(files.length > 6);
+  assert.ok(files.every(f => fs.statSync(f).size <= 32));
+  assert.equal(files.filter(f => f.includes('diff.part-')).map(f => fs.readFileSync(f, 'utf8')).join(''), content);
 });

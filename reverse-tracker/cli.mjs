@@ -124,6 +124,17 @@ const args = process.argv.slice(2);
 const command = args[0] || 'detect';
 
 async function main() {
+  if (command === 'recover-reports') {
+    const { recoverReports } = await import('./pipeline/recover.mjs');
+    const files = await recoverReports({
+      stateDir: process.env.STATE_DIR || 'state',
+      archiveDir: process.env.RECOVERY_DIR,
+      scanId: process.env.RECOVERY_SCAN,
+    });
+    console.log('Restored ' + files.length + ' Telegram documents.');
+    return;
+  }
+
   if (command === 'detect') {
     const familyArg = parseOption(args, 'family') || args[1] || null;
     const changes = await handleDetect(familyArg);
@@ -235,7 +246,7 @@ async function main() {
   }
 
   console.log(
-    `Unknown command: ${command}. Usage: node cli.mjs [detect|scan|run|test-run|sdk|dump-urls|merge-urls] [--family=<id>] [--component=<id>] [--force]`,
+    `Unknown command: ${command}. Usage: node cli.mjs [detect|scan|run|test-run|recover-reports|sdk|dump-urls|merge-urls] [--family=<id>] [--component=<id>] [--force]`,
   );
 }
 

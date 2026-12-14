@@ -6,10 +6,11 @@
  *  - strings.txt / strings.txt.gz (Grouped & near-duplicate collapsed new strings)
  *  - urls.txt (Uncut categorized endpoint inventory + highlighted new routes)
  *  - models-and-pricing.txt (Uncut model & pricing catalog)
- *  - scan-summary.txt (Delta highlights + coverage + delivery status)
+ *  - scan-summary.txt (Delta highlights + coverage)
  */
 
-import { changeLine, changesReport, inlineLimit, lineLimit } from './highlights.mjs';
+import { changesReport } from './highlights.mjs';
+import { telegramReports } from '../telegram/reports.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -173,7 +174,6 @@ export function generateReportBundle(outputDir, scanData) {
     unknownCandidates = [],
     artifactSha256 = null,
     analyzerStatus = null,
-    delivery = null,
     versionScheme = null,
     inventory = [],
     fileDiff = null,
@@ -382,7 +382,7 @@ export function generateReportBundle(outputDir, scanData) {
   stringsContent += '\n';
 
   if (uniqueCleanNewStrings.length === 0) {
-    stringsContent += 'No new human-readable strings were introduced in this release.\n';
+    stringsContent += (coverage.comparisonNote || 'No new human-readable strings were introduced in this release.') + '\n';
   } else {
     const appendBucket = (title, lines) => {
       if (lines.length === 0) return;
@@ -679,7 +679,7 @@ export function generateReportBundle(outputDir, scanData) {
     }
   }
   const modelsFilePath = path.join(outputDir, 'models-and-pricing.txt');
-  fs.writeFileSync(modelsFilePath, modelsContent, 'utf8');
+  fs.writeFileSync(modelsFilePath, coverage.comparisonNote ? coverage.comparisonNote + '\n' : modelsContent, 'utf8');
 
   // -------------------------------------------------------------
   // 6. `scan-summary.txt`: Delta-first executive summary
@@ -695,10 +695,6 @@ export function generateReportBundle(outputDir, scanData) {
         return `  • ${art.target || 'target'} (${art.format || 'bin'}) · ${sizeMb}${sha} · ${art.verified ? 'publisher digest matched' : 'local hash only'}`;
       }).join('\n')
     : '  • no artifacts recorded';
-  const deliveryStatusText = delivery
-    ? `${delivery.status || 'UNKNOWN'} · ${delivery.deliveredFiles?.length || 0} delivered · ${delivery.failedFiles?.length || 0} failed`
-    : 'not attempted yet';
-
   let summaryContent = `======================================================================\n`;
   summaryContent += `SCAN SUMMARY\n`;
   summaryContent += `Component: ${componentId}\n`;
@@ -750,19 +746,15 @@ export function generateReportBundle(outputDir, scanData) {
   summaryContent += `  • Reintroduced strings: ${stringCounts ? stringCounts.reintroduced : reintroducedFindings.length}\n`;
   summaryContent += `  • New leaks: ${highSignalNewLeaks.length} (Low-conf sidecar: ${weakCandidateLeaks.length})\n`;
   summaryContent += `  • Endpoints: ${urlsInventory.length} (new: ${newUrls.length})\n\n`;
-  summaryContent += `🚚 DELIVERY\n  • ${deliveryStatusText}\n`;
   const summaryFilePath = path.join(outputDir, 'scan-summary.txt');
   fs.writeFileSync(summaryFilePath, summaryContent, 'utf8');
 
-  const stringsReport = fs.statSync(stringsFilePath).size > 1024 * 1024 && fs.existsSync(stringsGzPath)
-    ? stringsGzPath : stringsFilePath;
-  const reportFiles = [leaksFilePath, diffFilePath, stringsReport, urlsFilePath, modelsFilePath, summaryFilePath].filter(file => fs.existsSync(file));
-  const telegramFiles = [];
   const highlights = scanData.highlights || [];
+  const file = path.join(outputDir, 'changes.txt');
   if (highlights.length && !coverage.comparisonNote) {
-    const file = path.join(outputDir, 'changes.txt');
     fs.writeFileSync(file, changesReport(scanData.componentName || componentId, version, coverage.selectedTargets?.[0] || '', highlights));
-    if (highlights.length > inlineLimit || highlights.some(f => changeLine(f).length > lineLimit)) telegramFiles.push(file);
+  } else if (fs.existsSync(file)) {
+    fs.unlinkSync(file);
   }
 
   return {
@@ -780,8 +772,7 @@ export function generateReportBundle(outputDir, scanData) {
       modelsFilePath,
       summaryFilePath,
     ],
-    reportFiles,
-    telegramFiles,
+    reportFiles: telegramReports(outputDir),
     countCheck: {
       passed: countCheckPassed,
       text: countCheckText,

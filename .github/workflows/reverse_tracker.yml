@@ -11,6 +11,14 @@ on:
     types: [tracker, reverse_tracker, early_signal_tracker]
   workflow_dispatch:
     inputs:
+      recovery_run:
+        description: 'Restore missing Telegram files from this tracker run ID'
+        type: string
+        required: false
+      recovery_scan:
+        description: 'Scan ID to restore from that run (no new version alert)'
+        type: string
+        required: false
       test_run:
         description: 'One-time test scan on latest versions and send leaks to Telegram'
         required: false
@@ -34,6 +42,7 @@ env:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   track-signals:
@@ -97,9 +106,30 @@ jobs:
             echo "✅ 7-Zip, binutils, and squashfs-tools are available"
           fi
 
+      - name: Validate and download a previous tracker run
+        if: github.event_name == 'workflow_dispatch' && (inputs.recovery_run != '' || inputs.recovery_scan != '')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.recovery_run }}
+          SCAN_ID: ${{ inputs.recovery_scan }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$SCAN_ID" =~ ^[A-Z]{2}-[0-9]{8}-[0-9]{3,}$ ]] || exit 1
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" | jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .path == ".github/workflows/reverse_tracker.yml" and .head_branch == "main" and
+            .head_repository.full_name == $repo and .status == "completed" and
+            (.event == "repository_dispatch" or .event == "schedule" or .event == "push" or .event == "workflow_dispatch")'
+          gh run download "$RUN_ID" --pattern 'reports-*' --dir "$RUNNER_TEMP/archived-reports"
+          matches=()
+          for folder in "$RUNNER_TEMP/archived-reports"{,/reports-linux,/reports-macos-apfs}; do
+            if [[ -f "$folder/$SCAN_ID/manifest.json" ]]; then matches+=("$folder"); fi
+          done
+          [[ ${#matches[@]} == 1 ]] || exit 1
+          echo "RECOVERY_DIR=${matches[0]}" >> "$GITHUB_ENV"
+
       - name: Run Tracker Detection & Deep Scan
         id: detect_run
         env:
+          RECOVERY_SCAN: ${{ inputs.recovery_scan }}
           TARGET_FAMILY: ${{ github.event.inputs.family || github.event.client_payload.family }}
           NODE_OPTIONS: "--max-old-space-size=4096"
           STATE_DIR: state
@@ -129,7 +159,9 @@ jobs:
           TELEGRAM_TOPIC_OPENCODE: ${{ secrets.TELEGRAM_TOPIC_OPENCODE }}
           TELEGRAM_TOPIC_OTHER: ${{ secrets.TELEGRAM_TOPIC_OTHER || secrets.TELEGRAM_TOPIC_OPENCODE }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.test_run }}" = "true" ]; then
+          if [ -n "$RECOVERY_SCAN" ] && [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            node reverse-tracker/cli.mjs recover-reports
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.test_run }}" = "true" ]; then
             echo "🧪 Workflow dispatch manual test requested..."
             if [ -n "$TARGET_FAMILY" ]; then
               node reverse-tracker/cli.mjs test-run --family="$TARGET_FAMILY" --bypass-dedup

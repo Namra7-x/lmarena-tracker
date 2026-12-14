@@ -6,7 +6,7 @@
  *  - A delivery ledger/checkpoint is written immediately after that message,
  *    so a killed job resumes instead of sending the same alert again.
  *  - Baseline state only advances after a complete, fully delivered scan.
- *  - Detailed reports stay in Actions. Only overflow needs a Telegram document.
+ *  - Send each report separately and checkpoint every successful upload.
  */
 
 import { rankedArtifacts } from './targets.mjs';
@@ -290,7 +290,7 @@ function buildCoverage({ selectedArtifacts, acquired, extractionGaps, platformsW
   };
 }
 
-async function sendReportFile({ tg, file, componentName, version, topicId, delivery }) {
+export async function sendReportFile({ tg, file, componentName, version, topicId, delivery }) {
   const name = path.basename(file);
   let sent = false;
   let lastError = null;
@@ -333,12 +333,6 @@ export function comparisonNote(previousTarget, target, previousCount, count) {
     return 'Saved a baseline. The amount of readable text changed too much to compare reliably.';
   }
   return null;
-}
-
-function runUrl() {
-  const { GITHUB_REPOSITORY: repo, GITHUB_RUN_ID: id } = process.env;
-  return /^[\w.-]+\/[\w.-]+$/.test(repo) && /^\d+$/.test(id)
-    ? 'https://github.com/' + repo + '/actions/runs/' + id : null;
 }
 
 /**
@@ -983,11 +977,6 @@ export async function performScan(componentId, options = {}) {
     unknownCandidates,
     artifactSha256,
     analyzerStatus,
-    delivery: {
-      status: 'PENDING',
-      deliveredFiles: [],
-      failedFiles: [],
-    },
     benchmark,
   });
 
@@ -1002,12 +991,12 @@ export async function performScan(componentId, options = {}) {
     completionSent: false,
     completionError: null,
   };
-  if (reportBundle.reportFiles.length !== 6 || !reportBundle.countCheck.passed) {
+  if (reportBundle.reportFiles.length < 6 || !reportBundle.countCheck.passed) {
     throw new Error('Report bundle is incomplete or inconsistent');
   }
   const message = {
     componentName: comp.name, oldVersion: baseline.version, newVersion: candidate.version,
-    coverage, highlights, isTestRun, reportUrl: runUrl(),
+    coverage, highlights, isTestRun, fileCount: reportBundle.reportFiles.length,
   };
   const quietRebuild = !baselineOnly && !isTestRun && !alertMessageId && !highlights.length &&
     baseline.version === candidate.version && coverage.coverageState === 'COMPLETE';
@@ -1021,12 +1010,13 @@ export async function performScan(componentId, options = {}) {
   } else {
     const receipts = new Set(samePending && pending.artifactSha256 === artifactSha256
       ? pending.deliveredFiles : []);
-    delivery.deliveredFiles = reportBundle.telegramFiles.filter(file => receipts.has(path.basename(file)))
+    delivery.deliveredFiles = reportBundle.reportFiles.filter(file => receipts.has(path.basename(file)))
       .map(file => ({ name: path.basename(file), path: file }));
-    const remaining = reportBundle.telegramFiles.filter(file => !receipts.has(path.basename(file)));
+    const remaining = reportBundle.reportFiles.filter(file => !receipts.has(path.basename(file)));
     for (const file of remaining) {
       await sendReportFile({ tg, file, componentName: comp.name, version: candidate.version, topicId, delivery });
-      if (isTestRun || delivery.failedFiles.length) continue;
+      if (delivery.failedFiles.length) break;
+      if (isTestRun) continue;
       saveComponentState(stateDir, componentId, {
         ...baseline,
         pendingDelivery: {
@@ -1078,12 +1068,8 @@ export async function performScan(componentId, options = {}) {
       console.warn('Could not update retry status:', err.message);
     }
   }
-  const summaryPath = path.join(scanReportsDir, 'scan-summary.txt');
-  const summary = fs.readFileSync(summaryPath, 'utf8');
-  fs.writeFileSync(summaryPath, summary.replace(/🚚 DELIVERY\n  • [^\n]*/, 'Telegram delivery · ' + delivery.status));
-
   // STEP 9: Bootstrap silently or advance after complete delivery.
-  const allFilesDelivered = delivery.failedFiles.length === 0;
+  const allFilesDelivered = baselineOnly || quietRebuild || delivery.deliveredFiles.length === reportBundle.reportFiles.length;
   const canAdvance = (
     coverage.coverageState === 'COMPLETE' &&
     allFilesDelivered &&
@@ -1102,7 +1088,7 @@ export async function performScan(componentId, options = {}) {
       : (delivery.failedFiles.length ? 'DELIVERY_FAILED' : 'COMPLETION_FAILED'),
     alertSent: alertSent || alreadyAlerted || skipAlert,
     alertMessageId,
-    expectedFiles: reportBundle.telegramFiles.map((file) => path.basename(file)),
+    expectedFiles: reportBundle.reportFiles.map((file) => path.basename(file)),
     deliveredFiles: coverage.coverageState !== 'COMPLETE' && samePending
       ? pending.deliveredFiles : delivery.deliveredFiles.map((item) => item.name),
     failedFiles: delivery.failedFiles.map((item) => item.name),
@@ -1210,7 +1196,7 @@ export async function performScan(componentId, options = {}) {
       version: candidate.version,
       status: pendingDelivery?.status || delivery.status,
       coverageState: coverage.coverageState,
-      deliveredFiles: pendingDelivery?.deliveredFiles || reportBundle.telegramFiles.map((file) => path.basename(file)),
+      deliveredFiles: pendingDelivery?.deliveredFiles || delivery.deliveredFiles.map(item => item.name),
       failedFiles: pendingDelivery?.failedFiles || [],
       at: scannedAt,
     }),

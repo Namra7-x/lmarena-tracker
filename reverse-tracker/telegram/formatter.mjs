@@ -38,7 +38,7 @@ export function formatImmediateAlert(data) {
 }
 
 export function formatCompletionMessage(data) {
-  const { highlights = [], coverage, retrying, reportUrl } = data;
+  const { highlights = [], coverage, retrying, fileCount } = data;
   const rows = [heading(data, coverage?.selectedTargets?.[0]), ''];
   if (retrying) rows.push('Scan incomplete. Retrying automatically.');
   else if (coverage?.comparisonNote) rows.push(escapeHtml(coverage.comparisonNote));
@@ -47,6 +47,6 @@ export function formatCompletionMessage(data) {
     for (const f of highlights.slice(0, inlineLimit)) rows.push('• ' + text(changeLine(f), lineLimit));
     if (highlights.length > inlineLimit) rows.push('+' + (highlights.length - inlineLimit) + ' more in changes.txt');
   }
-  if (reportUrl) rows.push('', '<a href="' + escapeHtml(reportUrl) + '">Full reports</a>');
+  if (!retrying && fileCount) rows.push('', fileCount + ' files attached');
   return rows.join('\n');
 }
