@@ -22,7 +22,7 @@ The tracker covers seven desktop applications and seven CLIs. Six routing groups
 | Cursor | Cursor CLI | [Shell](https://cursor.com/install) and [PowerShell](https://cursor.com/install?win32=true) installer text, versioned archive on downloads.cursor.com | Mac, Windows x64 |
 | Cognition | Devin Desktop | [Windsurf download redirects](https://windsurf.com/api/windsurf/download-redirect?build=darwin-arm64-dmg&isNext=false), newest stable installer | Mac, Windows |
 | Cognition | Devin CLI | [Devin release manifest](https://static.devin.ai/cli/current/manifest.json) | Mac, Windows |
-| OpenCode | OpenCode CLI v2 | [@opencode/cli](https://www.npmjs.com/package/@opencode/cli) latest and matching native packages | Mac, Windows |
+| OpenCode | OpenCode CLI v2 | [@opencode/cli](https://www.npmjs.com/package/@opencode/cli) latest and [OpenCode release JSON](https://api.github.com/repos/anomalyco/opencode/releases?per_page=5), matching native packages or checksummed ZIP | Mac, Windows |
 | Factory | Droid CLI | [droid](https://www.npmjs.com/package/droid) latest, binaries and SHA-256 sidecars on downloads.factory.ai | Mac, Windows x64 |
 
 ## Build selection and verification
@@ -41,7 +41,7 @@ A new component is scanned silently to establish history. A new version sends on
 
 Highlights require evidence such as a model catalog, a structured price, a bundled default or a feature check in multiple independent files. A keyword score alone never qualifies. Other matches remain in the Actions artifacts for review. The run retains the full reports for 14 days, including `leaks.txt` for new references, `diff.txt` for detailed changes and `scan-summary.txt` for coverage.
 
-On an idle run, the tracker can refresh one legacy baseline without a stored target. Each scan prefers the prior architecture when available. For staggered npm releases the tracker checks again on the next tick for up to 30 minutes from publication. It reports an error if native packages are still missing after that window. An exact checksummed OpenAI GitHub tarball can be used before npm finishes publishing.
+On an idle run, the tracker can refresh one legacy baseline without a stored target. Each scan prefers the prior architecture when available. For staggered npm releases the tracker checks again on the next tick for up to 30 minutes from publication. It reports an error if native packages are still missing after that window. A matching checksummed OpenAI tarball or OpenCode ZIP from the publisher’s GitHub release can be used before npm finishes publishing.
 
 A missing previous text inventory, unknown or changed build target, or a greater than fivefold text inventory change with at least 10,000 strings on one side starts a fresh comparison. The bot explains why it skipped the comparison. The new inventory becomes the reference only after successful analysis and delivery.
 

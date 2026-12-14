@@ -56,6 +56,7 @@ export const COMPONENTS = {
     primaryTargets: NATIVE_TARGETS,
     sources: [
       { type: 'npm', package: '@openai/codex' },
+      { type: 'manifest', url: 'https://api.github.com/repos/openai/codex/releases?per_page=5' },
     ],
   },
   'codex-desktop': {
@@ -191,6 +192,7 @@ export const COMPONENTS = {
     primaryTargets: NATIVE_TARGETS,
     sources: [
       { type: 'npm', package: '@opencode/cli' },
+      { type: 'manifest', url: 'https://api.github.com/repos/anomalyco/opencode/releases?per_page=5' },
     ],
   },
   'droid-cli': {

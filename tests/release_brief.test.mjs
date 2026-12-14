@@ -120,3 +120,23 @@ test('supplement checks both archives and records only one accepted correction',
   assert.equal(sent, 1);
   assert.equal(JSON.parse(fs.readFileSync(compact)).deliveryLedger[0].supplementMessageId, 12);
 });
+
+test('OpenCode uses the stable v2 CLI archive and omits desktop release notes', async t => {
+  const { fetchOpenCodeCli } = await import('../reverse-tracker/sources/other.mjs');
+  const name = 'opencode-windows-x64.zip';
+  const release = {
+    tag_name: 'v2.10.0',
+    assets: [{ ...asset, name, browser_download_url: 'https://github.com/anomalyco/opencode/releases/download/v2.10.0/' + name }],
+    body: '### Highlights\n- Improved desktop layout.\n### Core\n#### Bug fixes\n- Fixed session caching.\n### Desktop\n- Window resizing is faster.',
+  };
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.includes('registry.npmjs.org')) return Response.json({ 'dist-tags': { latest: '2.9.0' } });
+    return Response.json(url.endsWith('/v2.10.0') ? release : [{ tag_name: 'cli-rs-v3.1.0' }, release]);
+  });
+  const result = await fetchOpenCodeCli();
+  assert.equal(result.version, '2.10.0');
+  assert.equal(result.artifacts[0].target, 'win32-x64');
+  assert.equal(result.artifacts[0].format, 'zip');
+  const notes = await publicUpdates('opencode-cli', '2.9.0', result.version);
+  assert.deepEqual(notes.lines, ['Fixed session caching.']);
+});

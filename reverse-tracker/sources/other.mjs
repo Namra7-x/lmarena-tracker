@@ -3,12 +3,13 @@
  * Discovers OpenCode CLI (v2 channel) and Droid CLI (Factory)
  */
 
+import { openCodeReleases } from './public-updates.mjs';
 import { platformPackages, pendingPublication } from './native-npm.mjs';
 import { assertUrlAllowed } from '../registry/allowlist.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-export async function fetchOpenCodeCli() {
+async function openCodeRegistry() {
   const url = 'https://registry.npmjs.org/@opencode/cli';
   assertUrlAllowed(url);
 
@@ -18,12 +19,21 @@ export async function fetchOpenCodeCli() {
   });
 
   if (!res.ok) throw new Error(`OpenCode CLI npm registry returned HTTP ${res.status}`);
-  const data = await res.json();
-  const latest = data['dist-tags']?.latest;
-  if (!latest) throw new Error('No latest dist-tag found for @opencode/cli');
+  return res.json();
+}
 
+export async function fetchOpenCodeCli() {
+  const [npm, github] = await Promise.allSettled([openCodeRegistry(), openCodeReleases()]);
+  const data = npm.value || {};
+  const registryVersion = data['dist-tags']?.latest;
+  const candidates = [registryVersion, ...(github.value || []).map(r => r.version)];
+  const latest = candidates.filter(v => /^2\.\d+\.\d+$/.test(v))
+    .sort((a, b) => b.localeCompare(a, 'en', { numeric: true }))[0];
+  if (!latest) throw new Error('OpenCode v2 unavailable from npm and GitHub');
   const verData = data.versions?.[latest];
-  const artifacts = await platformPackages('@opencode/cli', latest, verData?.optionalDependencies);
+  const artifacts = latest === registryVersion
+    ? await platformPackages('@opencode/cli', latest, verData?.optionalDependencies) : [];
+  artifacts.push(...(github.value?.find(r => r.version === latest)?.artifacts || []));
   if (!artifacts.length) return pendingPublication('OpenCode', latest, data.time?.[latest]);
 
   return {
