@@ -32,7 +32,7 @@ test('Cursor prefers native Mac extraction and retains Windows as a fallback', (
   assert.equal(rankedArtifacts({ artifacts }, cursor)[0].target, 'darwin-arm64');
   assert.equal(needsMac({ artifacts }, cursor), true);
   assert.equal(rankedArtifacts({ artifacts: artifacts.slice(0, 2) }, cursor)[0].target, 'win32-x64');
-  assert.equal(needsMac({ artifacts: [artifacts[2]] }, COMPONENTS['codex-desktop']), true);
+  assert.equal(needsMac({ artifacts: [{ ...artifacts[2], target: 'darwin-universal' }] }, COMPONENTS['codex-desktop']), true);
 });
 
 test('stable release and numbered previews reject prerelease rollbacks', () => {

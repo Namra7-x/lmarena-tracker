@@ -1,29 +1,24 @@
 // Read-only release health check. Never run the installers or send alerts.
 import { COMPONENTS } from '../registry/components.mjs';
-import { assertUrlAllowed } from '../registry/allowlist.mjs';
+import { fetchAllowed } from '../registry/allowlist.mjs';
 import { rankedArtifacts } from '../pipeline/targets.mjs';
 import { discoverComponent } from './index.mjs';
 import { loadComponentState } from '../state/store.mjs';
 
 async function inspect(artifact) {
-  let url = artifact.url;
-  for (let hop = 0; hop <= 5; hop++) {
-    assertUrlAllowed(url);
-    const response = await fetch(url, {
-      method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(12000),
-      headers: { 'User-Agent': 'curl/8.5.0' },
-    });
-    const location = response.headers.get('location');
-    if (response.status >= 300 && response.status < 400 && location) {
-      url = new URL(location, url).href;
-      continue;
-    }
-    if (!response.ok || /text\/html/i.test(response.headers.get('content-type') || '')) {
-      throw new Error('HTTP ' + response.status + ' or web page');
-    }
-    return new URL(url).hostname;
+  const response = await fetchAllowed(artifact.url, {
+    method: 'HEAD', signal: AbortSignal.timeout(12000), headers: { 'User-Agent': 'curl/8.5.0' },
+  });
+  if (!response.ok || /text\/html/i.test(response.headers.get('content-type') || '')) {
+    throw new Error('HTTP ' + response.status + ' or web page');
   }
-  throw new Error('Too many redirects');
+  if (artifact.checksumUrl) {
+    const digest = await fetchAllowed(artifact.checksumUrl, { signal: AbortSignal.timeout(10000) });
+    if (!digest.ok || !/^[a-f0-9]{64}(?:\s|$)/i.test((await digest.text()).trim())) {
+      throw new Error('Missing SHA-256 sidecar');
+    }
+  }
+  return new URL(response.url || artifact.url).hostname;
 }
 
 export async function auditSource(id, stateDir) {
@@ -64,9 +59,12 @@ export async function auditSources(stateDir = 'state') {
     try { return { id, ...await auditSource(id, stateDir) }; }
     catch (err) { return { id, ok: false, text: err.message }; }
   }));
-  for (const { id, ok, text } of rows) {
-    const message = (id + ' ' + text).replace(/[\r\n]/g, ' ').replace(/%/g, '%25');
-    console.log(process.env.GITHUB_ACTIONS ? '::' + (ok ? 'notice' : 'error') + '::' + message : message);
+  // GitHub caps notice annotations per step. Group two products per notice.
+  for (let i = 0; i < rows.length; i += 2) {
+    const group = rows.slice(i, i + 2);
+    const message = group.map(({ id, text }) => (id + ' ' + text).replace(/[\r\n]/g, ' ')).join('\n');
+    const kind = group.every(row => row.ok) ? 'notice' : 'error';
+    console.log(process.env.GITHUB_ACTIONS ? '::' + kind + '::' + message.replace(/%/g, '%25').replace(/\n/g, '%0A') : message);
   }
   if (rows.some(row => !row.ok)) process.exitCode = 1;
 }

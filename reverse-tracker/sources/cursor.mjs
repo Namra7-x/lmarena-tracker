@@ -8,6 +8,7 @@
  * page to a Chrome user-agent, so they must be fetched with a non-browser UA.
  */
 
+import { compareVersions } from '../fingerprint/classifier.mjs';
 import { assertUrlAllowed } from '../registry/allowlist.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -18,7 +19,6 @@ const DESKTOP_PLATFORMS = [
   { api: 'darwin-x64', target: 'darwin-x64' },
   { api: 'win32-x64', target: 'win32-x64' },
   { api: 'win32-arm64', target: 'win32-arm64' },
-  { api: 'linux-x64', target: 'linux-x64' },
 ];
 
 function formatFromUrl(url) {
@@ -48,7 +48,7 @@ export async function fetchCursorDesktop() {
       });
       if (!res.ok) throw new Error(`${platform.api} API HTTP ${res.status}`);
       const data = await res.json();
-      if (!data.version || !data.downloadUrl) {
+      if (!/^\d+\.\d+\.\d+$/.test(data.version) || !data.downloadUrl) {
         throw new Error(`${platform.api} API returned an incomplete payload`);
       }
       assertUrlAllowed(data.downloadUrl);
@@ -77,26 +77,8 @@ export async function fetchCursorDesktop() {
     throw new Error(`Cursor official download API failed for every platform: ${reasons}`);
   }
 
-  // Replica skew is common right after a rollout. Pick the version reported by
-  // the most platforms (numeric max breaks ties) so one stale replica cannot
-  // make the release identity flap backwards.
-  const versionCounts = new Map();
-  for (const item of successful) {
-    versionCounts.set(item.version, (versionCounts.get(item.version) || 0) + 1);
-  }
-  const compareDotted = (a, b) => {
-    const pa = String(a).match(/\d+/g)?.map(Number) || [];
-    const pb = String(b).match(/\d+/g)?.map(Number) || [];
-    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-      const diff = (pa[i] || 0) - (pb[i] || 0);
-      if (diff !== 0) return diff;
-    }
-    return String(a).localeCompare(String(b));
-  };
-  const versions = Array.from(versionCounts.keys()).sort((a, b) => {
-    const countDiff = versionCounts.get(b) - versionCounts.get(a);
-    return countDiff !== 0 ? countDiff : compareDotted(b, a);
-  });
+  // A single published Windows or Mac update can lead the other builds.
+  const versions = [...new Set(successful.map(item => item.version))].sort((a, b) => compareVersions(b, a));
   const version = versions[0];
   const commitSha = successful.find((item) => item.version === version && item.commitSha)?.commitSha || null;
 
@@ -131,24 +113,21 @@ export async function fetchCursorCli() {
   assertUrlAllowed(shUrl);
   assertUrlAllowed(psUrl);
 
-  const [shRes, psRes] = await Promise.all([
-    fetch(shUrl, { headers: { 'User-Agent': SCRIPT_UA }, signal: AbortSignal.timeout(15000) }),
-    fetch(psUrl, { headers: { 'User-Agent': SCRIPT_UA }, signal: AbortSignal.timeout(15000) }),
-  ]);
-
-  if (!shRes.ok && !psRes.ok) {
-    throw new Error('Failed to fetch Cursor CLI install scripts');
-  }
-
-  const shText = shRes.ok ? await shRes.text() : '';
-  const psText = psRes.ok ? await psRes.text() : '';
+  const [shText, psText] = await Promise.all([shUrl, psUrl].map(async url => {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': SCRIPT_UA }, signal: AbortSignal.timeout(15000) });
+      return res.ok ? await res.text() : '';
+    } catch {
+      return '';
+    }
+  }));
 
   let version = null;
   const candidates = [];
   const psMatch = psText.match(/\$version\s*=\s*['"]([^'"]+)['"]/);
-  if (psMatch) candidates.push(psMatch[1]);
+  if (psMatch && psMatch[1] !== 'latest') candidates.push(psMatch[1]);
   const shMatch = shText.match(/downloads\.cursor\.com\/lab\/([^/]+)\//);
-  if (shMatch) candidates.push(shMatch[1]);
+  if (shMatch && shMatch[1] !== 'latest') candidates.push(shMatch[1]);
   if (candidates.length > 0) {
     // The two install scripts can be deployed a few seconds apart. Use the
     // numerically newer label, not whichever response was parsed first.
@@ -191,7 +170,6 @@ export async function fetchCursorCli() {
   const artifacts = [
     { target: 'darwin-arm64', path: 'darwin/arm64/agent-cli-package.tar.gz', format: 'tgz', type: 'tarball' },
     { target: 'darwin-x64', path: 'darwin/x64/agent-cli-package.tar.gz', format: 'tgz', type: 'tarball' },
-    { target: 'linux-x64', path: 'linux/x64/agent-cli-package.tar.gz', format: 'tgz', type: 'tarball' },
     // Native Windows uses a ZIP package, not the Unix tarball. The path and
     // extension are fixed in Cursor's official PowerShell installer.
     { target: 'win32-x64', path: 'windows/x64/agent-cli-package.zip', format: 'zip', type: 'zip' },

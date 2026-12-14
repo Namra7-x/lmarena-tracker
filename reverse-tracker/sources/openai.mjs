@@ -1,8 +1,10 @@
 /**
  * OpenAI Source Adapter
- * Discovers Codex CLI and Codex Desktop (ChatGPT Desktop)
+ * Discovers Codex CLI and Codex Desktop
  */
 
+import { NATIVE_TARGETS } from '../registry/components.mjs';
+import { nativePackage } from './native-npm.mjs';
 import { assertUrlAllowed } from '../registry/allowlist.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -53,44 +55,15 @@ export async function fetchCodexCli() {
   candidates.sort((a, b) => compareSemverDesc(a.version, b.version));
   const chosen = candidates[0];
   const verData = data.versions?.[chosen.version];
-  const wrapperTarball = verData?.dist?.tarball;
-  const wrapperIntegrity = verData?.dist?.integrity || verData?.dist?.shasum;
-  if (!wrapperTarball) throw new Error(`No tarball found for @openai/codex@${chosen.version}`);
-
-  // Resolve real native Rust binaries from optionalDependencies (npm:@openai/codex@<ver>-<target>)
-  const targetOrder = ['darwin-arm64', 'darwin-x64', 'linux-x64', 'win32-x64'];
   const artifacts = [];
-  const optDeps = verData?.optionalDependencies || {};
-  for (const target of targetOrder) {
-    const depSpec = optDeps[`@openai/codex-${target}`];
-    let targetVerKey = `${chosen.version}-${target}`;
-    if (typeof depSpec === 'string' && depSpec.startsWith('npm:@openai/codex@')) {
-      targetVerKey = depSpec.slice('npm:@openai/codex@'.length);
-    }
-    const targetData = data.versions?.[targetVerKey];
-    const tarball = targetData?.dist?.tarball;
-    if (tarball) {
-      assertUrlAllowed(tarball);
-      artifacts.push({
-        target,
-        url: tarball,
-        checksum: targetData?.dist?.integrity || targetData?.dist?.shasum || null,
-        format: 'tgz',
-        type: 'tarball',
-      });
-    }
+  for (const target of NATIVE_TARGETS) {
+    const nativeVersion = chosen.version + '-' + target;
+    const spec = verData?.optionalDependencies?.['@openai/codex-' + target];
+    if (spec && spec !== 'npm:@openai/codex@' + nativeVersion) continue;
+    const native = nativePackage('@openai/codex', nativeVersion, target, data.versions?.[nativeVersion]);
+    if (native) artifacts.push({ ...native, manifestVersion: chosen.version });
   }
-
-  if (artifacts.length === 0) {
-    assertUrlAllowed(wrapperTarball);
-    artifacts.push({
-      target: 'all',
-      url: wrapperTarball,
-      checksum: wrapperIntegrity,
-      format: 'tgz',
-      type: 'tarball',
-    });
-  }
+  if (!artifacts.length) throw new Error('No matching native Codex package for ' + chosen.version);
 
   return {
     componentId: 'codex-cli',

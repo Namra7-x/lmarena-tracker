@@ -3,7 +3,7 @@
  * Content-addressed dedup, allowlist enforcement, timeout & retry guards.
  */
 
-import { assertUrlAllowed } from '../registry/allowlist.mjs';
+import { assertUrlAllowed, fetchAllowed } from '../registry/allowlist.mjs';
 import { verifyChecksum, computeSha256 } from './integrity.mjs';
 
 const DEFAULT_TIMEOUT_MS = 60000; // 60 seconds
@@ -35,7 +35,7 @@ export async function downloadArtifact(artifact, options = {}) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
       if (!expectedChecksum && checksumUrl) {
-        const sidecar = await fetch(checksumUrl, {
+        const sidecar = await fetchAllowed(checksumUrl, {
           headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(10000),
         });
         if (!sidecar.ok) throw new Error(`Checksum HTTP ${sidecar.status}`);
@@ -43,7 +43,7 @@ export async function downloadArtifact(artifact, options = {}) {
         if (!/^[a-f0-9]{64}$/i.test(digest)) throw new Error('Invalid SHA-256 sidecar');
         expectedChecksum = digest;
       }
-      const res = await fetch(url, {
+      const res = await fetchAllowed(url, {
         headers: { 'User-Agent': UA },
         signal: AbortSignal.timeout(timeoutMs),
       });

@@ -3,6 +3,8 @@
  * Discovers Claude Code and Claude Desktop
  */
 
+import { NATIVE_TARGETS } from '../registry/components.mjs';
+import { platformPackages } from './native-npm.mjs';
 import { assertUrlAllowed } from '../registry/allowlist.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -71,15 +73,12 @@ export async function fetchClaudeCode() {
     const mRes = await fetch(manifestUrl, { headers: { 'User-Agent': 'curl/8.5.0' }, signal: AbortSignal.timeout(10000) });
     if (mRes.ok) {
       const manifest = await mRes.json();
-      for (const [target, platKey] of [
-        ['darwin-arm64', 'darwin-arm64'],
-        ['linux-x64', 'linux-x64'],
-        ['win32-x64', 'win32-x64'],
-      ]) {
-        const entry = manifest?.platforms?.[platKey];
+      if (manifest.version && manifest.version !== chosen.version) throw new Error('Stale Claude manifest');
+      for (const target of NATIVE_TARGETS) {
+        const entry = manifest?.platforms?.[target];
         if (entry?.checksum) {
           const binName = target.startsWith('win32') ? 'claude.exe' : 'claude';
-          const binUrl = `${CLAUDE_CODE_RELEASES_BASE}/${chosen.version}/${platKey}/${binName}`;
+          const binUrl = `${CLAUDE_CODE_RELEASES_BASE}/${chosen.version}/${target}/${binName}`;
           assertUrlAllowed(binUrl);
           artifacts.push({
             target,
@@ -92,46 +91,12 @@ export async function fetchClaudeCode() {
       }
     }
   } catch {
-    // Fall back to npm optionalDependencies / wrapper tarball
+    // The exact native npm release may already be available.
   }
 
-  // 2. Fallback: resolve npm optionalDependencies native binary (@anthropic-ai/claude-code-darwin-arm64 / linux-x64)
-  if (artifacts.length === 0) {
-    const optUrl = `https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64`;
-    assertUrlAllowed(optUrl);
-    try {
-      const optRes = await fetch(optUrl, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
-      if (optRes.ok) {
-        const optData = await optRes.json();
-        const optVer = optData.versions?.[chosen.version] ? chosen.version : (optData['dist-tags']?.next || optData['dist-tags']?.latest);
-        const optTar = optData.versions?.[optVer]?.dist?.tarball;
-        if (optTar && optVer === chosen.version) {
-          assertUrlAllowed(optTar);
-          artifacts.push({
-            target: 'darwin-arm64',
-            url: optTar,
-            checksum: optData.versions[optVer]?.dist?.integrity || null,
-            format: 'tgz',
-            type: 'tarball',
-          });
-        }
-      }
-    } catch {
-      // Fallback below
-    }
-  }
-
-  // 3. Final fallback: main npm tarball
-  const verData = npmData?.versions?.[chosen.version];
-  if (artifacts.length === 0 && verData?.dist?.tarball) {
-    assertUrlAllowed(verData.dist.tarball);
-    artifacts.push({
-      target: 'all',
-      url: verData.dist.tarball,
-      checksum: verData.dist.integrity || verData.dist.shasum || null,
-      format: 'tgz',
-      type: 'tarball',
-    });
+  if (!artifacts.length) {
+    const deps = npmData?.versions?.[chosen.version]?.optionalDependencies;
+    artifacts.push(...await platformPackages('@anthropic-ai/claude-code', chosen.version, deps));
   }
 
   if (artifacts.length === 0) {
@@ -181,7 +146,7 @@ export async function fetchClaudeDesktop() {
     channel: 'stable',
     artifacts: [
       {
-        target: 'darwin-arm64',
+        target: 'darwin-universal',
         url: downloadUrl,
         format: 'zip',
         type: 'zip',

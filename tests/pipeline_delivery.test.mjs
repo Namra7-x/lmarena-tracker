@@ -25,7 +25,7 @@ function makeCandidate(version) {
     channel: 'stable',
     artifacts: [
       {
-        target: 'all',
+        target: 'darwin-arm64',
         url: `https://registry.npmjs.org/@openai/codex/-/codex-${version}.tgz`,
         format: 'tgz',
         type: 'tarball',
@@ -369,7 +369,7 @@ test('failed acquisition keeps the alert checkpoint and resumes without alerting
   }
 });
 
-test('selectArtifacts prioritizes fast Ubuntu desktop builds over DMG and darwin-arm64 for CLIs', () => {
+test('selectArtifacts selects native Mac builds and excludes Linux and npm launchers', () => {
   const desktopCandidate = {
     artifacts: [
       { target: 'darwin-arm64', url: 'https://example.com/Devin-darwin-arm64.dmg' },
@@ -381,7 +381,7 @@ test('selectArtifacts prioritizes fast Ubuntu desktop builds over DMG and darwin
   };
   const selectedDesktop = selectArtifacts(desktopCandidate, { type: 'desktop' });
   assert.equal(selectedDesktop.length, 1);
-  assert.equal(selectedDesktop[0].target, 'linux-x64');
+  assert.equal(selectedDesktop[0].target, 'darwin-arm64');
 
   const dmgOnlyDesktop = {
     artifacts: [{ target: 'darwin-universal', url: 'https://example.com/Codex.dmg' }],
@@ -407,8 +407,7 @@ test('selectArtifacts prioritizes fast Ubuntu desktop builds over DMG and darwin
     ],
   };
   const selectedUniversal = selectArtifacts(universalCandidate, { type: 'cli' });
-  assert.equal(selectedUniversal.length, 1);
-  assert.equal(selectedUniversal[0].target, 'all');
+  assert.equal(selectedUniversal.length, 0);
 });
 
 test('baseline, unfamiliar catalogs, moved files, removal and return stay distinct', async t => {
@@ -458,7 +457,7 @@ test('a failed package falls back to a clean build and records actual coverage',
   const { root, stateDir, reportsDir } = makeTempDirs('alt');
   t.after(() => cleanup(root));
   const candidate = makeCandidate('1.0.0');
-  candidate.artifacts = ['darwin-arm64', 'linux-x64'].map(target => ({
+  candidate.artifacts = ['darwin-arm64', 'win32-x64'].map(target => ({
     target, url: 'https://example.com/' + target + '.tgz', format: 'tgz',
   }));
   const tg = new FakeTelegram();
@@ -471,14 +470,14 @@ test('a failed package falls back to a clean build and records actual coverage',
       : makeExtractor()(),
   });
   assert.equal(result.coverageState, 'COMPLETE');
-  assert.deepEqual(result.coverage.selectedTargets, ['linux-x64']);
+  assert.deepEqual(result.coverage.selectedTargets, ['win32-x64']);
   assert.equal(result.coverage.attempts.length, 1);
   assert.ok(!result.stringDiff.added.includes('enable_wrong_feature'));
   assert.equal(tg.documents.length, 6);
-  assert.match(tg.edits[0].text, /Linux/);
+  assert.match(tg.edits[0].text, /Windows/);
   const summary = fs.readFileSync(path.join(reportsDir, result.scanId, 'scan-summary.txt'), 'utf8');
   assert.match(summary, /Fallback reason: .*fixture error/);
-  assert.match(summary, /Selected: +linux-x64/);
+  assert.match(summary, /Selected: +win32-x64/);
 });
 
 test('partial extraction sends no files and remains retryable', async t => {
@@ -521,7 +520,7 @@ test('an installer with only empty setup resources falls back without leaking st
   const { root, stateDir, reportsDir } = makeTempDirs('setup-only');
   t.after(() => cleanup(root));
   const candidate = makeCandidate('2.0.0');
-  candidate.artifacts = ['darwin-arm64', 'linux-x64'].map(target => ({
+  candidate.artifacts = ['darwin-arm64', 'win32-x64'].map(target => ({
     target, url: 'https://example.com/' + target + '.tgz', format: 'tgz',
   }));
   const result = await performScan(COMPONENT, {
@@ -532,7 +531,7 @@ test('an installer with only empty setup resources falls back without leaking st
       : makeExtractor()(),
   });
   assert.equal(result.coverageState, 'COMPLETE');
-  assert.deepEqual(result.coverage.selectedTargets, ['linux-x64']);
+  assert.deepEqual(result.coverage.selectedTargets, ['win32-x64']);
   assert.equal(result.coverage.analyzedFiles, 1);
   assert.equal(result.coverage.attempts.length, 1);
   assert.doesNotMatch(fs.readFileSync(path.join(reportsDir, result.scanId, 'file-inventory.jsonl'), 'utf8'), /setup.dat/);
@@ -670,4 +669,18 @@ test('large reports remain separate, complete UTF-8 documents within the upload 
   assert.ok(files.length > 6);
   assert.ok(files.every(f => fs.statSync(f).size <= 32));
   assert.equal(files.filter(f => f.includes('diff.part-')).map(f => fs.readFileSync(f, 'utf8')).join(''), content);
+});
+
+test('a metadata-only npm archive cannot replace the native CLI baseline', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('native-package');
+  t.after(() => cleanup(root));
+  const candidate = makeCandidate('3.0.0');
+  candidate.artifacts[0].nativePackage = '@openai/codex';
+  const result = await performScan(COMPONENT, {
+    stateDir, reportsDir, candidate, baselineOnly: true, telegramClient: {},
+    downloadArtifact: makeDownloader(), extractArtifact: makeExtractor(),
+  });
+  assert.equal(result.coverageState, 'PARTIAL');
+  assert.match(result.coverage.attempts[0], /No matching native executable/);
+  assert.equal(loadComponentState(stateDir, COMPONENT).lastSuccessfulScan, null);
 });

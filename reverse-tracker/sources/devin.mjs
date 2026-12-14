@@ -32,7 +32,6 @@ export async function fetchDevinDesktop() {
     { code: 'darwin-x64-dmg', target: 'darwin-x64' },
     { code: 'win32-x64', target: 'win32-x64' },
     { code: 'win32-arm64', target: 'win32-arm64' },
-    { code: 'linux-x64', target: 'linux-x64' },
   ];
 
   const results = await Promise.allSettled(builds.map(async (build) => {
@@ -85,12 +84,6 @@ export async function fetchDevinDesktop() {
   const selected = successful.filter((item) => item.version === version);
   if (selected.length === 0) throw new Error('Devin Desktop resolved no artifacts for the newest version');
 
-  const selectedPlatforms = new Set(selected.map((item) => item.target.split('-')[0]));
-  const missingPlatforms = ['darwin', 'win32', 'linux'].filter((platform) => !selectedPlatforms.has(platform));
-  if (missingPlatforms.length > 0) {
-    throw new Error(`Devin Desktop is missing artifacts for: ${missingPlatforms.join(', ')}`);
-  }
-
   const commitHash = selected.find((item) => item.commitHash)?.commitHash || null;
   const artifacts = selected.map(({ version: _version, commitHash: _commitHash, ...artifact }) => artifact);
 
@@ -135,7 +128,6 @@ export async function fetchDevinCli() {
     'x86_64-apple-darwin': { target: 'darwin-x64', format: 'tgz', type: 'tarball' },
     'x86_64-pc-windows': { target: 'win32-x64', format: 'zip', type: 'zip' },
     'aarch64-pc-windows': { target: 'win32-arm64', format: 'zip', type: 'zip' },
-    'x86_64-unknown-linux': { target: 'linux-x64', format: 'tgz', type: 'tarball' },
   };
 
   for (const [key, mapping] of Object.entries(platformMap)) {

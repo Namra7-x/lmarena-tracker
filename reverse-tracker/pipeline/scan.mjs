@@ -38,6 +38,7 @@ import {
 } from '../state/baseline.mjs';
 import { checkpointState } from '../state/checkpoint.mjs';
 import { downloadArtifact } from '../acquisition/downloader.mjs';
+import { isMachOBinary, isPeExecutable } from '../extraction/archive.mjs';
 import { extractArtifact } from '../extraction/dispatcher.mjs';
 import { extractStrings } from '../extraction/strings.mjs';
 import { extractApplicationUrls } from '../extraction/urls.mjs';
@@ -458,11 +459,8 @@ export async function performScan(componentId, options = {}) {
   // STEP 2: acquisition and extraction.
   const selectedArtifacts = [];
   const attempts = [];
-  // Prefer one build per OS. Antigravity Desktop may publish only one
-  // architecture at first, so exhaust the confirmed alternatives for it.
-  const alternatives = componentId === 'antigravity-desktop' ? ranked : ranked.filter((a, i) =>
-    ranked.findIndex(b => platformFromTarget(b.target) === platformFromTarget(a.target)) === i
-  ).slice(0, 3);
+  // A second CPU architecture can still be available during staggered uploads.
+  const alternatives = ranked;
   let collector = makeStringCollector();
   const allExtractedUrls = new Map();
   const directFindings = [];
@@ -522,6 +520,7 @@ export async function performScan(componentId, options = {}) {
 
       if (extractionGaps.length) throw new Error(extractionGaps.pop());
       const platform = platformFromTarget(artifact.target);
+      let nativePayload = false;
 
       for (const file of files || []) {
         let fileBuf = file?.buffer || null;
@@ -535,6 +534,10 @@ export async function performScan(componentId, options = {}) {
         }
         if (!fileBuf || fileBuf.length === 0) continue;
 
+        if (artifact.nativePackage && (platform === 'darwin' ? isMachOBinary(fileBuf) : isPeExecutable(fileBuf))) {
+          nativePayload = true;
+          file.priority = 2;
+        }
         const lowerPath = String(file.path || '').toLowerCase();
         const isChromiumFrameworkBin = (
           lowerPath.includes('_codesignature/') ||
@@ -680,6 +683,9 @@ export async function performScan(componentId, options = {}) {
         if (file.lazyDisk) file.buffer = null;
       }
       if (extractionGaps.length) throw new Error(extractionGaps.pop());
+      if (artifact.nativePackage && !nativePayload) {
+        throw new Error('No matching native executable in ' + artifact.nativePackage);
+      }
       if (!directFindings.length && !Array.from(collector.allStrings).some(value =>
           isHumanReadableString(value) && !evaluateNoise(value).isNoise)) {
         throw new Error('No usable product data in extracted files');

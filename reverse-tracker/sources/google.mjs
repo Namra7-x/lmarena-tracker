@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import path from 'node:path';
 import { compareVersions } from '../fingerprint/classifier.mjs';
-import { assertUrlAllowed } from '../registry/allowlist.mjs';
+import { assertUrlAllowed, fetchAllowed } from '../registry/allowlist.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const INSIDERS_BASE = 'https://storage.googleapis.com/antigravity-public/insiders';
@@ -18,69 +18,35 @@ export async function fetchGeminiDesktop() {
     { target: 'win32-x64', url: 'https://gemini.google/download/windows/', format: 'exe' },
   ];
 
-  const artifacts = [];
-  let primaryEtag = null;
-  let primaryModified = null;
-  let latestModified = null;
-  let latestModifiedMs = 0;
-
-  for (const r of routes) {
-    assertUrlAllowed(r.url);
-    try {
-      const res = await fetch(r.url, {
-        headers: { 'User-Agent': UA },
-        redirect: 'manual',
-        signal: AbortSignal.timeout(10000),
-      });
-
-      const location = res.headers.get('location') || r.url;
-      assertUrlAllowed(location);
-
-      // Check the final target URL with HEAD
-      const headRes = await fetch(location, {
-        method: 'HEAD',
-        headers: { 'User-Agent': UA },
-        signal: AbortSignal.timeout(10000),
-      });
-      if (!headRes.ok) continue;
-
-      const etag = headRes.headers.get('etag')?.replace(/"/g, '') || null;
-      const lastModified = headRes.headers.get('last-modified') || null;
-      const contentLength = headRes.headers.get('content-length') || null;
-      const modifiedMs = lastModified ? new Date(lastModified).getTime() : 0;
-
-      if (!primaryEtag && etag) primaryEtag = etag;
-      if (!primaryModified && lastModified) primaryModified = lastModified;
-      if (Number.isFinite(modifiedMs) && modifiedMs > latestModifiedMs) {
-        latestModifiedMs = modifiedMs;
-        latestModified = lastModified;
-      }
-
-      artifacts.push({
-        target: r.target,
-        url: location,
-        checksum: lastModified && contentLength ? `build:${lastModified}:${contentLength}` : null,
-        format: r.format,
-        type: r.format,
-        contentLength,
-      });
-    } catch (err) {
-      // Diagnostics recorded
+  const responses = await Promise.allSettled(routes.map(async route => {
+    const redirect = await fetch(route.url, {
+      headers: { 'User-Agent': UA }, redirect: 'manual', signal: AbortSignal.timeout(10000),
+    });
+    const url = new URL(redirect.headers.get('location') || route.url, route.url).href;
+    await redirect.body?.cancel();
+    const head = await fetchAllowed(url, {
+      method: 'HEAD', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(10000),
+    });
+    if (!head.ok || /text\/html/i.test(head.headers.get('content-type') || '')) {
+      throw new Error('No installer returned for ' + route.target);
     }
-  }
-
-  if (artifacts.length === 0) {
-    throw new Error('Gemini Desktop HEAD requests returned no downloadable artifacts');
-  }
-
-  // Primary-platform stamp = one release identity even if Windows publishes a
-  // few hours later.
-  const identityModified = primaryModified || latestModified;
-  const modifiedDate = identityModified ? new Date(identityModified) : null;
-  const stamp = modifiedDate && !Number.isNaN(modifiedDate.getTime())
-    ? modifiedDate.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z').replace('T', '-').replace('Z', '')
-    : null;
-  const normalizedVersion = stamp ? `build-${stamp}` : (primaryEtag ? `build-etag-${primaryEtag.slice(0, 16)}` : 'build-latest');
+    const lastModified = head.headers.get('last-modified');
+    const modifiedMs = Date.parse(lastModified);
+    if (!Number.isFinite(modifiedMs)) throw new Error('Missing build timestamp for ' + route.target);
+    const contentLength = head.headers.get('content-length');
+    const stamp = new Date(modifiedMs).toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-');
+    return {
+      ...route, url, type: route.format, contentLength, modifiedMs, lastModified,
+      manifestVersion: 'build-' + stamp,
+      checksum: contentLength ? 'build:' + lastModified + ':' + contentLength : null,
+    };
+  }));
+  const published = responses.filter(r => r.status === 'fulfilled').map(r => r.value)
+    .sort((a, b) => b.modifiedMs - a.modifiedMs);
+  if (!published.length) throw new Error('Gemini Desktop has no dated Mac or Windows installer');
+  // Never label older Mac bytes with the time of a Windows update or vice versa.
+  const normalizedVersion = published[0].manifestVersion;
+  const artifacts = published.filter(a => a.manifestVersion === normalizedVersion);
 
   return {
     componentId: 'gemini-desktop',
@@ -92,8 +58,7 @@ export async function fetchGeminiDesktop() {
     channel: 'stable',
     artifacts,
     metadata: {
-      etag: primaryEtag,
-      lastModified: latestModified,
+      lastModified: published[0].lastModified,
     },
   };
 }

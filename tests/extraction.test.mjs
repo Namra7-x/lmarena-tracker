@@ -170,10 +170,10 @@ test('CLI source adapters resolve early channels and optionalDependencies native
           { status: 200 }
         );
       }
-      if (u === 'https://registry.npmjs.org/@opencode/cli-darwin-arm64') {
+      if (u === 'https://registry.npmjs.org/@opencode/cli-darwin-arm64/2.4.5') {
         return new Response(
           JSON.stringify({
-            versions: { '2.4.5': { dist: { tarball: 'https://registry.npmjs.org/@opencode/cli-darwin-arm64/-/cli-darwin-arm64-2.4.5.tgz' } } },
+            version: '2.4.5', dist: { integrity: 'sha512-abc', tarball: 'https://registry.npmjs.org/@opencode/cli-darwin-arm64/-/cli-darwin-arm64-2.4.5.tgz' },
           }),
           { status: 200 }
         );

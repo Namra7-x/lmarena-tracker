@@ -3,6 +3,7 @@
  * Discovers OpenCode CLI (v2 channel) and Droid CLI (Factory)
  */
 
+import { platformPackages } from './native-npm.mjs';
 import { assertUrlAllowed } from '../registry/allowlist.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -22,49 +23,8 @@ export async function fetchOpenCodeCli() {
   if (!latest) throw new Error('No latest dist-tag found for @opencode/cli');
 
   const verData = data.versions?.[latest];
-  const wrapperTarball = verData?.dist?.tarball;
-  const wrapperIntegrity = verData?.dist?.integrity || verData?.dist?.shasum;
-  if (!wrapperTarball) throw new Error(`No tarball found for @opencode/cli@${latest}`);
-
-  // Resolve real native binary from optionalDependencies (@opencode/cli-darwin-arm64 / linux-x64)
-  const artifacts = [];
-  for (const target of ['darwin-arm64', 'linux-x64']) {
-    const pkgUrl = `https://registry.npmjs.org/@opencode/cli-${target}`;
-    assertUrlAllowed(pkgUrl);
-    try {
-      const pRes = await fetch(pkgUrl, {
-        headers: { 'User-Agent': UA, Accept: 'application/json' },
-        signal: AbortSignal.timeout(10000),
-      });
-      if (pRes.ok) {
-        const pData = await pRes.json();
-        const pTar = pData.versions?.[latest]?.dist?.tarball;
-        if (pTar) {
-          assertUrlAllowed(pTar);
-          artifacts.push({
-            target,
-            url: pTar,
-            checksum: pData.versions[latest]?.dist?.integrity || pData.versions[latest]?.dist?.shasum || null,
-            format: 'tgz',
-            type: 'tarball',
-          });
-        }
-      }
-    } catch {
-      // Fall back cleanly
-    }
-  }
-
-  if (artifacts.length === 0) {
-    assertUrlAllowed(wrapperTarball);
-    artifacts.push({
-      target: 'all',
-      url: wrapperTarball,
-      checksum: wrapperIntegrity,
-      format: 'tgz',
-      type: 'tarball',
-    });
-  }
+  const artifacts = await platformPackages('@opencode/cli', latest, verData?.optionalDependencies);
+  if (!artifacts.length) throw new Error('No matching native OpenCode package for ' + latest);
 
   return {
     componentId: 'opencode-cli',
@@ -120,13 +80,6 @@ export async function fetchDroidCli() {
       format: 'binary',
       type: 'binary',
       checksumUrl: `${base}/${version}/windows/x64/droid.exe.sha256`,
-    },
-    {
-      target: 'linux-x64',
-      url: `${base}/${version}/linux/x64/droid`,
-      format: 'binary',
-      type: 'binary',
-      checksumUrl: `${base}/${version}/linux/x64/droid.sha256`,
     },
   ];
 

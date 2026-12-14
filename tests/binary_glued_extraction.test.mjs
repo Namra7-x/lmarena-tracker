@@ -130,7 +130,7 @@ test('fetchDevinDesktop resolves direct native installer URLs from the official 
 
   const desktop = await fetchDevinDesktop();
   assert.equal(desktop.version, '3.13.4');
-  assert.equal(desktop.artifacts.length, 5, 'Must provide all desktop artifacts');
+  assert.equal(desktop.artifacts.length, 4, 'Only Windows and macOS installers are eligible');
   assert.match(desktop.version, /^\d+\.\d+\.\d+$/, 'Version must be semver');
   for (const art of desktop.artifacts) {
     assert.ok(art.url.startsWith('https://windsurf-stable.codeiumdata.com/'), `Must use official CDN, got ${art.url}`);

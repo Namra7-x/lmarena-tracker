@@ -267,6 +267,7 @@ function walkExtractedFiles(dir, options = {}) {
       if (entry.isDirectory()) {
         collect(fullPath, relPath);
       } else if (entry.isFile()) {
+        if (options.include && !options.include(relPath)) continue;
         try {
           entries.push({
             path: relPath,
@@ -498,9 +499,31 @@ function hasBinary(cmd) {
 }
 
 /**
- * Native macOS DMG extraction via Apple's built-in `hdiutil` (handles 100% of APFS DMGs
- * such as Gemini.dmg and Codex.dmg cleanly on `macos-latest` GitHub Actions runners).
+ * Stage supported application files from an image mounted read-only with hdiutil.
  */
+export function stageMacBundle(mount, destination, options = {}) {
+  // Walk real files only. Preserve app-relative paths without the random mount
+  // directory so two builds can be compared, including deeply nested resources.
+  const result = walkExtractedFiles(mount, {
+    lazyDisk: true,
+    include: file => /\.app\/Contents\//i.test(file) && !file.includes('/_CodeSignature/') &&
+      (/\/Contents\/MacOS\//i.test(file) || /\.(asar|js|mjs|cjs|map|json|plist|html|toml|yaml|yml|wasm|node)$/i.test(file)),
+  });
+  for (const file of result.files) {
+    if (file.buffer) continue;
+    if (!options.streamFromDisk) {
+      file.buffer = fs.readFileSync(file.fullPath);
+      file.lazyDisk = false;
+      continue;
+    }
+    const output = path.join(destination, file.path);
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    fs.copyFileSync(file.fullPath, output);
+    file.fullPath = output;
+  }
+  return result;
+}
+
 function extractHdiutilDmg(buffer, filename, options = {}) {
   if (process.platform !== 'darwin') {
     return { success: false, files: [], truncated: false, tmpDir: null };
@@ -524,19 +547,7 @@ function extractHdiutilDmg(buffer, filename, options = {}) {
     }
     mounted = true;
 
-    // Copy analyzable files from mounted .app bundle (asar, JS, JSON, plists, main Mach-O binaries)
-    spawnSync('bash', ['-c', `find "${mntDir}" -maxdepth 7 \\( -name "*.asar" -o -name "*.asar.unpacked" -o -name "*.js" -o -name "*.mjs" -o -name "*.cjs" -o -name "*.json" -o -name "*.plist" -o -path "*/Contents/MacOS/*" \\) ! -path "*/_CodeSignature/*" -type f -print0 | rsync -a --from0 --files-from=- / "${outCopy}/" 2>/dev/null || find "${mntDir}" -maxdepth 7 \\( -name "*.asar" -o -name "*.js" -o -name "*.json" -o -name "*.plist" -o -path "*/Contents/MacOS/*" \\) ! -path "*/_CodeSignature/*" -type f -exec ditto {} "${outCopy}/{}" \\;`], {
-      timeout: 120000,
-    });
-
-    // If nested path copy didn't match, fall back cleanly to copying top-level .app bundles excluding large assets
-    let walked = walkExtractedFiles(outCopy, { lazyDisk: Boolean(options.streamFromDisk) });
-    if (walked.files.length === 0) {
-      spawnSync('rsync', ['-a', '--exclude', '*.car', '--exclude', '*.icns', '--exclude', '*.png', '--exclude', '*.jpg', '--exclude', '*/_CodeSignature/*', `${mntDir}/`, `${outCopy}/`], {
-        timeout: 120000,
-      });
-      walked = walkExtractedFiles(outCopy, { lazyDisk: Boolean(options.streamFromDisk) });
-    }
+    const walked = stageMacBundle(mntDir, outCopy, options);
 
     for (let i = 0; i < 4; i++) {
       const det = spawnSync('hdiutil', ['detach', mntDir, '-force'], { timeout: 15000 });
@@ -769,7 +780,7 @@ export function extractArtifact(buffer, format, target, artifactUrl = '', option
         const hdiRes = extractHdiutilDmg(buffer, filename, options);
         if (hdiRes.success && hdiRes.files.length > 0) {
           if (hdiRes.tmpDir) tempDirsToCleanup.push(hdiRes.tmpDir);
-          status.analyzers.sevenZip = 'completed';
+          status.analyzers.hdiutil = 'completed';
           installerFiles = hdiRes.files;
           if (hdiRes.truncated) {
             status.coverageState = 'PARTIAL';

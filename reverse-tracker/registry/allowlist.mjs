@@ -112,3 +112,18 @@ export function assertNpmPackageAllowed(packageName) {
   }
   return true;
 }
+
+// Native fetch follows redirects before the caller can check the new host.
+// Validate each hop, including relative redirects, before making the request.
+export async function fetchAllowed(url, options = {}) {
+  for (let hop = 0; hop <= 5; hop++) {
+    assertUrlAllowed(url);
+    const response = await fetch(url, { ...options, redirect: 'manual' });
+    if (![301, 302, 303, 307, 308].includes(response.status)) return response;
+    const location = response.headers.get('location');
+    await response.body?.cancel();
+    if (!location) throw new Error('Publisher redirect missing Location');
+    url = new URL(location, url).href;
+  }
+  throw new Error('Too many publisher redirects');
+}
