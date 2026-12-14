@@ -5,18 +5,18 @@
   "observedVersion": "3000.17.16",
   "scannedVersion": "3000.17.16",
   "deliveredVersion": "3000.17.16",
-  "alertedVersion": "3000.17.16",
+  "alertedVersion": null,
   "releaseId": "devin-cli@3000.17.16",
   "releaseKey": "c6c0119bf8f1ab9ff587fb113e060751",
   "channel": "stable",
   "versionScheme": "semver",
   "identityFingerprint": "e0b470c6b2cb4c82ed192685216e75af33530014c6a894b33e5c51720c0b99bc",
-  "diagnosticFingerprint": "21920afcfe7970f332f39f2336175533b0b01c4417341d94b1c75e9d7bdfc5da",
-  "scanId": "DC-20261209-001",
+  "diagnosticFingerprint": null,
+  "scanId": "DC-20261214-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-09T19:58:25.669Z",
+  "lastSuccessfulScan": "2026-12-14T18:22:55.862Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "DELIVERED",
+  "lastDeliveryStatus": "BASELINE",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -99,6 +99,18 @@
     {
       "version": "3000.17.16",
       "releaseKey": "c6c0119bf8f1ab9ff587fb113e060751",
+      "scanId": "DC-20261214-001",
+      "scannedAt": "2026-12-14T18:22:55.862Z",
+      "deliveredAt": null,
+      "artifactSha256": "f9a98c420041031a99cf9ea8bb5b4934a001d4bcf40572c48acdffc8d258fd45",
+      "target": "darwin-arm64",
+      "comparisonNote": "Saved a baseline. The previous platform was unknown.",
+      "stringCount": 61426,
+      "urlCount": 76
+    },
+    {
+      "version": "3000.17.16",
+      "releaseKey": "c6c0119bf8f1ab9ff587fb113e060751",
       "scanId": "DC-20261209-001",
       "scannedAt": "2026-12-09T19:58:25.669Z",
       "deliveredAt": "2026-12-09T19:58:25.669Z",
@@ -137,100 +149,15 @@
       "urlCount": 92
     }
   ],
-  "hotSignals": [
-    {
-      "category": "model_id",
-      "value": "gemini-extension-install.jsonexcludetools-_",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    }
-  ],
+  "hotSignals": [],
   "recentSignals": [
     {
-      "category": "agent_mode",
-      "value": "subagent_completionfilled",
-      "score": 54,
-      "tier": "EARLY SIGNAL",
+      "category": "feature_flag",
+      "value": "enable_time",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_registrylocal",
-      "score": 54,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "previewweb_searchtracing",
-      "score": 54,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gemini-extension-install.jsonexcludetools-_",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "planswindsurf-api-client",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_decidedpath",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -241,318 +168,10 @@
     {
       "category": "agent_mode",
       "value": "agent_idchisel",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_idsk",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_setuplocal",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_event_typeschisel",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_serversmemory",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_serversstateconfig",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_tool",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "subagent_contextwriting",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "subagent_generalagent",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "subagent_interrupted_notification",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_call_shapedsubagent",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_callfunction_callinvoke",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_failuremid",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_namearguments",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_namepath",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_namesnotequerypaths",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_registry",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_restrictionsassertion",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_search__",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_searchdevin",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_resultsaction",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "plan_entitlement",
-      "value": "available for prompt evaluatorAsyncFileCompactor",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "xywidthheightrendered-preview",
-      "score": 34,
+      "score": 29,
       "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -566,7 +185,21 @@
       "score": 29,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "subagent_completionfilled",
+      "score": 29,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -580,7 +213,35 @@
       "score": 29,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_registry",
+      "score": 29,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_registrylocal",
+      "score": 29,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -594,7 +255,63 @@
       "score": 29,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "capability",
+      "value": "previewweb_searchtracing",
+      "score": 29,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "plan_entitlement",
+      "value": "available for prompt evaluatorall branches are disabled and there is no else branchCreating",
+      "score": 27,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-code",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-extension-install.jsonexcludetools-_",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -608,7 +325,7 @@
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -622,7 +339,7 @@
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -636,8 +353,78 @@
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "o1",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "opentelemetry-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "ordercompress_programcompress-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "regctrl-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "tonic-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -650,7 +437,7 @@
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -659,12 +446,40 @@
       ]
     },
     {
-      "category": "agent_mode",
-      "value": "tool_judgmentchisel",
-      "score": 24,
+      "category": "model_id",
+      "value": "windsurf-pro",
+      "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "CHANGED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "xlinkrepeat-max",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "xywidthheightrendered-preview",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -678,7 +493,7 @@
       "score": 18,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -692,7 +507,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -702,11 +517,25 @@
     },
     {
       "category": "endpoint_domain",
-      "value": "install",
+      "value": "devin-rs/remoteGATEWAY_URLOutpost",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://staging.watchdevinwork.com/load-chisel-local",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -720,7 +549,21 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "planswindsurf-api-client",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -734,7 +577,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -748,7 +591,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -762,7 +605,21 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_cdef",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -776,7 +633,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -790,7 +647,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -804,7 +661,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -818,7 +675,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -832,7 +689,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -846,7 +703,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -860,7 +717,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -874,7 +731,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -888,8 +745,22 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_IN_NON_VSCODE_TERMINALS",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -902,7 +773,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -916,7 +787,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -930,7 +801,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -944,7 +815,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -958,7 +829,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -972,7 +843,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -986,8 +857,22 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_restorationinternal",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1000,7 +885,21 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_segmentationassertion",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1014,7 +913,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1028,7 +927,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1042,7 +941,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1056,7 +955,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1070,7 +969,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1084,7 +983,49 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMain",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enablePage",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSecurity",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1098,7 +1039,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1112,7 +1053,7 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1126,7 +1067,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1140,7 +1081,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1154,7 +1095,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_control",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1168,7 +1123,35 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_decidedpath",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_guidance",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1182,7 +1165,63 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_iddevin",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_idsk",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_logic",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_logs",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1196,7 +1235,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1210,7 +1249,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1224,7 +1263,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_setuplocal",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1238,7 +1291,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1252,7 +1305,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1266,11 +1319,13 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
-      "platforms": []
+      "platforms": [
+        "darwin"
+      ]
     },
     {
       "category": "agent_mode",
@@ -1278,7 +1333,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1292,7 +1347,35 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_tools",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "Connector_Punctuation",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1306,7 +1389,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1320,7 +1403,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1334,7 +1417,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1348,7 +1431,49 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_elicitation",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_event_typeschisel",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_list_servers",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1362,7 +1487,49 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_mentions",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_prompts",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_read_resource",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1376,7 +1543,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1390,7 +1557,105 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_serversmemory",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_serversstateconfig",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_sink",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_sources",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_to_dedicated_file",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_tool",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_writer",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1404,7 +1669,77 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "subagent_completion_notification",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "subagent_contextwriting",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "subagent_generalagent",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "subagent_heads",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "subagent_interrupted_notification",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1418,7 +1753,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1432,7 +1767,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1446,7 +1781,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1460,7 +1795,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1474,7 +1809,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1488,7 +1823,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1502,7 +1837,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1516,7 +1851,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_call_contentchisel",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1530,7 +1879,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1544,7 +1893,63 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_call_json",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_call_record",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_call_shapedsubagent",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_call_update_json",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1558,7 +1963,35 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_callfunction_callinvoke",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_calls_json",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1572,7 +2005,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1586,7 +2019,35 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_definitionshide_from_exportinvalid",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_failuremid",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1600,7 +2061,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_input",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1614,7 +2089,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1628,7 +2103,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_judgmentchisel",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1642,7 +2131,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1656,7 +2145,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1670,7 +2159,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1684,7 +2173,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_namearguments",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1698,7 +2201,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1712,7 +2215,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_namepath",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1726,7 +2243,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_namesnotequerypaths",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1740,7 +2271,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1754,7 +2285,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1768,7 +2299,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1782,7 +2313,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_pipeline",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1796,7 +2341,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1810,7 +2355,35 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_response",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "libexec/devin-telemetry",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_restrictionsassertion",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1824,7 +2397,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_result_timing",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1838,7 +2425,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_search__",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1852,7 +2453,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_searchdevin",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1866,7 +2481,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1880,7 +2495,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1894,7 +2509,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1908,21 +2523,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "bin/devin",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "mcp_serversdisable_fast_contextcascade_web_search_enabledfetched_atallowed_model_uidsallowed_",
-      "score": 14,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1936,7 +2537,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "capability",
+      "value": "web_search_resultsaction",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1950,7 +2565,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1964,7 +2579,21 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "plan_entitlement",
+      "value": "available for prompt evaluatorAsyncFileCompactor",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1978,8 +2607,22 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "API_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1992,7 +2635,21 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "DEVIN_REMOTE_SESSION_TOKEN",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2006,7 +2663,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2020,7 +2677,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2034,7 +2691,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2048,7 +2705,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2062,7 +2719,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2076,7 +2733,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2090,7 +2747,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2104,8 +2761,22 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "ENABLE_IN_NON_VSCODE_TERMINALS",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2118,7 +2789,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2132,7 +2803,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2146,7 +2817,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2160,7 +2831,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2174,7 +2845,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2188,7 +2859,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2202,7 +2873,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2216,7 +2887,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2230,7 +2901,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2244,7 +2915,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2258,8 +2929,36 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "libexec/devin-telemetry",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "OPENAI_API_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "STARSHIP_SESSION_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2272,7 +2971,7 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
+      "diffStatus": "BASELINE",
       "filePath": "bin/devin",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2283,35 +2982,23 @@
   ],
   "historicalSeenHashes": [],
   "historicalSeenUrls": [],
-  "stringBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "stringHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlBaseline": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
-  "urlHistory": {
-    "schema": 2,
-    "encoding": "gzip+base64",
-    "count": 0,
-    "data": "H4sIAAAAAAACAwMAAAAAAAAAAAA="
-  },
+  "stringBaseline": null,
+  "stringHistory": null,
+  "urlBaseline": null,
+  "urlHistory": null,
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 9911,
-    "peakMemoryMb": 100
+    "executionTimeMs": 9667,
+    "peakMemoryMb": 93
   },
-  "knownSignals": {}
+  "knownSignals": {},
+  "availableTargets": [
+    "darwin-arm64",
+    "darwin-x64",
+    "win32-x64",
+    "win32-arm64"
+  ],
+  "analyzedTarget": "darwin-arm64",
+  "analyzedChecksum": "sha256:0aba8924136a5c7ed5eb88b7ea8961e10433061a4e8b4aa6bf8cf9dba2caa54f"
 }
