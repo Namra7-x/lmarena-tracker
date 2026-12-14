@@ -39,6 +39,7 @@ import {
 import { checkpointState } from '../state/checkpoint.mjs';
 import { downloadArtifact } from '../acquisition/downloader.mjs';
 import { matchesNativeExecutable } from '../extraction/archive.mjs';
+import { decodeResource, releaseMetadata, resourceBudget } from '../extraction/resources.mjs';
 import { extractArtifact } from '../extraction/dispatcher.mjs';
 import { extractStrings } from '../extraction/strings.mjs';
 import { extractApplicationUrls } from '../extraction/urls.mjs';
@@ -496,6 +497,7 @@ export async function performScan(componentId, options = {}) {
   const aliases = new Map();
   const inventory = [];
   let ignoredFiles = 0;
+  let resources = resourceBudget();
 
   for (const artifact of alternatives) {
     selectedArtifacts.push(artifact);
@@ -534,7 +536,9 @@ export async function performScan(componentId, options = {}) {
       const platform = platformFromTarget(artifact.target);
       let nativePayload = false;
 
-      for (const file of files || []) {
+      resources = resourceBudget();
+      const work = [...files];
+      for (const file of work) {
         let fileBuf = file?.buffer || null;
         if (!fileBuf && file?.fullPath && fs.existsSync(file.fullPath)) {
           try {
@@ -583,6 +587,15 @@ export async function performScan(componentId, options = {}) {
         platformsWithFiles.add(platform);
         analyzedFileCount++;
 
+        const decoded = decodeResource(file.path, fileBuf, resources);
+        if (decoded) {
+          work.push(decoded);
+          continue;
+        }
+        const label = releaseMetadata(file.path, fileBuf, resources);
+        if (label) inventory.at(-1).label = label;
+        if (fileBuf.subarray(0, 8).toString() === 'bplist00') continue;
+
         // URL / endpoint scanner works on text and binary buffers.
         try {
           const fileUrls = extractApplicationUrls(fileBuf);
@@ -592,10 +605,7 @@ export async function performScan(componentId, options = {}) {
             if (!existing) {
               allExtractedUrls.set(item.url, { ...item, platforms: [platform] });
             } else {
-              for (const file of finding.filePaths || [finding.filePath]) {
-      if (file && !existing.filePaths.includes(file)) existing.filePaths.push(file);
-    }
-    existing.platforms = Array.from(new Set([...(existing.platforms || []), platform]));
+              existing.platforms = Array.from(new Set([...existing.platforms, platform]));
             }
           }
         } catch {
@@ -636,11 +646,14 @@ export async function performScan(componentId, options = {}) {
         }
 
         // JavaScript AST (skip third-party node_modules AST churn for speed & precision; text strings are still collected)
-        if (/\.(?:js|mjs|cjs)$/i.test(file.path) && !isThirdPartyPath(file.path)) {
+        if (/\.(?:[cm]?js|[jt]sx?)$/i.test(file.path) && !isThirdPartyPath(file.path)) {
           try {
             const jsCode = fileBuf.toString('utf8');
             const extracted = extractSignalsFromAst(jsCode, file.path);
-            analyzerStatus.acornAst = 'completed';
+            const parser = extracted.parser || 'failed';
+            resources.parsers[parser]++;
+            if (parser === 'babel') analyzerStatus.babelAst = 'completed';
+            if (parser === 'acorn') analyzerStatus.acornAst = 'completed';
             for (const finding of extracted || []) {
               finding.platforms = Array.from(new Set([...(finding.platforms || []), platform]));
               finding.filePath = finding.filePath || file.path;
@@ -654,7 +667,7 @@ export async function performScan(componentId, options = {}) {
               unknownCandidates.push(unknown);
             }
           } catch {
-            analyzerStatus.acornAst = 'failed';
+            resources.parsers.failed++;
           }
         }
 
@@ -768,7 +781,9 @@ export async function performScan(componentId, options = {}) {
   const previousStrings = masterState.lastVersionStrings ?? decodeStringSet(baseline.stringBaseline);
   const previousTarget = masterState.inventory?.[0]?.target || baseline.analyzedTarget;
   const target = selectedArtifacts[0]?.target;
-  const note = comparisonNote(previousTarget, target, previousStrings.length, currentCleanStrings.length);
+  const note = comparisonNote(previousTarget, target, previousStrings.length, currentCleanStrings.length) ||
+    (baseline.analyzerStatus?.asar === 'completed' && !baseline.alignedAsar
+      ? 'Electron archive alignment changed. Text differences may reflect improved extraction.' : null);
   if (note) console.log('Comparison skipped:', note);
   const stringHistory = mergeStringSets(
     stringHistoryFromState(baseline, baseline.historicalSeenHashes || []),
@@ -939,6 +954,7 @@ export async function performScan(componentId, options = {}) {
   coverage.selectedTargets = selectedArtifacts.map(a => a.target);
   coverage.attempts = attempts;
   coverage.ignoredFiles = ignoredFiles;
+  coverage.resources = resources;
   coverage.duplicateFiles = inventory.length - analyzedFileCount;
   if (!currentCleanStrings.length && !directFindings.length) {
     extractionGaps.push('No usable strings or structured product data');
@@ -968,7 +984,7 @@ export async function performScan(componentId, options = {}) {
     (options.fetchUpdates || process.env.GITHUB_ACTIONS === 'true')
     ? await (options.fetchUpdates || publicUpdates)(componentId, baseline.version, candidate.version) : null;
   const brief = releaseBrief({ current: currentCleanStrings, previous: previousStrings, note, stringDiff,
-    inventory, fileDiff, metadata: collector.stringMeta, updates });
+    inventory, fileDiff, previousInventory: masterState.inventory, metadata: collector.stringMeta, updates });
   const reportBundle = generateReportBundle(scanReportsDir, {
     scanId,
     componentId,
@@ -1194,6 +1210,7 @@ export async function performScan(componentId, options = {}) {
     observedVersion: candidate.version,
     scannedVersion: canAdvance ? candidate.version : baseline.scannedVersion,
     availableTargets: canAdvance ? coverage.availableTargets : baseline.availableTargets,
+    alignedAsar: canAdvance ? analyzerStatus.asar === 'completed' : baseline.alignedAsar,
     analyzedTarget: canAdvance ? selectedArtifacts[0].target : baseline.analyzedTarget,
     analyzedChecksum: canAdvance ? selectedArtifacts[0].checksum : baseline.analyzedChecksum,
     deliveredVersion: canAdvance && !baselineOnly ? candidate.version : (baseline.deliveredVersion || null),

@@ -46,7 +46,7 @@ const SEVEN_ZIP_INCLUDE_PATTERNS = [
   '*.asar.unpacked/*',
   '*/MacOS/*',
   '*MacOS*',
-  '*.plist',
+  '*.plist', '*.gz', '*.br', '*.lz4', '*.zst', '*.zstd', '*.sqlite', '*.db',
   '*.hfs',
   '*.pkg',
   '*.tar',
@@ -210,7 +210,7 @@ export function getFilePriority(filePath, buffer = null) {
       lower.endsWith('.ps1') || lower.endsWith('.yml') || lower.endsWith('.yaml') ||
       lower.endsWith('manifest') || lower.endsWith('.md') || lower.endsWith('.txt') ||
       lower.endsWith('.env') || lower.endsWith('.toml') || lower.endsWith('.js') ||
-      lower.endsWith('.mjs') || lower.endsWith('.cjs') || lower.endsWith('.ts') ||
+      lower.endsWith('.mjs') || lower.endsWith('.cjs') || /\.[jt]sx?$/.test(lower) ||
       lower.endsWith('.html') || lower.endsWith('.htm')) {
     return 1;
   }
@@ -507,7 +507,7 @@ export function stageMacBundle(mount, destination, options = {}) {
   const result = walkExtractedFiles(mount, {
     lazyDisk: true,
     include: file => /\.app\/Contents\//i.test(file) && !file.includes('/_CodeSignature/') &&
-      (/\/Contents\/MacOS\//i.test(file) || /\.(asar|js|mjs|cjs|map|json|plist|html|toml|yaml|yml|wasm|node)$/i.test(file)),
+      (/\/Contents\/MacOS\//i.test(file) || /\.(asar|[cm]?js|[jt]sx?|gz|br|lz4|zst|zstd|sqlite|db|map|json|plist|html|toml|yaml|yml|wasm|node)$/i.test(file)),
   });
   for (const file of result.files) {
     if (file.buffer) continue;

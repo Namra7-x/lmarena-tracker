@@ -6,6 +6,8 @@
  * A/B experiments, internal RPCs, and unknown candidates with exact source offsets.
  */
 
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 import * as acorn from 'acorn';
 import * as walk from 'acorn-walk';
 import {
@@ -168,7 +170,7 @@ function stripJsxTags(code) {
 /**
  * Safely parse JavaScript code into an AST with module, script, CommonJS, and JSX fallback.
  */
-export function parseJsAst(code) {
+export function parseJsAst(code, filePath = '') {
   if (!code || typeof code !== 'string') return null;
 
   const baseOptions = {
@@ -188,7 +190,21 @@ export function parseJsAst(code) {
     try {
       return acorn.parse(code, { ...baseOptions, sourceType: 'script' });
     } catch {
-      // 3. Try JSX-stripped fallback
+      // Parse TS/JSX without stripping tags or shifting source offsets.
+      // Load Babel only when both fast paths failed on a bounded file.
+      if (code.length <= 2_000_000) {
+        try {
+          const plugins = ['estree', 'typescript'];
+          if (!/\.ts$/i.test(filePath)) plugins.push('jsx');
+          const { program } = require('@babel/parser').parse(code, {
+            sourceType: 'unambiguous', plugins, allowReturnOutsideFunction: true,
+            attachComment: false,
+          });
+          program.parser = 'babel';
+          return program;
+        } catch { /* Keep the existing JSX fallback for small JS bundles. */ }
+      } else return null;
+      if (/\.tsx?$/i.test(filePath)) return null;
       try {
         const sanitized = stripJsxTags(code);
         return acorn.parse(sanitized, { ...baseOptions, sourceType: 'module' });
@@ -244,7 +260,7 @@ export function foldBinaryExpression(node) {
 export function extractSignalsFromAst(code, filePath = '') {
   if (!code || typeof code !== 'string') return [];
 
-  const ast = parseJsAst(code);
+  const ast = parseJsAst(code, filePath);
   if (!ast) return [];
 
   const findings = [];
@@ -316,6 +332,19 @@ export function extractSignalsFromAst(code, filePath = '') {
     });
   }
 
+  // acorn-walk has no built-in visitors for TS wrappers and JSX children.
+  const visitors = ast.parser === 'babel' ? new Proxy(walk.base, {
+    get(base, type) {
+      return base[type] || ((node, state, visit) => {
+        for (const value of Object.values(node)) {
+          for (const child of Array.isArray(value) ? value : [value]) {
+            if (typeof child?.type === 'string') visit(child, state);
+          }
+        }
+      });
+    },
+  }) : walk.base;
+
   // Pre-pass: collect meaningful local string constant declarations (>= 3 char identifier names)
   // Skipping 1-2 char minified bindings prevents cross-function variable bleed in bundles.
   walk.simple(ast, {
@@ -327,7 +356,7 @@ export function extractSignalsFromAst(code, filePath = '') {
         }
       }
     },
-  });
+  }, visitors);
 
   walk.simple(ast, {
     // 1. Folded Binary Additions (e.g. "https://api." + "example.com")
@@ -834,7 +863,8 @@ export function extractSignalsFromAst(code, filePath = '') {
         }
       }
     },
-  });
+  }, visitors);
+  findings.parser = ast.parser || 'acorn';
 
   // Attach unknownCandidates array directly to findings so callers can access both without breaking array interface
   findings.unknownCandidates = unknownCandidates;

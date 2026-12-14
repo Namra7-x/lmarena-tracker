@@ -51,11 +51,17 @@ export function formatCompletionMessage(data) {
   } else if (brief?.samples.length) {
     rows.push('<b>' + escapeHtml(brief.label) + '</b>');
     rows.push('<blockquote>' + brief.samples.slice(0, 2).map(s => text(s, 120)).join('\n') + '</blockquote>');
+  } else if (brief?.evidence?.length) {
+    rows.push('<b>File changes</b>');
+    for (const item of brief.evidence.slice(0, 2)) rows.push('• ' + text(item, 128));
   } else if (!coverage?.comparisonNote) {
     rows.push('No verified model, pricing or feature changes.');
   }
   if (coverage?.comparisonNote) rows.push('<i>' + escapeHtml(coverage.comparisonNote) + '</i>');
   if (brief) rows.push('', '<code>' + escapeHtml(brief.stats) + '</code>');
+  const readers = coverage?.resources;
+  const skipped = readers && readers.failed + readers.limited + readers.parsers.failed;
+  if (skipped) rows.push('Optional checks incomplete · ' + skipped + ' (see scan-summary.txt)');
   if (fileCount) rows.push('📎 ' + fileCount + ' files attached');
   return rows.join('\n');
 }

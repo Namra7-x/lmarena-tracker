@@ -44,8 +44,12 @@ export function validateAsarHeader(buffer) {
     return { valid: false, reason: `ASAR header extends beyond buffer (${headerEnd} > ${buffer.length})` };
   }
 
-  // 5. Pickle padding consistency: payloadBaseOffset must not exceed 8 + pickleHeaderSize
-  if (headerEnd > 8 + pickleHeaderSize + 8) {
+  // Chromium aligns the JSON string to four bytes. Offsets start after
+  // the whole Pickle, including padding. Accept legacy unpadded archives.
+  const payloadBaseOffset = 8 + pickleHeaderSize;
+  const padding = payloadBaseOffset - headerEnd;
+  if (pickleHeaderSize !== pickleObjSize + 4 || payloadBaseOffset > buffer.length ||
+      padding < 0 || padding > 3 || (padding && payloadBaseOffset % 4 !== 0)) {
     return { valid: false, reason: 'JSON header exceeds Pickle envelope size' };
   }
 
@@ -61,7 +65,7 @@ export function validateAsarHeader(buffer) {
     jsonLen,
     headerStart,
     headerEnd,
-    payloadBaseOffset: headerEnd,
+    payloadBaseOffset,
   };
 }
 

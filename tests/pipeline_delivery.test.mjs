@@ -153,9 +153,9 @@ test('scan sends six separate reports, edits one message, advances state, and do
     assert.equal(result.coverageState, 'COMPLETE');
     assert.equal(result.delivery.status, 'DELIVERED');
     assert.equal(result.pendingDelivery, null);
-    assert.equal(tg.documents.length, 6);
+    assert.equal(tg.documents.length, 7);
     assert.deepEqual(tg.documents.map(d => d.name), result.reportBundle.reportFiles.map(file => path.basename(file)));
-    assert.match(tg.edits[0].text, /6 files attached/);
+    assert.match(tg.edits[0].text, /7 files attached/);
     assert.equal(tg.messages.length, 1);
     assert.equal(tg.edits.length, 1);
     assert.equal(tg.edits[0].id, 1);
@@ -164,6 +164,7 @@ test('scan sends six separate reports, edits one message, advances state, and do
     assert.deepEqual(
       result.reportBundle.reportFiles.map(file => path.basename(file)).sort(),
       [
+        'changes.txt',
         'diff.txt',
         'leaks.txt',
         'models-and-pricing.txt',
@@ -473,7 +474,7 @@ test('a failed package falls back to a clean build and records actual coverage',
   assert.deepEqual(result.coverage.selectedTargets, ['win32-x64']);
   assert.equal(result.coverage.attempts.length, 1);
   assert.ok(!result.stringDiff.added.includes('enable_wrong_feature'));
-  assert.equal(tg.documents.length, 6);
+  assert.equal(tg.documents.length, 7);
   assert.match(tg.edits[0].text, /Windows/);
   const summary = fs.readFileSync(path.join(reportsDir, result.scanId, 'scan-summary.txt'), 'utf8');
   assert.match(summary, /Fallback reason: .*fixture error/);
@@ -584,7 +585,7 @@ test('Antigravity Insiders resets across platforms, then reports a genuine defau
   assert.doesNotMatch(tg.edits.at(-1).text, /Aurora/);
   await scan('1.0.20261216010035', 'darwin-arm64', true);
   assert.doesNotMatch(tg.edits.at(-1).text, /agentic flow/);
-  assert.equal(tg.documents.length, 6 + 7 + 6);
+  assert.equal(tg.documents.length, 7 * 3);
 });
 
 test('failed final edit resumes on the original message without repeating the document', async t => {
@@ -646,11 +647,11 @@ test('archived delivery restores only missing reports and verifies the original 
   fs.writeFileSync(manifestFile, manifest);
   tg.failDocuments.add('urls.txt');
   await assert.rejects(restore(), /Failed to restore urls.txt/);
-  assert.deepEqual(tg.documents.map(d => d.name), ['leaks.txt', 'diff.txt', 'strings.txt']);
+  assert.deepEqual(tg.documents.map(d => d.name), ['changes.txt', 'leaks.txt', 'diff.txt', 'strings.txt']);
   tg.failDocuments.clear();
   assert.deepEqual(await restore(), ['urls.txt', 'models-and-pricing.txt', 'scan-summary.txt']);
   assert.deepEqual(await restore(), []);
-  assert.equal(tg.documents.length, 6);
+  assert.equal(tg.documents.length, 7);
   assert.equal(tg.messages.length + tg.edits.length, 0);
   const restored = loadComponentState(stateDir, COMPONENT);
   assert.deepEqual(restored.releaseHistory, state.releaseHistory);
@@ -683,4 +684,56 @@ test('a metadata-only npm archive cannot replace the native CLI baseline', async
   assert.equal(result.coverageState, 'PARTIAL');
   assert.match(result.coverage.attempts[0], /No matching native executable/);
   assert.equal(loadComponentState(stateDir, COMPONENT).lastSuccessfulScan, null);
+});
+
+test('compressed release notes and repeated links survive a complete seven-document delivery', async t => {
+  const { gzipSync } = await import('node:zlib');
+  const { root, stateDir, reportsDir } = makeTempDirs('resource-release');
+  t.after(() => cleanup(root));
+  const tg = new FakeTelegram();
+  const result = await performScan(COMPONENT, {
+    candidate: makeCandidate('3.1.0'), stateDir, reportsDir, telegramClient: tg,
+    downloadArtifact: makeDownloader(), extractArtifact: () => ({
+      status: { coverageState: 'COMPLETE', analyzers: {} },
+      files: [
+        { path: 'first.txt', priority: 1, buffer: Buffer.from('https://openai.com/news') },
+        { path: 'second.txt', priority: 1, buffer: Buffer.from('https://openai.com/news\nhttps://openai.com/releases') },
+        { path: 'notes.txt.gz', priority: 3, buffer: gzipSync('Select a new layout for your workspace.') },
+        { path: 'broken.json.gz', priority: 3, buffer: Buffer.from('bad') },
+      ],
+    }),
+  });
+  assert.equal(result.delivery.status, 'DELIVERED');
+  assert.equal(tg.documents.length, 7);
+  const report = name => fs.readFileSync(path.join(reportsDir, result.scanId, name), 'utf8');
+  assert.match(report('changes.txt'), /Select a new layout/);
+  assert.match(report('urls.txt'), /openai.com\/releases/);
+  assert.match(report('scan-summary.txt'), /1 decompressed, 0 package manifests, 1 failed/);
+  assert.match(tg.edits[0].text, /Optional checks incomplete/);
+});
+
+test('a legacy Electron baseline refreshes silently once and never masks a new version', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('asar-baseline');
+  t.after(() => cleanup(root));
+  const candidate = makeCandidate('3.2.0');
+  const tg = new FakeTelegram();
+  const scan = () => performScan(COMPONENT, {
+    stateDir, reportsDir, candidate, telegramClient: tg, baselineOnly: true,
+    downloadArtifact: makeDownloader(), extractArtifact: () => {
+      const result = makeExtractor()();
+      result.status.analyzers.asar = 'completed';
+      return result;
+    },
+  });
+  await scan();
+  const legacy = loadComponentState(stateDir, COMPONENT);
+  delete legacy.alignedAsar;
+  fs.writeFileSync(path.join(stateDir, COMPONENT + '.json'), JSON.stringify(legacy));
+  const check = version => detectChanges(null, { components: [COMPONENT], stateDir, migrateTargets: true,
+    fetcher: async () => makeCandidate(version) });
+  assert.ok((await check('3.2.0'))[0].baselineOnly);
+  assert.ok(!(await check('3.3.0'))[0].baselineOnly);
+  await scan();
+  assert.deepEqual(await check('3.2.0'), []);
+  assert.equal(tg.messages.length + tg.documents.length, 0);
 });

@@ -716,6 +716,13 @@ export function generateReportBundle(outputDir, scanData) {
   summaryContent += `Available: ${(coverage.availableTargets || []).join(', ')}\n`;
   summaryContent += `Selected:  ${(coverage.selectedTargets || []).join(', ')}\n`;
   summaryContent += `Analyzed: ${coverage.analyzedFiles || 0} unique files, ${coverage.duplicateFiles || 0} duplicates, ${coverage.ignoredFiles || 0} excluded resources\n`;
+  const readers = coverage.resources;
+  if (readers) {
+    const { acorn, babel, failed } = readers.parsers;
+    summaryContent += `Code parsing · Acorn ${acorn}, Babel ${babel}, unparsed ${failed}\n`;
+    summaryContent += `Optional readers · ${readers.decoded} decompressed, ${readers.packages} package manifests, ${readers.failed} failed, ${readers.limited} limited\n`;
+    if (readers.metadata.length) summaryContent += 'Packaged metadata (sample)\n' + readers.metadata.join('\n') + '\n';
+  }
   for (const attempt of coverage.attempts || []) summaryContent += `Fallback reason: ${attempt}\n`;
   summaryContent += 'Product references do not establish public availability.\n\n';
   fs.writeFileSync(path.join(outputDir, 'file-inventory.jsonl'), inventory.map(f => JSON.stringify(f)).join('\n'));
@@ -758,7 +765,7 @@ export function generateReportBundle(outputDir, scanData) {
 
   const highlights = scanData.highlights || [];
   const file = path.join(outputDir, 'changes.txt');
-  if ((highlights.length && !coverage.comparisonNote) || brief?.updates || brief?.samples.length) {
+  if (brief || (highlights.length && !coverage.comparisonNote)) {
     const details = highlights.length && !coverage.comparisonNote
       ? changesReport(scanData.componentName || componentId, version, coverage.selectedTargets?.[0] || '', highlights)
       : intro;

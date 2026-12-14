@@ -184,7 +184,9 @@ export async function detectChanges(familyId = null, options = {}) {
         return;
       }
 
-      if (options.migrateTargets && !baseline?.analyzedTarget && baseline?.scannedVersion === candidate.version &&
+      const refreshAsar = baseline?.analyzerStatus?.asar === 'completed' &&
+        !baseline.alignedAsar && candidate.releaseId === baseline.releaseId;
+      if (options.migrateTargets && (!baseline?.analyzedTarget || refreshAsar) && baseline?.scannedVersion === candidate.version &&
           baseline.version === candidate.version && !pending && baseline.coverageState === 'COMPLETE') {
         migrations.push({ componentId: compId, family: COMPONENTS[compId].family, candidate, baseline, classification,
           baselineOnly: true, skipAlert: true });

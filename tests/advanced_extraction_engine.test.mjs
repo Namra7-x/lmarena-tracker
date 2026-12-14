@@ -28,7 +28,7 @@ function createMockAsar(filesObj = { 'index.js': { size: 12, offset: '0' } }, pa
   const payloadBuf = Buffer.from(payloadStr, 'utf8');
 
   const jsonLen = jsonBuf.length;
-  const pickleObjSize = jsonLen;
+  const pickleObjSize = jsonLen + 4;
   const pickleHeaderSize = pickleObjSize + 4;
 
   const header = Buffer.alloc(16);
