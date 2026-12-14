@@ -38,7 +38,8 @@ on:
     - cron: '*/5 * * * *'
 
 concurrency:
-  group: reverse-tracker
+  # Audits only read state. Keep them out of the queue for scheduled writes.
+  group: ${{ inputs.audit_sources && 'reverse-tracker-audit' || 'reverse-tracker' }}
   cancel-in-progress: false
 
 env:

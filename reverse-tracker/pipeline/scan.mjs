@@ -38,7 +38,7 @@ import {
 } from '../state/baseline.mjs';
 import { checkpointState } from '../state/checkpoint.mjs';
 import { downloadArtifact } from '../acquisition/downloader.mjs';
-import { isMachOBinary, isPeExecutable } from '../extraction/archive.mjs';
+import { matchesNativeExecutable } from '../extraction/archive.mjs';
 import { extractArtifact } from '../extraction/dispatcher.mjs';
 import { extractStrings } from '../extraction/strings.mjs';
 import { extractApplicationUrls } from '../extraction/urls.mjs';
@@ -534,7 +534,7 @@ export async function performScan(componentId, options = {}) {
         }
         if (!fileBuf || fileBuf.length === 0) continue;
 
-        if (artifact.nativePackage && (platform === 'darwin' ? isMachOBinary(fileBuf) : isPeExecutable(fileBuf))) {
+        if (artifact.nativePackage && matchesNativeExecutable(fileBuf, artifact.target)) {
           nativePayload = true;
           file.priority = 2;
         }

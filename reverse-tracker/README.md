@@ -4,15 +4,36 @@ The external scheduler already sends a repository dispatch every minute. Release
 
 GitHub Actions checks registered sources and has a five-minute backup schedule. The workflow serializes state writers. GitHub can delay runs or replace pending ticks while a scan is running. A poll sees the newest version offered by each adapter and cannot guarantee capture of every intermediate release.
 
-## Build selection
+## Products and release sources
 
-- Codex Desktop uses its published universal Mac DMG on a macOS runner. Claude Desktop uses the release ZIP matching the selected manifest version.
-- CLIs prefer a native Apple Silicon package, then Linux x64 and Windows x64. Ubuntu can read these archives and binary data without running the downloaded applications.
-- Antigravity Desktop checks the newest stable Hub release. It checks Mac and Windows installers for that exact build in parallel, preferring Apple Silicon, Windows x64, Intel Mac and Windows ARM64 in that order. It never waits for Linux. If neither platform is available, the next tick retries. The first switch from Linux refreshes the comparison history silently.
-- Other desktop clients prefer a Mac archive or Linux tarball. Cursor prefers native Mac extraction because its Windows installer can yield only setup resources and some AppImages fail to unpack.
-- If unpacking fails before analysis, the tracker tries alternatives from the same release, up to three operating systems. A partial analysis cannot replace the prior baseline. Only one successful build is analyzed. A platform change can introduce differences unrelated to a product release.
+The tracker covers seven desktop applications and seven CLIs. Six routing groups send results to Telegram. The Other group contains two separate publishers, OpenCode and Factory.
 
-The pipeline inspects supported archive contents, Electron resources, JavaScript structure, source maps, JSON catalogs and readable strings from compiled files. A reference or a bundled default does not establish that a feature is live. Server-only functionality and unsupported formats may be invisible.
+| Publisher | Product | Release metadata and download | Eligible native builds |
+| --- | --- | --- | --- |
+| OpenAI | Codex Desktop | [Codex distribution](https://persistent.oaistatic.com/codex-app-prod/Codex.dmg), HTTP build date | Mac universal DMG |
+| OpenAI | Codex CLI | [@openai/codex](https://www.npmjs.com/package/@openai/codex), newer of latest and alpha, exact native npm tarball | Mac, Windows |
+| Anthropic | Claude Desktop | [Universal Mac update feed](https://downloads.claude.ai/releases/darwin/universal/RELEASES.json), current release ZIP | Mac universal |
+| Anthropic | Claude Code | [Release channel](https://downloads.claude.ai/claude-code-releases/latest) and [npm](https://www.npmjs.com/package/@anthropic-ai/claude-code) latest and next. Use the matching manifest or native package | Mac, Windows |
+| Google | Gemini Desktop | [Mac](https://gemini.google/download/mac/) and [Windows](https://gemini.google/download/windows/) redirects, newest dated installer | Mac ARM64, Windows x64 |
+| Google | Antigravity Desktop | [Hub updater](https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/releases), newest stable version and execution ID in the public distribution bucket | Mac, Windows |
+| Google | Antigravity Insiders | Timestamp-based discovery in the antigravity-public bucket. Windows publication is currently required for discovery | Mac ARM64 ZIP, Windows x64 EXE |
+| Google | Antigravity CLI | [Mac](https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/darwin_arm64.json) and [Windows](https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/windows_amd64.json) updater manifests | Mac ARM64, Windows x64 |
+| Cursor | Cursor Desktop | [Stable download API](https://cursor.com/api/download?platform=darwin-arm64&releaseTrack=stable), newest published version | Mac, Windows |
+| Cursor | Cursor CLI | [Shell](https://cursor.com/install) and [PowerShell](https://cursor.com/install?win32=true) installer text, versioned archive on downloads.cursor.com | Mac, Windows x64 |
+| Cognition | Devin Desktop | [Windsurf download redirects](https://windsurf.com/api/windsurf/download-redirect?build=darwin-arm64-dmg&isNext=false), newest stable installer | Mac, Windows |
+| Cognition | Devin CLI | [Devin release manifest](https://static.devin.ai/cli/current/manifest.json) | Mac, Windows |
+| OpenCode | OpenCode CLI v2 | [@opencode/cli](https://www.npmjs.com/package/@opencode/cli) latest and matching native packages | Mac, Windows |
+| Factory | Droid CLI | [droid](https://www.npmjs.com/package/droid) latest, binaries and SHA-256 sidecars on downloads.factory.ai | Mac, Windows x64 |
+
+## Build selection and verification
+
+Each version gets one successful analysis. Among matching builds the preference is Apple Silicon, Windows x64, Intel Mac, then Windows ARM64 where offered. A universal Mac build serves both Mac architectures. An unavailable or incomplete package can fall back to another eligible build of that release. A Windows-only feature can be absent from the Mac build and vice versa.
+
+Ubuntu runs the release checks and can read Mac and Windows archives. Native Mac runners mount DMGs read-only with hdiutil. The tracker never selects a Linux product build. The first migration from a known Linux build to a supported target on the same version refreshes the baseline silently.
+
+Run the manual workflow with `audit_sources` enabled to check the feeds, download redirects and HTTP headers without sending messages or changing state. It checks the recorded Insiders build because the adapter has no authoritative release index. The audit reports whether a digest is advertised. Actual downloads check the digest where supplied. A local SHA-256 records file identity only. The check cannot establish ownership of every endpoint, prove an unpublished version exists or validate code signatures.
+
+The pipeline inspects supported archives with 7-Zip, tar and in-process readers, Electron ASARs, JavaScript syntax trees, source maps, JSON catalogs and readable text from compiled files. The source adapters and evidence rules are product-specific. Findings are references in distributed files. They do not prove public availability. Server-side changes, protected content and unsupported formats may be invisible.
 
 ## Results and retries
 
@@ -31,7 +52,7 @@ To recover a missed attachment during the 14-day retention period, manually run 
 From the repository root with Node 22, run `npm ci` and then
 
 ```sh
-node --test tests/pipeline_delivery.test.mjs tests/release_workflow.test.mjs
+node --test tests/pipeline_delivery.test.mjs tests/release_workflow.test.mjs tests/native_releases.test.mjs
 ```
 
 These tests use simulated downloads and Telegram delivery. Manual workflow tests use real Telegram credentials and leave production history untouched. Keep test mode off for routine runs.

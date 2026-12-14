@@ -294,3 +294,38 @@ export function extractZip(buffer) {
 
   return files;
 }
+
+// Platform-specific npm archives must contain an executable for the declared
+// OS and CPU. A DLL, installer script, or MZ prefix alone is insufficient.
+export function matchesNativeExecutable(bytes, target) {
+  if (!bytes || bytes.length < 64) return false;
+  const [os, arch] = target.split('-');
+  if (!['arm64', 'x64'].includes(arch)) return false;
+  if (os === 'win32') {
+    if (!isPeExecutable(bytes)) return false;
+    const offset = bytes.readUInt32LE(0x3c);
+    if (offset < 64 || offset + 24 > bytes.length || bytes.readUInt32LE(offset) !== 0x4550) return false;
+    const flags = bytes.readUInt16LE(offset + 22);
+    const machine = arch === 'arm64' ? 0xaa64 : 0x8664;
+    return bytes.readUInt16LE(offset + 4) === machine && (flags & 0x2002) === 2;
+  }
+  if (os !== 'darwin') return false;
+  const cpu = arch === 'arm64' ? 0x0100000c : 0x01000007;
+  const matchesSlice = offset => offset + 32 <= bytes.length &&
+    bytes.readUInt32LE(offset) === 0xfeedfacf &&
+    bytes.readUInt32LE(offset + 4) === cpu && bytes.readUInt32LE(offset + 12) === 2;
+  if (matchesSlice(0)) return true;
+  const magic = bytes.readUInt32BE(0);
+  if (magic !== MACHO_MAGICS.FAT_32_BE && magic !== MACHO_MAGICS.FAT_64_BE) return false;
+  const wide = magic === MACHO_MAGICS.FAT_64_BE;
+  const stride = wide ? 32 : 20;
+  const count = bytes.readUInt32BE(4);
+  if (count > 64 || 8 + count * stride > bytes.length) return false;
+  for (let i = 0; i < count; i++) {
+    const entry = 8 + i * stride;
+    if (bytes.readUInt32BE(entry) !== cpu) continue;
+    const offset = wide ? Number(bytes.readBigUInt64BE(entry + 8)) : bytes.readUInt32BE(entry + 8);
+    if (matchesSlice(offset)) return true;
+  }
+  return false;
+}

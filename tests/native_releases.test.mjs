@@ -109,3 +109,34 @@ test('audit reports unavailable installers without downloading any app', async t
   });
   await assert.rejects(auditSource('codex-desktop'), /HTTP 503/);
 });
+
+test('the declared platform must agree with executable headers, including universal Mac slices', async () => {
+  const { matchesNativeExecutable: matches } = await import('../reverse-tracker/extraction/archive.mjs');
+  const arm = Buffer.alloc(128);
+  arm.writeUInt32LE(0xfeedfacf);
+  arm.writeUInt32LE(0x0100000c, 4);
+  arm.writeUInt32LE(2, 12);
+  assert.equal(matches(arm, 'darwin-arm64'), true);
+  assert.equal(matches(arm, 'darwin-x64'), false);
+  const universal = Buffer.alloc(256);
+  universal.writeUInt32BE(0xcafebabe);
+  universal.writeUInt32BE(1, 4);
+  universal.writeUInt32BE(0x0100000c, 8);
+  universal.writeUInt32BE(128, 16);
+  arm.copy(universal, 128);
+  assert.equal(matches(universal, 'darwin-arm64'), true);
+  universal.writeUInt32BE(0xffffffff, 16);
+  assert.equal(matches(universal, 'darwin-arm64'), false);
+
+  const exe = Buffer.alloc(512);
+  exe.write('MZ');
+  assert.equal(matches(exe, 'win32-x64'), false);
+  exe.writeUInt32LE(128, 60);
+  exe.write('PE', 128);
+  exe.writeUInt16LE(0x8664, 132);
+  exe.writeUInt16LE(2, 150);
+  assert.equal(matches(exe, 'win32-x64'), true);
+  assert.equal(matches(exe, 'win32-arm64'), false);
+  exe.writeUInt16LE(0x2002, 150);
+  assert.equal(matches(exe, 'win32-x64'), false, 'a DLL is not the application');
+});
