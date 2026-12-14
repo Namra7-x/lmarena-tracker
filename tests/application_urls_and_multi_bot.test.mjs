@@ -174,7 +174,7 @@ test('generateReportBundle produces categorized urls.txt with new endpoints high
   const bundle = generateReportBundle(tmpDir, scanData);
 
   assert.ok(fs.existsSync(path.join(tmpDir, 'urls.txt')));
-  assert.ok(bundle.telegramFiles.some((f) => f.endsWith('urls.txt')), 'urls.txt must be included in telegramFiles');
+  assert.ok(bundle.reportFiles.some((f) => f.endsWith('urls.txt')), 'urls.txt must be included in reportFiles');
 
   const urlsContent = fs.readFileSync(path.join(tmpDir, 'urls.txt'), 'utf8');
   assert.ok(urlsContent.includes('APPLICATION ENDPOINTS & ROUTES INVENTORY'));

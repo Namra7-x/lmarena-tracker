@@ -282,6 +282,7 @@ export class TelegramClient {
         chat_id: this.chatId,
         text: chunk,
         parse_mode: 'HTML',
+        link_preview_options: { is_disabled: true },
         disable_notification: Boolean(options.silent),
         reply_to_message_id: options.replyToMessageId || undefined,
         message_thread_id: threadId || undefined,
@@ -376,6 +377,7 @@ export class TelegramClient {
         ? `${newHtmlText.slice(0, TELEGRAM_TEXT_LIMIT - 20)}\n…`
         : newHtmlText,
       parse_mode: 'HTML',
+      link_preview_options: { is_disabled: true },
     };
 
     try {
@@ -422,6 +424,7 @@ export class TelegramClient {
       `--${boundary}${crlf}Content-Disposition: form-data; name="caption"${crlf}${crlf}${caption.slice(0, 1024)}${crlf}`,
     ];
 
+    if (options.silent) parts.push(`--${boundary}${crlf}Content-Disposition: form-data; name="disable_notification"${crlf}${crlf}true${crlf}`);
     if (threadId) {
       parts.push(`--${boundary}${crlf}Content-Disposition: form-data; name="message_thread_id"${crlf}${crlf}${threadId}${crlf}`);
     }
@@ -483,7 +486,8 @@ export class TelegramClient {
         }
         return data;
       } catch (err) {
-        if (attempt >= maxRetries) throw err;
+        if (endpoint === 'editMessageText' && /message is not modified/i.test(err.message)) return { ok: true };
+        if (attempt >= maxRetries || /failed HTTP 400:/.test(err.message)) throw err;
         await new Promise((r) => setTimeout(r, 1000 * attempt));
       }
     }

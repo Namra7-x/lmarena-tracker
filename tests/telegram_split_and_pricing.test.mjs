@@ -27,23 +27,22 @@ test('long HTML messages split on balanced tags without exceeding Telegram limit
   }
 });
 
-test('completion includes early signals when there are no major or high signals', () => {
+test('completion shows bundled defaults without a score or diagnostic headings', () => {
   const msg = formatCompletionMessage({
     componentName: 'Codex CLI',
     family: 'openai',
     oldVersion: '0.1.0',
     newVersion: '0.2.0',
     scanId: 'CX-20261116-001',
-    moreFindings: [
-      { category: 'feature_flag', value: 'enable_agentic_flow', score: 42 },
+    highlights: [
+      { category: 'feature_flag', value: 'enable_agentic_flow', defaultEnabled: false, score: 42 },
     ],
     leakCount: 1,
     coverage: { coverageState: 'COMPLETE' },
   });
 
-  assert.ok(msg.includes('EARLY SIGNALS'));
-  assert.ok(msg.includes('enable_agentic_flow'));
-  assert.ok(!msg.includes('No early leak signals'));
+  assert.match(msg, /enable agentic flow · default off/);
+  assert.doesNotMatch(msg, /42|EARLY SIGNALS/);
 });
 
 test('pricing tables are extracted from minified JSON and AST catalog objects', () => {

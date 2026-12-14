@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { detectChanges } from '../reverse-tracker/pipeline/detect.mjs';
-import { performScan, selectArtifacts } from '../reverse-tracker/pipeline/scan.mjs';
+import { performScan, selectArtifacts, comparisonNote } from '../reverse-tracker/pipeline/scan.mjs';
 import { loadComponentState } from '../reverse-tracker/state/store.mjs';
 
 // These tests intentionally inject a downloader/extractor so they never touch
@@ -40,7 +40,12 @@ function makeExtractor({ withFlag = false } = {}) {
     const lines = [
       '{"model":"gpt-5-preview","input_price":2.5,"output_price":10,"context_window":200000}',
     ];
-    if (withFlag) lines.push('enable_agentic_flow');
+    if (withFlag) {
+      const data = JSON.parse(lines[0]);
+      data.features = { enable_agentic_flow: true };
+      if (withFlag === 'many') data.models = ['moonflower-preview', 'moonflower-pro', 'moonflower-lite', 'moonflower-mini'];
+      lines[0] = JSON.stringify(data);
+    }
     return {
       files: [
         {
@@ -77,6 +82,7 @@ function makeDownloader() {
 class FakeTelegram {
   constructor() {
     this.messages = [];
+    this.edits = [];
     this.documents = [];
     this.failDocuments = new Set();
   }
@@ -88,6 +94,11 @@ class FakeTelegram {
   async sendMessage(text, options = {}) {
     this.messages.push({ text, options });
     return { ok: true, result: { message_id: this.messages.length } };
+  }
+
+  async editMessageText(id, text) {
+    this.edits.push({ id, text });
+    return { ok: true };
   }
 
   async sendDocument(filePath, caption = '') {
@@ -125,7 +136,7 @@ function cleanup(root) {
   }
 }
 
-test('scan delivers the fixed six-file bundle, advances state, and does not re-alert', async () => {
+test('scan archives six reports, edits one message, advances state, and does not re-alert', async () => {
   const { root, stateDir, reportsDir } = makeTempDirs('happy');
   try {
     await initBaseline(stateDir, '0.1.0');
@@ -142,9 +153,14 @@ test('scan delivers the fixed six-file bundle, advances state, and does not re-a
     assert.equal(result.coverageState, 'COMPLETE');
     assert.equal(result.delivery.status, 'DELIVERED');
     assert.equal(result.pendingDelivery, null);
-    assert.equal(tg.documents.length, 6, 'fixed six-file report bundle');
+    assert.equal(tg.documents.length, 0);
+    assert.equal(tg.messages.length, 1);
+    assert.equal(tg.edits.length, 1);
+    assert.equal(tg.edits[0].id, 1);
+    assert.match(tg.edits[0].text, /previous scan had no usable text/);
+    assert.equal(result.diffResults.newFindings.length + result.stringDiff.added.length, 0);
     assert.deepEqual(
-      tg.documents.map((doc) => doc.name).sort(),
+      result.reportBundle.reportFiles.map(file => path.basename(file)).sort(),
       [
         'diff.txt',
         'leaks.txt',
@@ -161,7 +177,7 @@ test('scan delivers the fixed six-file bundle, advances state, and does not re-a
     assert.equal(state.pendingDelivery, null);
     assert.equal(state.coverageState, 'COMPLETE');
 
-    const alerts = tg.messages.filter((m) => m.text.includes('Version Change'));
+    const alerts = tg.messages.filter((m) => m.text.includes('Checking this build'));
     assert.equal(alerts.length, 1, 'one immediate alert');
 
     const changes = await detectChanges(null, {
@@ -171,7 +187,7 @@ test('scan delivers the fixed six-file bundle, advances state, and does not re-a
     });
     assert.equal(changes.length, 0, 'same release must not re-alert');
     assert.equal(
-      tg.messages.filter((m) => m.text.includes('Version Change')).length,
+      tg.messages.filter((m) => m.text.includes('Checking this build')).length,
       1,
     );
   } finally {
@@ -204,18 +220,18 @@ test('completion and leaks.txt suppress persistent signals and emit NEW leaks on
       extractArtifact: makeExtractor({ withFlag: true }),
     });
 
-    const completion = second.messages.find((m) => m.text.includes('ANALYSIS COMPLETE'));
+    const completion = second.edits[0];
     assert.ok(completion, 'completion message delivered');
     assert.ok(
       !completion.text.includes('gpt-5-preview'),
       'persistent model must not be re-alerted',
     );
     assert.ok(
-      completion.text.includes('enable_agentic_flow'),
+      completion.text.includes('enable agentic flow · default on'),
       'new feature signal is reported',
     );
 
-    const leaksPath = result.reportBundle.telegramFiles.find((file) => file.endsWith('leaks.txt'));
+    const leaksPath = result.reportBundle.reportFiles.find((file) => file.endsWith('leaks.txt'));
     const leaks = fs.readFileSync(leaksPath, 'utf8');
     assert.ok(!leaks.includes('gpt-5-preview'), 'old persistent model must not appear in clean new-only leaks.txt');
     assert.match(leaks, /\[NEW\][\s\S]{0,300}Finding:\s+enable_agentic_flow/);
@@ -230,7 +246,11 @@ test('failed document upload pauses advancement and retries without a second ale
   try {
     await initBaseline(stateDir, '0.1.0');
     const tg = new FakeTelegram();
-    tg.failDocuments.add('leaks.txt');
+    await performScan(COMPONENT, {
+      candidate: makeCandidate('0.1.0'), baselineOnly: true, stateDir, reportsDir,
+      telegramClient: tg, downloadArtifact: makeDownloader(), extractArtifact: makeExtractor(),
+    });
+    tg.failDocuments.add('changes.txt');
 
     const first = await performScan(COMPONENT, {
       candidate: makeCandidate('0.2.0'),
@@ -238,7 +258,7 @@ test('failed document upload pauses advancement and retries without a second ale
       reportsDir,
       telegramClient: tg,
       downloadArtifact: makeDownloader(),
-      extractArtifact: makeExtractor(),
+      extractArtifact: makeExtractor({ withFlag: 'many' }),
     });
     assert.equal(first.coverageState, 'COMPLETE');
     assert.equal(first.delivery.status, 'PARTIAL');
@@ -250,7 +270,7 @@ test('failed document upload pauses advancement and retries without a second ale
     assert.equal(state.alertedVersion, '0.2.0');
     assert.equal(state.pendingDelivery.status, 'DELIVERY_FAILED');
     assert.equal(
-      tg.messages.filter((m) => m.text.includes('Version Change')).length,
+      tg.messages.filter((m) => m.text.includes('Checking this build')).length,
       1,
     );
 
@@ -261,13 +281,17 @@ test('failed document upload pauses advancement and retries without a second ale
       reportsDir,
       telegramClient: tg,
       downloadArtifact: makeDownloader(),
-      extractArtifact: makeExtractor(),
+      extractArtifact: makeExtractor({ withFlag: 'many' }),
     });
     assert.equal(second.delivery.status, 'DELIVERED');
-    assert.equal(tg.documents.length, 6, 'only the missing file should be retried');
+    assert.deepEqual(tg.documents.map(doc => doc.name), ['changes.txt']);
+    assert.match(fs.readFileSync(tg.documents[0].filePath, 'utf8'), /package\/catalog.json/);
+    assert.match(tg.edits[0].text, /Retrying/);
+    assert.match(tg.edits.at(-1).text, /more in changes.txt/);
+    assert.equal(tg.edits.at(-1).id, 1);
     assert.equal(second.pendingDelivery, null);
     assert.equal(
-      tg.messages.filter((m) => m.text.includes('Version Change')).length,
+      tg.messages.filter((m) => m.text.includes('Checking this build')).length,
       1,
       'resume must not re-send the immediate alert',
     );
@@ -305,7 +329,7 @@ test('failed acquisition keeps the alert checkpoint and resumes without alerting
     assert.equal(first.pendingDelivery.status, 'PARTIAL');
     assert.equal(tg.documents.length, 0, 'empty reports must NOT spam Telegram when download fails');
     assert.equal(
-      tg.messages.filter((m) => m.text.includes('Version Change')).length,
+      tg.messages.filter((m) => m.text.includes('Checking this build')).length,
       1,
     );
 
@@ -329,7 +353,7 @@ test('failed acquisition keeps the alert checkpoint and resumes without alerting
     assert.equal(second.coverageState, 'COMPLETE');
     assert.equal(second.pendingDelivery, null);
     assert.equal(
-      tg.messages.filter((m) => m.text.includes('Version Change')).length,
+      tg.messages.filter((m) => m.text.includes('Checking this build')).length,
       1,
       'resume must reuse the existing alert checkpoint',
     );
@@ -447,7 +471,8 @@ test('a failed package falls back to a clean build and records actual coverage',
   assert.deepEqual(result.coverage.selectedTargets, ['linux-x64']);
   assert.equal(result.coverage.attempts.length, 1);
   assert.ok(!result.stringDiff.added.includes('enable_wrong_feature'));
-  assert.equal(tg.documents.length, 6);
+  assert.equal(tg.documents.length, 0);
+  assert.match(tg.edits[0].text, /Linux/);
   const summary = fs.readFileSync(path.join(reportsDir, result.scanId, 'scan-summary.txt'), 'utf8');
   assert.match(summary, /Fallback reason: .*fixture error/);
   assert.match(summary, /Selected: +linux-x64/);
@@ -508,4 +533,90 @@ test('an installer with only empty setup resources falls back without leaking st
   assert.equal(result.coverage.analyzedFiles, 1);
   assert.equal(result.coverage.attempts.length, 1);
   assert.doesNotMatch(fs.readFileSync(path.join(reportsDir, result.scanId, 'file-inventory.jsonl'), 'utf8'), /setup.dat/);
+});
+
+test('Google comparison guards cover the observed December inventories', () => {
+  const mac = 'darwin-arm64';
+  assert.match(comparisonNote(mac, mac, 0, 491785), /no usable text/);
+  assert.match(comparisonNote('win32-x64', mac, 2001, 343596), /Windows/);
+  assert.match(comparisonNote(mac, mac, 2001, 343596), /too much/);
+  assert.equal(comparisonNote(mac, mac, 343596, 350000), null);
+});
+
+test('Antigravity Insiders resets across platforms, then reports a genuine default change once', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('insiders');
+  t.after(() => cleanup(root));
+  const tg = new FakeTelegram();
+  const id = 'antigravity-insiders';
+  const scan = (version, target, enabled, initial = false) => {
+    const candidate = { ...makeCandidate(version), componentId: id, family: 'google' };
+    candidate.artifacts[0].target = target;
+    return performScan(id, {
+      candidate, stateDir, reportsDir, telegramClient: tg, baselineOnly: initial,
+      downloadArtifact: makeDownloader(),
+      extractArtifact: () => ({
+        files: [{ path: 'app/preferences.json', priority: 1, buffer: Buffer.from(JSON.stringify({
+          features: { enable_agentic_flow: enabled },
+          models: [initial ? 'Aurora Windows' : 'Aurora Mac'],
+          website: initial ? 'https://example.org/windows' : 'https://example.org/macos',
+          version,
+        })) }],
+        status: { coverageState: 'COMPLETE' },
+      }),
+    });
+  };
+  await scan('1.0.20261207010045', 'win32-x64', true, true);
+  const mac = await scan('1.0.20261214010035', 'darwin-arm64', false);
+  assert.equal(tg.messages.length, 1);
+  assert.equal(tg.edits.length, 1);
+  assert.match(tg.edits[0].text, /macOS[\s\S]*14 Dec 2026[\s\S]*Windows/);
+  assert.equal(mac.reportBundle.newUrlsCount, 0);
+  for (const key of ['newFindings', 'changedFindings', 'removedFindings', 'reintroducedFindings']) {
+    assert.deepEqual(mac.diffResults[key], []);
+  }
+  assert.equal(mac.stringDiff.added.length + mac.stringDiff.removed.length, 0);
+  assert.match(fs.readFileSync(path.join(reportsDir, mac.scanId, 'leaks.txt'), 'utf8'), /Windows/);
+  const next = await scan('1.0.20261215010035', 'darwin-arm64', true);
+  assert.equal(next.coverage.comparisonNote, null);
+  assert.match(tg.edits.at(-1).text, /enable agentic flow · default changed to on/);
+  assert.doesNotMatch(tg.edits.at(-1).text, /Aurora/);
+  await scan('1.0.20261216010035', 'darwin-arm64', true);
+  assert.doesNotMatch(tg.edits.at(-1).text, /agentic flow/);
+  assert.equal(tg.documents.length, 0);
+});
+
+test('failed final edit resumes on the original message without repeating the document', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('retry-edit');
+  t.after(() => cleanup(root));
+  const tg = new FakeTelegram();
+  const options = { stateDir, reportsDir, telegramClient: tg, downloadArtifact: makeDownloader() };
+  await performScan(COMPONENT, {
+    ...options, candidate: makeCandidate('0.1.0'), baselineOnly: true, extractArtifact: makeExtractor(),
+  });
+  const update = () => performScan(COMPONENT, {
+    ...options, candidate: makeCandidate('0.2.0'), extractArtifact: makeExtractor({ withFlag: 'many' }),
+  });
+  tg.editMessageText = async () => ({ ok: false, error: 'network timeout' });
+  assert.equal((await update()).pendingDelivery.status, 'COMPLETION_FAILED');
+  tg.editMessageText = async id => {
+    assert.equal(id, 1);
+    return { ok: false, error: 'Bad Request: message is not modified' };
+  };
+  assert.equal((await update()).pendingDelivery, null);
+  assert.equal(tg.messages.length, 1);
+  assert.equal(tg.documents.length, 1);
+});
+
+test('a same-version rebuild without evidence of changes stays quiet', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('quiet');
+  t.after(() => cleanup(root));
+  const tg = new FakeTelegram();
+  const options = { stateDir, reportsDir, telegramClient: tg, downloadArtifact: makeDownloader(),
+    extractArtifact: makeExtractor(), candidate: makeCandidate('0.2.0') };
+  await performScan(COMPONENT, { ...options, baselineOnly: true });
+  const rebuilt = { ...options.candidate, releaseId: 'replacement' };
+  const result = await performScan(COMPONENT, { ...options, candidate: rebuilt, skipAlert: true });
+  assert.equal(result.delivery.status, 'UNCHANGED');
+  assert.equal(tg.messages.length + tg.edits.length + tg.documents.length, 0);
+  assert.equal(loadComponentState(stateDir, COMPONENT).releaseId, 'replacement');
 });

@@ -58,7 +58,7 @@ test('matchSignalsInText identifies dynamic feature gates, internal RPCs, and da
   assert.ok(poweredFinding.some(f => f.category === CATEGORIES.UI_STRING && f.value.includes('Powered by Gemini 2.0 Flash Thinking')));
 });
 
-test('generateReportBundle produces clean leaks.txt, diff.txt, strings.txt and selects telegramFiles', () => {
+test('generateReportBundle produces clean leaks.txt, diff.txt, strings.txt and selects reportFiles', () => {
   const tmpDir = path.join(os.tmpdir(), `tracker-3file-test-${Date.now()}`);
 
   const scanData = {
@@ -103,13 +103,13 @@ test('generateReportBundle produces clean leaks.txt, diff.txt, strings.txt and s
   assert.ok(diffContent.includes('15000000') || diffContent.includes('MB'));
 
   // Telegram delivery is a fixed report set: empty reports are still sent.
-  assert.equal(bundle.telegramFiles.length, 6);
-  assert.ok(bundle.telegramFiles.some(f => f.endsWith('leaks.txt')));
-  assert.ok(bundle.telegramFiles.some(f => f.endsWith('diff.txt')));
-  assert.ok(bundle.telegramFiles.some(f => f.endsWith('strings.txt')));
-  assert.ok(bundle.telegramFiles.some(f => f.endsWith('urls.txt')));
-  assert.ok(bundle.telegramFiles.some(f => f.endsWith('models-and-pricing.txt')));
-  assert.ok(bundle.telegramFiles.some(f => f.endsWith('scan-summary.txt')));
+  assert.equal(bundle.reportFiles.length, 6);
+  assert.ok(bundle.reportFiles.some(f => f.endsWith('leaks.txt')));
+  assert.ok(bundle.reportFiles.some(f => f.endsWith('diff.txt')));
+  assert.ok(bundle.reportFiles.some(f => f.endsWith('strings.txt')));
+  assert.ok(bundle.reportFiles.some(f => f.endsWith('urls.txt')));
+  assert.ok(bundle.reportFiles.some(f => f.endsWith('models-and-pricing.txt')));
+  assert.ok(bundle.reportFiles.some(f => f.endsWith('scan-summary.txt')));
 
   // Cleanup
   fs.rmSync(tmpDir, { recursive: true, force: true });

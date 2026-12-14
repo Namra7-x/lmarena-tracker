@@ -6,50 +6,29 @@ test('escapeHtml safely handles &, <, and >', () => {
   assert.equal(escapeHtml('<script>alert("xss & fun")</script>'), '&lt;script&gt;alert("xss &amp; fun")&lt;/script&gt;');
 });
 
-test('formatImmediateAlert matches Section 8 specification', () => {
-  const alert = formatImmediateAlert({
-    componentName: 'Codex CLI',
-    oldVersion: '0.160.1',
-    newVersion: '0.160.2',
-    scanId: 'CX-20261103-004',
+test('compact version notice only mentions the selected target', () => {
+  assert.equal(formatImmediateAlert({
+    componentName: 'Codex CLI', oldVersion: '0.160.1', newVersion: '0.160.2',
     targets: ['darwin-arm64', 'win32-x64'],
-    releaseUrl: 'https://registry.npmjs.org/@openai/codex',
-  });
-
-  assert.ok(alert.includes('CODEX CLI'));
-  assert.ok(alert.includes('0.160.1'));
-  assert.ok(alert.includes('0.160.2'));
-  assert.ok(alert.includes('macOS ✓'));
-  assert.ok(alert.includes('Windows ✓'));
-  assert.ok(alert.includes('UTC'));
-  assert.ok(alert.includes('Scan ID:'));
-  assert.ok(alert.includes('[Official Release]'));
+  }), '<b>Codex CLI</b> · macOS\n0.160.1 → 0.160.2\nChecking this build…');
 });
 
-test('formatCompletionMessage formats major signals, blockquotes, and respects 4096 char limit', () => {
+test('Google builds have readable timestamps and show at most three escaped references', () => {
   const msg = formatCompletionMessage({
-    scanId: 'CX-20261103-004',
-    counts: { commands: 12, flags: 7, configs: 5, endpoints: 3 },
-    majorSignals: [
-      { category: 'model_id', value: 'gpt-5-preview', platforms: ['macOS', 'Windows'] },
-    ],
-    highSignals: [
-      { category: 'feature_flag', value: 'agentic_reasoning_gate', score: 65 },
-    ],
-    moreFindings: Array.from({ length: 50 }, (_, i) => ({
-      category: 'feature_flag',
-      value: `flag_${i}`,
-      score: 40,
+    componentName: 'Gemini Desktop', newVersion: 'build-20261213-232127',
+    coverage: { selectedTargets: ['darwin-arm64'] },
+    highlights: Array.from({ length: 500 }, (_, i) => ({
+      category: 'model_id', value: 'model <' + i + '> & preview',
     })),
-    countCheckText: 'Extracted 100 = New 10 + Persistent 90\nListed in files 10 / 10 ✓\nCoverage 100% (macOS ✓ Windows ✓)',
+    reportUrl: 'https://github.com/example/tracker/actions/runs/1',
   });
-
-  assert.ok(msg.includes('ANALYSIS COMPLETE'));
-  assert.ok(msg.includes('CX-20261103-004'));
-  assert.ok(msg.includes('🔥 <b>MAJOR EARLY SIGNALS</b>'));
-  assert.ok(msg.includes('• <b>model_id:</b> <code>gpt-5-preview</code> (macOS+Windows)'));
-  assert.ok(msg.includes('<blockquote expandable>'));
-  assert.ok(msg.length <= 4096);
+  assert.match(msg, /Build 13 Dec 2026 · 23:21:27 UTC/);
+  assert.match(msg, /model &lt;0&gt; &amp; preview/);
+  assert.match(msg, /497 more in changes.txt/);
+  assert.equal(msg.match(/•/g).length, 3);
+  assert.match(msg, /Full reports/);
+  assert.ok(msg.length < 450);
+  assert.doesNotMatch(msg, /ANALYSIS COMPLETE|Scan ID|Coverage|blockquote/);
 });
 
 test('TelegramClient resolves topicId from environment variables', async () => {
@@ -76,4 +55,17 @@ test('TelegramClient gracefully falls back to mock mode when unconfigured', asyn
 
   const docRes = await client.sendDocument('package.json', 'Test doc');
   assert.equal(docRes.ok, true);
+});
+
+test('high-scoring keyword hits alone do not qualify as product news', async () => {
+  const { selectHighlights } = await import('../reverse-tracker/reports/highlights.mjs');
+  const raw = [
+    ['model_id', 'gemini-created'], ['model_id', 'gemini-takeover'],
+    ['model_id', 'grok-free.app', 'ast_property_model'], ['feature_flag', 'type', 'ast_call_gate'],
+    ['agent_mode', 'agent_cursor'], ['feature_flag', 'ax_key', 'ast_call_gate'],
+  ].map(([category, value, discoveryMethod]) => ({
+    category, value, discoveryMethod, filePath: 'app.js', score: 95, diffStatus: 'NEW', independentFiles: 1,
+  }));
+  const catalog = { ...raw[0], value: 'Aurora XL', discoveryMethod: 'json_model_catalog' };
+  assert.deepEqual(selectHighlights([...raw, catalog], []), [catalog]);
 });

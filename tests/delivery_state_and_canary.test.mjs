@@ -170,8 +170,8 @@ test('One-Time Pipeline Test: Formatting, State Advancing & Zero-Spam Idempotenc
     targets: ['darwin-arm64', 'win32-x64'],
     isTestRun: true,
   });
-  assert.ok(alertText.includes('ONE-TIME PIPELINE TEST · LATEST VERSION'), 'Immediate alert must indicate test run');
-  assert.ok(alertText.includes('[GOOGLE]'), 'Must include family badge');
+  assert.ok(alertText.includes('Test ·'), 'Immediate alert must indicate test run');
+  assert.ok(alertText.includes('Antigravity CLI'), 'Must identify the app');
 
   const compText = formatCompletionMessage({
     componentName: 'Antigravity CLI',
@@ -182,7 +182,7 @@ test('One-Time Pipeline Test: Formatting, State Advancing & Zero-Spam Idempotenc
     majorSignals: [{ category: 'model_id', value: 'gemini-3.8-flash', platforms: ['darwin', 'win32'] }],
     isTestRun: true,
   });
-  assert.ok(compText.includes('ONE-TIME PIPELINE TEST COMPLETE'), 'Completion message must indicate test run completion');
+  assert.ok(compText.includes('Test ·'), 'Completion message must indicate test run completion');
 
   // 2. Verify State Tracking & Idempotency
   const mockCandidate = { version: '1.5.3' };

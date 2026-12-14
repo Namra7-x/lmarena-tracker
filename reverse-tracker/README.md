@@ -16,7 +16,11 @@ The pipeline inspects supported archive contents, Electron resources, JavaScript
 
 ## Results and retries
 
-A new component is scanned silently to establish history. Subsequent changes produce a Telegram update and six attachments. Check `leaks.txt` for new findings, `diff.txt` for changed, removed and returning findings and file comparisons, and `scan-summary.txt` for actual coverage and fallback attempts. The remaining files cover strings, URLs and model pricing. GitHub artifacts include the per-file SHA-256 inventory and lower-confidence candidates. File comparisons begin after a complete inventory exists for the same target.
+A new component is scanned silently to establish history. A new version sends one Telegram alert. Same-version rebuilds without supported changes stay quiet. The bot edits it in place with up to three findings and a link to the Actions run. Longer lists and long entries get one silent `changes.txt` attachment with the source paths. If the original message was deleted or cannot be edited, the bot sends a replacement.
+
+Highlights require evidence such as a model catalog, a structured price, a bundled default or a feature check in multiple independent files. A keyword score alone never qualifies. Other matches remain in the Actions artifacts for review. The run retains the full reports for 14 days, including `leaks.txt` for new references, `diff.txt` for detailed changes and `scan-summary.txt` for coverage.
+
+A missing previous text inventory, unknown or changed build target, or a greater than fivefold text inventory change with at least 10,000 strings on one side starts a fresh comparison. The bot explains why it skipped the comparison. The new inventory becomes the reference only after successful analysis and delivery.
 
 The state branch is `state/all`. Compact JSON is loaded for detection. Only selected components need their compressed history fetched. Failed checks set a failing exit status while healthy components continue. Successful attachment receipts are checkpointed and reused when the same build is retried. A crash between Telegram acceptance and a checkpoint can still duplicate a message. Avoid deleting history to recover a failed download.
 

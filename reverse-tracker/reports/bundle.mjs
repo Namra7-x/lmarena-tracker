@@ -9,6 +9,7 @@
  *  - scan-summary.txt (Delta highlights + coverage + delivery status)
  */
 
+import { changeLine, changesReport, inlineLimit, lineLimit } from './highlights.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -199,7 +200,7 @@ export function generateReportBundle(outputDir, scanData) {
   // Strictly NEW leaks only (zero old/persistent/historical baseline bloat).
   // Legacy callers supply an already curated list without diffStatus.
   const rawNewOrUnscored = validLeaks.filter((f) => f.diffStatus === 'NEW' || !f.diffStatus);
-  const isWeak = f => f.score != null && f.score < 35 && (f.diffStatus || f.category === 'model_id');
+  const isWeak = f => f.reviewOnly ?? (f.score != null && f.score < 35 && (f.diffStatus || f.category === 'model_id'));
   const highSignalNewLeaks = rawNewOrUnscored.filter(f => !isWeak(f));
   const weakCandidateLeaks = rawNewOrUnscored.filter(isWeak);
 
@@ -212,7 +213,7 @@ export function generateReportBundle(outputDir, scanData) {
     `Scan ID:   ${scanId}`,
     `Timestamp: ${generatedAt}`,
     `Total Leaks Found: ${highSignalNewLeaks.length} (New references · Review separately: ${weakCandidateLeaks.length})`,
-  ], '🚨 NEW LEAKS REPORT (ZERO NOISE · DELTA ONLY)') + '\n\n';
+  ], 'NEW BUILD REFERENCES') + '\n\n';
 
   leaksContent += `🔥 [NEW PRODUCT REFERENCES IN THIS RELEASE] (${highSignalNewLeaks.length})\n`;
   if (highSignalNewLeaks.length > 0) {
@@ -236,10 +237,11 @@ export function generateReportBundle(outputDir, scanData) {
       }
     }
   } else {
-    leaksContent += `No high-confidence new leaks were introduced in this release.\n`;
+    leaksContent += `No new references met the evidence criteria.\n`;
   }
 
   const leaksFilePath = path.join(outputDir, 'leaks.txt');
+  if (coverage.comparisonNote) leaksContent = coverage.comparisonNote + '\n';
   fs.writeFileSync(leaksFilePath, leaksContent, 'utf8');
 
   // Sidecar preservation for weak/unanchored raw matches so zero discoveries vanish quietly
@@ -355,6 +357,7 @@ export function generateReportBundle(outputDir, scanData) {
     diffContent += `  [${f.category}] ${f.value} (${f.score} pts)  ${f.filePath || ''}\n`;
   }
   const diffFilePath = path.join(outputDir, 'diff.txt');
+  if (coverage.comparisonNote) diffContent = coverage.comparisonNote + '\n\n' + diffContent;
   fs.writeFileSync(diffFilePath, diffContent, 'utf8');
 
   // -------------------------------------------------------------
@@ -402,7 +405,7 @@ export function generateReportBundle(outputDir, scanData) {
   // Backward-compatible evidence files (preserve full test contract)
   // -------------------------------------------------------------
   const majorAndHigh = scoredFindings.filter(
-    (f) => f.isMajorEarlySignal || f.tier === 'HIGH-CONFIDENCE SIGNAL'
+    (f) => !f.reviewOnly && (!f.diffStatus || f.diffStatus === 'NEW') && (f.isMajorEarlySignal || f.tier === 'HIGH-CONFIDENCE SIGNAL')
   );
   const file1Content = majorAndHigh.map((f) => {
     return `[${f.isMajorEarlySignal ? '🔥 MAJOR EARLY SIGNAL' : '⭐ HIGH'}] (${f.score} pts) [${f.category}]\nValue: ${f.value}\nContext: ${f.context}\nLocation: ${f.filePath} (${f.platforms?.join(', ') || 'all'})\n---`;
@@ -449,6 +452,7 @@ export function generateReportBundle(outputDir, scanData) {
     version,
     artifactSha256,
     generatedAt,
+    comparisonNote: coverage.comparisonNote ?? null,
     leakCount: highSignalNewLeaks.length,
     deltaLeakCount: highSignalNewLeaks.length,
     newStringCount: uniqueCleanNewStrings.length,
@@ -704,6 +708,7 @@ export function generateReportBundle(outputDir, scanData) {
   summaryContent += `Scan ID:   ${scanId}\n`;
   summaryContent += `Timestamp: ${generatedAt}\n`;
   summaryContent += `======================================================================\n\n`;
+  if (coverage.comparisonNote) summaryContent += coverage.comparisonNote + '\n\n';
   summaryContent += `BUILD COVERAGE (selected build only)\n`;
   summaryContent += `Available: ${(coverage.availableTargets || []).join(', ')}\n`;
   summaryContent += `Selected:  ${(coverage.selectedTargets || []).join(', ')}\n`;
@@ -711,10 +716,8 @@ export function generateReportBundle(outputDir, scanData) {
   for (const attempt of coverage.attempts || []) summaryContent += `Fallback reason: ${attempt}\n`;
   summaryContent += 'Product references do not establish public availability.\n\n';
   fs.writeFileSync(path.join(outputDir, 'file-inventory.jsonl'), inventory.map(f => JSON.stringify(f)).join('\n'));
-  summaryContent += `🔥 NEW LEAKS HIGHLIGHT (${highSignalNewLeaks.length})\n`;
-  if (highSignalNewLeaks.length === 0) {
-    summaryContent += `  • No high-confidence new leaks detected in this release delta.\n\n`;
-  } else {
+  if (highSignalNewLeaks.length) {
+    summaryContent += `NEW REFERENCES (${highSignalNewLeaks.length})\n`;
     for (const item of highSignalNewLeaks.slice(0, 40)) {
       summaryContent += `  • [${item.category}] ${item.value} (${item.score || 0} pts)\n`;
     }
@@ -748,30 +751,19 @@ export function generateReportBundle(outputDir, scanData) {
   summaryContent += `  • New leaks: ${highSignalNewLeaks.length} (Low-conf sidecar: ${weakCandidateLeaks.length})\n`;
   summaryContent += `  • Endpoints: ${urlsInventory.length} (new: ${newUrls.length})\n\n`;
   summaryContent += `🚚 DELIVERY\n  • ${deliveryStatusText}\n`;
-  if (highSignalNewLeaks.length > 0) {
-    summaryContent += `\n🔥 TOP NEW SIGNALS\n`;
-    for (const item of highSignalNewLeaks.slice(0, 20)) {
-      summaryContent += `  • [${item.category}] ${item.value} (${item.score || 0} pts)\n`;
-    }
-  }
   const summaryFilePath = path.join(outputDir, 'scan-summary.txt');
   fs.writeFileSync(summaryFilePath, summaryContent, 'utf8');
 
-  // Telegram attachments: always the complete, fixed six-file bundle.
+  const stringsReport = fs.statSync(stringsFilePath).size > 1024 * 1024 && fs.existsSync(stringsGzPath)
+    ? stringsGzPath : stringsFilePath;
+  const reportFiles = [leaksFilePath, diffFilePath, stringsReport, urlsFilePath, modelsFilePath, summaryFilePath].filter(file => fs.existsSync(file));
   const telegramFiles = [];
-  if (fs.existsSync(leaksFilePath)) telegramFiles.push(leaksFilePath);
-  if (fs.existsSync(diffFilePath)) telegramFiles.push(diffFilePath);
-  if (fs.existsSync(stringsFilePath)) {
-    const stringSize = fs.statSync(stringsFilePath).size;
-    if (stringSize > 1024 * 1024 && fs.existsSync(stringsGzPath)) {
-      telegramFiles.push(stringsGzPath);
-    } else {
-      telegramFiles.push(stringsFilePath);
-    }
+  const highlights = scanData.highlights || [];
+  if (highlights.length && !coverage.comparisonNote) {
+    const file = path.join(outputDir, 'changes.txt');
+    fs.writeFileSync(file, changesReport(scanData.componentName || componentId, version, coverage.selectedTargets?.[0] || '', highlights));
+    if (highlights.length > inlineLimit || highlights.some(f => changeLine(f).length > lineLimit)) telegramFiles.push(file);
   }
-  if (fs.existsSync(urlsFilePath)) telegramFiles.push(urlsFilePath);
-  if (fs.existsSync(modelsFilePath)) telegramFiles.push(modelsFilePath);
-  if (fs.existsSync(summaryFilePath)) telegramFiles.push(summaryFilePath);
 
   return {
     files: [
@@ -788,6 +780,7 @@ export function generateReportBundle(outputDir, scanData) {
       modelsFilePath,
       summaryFilePath,
     ],
+    reportFiles,
     telegramFiles,
     countCheck: {
       passed: countCheckPassed,

@@ -6,7 +6,7 @@
  *  - A delivery ledger/checkpoint is written immediately after that message,
  *    so a killed job resumes instead of sending the same alert again.
  *  - Baseline state only advances after a complete, fully delivered scan.
- *  - Every report is generated and uploaded, including empty reports.
+ *  - Detailed reports stay in Actions. Only overflow needs a Telegram document.
  */
 
 import { rankedArtifacts } from './targets.mjs';
@@ -28,8 +28,8 @@ import {
   appendDeliveryLedger,
 } from '../state/store.mjs';
 import {
-  baselineFromState,
-  urlBaselineFromState,
+  decodeStringSet,
+  decodeUrlSet,
   stringHistoryFromState,
   urlHistoryFromState,
   computeReleaseKey,
@@ -52,7 +52,8 @@ import { compareFiles } from '../diff/files.mjs';
 import { computeExactDiff } from '../diff/engine.mjs';
 import { generateReportBundle } from '../reports/bundle.mjs';
 import { TelegramClient } from '../telegram/client.mjs';
-import { formatImmediateAlert, formatCompletionMessage } from '../telegram/formatter.mjs';
+import { supportedReference, selectHighlights } from '../reports/highlights.mjs';
+import { formatImmediateAlert, formatCompletionMessage, platformName } from '../telegram/formatter.mjs';
 
 const STATE_DIR = process.env.STATE_DIR || path.resolve(process.cwd(), 'state');
 const REPORTS_DIR = process.env.REPORTS_DIR || path.resolve(process.cwd(), 'reports');
@@ -289,15 +290,14 @@ function buildCoverage({ selectedArtifacts, acquired, extractionGaps, platformsW
   };
 }
 
-async function sendReportFile({ tg, file, scanId, componentName = '', version = '', topicId, delivery }) {
+async function sendReportFile({ tg, file, componentName, version, topicId, delivery }) {
   const name = path.basename(file);
-  const label = componentName ? `${componentName} ${version} · ` : '';
   let sent = false;
   let lastError = null;
 
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await tg.sendDocument(file, `Scan ${scanId} · ${label}${name}`, { topicId });
+      const res = await tg.sendDocument(file, `${componentName} · ${version}`, { topicId, silent: true });
       if (res?.ok === true) {
         sent = true;
         break;
@@ -319,33 +319,26 @@ async function sendReportFile({ tg, file, scanId, componentName = '', version = 
   await sleep(350);
 }
 
-async function deliverReports({ tg, files, scanId, componentName, version, topicId, delivery, summaryPath, onReceipt }) {
-  const allFiles = files.filter(Boolean);
-  const reportFiles = allFiles.filter((file) => path.basename(file) !== 'scan-summary.txt');
-
-  for (const file of reportFiles) {
-    const sent = delivery.deliveredFiles.length;
-    await sendReportFile({ tg, file, scanId, componentName, version, topicId, delivery });
-    if (delivery.deliveredFiles.length > sent) onReceipt();
+export function comparisonNote(previousTarget, target, previousCount, count) {
+  if (!previousCount) return 'The previous scan had no usable text. Comparisons start with this build.';
+  if (!previousTarget) return 'Saved a baseline. The previous platform was unknown.';
+  if (previousTarget !== target) {
+    const platform = platformName(previousTarget);
+    const reason = platform && platform !== platformName(target)
+      ? 'The previous scan used ' + platform + '.' : 'The build target changed.';
+    return reason + ' Comparisons start with this build.';
   }
-
-  // Rewrite the summary with the actual delivery outcome, then upload it last.
-  if (!delivery.failedFiles.length && summaryPath && fs.existsSync(summaryPath)) {
-    try {
-      let content = fs.readFileSync(summaryPath, 'utf8');
-      const delivered = delivery.deliveredFiles.map((item) => item.name).join(', ') || 'none';
-      const failed = delivery.failedFiles.map((item) => item.name).join(', ') || 'none';
-      content = content.replace(
-        /🚚 DELIVERY\n  • [^\n]*/,
-        `🚚 DELIVERY\n  • ${delivery.failedFiles.length === 0 ? 'DELIVERED' : 'PARTIAL'} · delivered: ${delivered} · failed: ${failed}`,
-      );
-      fs.writeFileSync(summaryPath, content, 'utf8');
-    } catch {
-      // Summary rewrite is best-effort; the report set is still valid.
-    }
-    await sendReportFile({ tg, file: summaryPath, scanId, componentName, version, topicId, delivery });
-    if (!delivery.failedFiles.length) onReceipt();
+  // A major extraction change makes the two text inventories incomparable.
+  if (Math.max(count, previousCount) >= 10000 && Math.max(count, previousCount) > Math.min(count, previousCount) * 5) {
+    return 'Saved a baseline. The amount of readable text changed too much to compare reliably.';
   }
+  return null;
+}
+
+function runUrl() {
+  const { GITHUB_REPOSITORY: repo, GITHUB_RUN_ID: id } = process.env;
+  return /^[\w.-]+\/[\w.-]+$/.test(repo) && /^\d+$/.test(id)
+    ? 'https://github.com/' + repo + '/actions/runs/' + id : null;
 }
 
 /**
@@ -420,12 +413,9 @@ export async function performScan(componentId, options = {}) {
     console.log(`📡 Sending immediate alert for ${componentId} ${baseline.version || 'none'} -> ${candidate.version}...`);
     const alertText = formatImmediateAlert({
       componentName: comp.name,
-      family: comp.family,
       oldVersion: baseline.version || 'none',
       newVersion: candidate.version,
-      scanId,
       targets: [ranked[0].target],
-      releaseUrl: ranked[0].url,
       isTestRun,
     });
 
@@ -763,33 +753,27 @@ export async function performScan(componentId, options = {}) {
     if (isPlausibleStoredSignal(v)) masterSignals[k] = v;
   }
 
-  const baselineStrings = baselineFromState(baseline);
-  const previousStrings = baselineStrings.length > 0
-    ? baselineStrings
-    : (Array.isArray(masterState.lastVersionStrings) && masterState.lastVersionStrings.length > 0
-        ? masterState.lastVersionStrings
-        : (masterState.knownStrings || []));
+  const previousStrings = masterState.lastVersionStrings ?? decodeStringSet(baseline.stringBaseline);
+  const previousTarget = masterState.inventory?.[0]?.target || baseline.analyzedTarget;
+  const target = selectedArtifacts[0]?.target;
+  const note = comparisonNote(previousTarget, target, previousStrings.length, currentCleanStrings.length);
+  if (note) console.log('Comparison skipped:', note);
   const stringHistory = mergeStringSets(
     stringHistoryFromState(baseline, baseline.historicalSeenHashes || []),
     masterState.knownStrings || [],
   );
-  const stringDiff = diffStringSets(previousStrings, currentCleanStrings, stringHistory);
+  const stringDiff = diffStringSets(note ? currentCleanStrings : previousStrings, currentCleanStrings, note ? [] : stringHistory);
   console.log(`   Clean strings: ${stringDiff.counts.current} (${stringDiff.counts.added} new, ${stringDiff.counts.removed} removed, ${stringDiff.counts.reintroduced} reintroduced)`);
 
   // URL delta.
   const currentUrls = Array.from(allExtractedUrls.values());
   const currentUrlValues = currentUrls.map((item) => item.url);
-  const baselineUrls = urlBaselineFromState(baseline);
-  const previousUrls = baselineUrls.length > 0
-    ? baselineUrls
-    : (Array.isArray(masterState.lastVersionUrls) && masterState.lastVersionUrls.length > 0
-        ? masterState.lastVersionUrls
-        : (masterState.knownUrls || []));
+  const previousUrls = masterState.lastVersionUrls ?? decodeUrlSet(baseline.urlBaseline);
   const urlHistory = mergeStringSets(
     urlHistoryFromState(baseline, previousUrls),
     masterState.knownUrls || [],
   );
-  const urlDiff = diffStringSets(previousUrls, currentUrlValues, urlHistory);
+  const urlDiff = diffStringSets(note ? currentUrlValues : previousUrls, currentUrlValues, note ? [] : urlHistory);
   const addedUrlSet = new Set(urlDiff.added);
   const newUrls = currentUrls.filter((item) => addedUrlSet.has(item.url));
   console.log(`   Endpoints discovered: ${currentUrls.length} (${newUrls.length} new)`);
@@ -797,12 +781,11 @@ export async function performScan(componentId, options = {}) {
   const artifactSha256 = acquired.length > 0
     ? crypto.createHash('sha256').update(acquired.map((artifact) => artifact.sha256).sort().join(',')).digest('hex')
     : null;
-  const identicalBuild = Boolean(artifactSha256 && artifactSha256 === baseline.releaseHistory?.[0]?.artifactSha256 &&
+  const identicalBuild = Boolean(!note && artifactSha256 && artifactSha256 === baseline.releaseHistory?.[0]?.artifactSha256 &&
     !stringDiff.added.length && !stringDiff.removed.length && !stringDiff.reintroduced.length);
 
   // STEP 4: Delta-First signal matching.
-  const isFirstBaselineRun = previousStrings.length === 0;
-  const stringsToScan = (isFirstBaselineRun || (isTestRun && stringDiff.added.length === 0) || options.fullScan)
+  const stringsToScan = (note || (isTestRun && stringDiff.added.length === 0) || options.fullScan)
     ? currentCleanStrings
     : [...stringDiff.added, ...stringDiff.reintroduced];
 
@@ -825,7 +808,7 @@ export async function performScan(componentId, options = {}) {
 
   // Load and re-validate previous baseline signals (automatically strips historical noise)
   const activeKeys = masterState.activeKeys;
-  const previousFindings = dedupeRawFindings(Array.isArray(activeKeys)
+  const previousFindings = note ? [] : dedupeRawFindings(Array.isArray(activeKeys)
     ? activeKeys.map(key => masterSignals[key]).filter(Boolean) : [
     ...Object.values(masterSignals).filter(f => !f.lastSeenVersion || f.lastSeenVersion === baseline.version),
     ...(baseline.recentSignals || []),
@@ -874,10 +857,15 @@ export async function performScan(componentId, options = {}) {
     ? [...previousFindings, ...directFindings, ...textFindings]
     : [...directFindings, ...textFindings, ...activePreviousFindings]);
   for (const f of allCandidateFindings) {
+    if (f.category === CATEGORIES.PRICING && f.related?.model && f.related.model !== 'unknown') {
+      f.model ??= f.related.model;
+      f.inputPrice ??= f.related.inputPrice;
+      f.outputPrice ??= f.related.outputPrice;
+    }
     f.independentFiles = f.filePaths.length;
     f.filePaths = [...new Set(f.filePaths.flatMap(file => [file, ...(aliases.get(file) || [])]))].sort();
   }
-  const diffResults = computeExactDiff(identicalBuild ? allCandidateFindings : previousFindings, allCandidateFindings, historicalFindingValues);
+  const diffResults = computeExactDiff(note || identicalBuild ? allCandidateFindings : previousFindings, allCandidateFindings, historicalFindingValues);
   const allFindings = allCandidateFindings;
 
   // STEP 5: score, rank, deduplicate, and cluster related findings.
@@ -891,7 +879,7 @@ export async function performScan(componentId, options = {}) {
     const key = keyOf(finding);
     const valLower = String(finding.value || '').toLowerCase();
     const isMasterKnown = Boolean(masterSignals[key] || masterSignals[valLower]);
-    const diffStatus = newKeySet.has(key)
+    const diffStatus = note ? 'BASELINE' : newKeySet.has(key)
       ? 'NEW'
       : changedKeySet.has(key)
         ? 'CHANGED'
@@ -908,24 +896,14 @@ export async function performScan(componentId, options = {}) {
         isFirstEverSeen: !historicalFindingValues.has(valLower) && !historicalFindingValues.has(key) && !isMasterKnown,
       }),
       diffStatus,
+      reviewOnly: !supportedReference(finding),
     };
   });
   const sortedScored = sortFindings(scoredFindings);
   const dedupedFindings = deduplicateAndClusterFindings(sortedScored);
 
-  // Strictly NEW-only filtering: alerts and leaks.txt show genuinely NEW clean discoveries only
-  // (excluding persistent baseline noise and chunk/context MODIFIED chatter).
-  const displayFindings = dedupedFindings.filter(f => f.diffStatus === 'NEW' && f.score >= 35);
-  const majorSignals = displayFindings.filter((finding) => finding.isMajorEarlySignal);
-  const highSignals = displayFindings.filter(
-    (finding) => finding.tier === 'HIGH-CONFIDENCE SIGNAL' && !finding.isMajorEarlySignal,
-  );
-  const changedSignals = diffResults.changedFindings.filter(f => f.changeReasons?.length);
-  const moreFindings = displayFindings.filter(
-    (finding) => finding.tier === 'EARLY SIGNAL' && !finding.isMajorEarlySignal,
-  );
-  const pricingSignals = displayFindings.filter((finding) => finding.category === 'pricing');
-  const modelCount = displayFindings.filter((finding) => finding.category === 'model_id').length;
+  const highlights = selectHighlights(dedupedFindings, diffResults.changedFindings);
+  const majorSignals = highlights.filter(f => f.isMajorEarlySignal);
 
   // Platform asymmetry from the actual per-platform findings.
   const macFindings = allFindings.filter((finding) => (finding.platforms || []).includes('darwin'));
@@ -955,6 +933,7 @@ export async function performScan(componentId, options = {}) {
     if (coverage.coverageState === 'COMPLETE') coverage.state = coverage.coverageState = 'PARTIAL';
   }
   if (coverage.coverageState !== 'COMPLETE') coverage.percentage = 0;
+  coverage.comparisonNote = coverage.coverageState === 'COMPLETE' ? note : 'Incomplete scan. Previous baseline retained.';
 
   // STEP 7: reports.
   const executionTimeMs = Math.round(performance.now() - scanStartTime);
@@ -983,6 +962,8 @@ export async function performScan(componentId, options = {}) {
     diffResults,
     stringDiff,
     scoredFindings: dedupedFindings,
+    highlights,
+    componentName: comp.name,
     candidates: allFindings,
     urlsInventory: currentUrls,
     newUrls,
@@ -990,7 +971,7 @@ export async function performScan(componentId, options = {}) {
     coverage,
     totalExtractedStrings: allExtractedStringCount,
     inventory,
-    fileDiff: compareFiles(masterState.inventory, inventory),
+    fileDiff: note ? null : compareFiles(masterState.inventory, inventory),
     artifactInventory: acquired.map((artifact) => ({
       target: artifact.target,
       verified: artifact.verified,
@@ -1013,8 +994,7 @@ export async function performScan(componentId, options = {}) {
   console.log(`\n📊 Count Check Result:\n${reportBundle.countCheck.text}`);
 
   // STEP 8: Only publish complete representative builds.
-  // When download fails completely (e.g. transient npm CDN 404), hold pendingDelivery
-  // quietly for the next tick instead of spamming 6 empty placeholder files to Telegram.
+  // Incomplete scans keep the alert ID for the next tick.
   const delivery = {
     status: 'PENDING',
     deliveredFiles: [],
@@ -1022,10 +1002,18 @@ export async function performScan(componentId, options = {}) {
     completionSent: false,
     completionError: null,
   };
-  if (reportBundle.telegramFiles.length !== 6 || !reportBundle.countCheck.passed) {
+  if (reportBundle.reportFiles.length !== 6 || !reportBundle.countCheck.passed) {
     throw new Error('Report bundle is incomplete or inconsistent');
   }
-  if (baselineOnly) {
+  const message = {
+    componentName: comp.name, oldVersion: baseline.version, newVersion: candidate.version,
+    coverage, highlights, isTestRun, reportUrl: runUrl(),
+  };
+  const quietRebuild = !baselineOnly && !isTestRun && !alertMessageId && !highlights.length &&
+    baseline.version === candidate.version && coverage.coverageState === 'COMPLETE';
+  if (quietRebuild) {
+    delivery.status = 'UNCHANGED';
+  } else if (baselineOnly) {
     delivery.status = 'BASELINE';
   } else if (coverage.coverageState !== 'COMPLETE') {
     delivery.status = 'DOWNLOAD_FAILED';
@@ -1036,64 +1024,36 @@ export async function performScan(componentId, options = {}) {
     delivery.deliveredFiles = reportBundle.telegramFiles.filter(file => receipts.has(path.basename(file)))
       .map(file => ({ name: path.basename(file), path: file }));
     const remaining = reportBundle.telegramFiles.filter(file => !receipts.has(path.basename(file)));
-    await deliverReports({
-      tg,
-      files: remaining,
-      onReceipt() {
-        if (isTestRun) return;
-        saveComponentState(stateDir, componentId, {
-          ...baseline,
-          pendingDelivery: {
-            scanId, version: candidate.version, releaseKey, artifactSha256,
-            status: 'UPLOADING', alertSent: true, alertMessageId, completionSent: false,
-            deliveredFiles: delivery.deliveredFiles.map(item => item.name),
-            failedFiles: delivery.failedFiles.map(item => item.name),
-          },
-        });
-        checkpointState(stateDir, comp.family, `Receipt ${scanId} ${delivery.deliveredFiles.length}`);
-      },
-      scanId,
-      componentName: comp.name,
-      version: candidate.version,
-      topicId,
-      delivery,
-      summaryPath: remaining.find((file) => path.basename(file) === 'scan-summary.txt'),
-    });
+    for (const file of remaining) {
+      await sendReportFile({ tg, file, componentName: comp.name, version: candidate.version, topicId, delivery });
+      if (isTestRun || delivery.failedFiles.length) continue;
+      saveComponentState(stateDir, componentId, {
+        ...baseline,
+        pendingDelivery: {
+          scanId, version: candidate.version, releaseKey, artifactSha256,
+          status: 'UPLOADING', alertSent: true, alertMessageId, completionSent: false,
+          deliveredFiles: delivery.deliveredFiles.map(item => item.name),
+          failedFiles: delivery.failedFiles.map(item => item.name),
+        },
+      });
+      checkpointState(stateDir, comp.family, `Receipt ${scanId} ${delivery.deliveredFiles.length}`);
+    }
 
     delivery.status = delivery.failedFiles.length === 0 ? 'DELIVERED' : 'PARTIAL';
-    const attachedFileNames = delivery.deliveredFiles.map((item) => item.name);
-    const completionText = formatCompletionMessage({
-      componentName: comp.name,
-      family: comp.family,
-      oldVersion: baseline.version || 'none',
-      newVersion: candidate.version,
-      scanId,
-      majorSignals,
-      highSignals,
-      changedSignals,
-      moreFindings,
-      coverage,
-      leakCount: reportBundle.leaksCount,
-      newStringsCount: stringDiff.counts.added,
-      urlsCount: currentUrls.length,
-      newUrls,
-      attachedFiles: attachedFileNames,
-      deliveryStatus: delivery,
-      analyzerStatus,
-      pricingSignals,
-      modelCount,
-      pricingCount: pricingSignals.length,
-      countCheckText: reportBundle.countCheck.text,
-      isTestRun,
-    });
-
+    const completionText = formatCompletionMessage(message);
     let completionError = null;
     for (let attempt = 1; attempt <= 3 && !delivery.failedFiles.length; attempt++) {
       try {
-        const completionRes = alertMessageId
-          ? await tg.sendMessage(completionText, { replyToMessageId: alertMessageId, topicId })
+        let completionRes = alertMessageId && tg.editMessageText
+          ? await tg.editMessageText(alertMessageId, completionText)
           : await tg.sendMessage(completionText, { topicId });
-        if (completionRes?.ok === true) {
+        // Only replace a deleted or permanently uneditable alert. A transient
+        // edit error must keep the original message ID for the next attempt.
+        if (/message to edit not found|message can.t be edited/i.test(completionRes?.error)) {
+          completionRes = await tg.sendMessage(completionText, { topicId });
+        }
+        if (completionRes?.ok === true || /message is not modified/i.test(completionRes?.error)) {
+          completionError = null;
           delivery.completionSent = true;
           break;
         }
@@ -1104,15 +1064,30 @@ export async function performScan(componentId, options = {}) {
       await sleep(750 * attempt);
     }
     delivery.completionError = completionError;
-    if (!delivery.failedFiles.length && !delivery.completionSent) console.warn(`Could not send completion message: ${completionError}`);
+    if (!delivery.failedFiles.length && !delivery.completionSent) {
+      delivery.status = 'COMPLETION_FAILED';
+      console.warn(`Could not send completion message: ${completionError}`);
+    }
   }
+
+  if (!baselineOnly && alertMessageId && tg.editMessageText &&
+      (delivery.status === 'DOWNLOAD_FAILED' || delivery.failedFiles.length)) {
+    try {
+      await tg.editMessageText(alertMessageId, formatCompletionMessage({ ...message, retrying: true }));
+    } catch (err) {
+      console.warn('Could not update retry status:', err.message);
+    }
+  }
+  const summaryPath = path.join(scanReportsDir, 'scan-summary.txt');
+  const summary = fs.readFileSync(summaryPath, 'utf8');
+  fs.writeFileSync(summaryPath, summary.replace(/🚚 DELIVERY\n  • [^\n]*/, 'Telegram delivery · ' + delivery.status));
 
   // STEP 9: Bootstrap silently or advance after complete delivery.
   const allFilesDelivered = delivery.failedFiles.length === 0;
   const canAdvance = (
     coverage.coverageState === 'COMPLETE' &&
     allFilesDelivered &&
-    (baselineOnly || delivery.completionSent) &&
+    (baselineOnly || quietRebuild || delivery.completionSent) &&
     (alertSent || alreadyAlerted || skipAlert)
   );
 
@@ -1172,8 +1147,9 @@ export async function performScan(componentId, options = {}) {
         releaseKey,
         scanId,
         scannedAt,
-        deliveredAt: baselineOnly ? null : scannedAt,
+        deliveredAt: baselineOnly || quietRebuild ? null : scannedAt,
         artifactSha256,
+        target, comparisonNote: note,
         stringCount: stringDiff.counts.current,
         urlCount: currentUrls.length,
       }, ...(baseline.releaseHistory || [])].slice(0, 100)
@@ -1224,7 +1200,7 @@ export async function performScan(componentId, options = {}) {
     analyzerStatus,
     lastSuccessfulScan: canAdvance ? scannedAt : (baseline.lastSuccessfulScan || null),
     lastFailureTime: canAdvance ? null : scannedAt,
-    lastDeliveryStatus: baselineOnly ? (canAdvance ? 'BASELINE' : 'BASELINE_INCOMPLETE') : canAdvance ? 'DELIVERED' : pendingDelivery?.status || 'FAILED',
+    lastDeliveryStatus: baselineOnly ? (canAdvance ? 'BASELINE' : 'BASELINE_INCOMPLETE') : canAdvance ? delivery.status : pendingDelivery?.status || 'FAILED',
     lastTestAlertVersion: isTestRun && (alertSent || alreadyAlerted)
       ? candidate.version
       : (baseline.lastTestAlertVersion || null),
@@ -1232,7 +1208,7 @@ export async function performScan(componentId, options = {}) {
     deliveryLedger: baselineOnly ? baseline.deliveryLedger : appendDeliveryLedger(baseline, {
       scanId,
       version: candidate.version,
-      status: pendingDelivery?.status || 'DELIVERED',
+      status: pendingDelivery?.status || delivery.status,
       coverageState: coverage.coverageState,
       deliveredFiles: pendingDelivery?.deliveredFiles || reportBundle.telegramFiles.map((file) => path.basename(file)),
       failedFiles: pendingDelivery?.failedFiles || [],
