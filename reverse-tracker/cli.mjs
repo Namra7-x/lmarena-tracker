@@ -124,6 +124,11 @@ const args = process.argv.slice(2);
 const command = args[0] || 'detect';
 
 async function main() {
+  if (command === 'audit-sources') {
+    const { auditSources } = await import('./sources/audit.mjs');
+    return auditSources(process.env.STATE_DIR);
+  }
+
   if (command === 'recover-reports') {
     const { recoverReports } = await import('./pipeline/recover.mjs');
     const files = await recoverReports({
@@ -246,7 +251,7 @@ async function main() {
   }
 
   console.log(
-    `Unknown command: ${command}. Usage: node cli.mjs [detect|scan|run|test-run|recover-reports|sdk|dump-urls|merge-urls] [--family=<id>] [--component=<id>] [--force]`,
+    `Unknown command: ${command}. Usage: node cli.mjs [detect|scan|run|test-run|audit-sources|recover-reports|sdk|dump-urls|merge-urls] [--family=<id>] [--component=<id>] [--force]`,
   );
 }
 

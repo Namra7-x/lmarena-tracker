@@ -11,6 +11,10 @@ on:
     types: [tracker, reverse_tracker, early_signal_tracker]
   workflow_dispatch:
     inputs:
+      audit_sources:
+        description: 'Check release metadata and download headers only, without Telegram'
+        type: boolean
+        default: false
       recovery_run:
         description: 'Restore missing Telegram files from this tracker run ID'
         type: string
@@ -106,8 +110,12 @@ jobs:
             echo "✅ 7-Zip, binutils, and squashfs-tools are available"
           fi
 
+      - name: Check public release sources without sending alerts
+        if: inputs.audit_sources == true
+        run: node reverse-tracker/cli.mjs audit-sources
+
       - name: Validate and download a previous tracker run
-        if: github.event_name == 'workflow_dispatch' && (inputs.recovery_run != '' || inputs.recovery_scan != '')
+        if: inputs.audit_sources != true && github.event_name == 'workflow_dispatch' && (inputs.recovery_run != '' || inputs.recovery_scan != '')
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.recovery_run }}
@@ -127,6 +135,7 @@ jobs:
           echo "RECOVERY_DIR=${matches[0]}" >> "$GITHUB_ENV"
 
       - name: Run Tracker Detection & Deep Scan
+        if: inputs.audit_sources != true
         id: detect_run
         env:
           RECOVERY_SCAN: ${{ inputs.recovery_scan }}
