@@ -14,3 +14,17 @@ for (const ext of Object.values(EXTENSIONS)) {
   console.log((ok ? '::notice::' : '::error::') + info.join(' | '));
   if (!ok) process.exitCode = 1;
 }
+
+// Report public Google documentation links to review possible listing moves.
+// Never auto-trust or download a replacement extension ID.
+for (const url of ['https://antigravity.google/docs/browser', 'https://antigravity.google/llms.txt',
+  'https://codelabs.developers.google.com/getting-started-google-antigravity']) {
+  try {
+    const res = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(6000) });
+    if (!res.ok) continue;
+    const text = await res.text();
+    const ids = new Set([...text.matchAll(/chromewebstore\.google\.com\/detail\/(?:[\w-]+\/)?([a-p]{32})/g)].map(m => m[1]));
+    const references = text.split('\n').filter(line => /browser extension|chrome extension/i.test(line));
+    console.log('::notice::' + url + ' | Store IDs ' + [...ids].join(' ') + ' | ' + references.slice(0, 2).map(safe).join(' '));
+  } catch { console.warn('No public documentation available at ' + url); }
+}

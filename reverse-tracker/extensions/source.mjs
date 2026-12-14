@@ -2,7 +2,7 @@ import { readExtension, validVersion } from './crx.mjs';
 
 const updater = 'https://clients2.google.com/service/update2/crx';
 const hosts = new Set(['clients2.google.com', 'clients2.googleusercontent.com', 'chromewebstore.google.com',
-  'clients2.googleusercontent.com', 'chrome.google.com', 'redirector.gvt1.com', 'dl.google.com']);
+  'chrome.google.com', 'redirector.gvt1.com', 'dl.google.com']);
 
 export function updateURL(id, response = 'redirect') {
   const params = new URLSearchParams({ response, prodversion: '150.0.0.0', acceptformat: 'crx3',
@@ -43,14 +43,20 @@ export async function listing(ext) {
   const html = (await get(ext.listing + '?hl=en', 5 * 1024 ** 2, 12000)).toString();
   const title = html.match(/<title>([^<]+)/i)?.[1] || '';
   const version = html.match(/<meta[^>]+itemprop="version"[^>]+content="([.\d]+)"/i)?.[1];
-  if (!validVersion(version)) throw new Error('Unavailable listing version');
-  return { title, version };
+  const details = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const publicVersion = version || details.match(/\bVersion\s+([.\d]+)/i)?.[1];
+  if (!validVersion(publicVersion)) throw new Error('No listing version for ' + title + ' ' + details.slice(0, 110));
+  return { title, version: publicVersion };
 }
 
 export async function feed(ext) {
   const xml = (await get(updateURL(ext.storeId, 'updatecheck'), 65536, 10000)).toString();
   const version = xml.match(/<updatecheck\b[^>]*\bversion=['"]([.\d]+)['"]/i)?.[1];
-  if (!xml.includes(ext.storeId) || !validVersion(version)) throw new Error('Unavailable update version');
+  if (!xml.includes(ext.storeId)) throw new Error('Unexpected update feed');
+  if (!validVersion(version)) {
+    const status = xml.match(/<app\b[^>]*\bstatus=['"]([A-Za-z_-]+)['"]/i)?.[1];
+    throw new Error('No update version, app status ' + (status || 'unknown'));
+  }
   return version;
 }
 
