@@ -65,7 +65,7 @@ export function releaseBrief({ current, previous, note, stringDiff, inventory, f
   }
   if (note) rows.push(note, 'Coverage or platform differences can also explain these samples.');
   if (updates) rows.push('', updates.title, ...updates.lines.map(s => '• ' + s), updates.source,
-    'Source changes alone cannot confirm availability in the app.');
+    updates.kind === 'manifest' ? 'Verified against the signed Chrome manifest.' : 'Source changes alone cannot confirm availability in the app.');
   if (lines.length) {
     rows.push('', label + ' · examples');
     for (const { value, file } of lines.slice(0, 30)) {

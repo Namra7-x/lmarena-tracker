@@ -11,7 +11,7 @@ function text(value, limit) {
 
 export function platformName(target) {
   const platform = target?.split('-')[0];
-  return ({ darwin: 'macOS', macos: 'macOS', win32: 'Windows', windows: 'Windows', linux: 'Linux', all: '' })[platform] ?? platform;
+  return ({ chrome: 'Chrome', darwin: 'macOS', macos: 'macOS', win32: 'Windows', windows: 'Windows', linux: 'Linux', all: '' })[platform] ?? platform;
 }
 
 function versionLabel(version) {
@@ -41,7 +41,11 @@ export function formatCompletionMessage(data) {
   const { highlights = [], coverage, retrying, fileCount, brief } = data;
   const rows = [heading(data, coverage?.selectedTargets?.[0]), ''];
   if (retrying) return [...rows, 'Scan incomplete. Retrying automatically.'].join('\n');
-  if (!coverage?.comparisonNote && highlights.length) {
+  if (brief?.updates?.kind === 'manifest') {
+    rows.push('<b>Extension changes</b>');
+    for (const line of brief.updates.lines.slice(0, 3)) rows.push('• ' + text(line, 128));
+    if (highlights.length) rows.push('More findings in changes.txt');
+  } else if (!coverage?.comparisonNote && highlights.length) {
     rows.push('<b>Changes in the build</b>');
     for (const f of highlights.slice(0, inlineLimit)) rows.push('• ' + text(changeLine(f), lineLimit));
     if (highlights.length > inlineLimit) rows.push('+' + (highlights.length - inlineLimit) + ' more in changes.txt');

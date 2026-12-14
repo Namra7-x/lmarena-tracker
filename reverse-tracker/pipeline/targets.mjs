@@ -7,7 +7,9 @@ export function rankedArtifacts(candidate, component) {
   const order = component.primaryTargets || ['darwin-universal', ...NATIVE_TARGETS];
   const seen = new Set();
   return (candidate.artifacts || []).filter(a => {
-    if (!allowed.has(a.target) || !order.includes(a.target)) return false;
+    if (component.type === 'extension') {
+      if (a.target !== 'chrome' || a.format !== 'crx3') return false;
+    } else if (!allowed.has(a.target) || !order.includes(a.target)) return false;
     if (!a.url || seen.has(a.url) || (a.manifestVersion && a.manifestVersion !== candidate.version)) return false;
     seen.add(a.url);
     return true;

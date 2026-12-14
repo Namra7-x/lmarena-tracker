@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import { performance } from 'node:perf_hooks';
-import { COMPONENTS, generateScanId } from '../registry/components.mjs';
+import { ALL_PRODUCTS, generateScanId } from '../registry/components.mjs';
 import { discoverComponent } from '../sources/index.mjs';
 import { computeIdentityFingerprint } from '../fingerprint/identity.mjs';
 import {
@@ -80,6 +80,7 @@ function platformFromTarget(target) {
   const value = String(target || '').toLowerCase();
   if (value.includes('darwin') || value.includes('mac')) return 'darwin';
   if (value.includes('win32') || value.includes('windows')) return 'win32';
+  if (value === 'chrome') return 'chrome';
   if (value.includes('linux')) return 'linux';
   return 'all';
 }
@@ -349,7 +350,7 @@ export function comparisonNote(previousTarget, target, previousCount, count) {
  * real version change, a resume, or a manual test run.
  */
 export async function performScan(componentId, options = {}) {
-  const comp = COMPONENTS[componentId];
+  const comp = ALL_PRODUCTS[componentId];
   if (!comp) throw new Error(`Unknown component ${componentId}`);
 
   const isTestRun = Boolean(options.isTestRun || options.force);
@@ -1210,6 +1211,7 @@ export async function performScan(componentId, options = {}) {
     observedVersion: candidate.version,
     scannedVersion: canAdvance ? candidate.version : baseline.scannedVersion,
     availableTargets: canAdvance ? coverage.availableTargets : baseline.availableTargets,
+    ...(comp.type === 'extension' && canAdvance ? { extensionManifest: candidate.extensionManifest } : {}),
     alignedAsar: canAdvance ? analyzerStatus.asar === 'completed' : baseline.alignedAsar,
     analyzedTarget: canAdvance ? selectedArtifacts[0].target : baseline.analyzedTarget,
     analyzedChecksum: canAdvance ? selectedArtifacts[0].checksum : baseline.analyzedChecksum,

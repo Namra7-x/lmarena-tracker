@@ -1,6 +1,7 @@
+import { EXTENSIONS } from '../extensions/registry.mjs';
 /**
  * Component Registry
- * Defines all 14 components, their families, scan prefixes, and platform matrices.
+ * Defines the 14 desktop and CLI components, their families, scan prefixes, and platform matrices.
  */
 
 export const FAMILIES = {
@@ -209,11 +210,13 @@ export const COMPONENTS = {
   },
 };
 
+export const ALL_PRODUCTS = { ...COMPONENTS, ...EXTENSIONS };
+
 /**
  * Generate a unique deterministic scan ID: PREFIX-YYYYMMDD-SEQ
  */
 export function generateScanId(componentId, date = new Date(), sequence = 1) {
-  const comp = COMPONENTS[componentId];
+  const comp = ALL_PRODUCTS[componentId];
   const prefix = comp ? comp.scanPrefix : 'XX';
   const yyyy = date.getUTCFullYear();
   const mm = String(date.getUTCMonth() + 1).padStart(2, '0');

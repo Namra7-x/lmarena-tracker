@@ -6,7 +6,7 @@ GitHub Actions checks registered sources and has a five-minute backup schedule. 
 
 ## Products and release sources
 
-The tracker covers seven desktop applications and seven CLIs. Six routing groups send results to Telegram. The Other group contains two separate publishers, OpenCode and Factory.
+The native tracker covers seven desktop applications and seven CLIs. A separate workflow watches three Chrome extension IDs. Six routing groups send results to Telegram. The Other group contains two separate publishers, OpenCode and Factory.
 
 | Publisher | Product | Release metadata and download | Eligible native builds |
 | --- | --- | --- | --- |
@@ -40,6 +40,22 @@ The pipeline inspects supported archives with 7-Zip, tar and in-process readers,
 Use Node 22.15+ and Python 3.11+. Babel loads on demand when Acorn cannot parse a script of up to two million characters. The tracker handles TypeScript and JSX and uses Python's plistlib and SQLite to report app versions and database statistics. The SQLite reader uses an in-memory copy and never selects application rows. Package manifests provide name and version metadata.
 
 Gzip, Brotli and Zstandard document resources can be nested up to three layers. LZ4 uses the optional runner command `lz4` when installed. The scan limits each layer to 8 MiB, total decoded data to 64 MiB and helper processes to 24 calls of 1.5 seconds each. Check `scan-summary.txt` for optional failures and skipped resources. At most one historical Electron baseline per idle run is refreshed silently to correct Pickle padding.
+
+## Chrome extensions
+
+The Chrome extension tracker listens for the same Cloudflare dispatch and has its own five-minute backup schedule. Its queue is independent of native scans. A newer check may replace a waiting extension check. Only the following Chrome Store IDs are configured.
+
+| Telegram destination | Chrome Web Store listing |
+| --- | --- |
+| OpenAI | [ChatGPT Search](https://chromewebstore.google.com/detail/chatgpt-search/ejcfepkfckglbgocfkanmcdngdijcgld) |
+| Anthropic | [Claude](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) |
+| Google | [Antigravity Browser Extension](https://chromewebstore.google.com/detail/antigravity-browser-exten/eeijfnjmjelapkebgockoeaadonbchdd) |
+
+The Google update service provides versions. The public listing is a fallback. Missing listings and HTTP 204 responses produce warnings and preserve history. Antigravity returned HTTP 204 at setup. The first available package establishes a silent baseline. Manual workflow dispatch defaults to a read-only audit of all three package downloads.
+
+The tracker checks the CRX3 developer signature against the pinned ID and matches the signed manifest version to the advertised release. It reads ZIP entries in memory with size, CRC and path checks. It never launches an extension. Each product has separate history and Telegram receipts in `state/all`. Extension checks write only the extension files. The native workflow and Chrome workflow can checkpoint concurrently using the store's push and rebase retries.
+
+Subsequent releases use the same seven reports as the native tracker. Manifest changes in commands, shortcuts, permissions, site access and minimum Chrome versions are highlighted in the Telegram summary and `changes.txt`. An unavailable store response does not stop other products. Repeated verification and delivery errors fail the check after the other products have run.
 
 ## Results and retries
 

@@ -698,7 +698,7 @@ export function generateReportBundle(outputDir, scanData) {
     ? artifactInventory.map((art) => {
         const sizeMb = art.size ? `${(art.size / (1024 * 1024)).toFixed(2)} MB` : 'unknown size';
         const sha = art.sha256 ? ` · sha256 ${art.sha256}` : '';
-        return `  • ${art.target || 'target'} (${art.format || 'bin'}) · ${sizeMb}${sha} · ${art.verified ? 'publisher digest matched' : 'local hash only'}`;
+        return `  • ${art.target || 'target'} (${art.format || 'bin'}) · ${sizeMb}${sha} · ${art.verified ? (art.format === 'crx3' ? 'extension ID and signature verified' : 'publisher digest matched') : 'local hash only'}`;
       }).join('\n')
     : '  • no artifacts recorded';
   let summaryContent = `======================================================================\n`;
