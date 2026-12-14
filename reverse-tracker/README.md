@@ -2,7 +2,7 @@
 
 The external scheduler already sends a repository dispatch every minute. Release checks, build selection and analysis run in GitHub Actions. No changes to that scheduler are required.
 
-GitHub Actions checks registered sources and has a five-minute backup schedule. The workflow serializes state writers. GitHub can delay runs or replace pending ticks while a scan is running. A poll sees the newest version offered by each adapter and cannot guarantee capture of every intermediate release.
+GitHub Actions checks registered sources and has a five-minute backup schedule. The workflow serializes state writers. GitHub can delay runs. The queue holds up to 100 waiting runs so a minute tick can no longer replace a pending repair during a long scan. A poll sees the newest version offered by each adapter and cannot guarantee capture of every intermediate release.
 
 ## Products and release sources
 

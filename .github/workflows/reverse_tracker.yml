@@ -44,7 +44,8 @@ on:
 concurrency:
   # Audits only read state. Keep them out of the queue for scheduled writes.
   group: ${{ inputs.audit_sources && 'reverse-tracker-audit' || 'reverse-tracker' }}
-  cancel-in-progress: false
+  # Preserve manual repairs and release checks across long scans.
+  queue: max
 
 env:
   TRACKER_SPARSE_STATE: 'true'

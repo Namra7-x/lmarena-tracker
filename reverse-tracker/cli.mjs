@@ -32,7 +32,13 @@ function prepareHistory(id) {
 function onError(component, error) {
   console.error(`Tracker failed for ${component}: ${error.message}`);
   if (process.env.GITHUB_ACTIONS === 'true') {
-    const detail = error.actionSummary || 'Inspect source and extraction diagnostics.';
+    // Report the stage and HTTP status without copying signed URLs, bot
+    // errors, or publisher-controlled text into workflow commands.
+    const http = /HTTP (\d{3})/.exec(error.message)?.[1];
+    const detail = error.actionSummary || (http ? 'Request failed with HTTP ' + http :
+      /timed? ?out|timeout/i.test(error.message) ? 'Publisher request timed out.' :
+      /Telegram|Immediate alert/.test(error.message) ? 'Check the Telegram destination and bot configuration.' :
+      /State checkpoint/.test(error.message) ? 'Failed to save delivery state.' : 'Inspect source and extraction diagnostics.');
     console.error(`::error::${component} failed. ${detail}`);
   }
   process.exitCode = 1;
@@ -40,7 +46,17 @@ function onError(component, error) {
 
 function checkResult(result) {
   if (result.pendingDelivery || result.coverageState && result.coverageState !== 'COMPLETE') {
-    onError(result.candidate.componentId, new Error(result.pendingDelivery?.status || result.coverageState));
+    const err = new Error(result.pendingDelivery?.status || result.coverageState);
+    const { coverage, delivery } = result;
+    const attempts = coverage.attempts.join(' ');
+    const codes = [...new Set(attempts.match(/HTTP \d{3}/g) || [])];
+    const reason = /checksum mismatch/i.test(attempts) ? 'Publisher checksum mismatch.' :
+      /no matching native/i.test(attempts) ? 'Native executable missing.' :
+      !coverage.downloadedArtifacts ? 'Download failed.' : 'Extraction incomplete.';
+    err.actionSummary = coverage.coverageState !== 'COMPLETE'
+      ? [reason, ...codes, coverage.analyzedFiles + ' files analyzed. Previous comparison retained.'].join(' ')
+      : delivery.failedFiles.length ? 'Telegram upload failed. Saved successful receipts.' : 'Telegram summary failed.';
+    onError(result.candidate.componentId, err);
   }
 }
 
