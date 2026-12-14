@@ -12,9 +12,9 @@
   "versionScheme": "semver",
   "identityFingerprint": "bb27ab1eb7dcab438df7d6e854478a79838bb2fc48f0bbae526f5eb24f78e4a9",
   "diagnosticFingerprint": null,
-  "scanId": "AD-20261213-001",
+  "scanId": "AD-20261214-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-13T06:51:10.106Z",
+  "lastSuccessfulScan": "2026-12-14T18:49:02.718Z",
   "lastFailureTime": null,
   "lastDeliveryStatus": "BASELINE",
   "lastTestAlertVersion": null,
@@ -22,11 +22,12 @@
     "acornAst": "completed",
     "goReSym": "skipped",
     "sourceMap": "completed",
-    "sevenZip": "completed",
+    "sevenZip": "skipped",
     "asar": "completed",
     "tar": "skipped",
     "zip": "skipped",
-    "multiEncodingScanner": "completed"
+    "multiEncodingScanner": "completed",
+    "hdiutil": "completed"
   },
   "pendingDelivery": null,
   "deliveryLedger": [
@@ -195,6 +196,18 @@
     {
       "version": "2.40.0",
       "releaseKey": "644c3ca92430017a19e23e3a39c060f5",
+      "scanId": "AD-20261214-001",
+      "scannedAt": "2026-12-14T18:49:02.718Z",
+      "deliveredAt": null,
+      "artifactSha256": "ea3f0190cee7e7aa77ea051d1aec5a2f963971834e678289d2946cdbe4516c2e",
+      "target": "darwin-arm64",
+      "comparisonNote": "Electron archive alignment changed. Text differences may reflect improved extraction.",
+      "stringCount": 228545,
+      "urlCount": 1047
+    },
+    {
+      "version": "2.40.0",
+      "releaseKey": "644c3ca92430017a19e23e3a39c060f5",
       "scanId": "AD-20261213-001",
       "scannedAt": "2026-12-13T06:51:10.106Z",
       "deliveredAt": null,
@@ -306,13 +319,321 @@
   "hotSignals": [],
   "recentSignals": [
     {
+      "category": "env_var",
+      "value": "AGY_DESKTOP_PREVIEW",
+      "score": 27,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/index.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "grok-free.app",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/siteSuffixes.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "msdos-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewDownloadRouting.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "render-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestPromptController.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ax_key",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ax_menu",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ax_press",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ax_select",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ax_set_value",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ax_type",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "click_ref",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "type",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "AWS_SECRET_ACCESS_KEY",
+      "score": 22,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "../src/publishOptions.ts",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "BITBUCKET_TOKEN",
+      "score": 22,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "../src/publishOptions.ts",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "DO_SECRET_KEY",
+      "score": 22,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "../src/publishOptions.ts",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "GITHUB_TOKEN",
+      "score": 22,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "../src/providerFactory.ts",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "GITLAB_TOKEN",
+      "score": 22,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "../src/publishOptions.ts",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "KEYGEN_TOKEN",
+      "score": 22,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "../src/publishOptions.ts",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "http://",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/chromeCookieImporter.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "http://[",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/chromeCookieImporter.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/actuator/nodeTransport.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://antigravity-ide-auto-updater-974169037036.us-central1.run.app/api/update/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/ideInstall/constants.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
       "category": "endpoint_domain",
       "value": "https://github.com/electron/electron/tree/v",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/default_app.asar/default_app.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/default_app.asar/default_app.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -325,8 +646,8 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/default_app.asar/preload.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/default_app.asar/preload.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -334,69 +655,41 @@
       ]
     },
     {
-      "category": "feature_flag",
-      "value": "ax_key",
+      "category": "endpoint_domain",
+      "value": "ws://127.0.0.1:",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
-      "discoveryMethod": null,
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/chromeCookieCdp.js",
+      "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
     },
     {
-      "category": "feature_flag",
-      "value": "ax_menu",
+      "category": "endpoint_domain",
+      "value": "wss://",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
-      "discoveryMethod": null,
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/cablev2.js",
+      "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
     },
     {
-      "category": "feature_flag",
-      "value": "ax_press",
+      "category": "experiment",
+      "value": "EXP_TABLE",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "ax_select",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "ax_set_value",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/qrEncoder.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -409,8 +702,8 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/chromeCookieImporter.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/chromeCookieImporter.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -419,12 +712,40 @@
     },
     {
       "category": "feature_flag",
-      "value": "click_ref",
+      "value": "enable_sidecars",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/languageServer.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableBlinkFeatures",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestWebMcpController.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableNetwork",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestNetworkController.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -437,8 +758,8 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewSecurityState.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewSecurityState.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -451,8 +772,22 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/guestFileChooserController.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestFileChooserController.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "experimentConfig",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/mendelFlagSync.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -465,8 +800,8 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -479,8 +814,8 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -493,8 +828,8 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computer/windowsComputerDriver.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/windowsComputerDriver.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -507,8 +842,8 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -521,8 +856,8 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -535,596 +870,8 @@
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isAgentStepActive",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/browserStream/capturePage.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isCableSupported",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewWebAuthnPreload.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isComputerUseEnabled",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computer/gate.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isControlLeaseActive",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/browserStream/browserViewerTabDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isDebugConsoleEnabled",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/utils.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isFaviconFetchUrlAllowed",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewBrowser.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isFileChooserAllowed",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/wcvZOrderController.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isGuestAgentActive",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/wcvBrowserRegistry.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isRemoteControlActive",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/browserStream/browserViewerHandler.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isRemoteControlBrowserStreamEnabled",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/utils.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isRemoteStreamActive",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/wcvBrowserRegistry.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isWcvGuestAgentActive",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/wcvBrowserRegistry.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "isWcvThreeLayerStackEnabled",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/utils.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldAllowBrowserStreamRequest",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/browserStream/captureWindow.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldBlockRemoteRequest",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/remote/remoteWindowSecurity.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldDenyGuestPermission",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/guestPermissionPolicy.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldDownload",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/ideInstall/wizardHtml.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldFetchBody",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/guestNetworkController.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldIntercept",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/guestFileChooserController.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldInterceptFileChooser",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/guestFileChooserController.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldKeepComputerAwake",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/utils.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldMint",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/utils.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldRatchet",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/wcvBrowserRegistry.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldRetainUserFocusEmulation",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/wcvZOrderController.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldShowIdeInstallWizard",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/ideInstall/index.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldStillDismiss",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/isolatedWorldExec.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldSuppressNativePopups",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/wcvZOrderController.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldUseCable",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewWebAuthnPreload.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldUseCableWebAuthnAssertion",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewWebAuthnPreload.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "shouldWithholdCrossSiteCredentials",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/guestCrossSiteCredentials.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "showDisconnectedPage",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/remote/remoteManager.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "showErrorMessage",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/default_app.asar/main.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "showFrame",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/computerActuatorHandler.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "showOrCreateWindow",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/main.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "showPage",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/remote/remoteManager.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "showQuitConfirmation",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/utils.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "showSheet",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/remote/remoteManager.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "showStep",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/ideInstall/wizardHtml.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "showTrackedWebviewDownloadInFolder",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewBrowser.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "showWebviewDownloadInFolder",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/preload.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "type",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "useVoiceBridge",
-      "score": 15,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/preload.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1137,8 +884,8 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/computerActuatorHandler.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/computerActuatorHandler.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1151,8 +898,22 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewDownloadRouting.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewDownloadRouting.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_COLOR_COUNT",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/index.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1165,8 +926,8 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/desktopHost/host.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/desktopHost/host.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1179,8 +940,22 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewDownloadRouting.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewDownloadRouting.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_cursor",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/browserStream/capturePage.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1193,8 +968,22 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/guestPermissionPolicy.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestPermissionPolicy.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_DOWNLOAD_APPROVAL_TIMEOUT_MS",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewBrowser.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1207,8 +996,8 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/proto/computer_payload_pb.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/computerActuatorHandler.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1221,8 +1010,8 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewDownloadRouting.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewDownloadRouting.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1235,8 +1024,22 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "AGENT_STOPPED",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/computerActuatorHandler.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1249,8 +1052,22 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/computerOps.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/computerOps.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_ui_toolkit",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/types.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1263,8 +1080,8 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/mcpAppViewPreload.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/mcpAppViewPreload.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1277,8 +1094,8 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/mcpAppViews.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/mcpAppViews.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1291,8 +1108,8 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/mcpAppViews.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/mcpAppViews.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1305,8 +1122,8 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/mcpAppViews.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/mcpAppViews.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1319,8 +1136,8 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/mcpAppViews.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/mcpAppViews.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1333,8 +1150,22 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/guestWebMcpController.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/guestWebMcpController.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "pricing",
+      "value": "aria-input-field-name | input $7/1M | output $?/1M",
+      "score": 13,
+      "tier": "HIDDEN",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1343,12 +1174,12 @@
     },
     {
       "category": "env_var",
-      "value": "AGY_DESKTOP_PREVIEW",
+      "value": "ACTUATOR_ERROR_CODE_INTERNAL",
       "score": 12,
       "tier": "HIDDEN",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/computer/index.js",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/proto/actuator_pb.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1361,8 +1192,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/wsl.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/bootstrapScript.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1375,8 +1206,64 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/remote/sshAskpass.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/sshAskpass.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "COMPUTER_ACTION_TYPE_AX_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/proto/computer_payload_pb.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "COMPUTER_ACTION_TYPE_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/proto/computer_payload_pb.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "CUSTOM_FLAG_OVERRIDES_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/gate.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "CUSTOM_FLAG_OVERRIDES_STORAGE_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/mendelFlagSync.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1389,8 +1276,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/cablev2.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/cablev2.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1403,8 +1290,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewSecurityState.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewSecurityState.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1417,8 +1304,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/preload.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/preload.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1431,8 +1318,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/wcvIpcHandlers.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/wcvIpcHandlers.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1445,8 +1332,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/webviewDownloadRouting.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewDownloadRouting.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1459,8 +1346,22 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/remote/bootstrapProtocol.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/bootstrapProtocol.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "MAX_PREVIEW_SLOTS_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/gate.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1473,8 +1374,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/preload.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/preload.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1487,8 +1388,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/remote/sshRecentHosts.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/sshRecentHosts.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1501,8 +1402,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/remote/sshRecentHosts.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/sshRecentHosts.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1515,8 +1416,36 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/remote/sshRecentHosts.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/sshRecentHosts.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "SET_PROMPT_FALLBACK_SYMBOL_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/webviewPromptPreload.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "STOP_ALL_SHORTCUT_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/gate.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1529,8 +1458,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/remote/sshConnection.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/remote/sshConnection.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1543,8 +1472,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/ideInstall/index.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/ideInstall/index.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1557,8 +1486,8 @@
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/utils.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/utils.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1570,9 +1499,9 @@
       "value": "Welcome to Antigravity",
       "score": 12,
       "tier": "HIDDEN",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/dist/ideInstall/wizardHtml.js",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/ideInstall/wizardHtml.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1581,12 +1510,12 @@
     },
     {
       "category": "model_id",
-      "value": "floating-pro",
+      "value": "app-pro",
       "score": 5,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/node_modules/electron-updater/out/AppImageUpdater.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1595,12 +1524,12 @@
     },
     {
       "category": "model_id",
-      "value": "future-pro",
+      "value": "cessing-instruct",
       "score": 5,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/node_modules/@connectrpc/connect/dist/cjs/cors.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1609,12 +1538,264 @@
     },
     {
       "category": "model_id",
-      "value": "merging-pro",
+      "value": "clamped-max",
       "score": 5,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/hdiutil-extract-oOSjIv/mnt/Antigravity.app/Contents/Resources/app.asar/node_modules/@bufbuild/protobuf/dist/cjs/merge.js",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "color-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "delete-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "disable-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "emulated-vision",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "fast-thinking",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "forwarded-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "get-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "min-max",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "network-low",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "screenshot-max",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/tools/screenshot.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "scroll-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "set-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "shockwave-flash",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "solution-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/lighthouse-devtools-mcp-bundle.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "wap-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "webkit-max",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "webkit-mini",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "xss-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1631,8 +1812,8 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 39713,
-    "peakMemoryMb": 1198
+    "executionTimeMs": 48895,
+    "peakMemoryMb": 1057
   },
   "knownSignals": {},
   "availableTargets": [
@@ -1641,5 +1822,6 @@
     "darwin-x64",
     "win32-arm64"
   ],
-  "analyzedTarget": "darwin-arm64"
+  "analyzedTarget": "darwin-arm64",
+  "alignedAsar": true
 }
