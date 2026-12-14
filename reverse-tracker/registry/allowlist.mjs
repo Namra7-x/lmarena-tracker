@@ -12,6 +12,7 @@ export const ALLOWED_DOMAINS = new Set([
   'raw.githubusercontent.com',
   'github.com',
   'objects.githubusercontent.com',
+  'release-assets.githubusercontent.com',
 
   // OpenAI
   'persistent.oaistatic.com',
@@ -56,6 +57,7 @@ export const ALLOWED_DOMAINS = new Set([
 
 export const ALLOWED_GITHUB_ORGS = new Set([
   'openai',
+  'anthropics',
   'anomalyco',
   'Homebrew',
 ]);

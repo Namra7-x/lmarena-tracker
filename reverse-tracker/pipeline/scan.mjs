@@ -49,6 +49,8 @@ import { matchSignalsInText, extractJsonPricingFindings, isValidModelIdentifier,
 import { evaluateNoise, isHumanReadableString, isThirdPartyPath } from '../finder/noise.mjs';
 import { detectPlatformAsymmetry } from '../finder/asymmetry.mjs';
 import { scoreFinding, sortFindings, deduplicateAndClusterFindings } from '../finder/scorer.mjs';
+import { releaseBrief } from '../reports/brief.mjs';
+import { publicUpdates } from '../sources/public-updates.mjs';
 import { compareFiles } from '../diff/files.mjs';
 import { computeExactDiff } from '../diff/engine.mjs';
 import { generateReportBundle } from '../reports/bundle.mjs';
@@ -293,12 +295,17 @@ function buildCoverage({ selectedArtifacts, acquired, extractionGaps, platformsW
 
 export async function sendReportFile({ tg, file, componentName, version, topicId, delivery }) {
   const name = path.basename(file);
+  const label = {
+    'changes.txt': 'Release highlights', 'leaks.txt': 'Product references', 'diff.txt': 'File comparison',
+    'strings.txt': 'Build text', 'urls.txt': 'Link inventory', 'models-and-pricing.txt': 'Models and pricing',
+    'scan-summary.txt': 'Scan summary',
+  }[name.replace(/\.part-\d+|\.gz$/g, '')] || name;
   let sent = false;
   let lastError = null;
 
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await tg.sendDocument(file, `${componentName} · ${version}`, { topicId, silent: true });
+      const res = await tg.sendDocument(file, `${label} · ${componentName} ${version}`, { topicId, silent: true });
       if (res?.ok === true) {
         sent = true;
         break;
@@ -393,6 +400,11 @@ export async function performScan(componentId, options = {}) {
   }
   const skipAlert = baselineOnly || Boolean(options.skipAlert);
   const ranked = rankedArtifacts(candidate, comp);
+  // Keep the last CPU for a comparable scan when several builds are ready.
+  const preferredTarget = (samePending && pending.target) || baseline.analyzedTarget;
+  if (preferredTarget) {
+    ranked.sort((a, b) => Number(b.target === preferredTarget) - Number(a.target === preferredTarget));
+  }
   if (!ranked.length) throw new Error('No compatible build for this version');
   const shouldAlert = skipAlert
     ? false
@@ -951,6 +963,12 @@ export async function performScan(componentId, options = {}) {
   };
 
   const scanReportsDir = path.join(reportsDir, scanId);
+  const fileDiff = note ? null : compareFiles(masterState.inventory, inventory);
+  const updates = !baselineOnly && !isTestRun && coverage.coverageState === 'COMPLETE' &&
+    (options.fetchUpdates || process.env.GITHUB_ACTIONS === 'true')
+    ? await (options.fetchUpdates || publicUpdates)(componentId, baseline.version, candidate.version) : null;
+  const brief = releaseBrief({ current: currentCleanStrings, previous: previousStrings, note, stringDiff,
+    inventory, fileDiff, metadata: collector.stringMeta, updates });
   const reportBundle = generateReportBundle(scanReportsDir, {
     scanId,
     componentId,
@@ -971,7 +989,7 @@ export async function performScan(componentId, options = {}) {
     coverage,
     totalExtractedStrings: allExtractedStringCount,
     inventory,
-    fileDiff: note ? null : compareFiles(masterState.inventory, inventory),
+    fileDiff, brief,
     artifactInventory: acquired.map((artifact) => ({
       target: artifact.target,
       verified: artifact.verified,
@@ -1002,7 +1020,7 @@ export async function performScan(componentId, options = {}) {
   }
   const message = {
     componentName: comp.name, oldVersion: baseline.version, newVersion: candidate.version,
-    coverage, highlights, isTestRun, fileCount: reportBundle.reportFiles.length,
+    coverage, highlights, brief, isTestRun, fileCount: reportBundle.reportFiles.length,
   };
   const quietRebuild = !baselineOnly && !isTestRun && !alertMessageId && !highlights.length &&
     baseline.version === candidate.version && coverage.coverageState === 'COMPLETE';
@@ -1027,7 +1045,7 @@ export async function performScan(componentId, options = {}) {
         ...baseline,
         pendingDelivery: {
           scanId, version: candidate.version, releaseKey, artifactSha256,
-          status: 'UPLOADING', alertSent: true, alertMessageId, completionSent: false,
+          target, status: 'UPLOADING', alertSent: true, alertMessageId, completionSent: false,
           deliveredFiles: delivery.deliveredFiles.map(item => item.name),
           failedFiles: delivery.failedFiles.map(item => item.name),
         },
@@ -1085,6 +1103,7 @@ export async function performScan(componentId, options = {}) {
 
   const scannedAt = new Date().toISOString();
   const pendingDelivery = canAdvance || baselineOnly ? null : {
+    target,
     artifactSha256: coverage.coverageState !== 'COMPLETE' && samePending ? pending.artifactSha256 : artifactSha256,
     scanId,
     version: candidate.version,

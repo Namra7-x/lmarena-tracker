@@ -131,6 +131,7 @@ export async function detectChanges(familyId = null, options = {}) {
   }
   const changes = [];
   const firstRuns = [];
+  const migrations = [];
 
   await Promise.all(componentsToCheck.map(async (compId) => {
     try {
@@ -146,6 +147,10 @@ export async function detectChanges(familyId = null, options = {}) {
         throw new Error('Discovery returned no version');
       }
 
+      if (candidate.pendingPublication) {
+        console.log('::notice::' + compId + ' ' + candidate.version + ' is publishing native packages. Retrying next tick.');
+        return;
+      }
       const classification = classifyChange(baseline, candidate);
       const releaseKey = computeReleaseKey(compId, candidate);
       const pending = baseline?.pendingDelivery;
@@ -179,6 +184,13 @@ export async function detectChanges(familyId = null, options = {}) {
         return;
       }
 
+      if (options.migrateTargets && !baseline?.analyzedTarget && baseline?.scannedVersion === candidate.version &&
+          baseline.version === candidate.version && !pending && baseline.coverageState === 'COMPLETE') {
+        migrations.push({ componentId: compId, family: COMPONENTS[compId].family, candidate, baseline, classification,
+          baselineOnly: true, skipAlert: true });
+        return;
+      }
+
       // Rebuild known Linux and wrapper baselines silently, once per product.
       if (baseline?.version === candidate.version && !pending &&
           (/^(linux-|all$)/.test(baseline.analyzedTarget) ||
@@ -201,9 +213,12 @@ export async function detectChanges(familyId = null, options = {}) {
       // Compare publisher digests for the previously analyzed target only.
       // Ignore signed URL churn, replica headers and unrelated CPU builds.
       const digest = candidate.artifacts?.find(a => a.target === baseline?.analyzedTarget)?.checksum;
-      const strong = /^(?:sha(?:256|512)[:-]|[a-f0-9]{64}$|[a-f0-9]{128}$)/i;
-      if (baseline?.version === candidate.version && strong.test(digest) &&
-          strong.test(baseline.analyzedChecksum) && digest !== baseline.analyzedChecksum) {
+      // npm SRI and GitHub SHA-256 cannot be compared with each other.
+      const scheme = value => /^(sha(?:256|512)[:-])/i.exec(value)?.[1] ||
+        (/^(?:[a-f0-9]{64}|[a-f0-9]{128})$/i.test(value) ? value.length : null);
+      if (baseline?.version === candidate.version && scheme(digest) &&
+          scheme(digest) === scheme(baseline.analyzedChecksum) &&
+          digest !== baseline.analyzedChecksum) {
         queue({ skipAlert: true, rebuild: true });
         return;
       }
@@ -268,6 +283,8 @@ export async function detectChanges(familyId = null, options = {}) {
     console.log(`📡 Baseline requested silently for ${firstRuns.length} component(s). Zero messages sent.`);
   }
 
+  // Avoid a burst of large downloads or delaying an actual release.
+  if (!changes.length && migrations.length) return migrations.slice(0, 1);
   return changes;
 }
 

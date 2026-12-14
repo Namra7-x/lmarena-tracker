@@ -9,6 +9,7 @@
  *  - scan-summary.txt (Delta highlights + coverage)
  */
 
+import { currentModels } from './brief.mjs';
 import { changesReport } from './highlights.mjs';
 import { telegramReports } from '../telegram/reports.mjs';
 import fs from 'node:fs';
@@ -187,6 +188,9 @@ export function generateReportBundle(outputDir, scanData) {
     reintroducedFindings = [],
   } = diffResults;
 
+  const brief = scanData.brief;
+  const intro = [scanData.componentName || componentId, version, coverage.selectedTargets?.[0]].filter(Boolean).join(' · ') + '\n';
+  const snapshot = intro + (brief?.text || coverage.comparisonNote || '') + '\n';
   const generatedAt = new Date().toISOString();
   const validLeaks = deduplicateFindings(scoredFindings).filter((f) => f.status !== 'rejected' && (f.score == null || f.score > 0));
 
@@ -241,7 +245,8 @@ export function generateReportBundle(outputDir, scanData) {
   }
 
   const leaksFilePath = path.join(outputDir, 'leaks.txt');
-  if (coverage.comparisonNote) leaksContent = coverage.comparisonNote + '\n';
+  if (coverage.comparisonNote) leaksContent = snapshot;
+  else if (!highSignalNewLeaks.length && brief) leaksContent = snapshot + leaksContent;
   fs.writeFileSync(leaksFilePath, leaksContent, 'utf8');
 
   // Sidecar preservation for weak/unanchored raw matches so zero discoveries vanish quietly
@@ -395,6 +400,7 @@ export function generateReportBundle(outputDir, scanData) {
     appendBucket('4. PATHS & OTHER CLEAN STRINGS', groupedBuckets.pathsAndOther);
   }
 
+  if (coverage.comparisonNote && brief) stringsContent = snapshot;
   const stringsFilePath = path.join(outputDir, 'strings.txt');
   fs.writeFileSync(stringsFilePath, stringsContent, 'utf8');
 
@@ -679,7 +685,7 @@ export function generateReportBundle(outputDir, scanData) {
     }
   }
   const modelsFilePath = path.join(outputDir, 'models-and-pricing.txt');
-  fs.writeFileSync(modelsFilePath, coverage.comparisonNote ? coverage.comparisonNote + '\n' : modelsContent, 'utf8');
+  fs.writeFileSync(modelsFilePath, coverage.comparisonNote ? intro + coverage.comparisonNote + '\n' + currentModels(scoredFindings) : modelsContent, 'utf8');
 
   // -------------------------------------------------------------
   // 6. `scan-summary.txt`: Delta-first executive summary
@@ -704,7 +710,8 @@ export function generateReportBundle(outputDir, scanData) {
   summaryContent += `Scan ID:   ${scanId}\n`;
   summaryContent += `Timestamp: ${generatedAt}\n`;
   summaryContent += `======================================================================\n\n`;
-  if (coverage.comparisonNote) summaryContent += coverage.comparisonNote + '\n\n';
+  if (brief) summaryContent += brief.text + '\n';
+  else if (coverage.comparisonNote) summaryContent += coverage.comparisonNote + '\n\n';
   summaryContent += `BUILD COVERAGE (selected build only)\n`;
   summaryContent += `Available: ${(coverage.availableTargets || []).join(', ')}\n`;
   summaryContent += `Selected:  ${(coverage.selectedTargets || []).join(', ')}\n`;
@@ -751,8 +758,11 @@ export function generateReportBundle(outputDir, scanData) {
 
   const highlights = scanData.highlights || [];
   const file = path.join(outputDir, 'changes.txt');
-  if (highlights.length && !coverage.comparisonNote) {
-    fs.writeFileSync(file, changesReport(scanData.componentName || componentId, version, coverage.selectedTargets?.[0] || '', highlights));
+  if ((highlights.length && !coverage.comparisonNote) || brief?.updates || brief?.samples.length) {
+    const details = highlights.length && !coverage.comparisonNote
+      ? changesReport(scanData.componentName || componentId, version, coverage.selectedTargets?.[0] || '', highlights)
+      : intro;
+    fs.writeFileSync(file, details + '\n' + (brief?.text || ''));
   } else if (fs.existsSync(file)) {
     fs.unlinkSync(file);
   }

@@ -4,7 +4,8 @@
  */
 
 import { NATIVE_TARGETS } from '../registry/components.mjs';
-import { nativePackage } from './native-npm.mjs';
+import { codexReleases } from './public-updates.mjs';
+import { nativePackage, pendingPublication } from './native-npm.mjs';
 import { assertUrlAllowed } from '../registry/allowlist.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -34,7 +35,7 @@ function compareSemverDesc(a, b) {
   return pb.pre.localeCompare(pa.pre, undefined, { numeric: true });
 }
 
-export async function fetchCodexCli() {
+async function codexRegistry() {
   const url = 'https://registry.npmjs.org/@openai/codex';
   assertUrlAllowed(url);
 
@@ -44,16 +45,25 @@ export async function fetchCodexCli() {
   });
 
   if (!res.ok) throw new Error(`Codex CLI npm registry returned HTTP ${res.status}`);
-  const data = await res.json();
+  return res.json();
+}
+
+export async function fetchCodexCli({ baseline } = {}) {
+  const [npm, github] = await Promise.allSettled([codexRegistry(), codexReleases()]);
+  const data = npm.value || {};
   const tags = data['dist-tags'] || {};
   const candidates = [
+    ...(github.value || []),
     tags.latest ? { version: tags.latest, channel: 'stable' } : null,
     tags.alpha ? { version: tags.alpha, channel: 'alpha' } : null,
-  ].filter(Boolean);
+  ].filter(c => c && parseSemverParts(c.version));
   if (candidates.length === 0) throw new Error('No latest or alpha dist-tag found for @openai/codex');
 
   candidates.sort((a, b) => compareSemverDesc(a.version, b.version));
   const chosen = candidates[0];
+  if (baseline?.version && compareSemverDesc(chosen.version, baseline.version) > 0) {
+    throw new Error('Codex feeds are behind the saved release. Retaining current version.');
+  }
   const verData = data.versions?.[chosen.version];
   const artifacts = [];
   for (const target of NATIVE_TARGETS) {
@@ -63,7 +73,8 @@ export async function fetchCodexCli() {
     const native = nativePackage('@openai/codex', nativeVersion, target, data.versions?.[nativeVersion]);
     if (native) artifacts.push({ ...native, manifestVersion: chosen.version });
   }
-  if (!artifacts.length) throw new Error('No matching native Codex package for ' + chosen.version);
+  artifacts.push(...(chosen.artifacts || []));
+  if (!artifacts.length) return pendingPublication('Codex', chosen.version, data.time?.[chosen.version]);
 
   return {
     componentId: 'codex-cli',

@@ -35,7 +35,14 @@ export async function discoverComponent(componentId, options = {}) {
   if (!fetcher) {
     throw new Error(`Unknown component ID '${componentId}'`);
   }
-  return componentId === 'antigravity-desktop' ? fetcher(options) : fetcher();
+  const get = () => ['antigravity-desktop', 'codex-cli'].includes(componentId) ? fetcher(options) : fetcher();
+  try {
+    return await get();
+  } catch (error) {
+    if (process.env.GITHUB_ACTIONS !== 'true' || error.actionSummary) throw error;
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    return get();
+  }
 }
 
 /**

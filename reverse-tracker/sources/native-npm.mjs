@@ -35,3 +35,12 @@ export async function platformPackages(name, version, dependencies) {
   }));
   return results.filter(Boolean);
 }
+
+// npm publishes launcher and native tarballs independently.
+export function pendingPublication(name, version, timestamp) {
+  const age = Date.now() - Date.parse(timestamp);
+  if (age >= 0 && age < 30 * 60_000 && /^[\w.-]+$/.test(version)) return { version, pendingPublication: true };
+  const error = new Error('No matching native ' + name + ' package for ' + version);
+  error.actionSummary = name + ' native packages missing or invalid. Check publisher version, target and checksum.';
+  throw error;
+}

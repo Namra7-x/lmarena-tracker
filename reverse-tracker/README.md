@@ -11,7 +11,7 @@ The tracker covers seven desktop applications and seven CLIs. Six routing groups
 | Publisher | Product | Release metadata and download | Eligible native builds |
 | --- | --- | --- | --- |
 | OpenAI | Codex Desktop | [Codex distribution](https://persistent.oaistatic.com/codex-app-prod/Codex.dmg), HTTP build date | Mac universal DMG |
-| OpenAI | Codex CLI | [@openai/codex](https://www.npmjs.com/package/@openai/codex), newer of latest and alpha, exact native npm tarball | Mac, Windows |
+| OpenAI | Codex CLI | [@openai/codex](https://www.npmjs.com/package/@openai/codex), and [OpenAI release JSON](https://api.github.com/repos/openai/codex/releases?per_page=5), newest stable or alpha with exact native package | Mac, Windows |
 | Anthropic | Claude Desktop | [Universal Mac update feed](https://downloads.claude.ai/releases/darwin/universal/RELEASES.json), current release ZIP | Mac universal |
 | Anthropic | Claude Code | [Release channel](https://downloads.claude.ai/claude-code-releases/latest) and [npm](https://www.npmjs.com/package/@anthropic-ai/claude-code) latest and next. Use the matching manifest or native package | Mac, Windows |
 | Google | Gemini Desktop | [Mac](https://gemini.google/download/mac/) and [Windows](https://gemini.google/download/windows/) redirects, newest dated installer | Mac ARM64, Windows x64 |
@@ -37,15 +37,19 @@ The pipeline inspects supported archives with 7-Zip, tar and in-process readers,
 
 ## Results and retries
 
-A new component is scanned silently to establish history. A new version sends one Telegram alert. Same-version rebuilds without supported changes stay quiet. The bot edits it in place with up to three findings. Every completed release sends six separate Telegram documents, even when there are no highlights. They are `leaks.txt`, `diff.txt`, `strings.txt`, `urls.txt`, `models-and-pricing.txt` and `scan-summary.txt`. A highlighted release also includes `changes.txt` with source paths. The bot compresses the strings report only when it exceeds the Telegram document limit. Larger reports that still exceed the limit arrive as numbered text files. If the original message was deleted or cannot be edited, the bot sends a replacement.
+A new component is scanned silently to establish history. A new version sends one Telegram alert. Same-version rebuilds without supported changes stay quiet. The bot edits it in place with up to three findings. Every completed release sends six separate Telegram documents, even when there are no highlights. They are `leaks.txt`, `diff.txt`, `strings.txt`, `urls.txt`, `models-and-pricing.txt` and `scan-summary.txt`. When evidence exists, `changes.txt` includes structured findings, examples of build wording with source paths when available, or publisher context. Codex CLI uses a comparison of public OpenAI source tags. Claude Code and OpenCode check exact version tags for release notes. Source commits, package text and confirmed changes are labeled separately. The bot compresses the strings report only when it exceeds the Telegram document limit. Larger reports that still exceed the limit arrive as numbered text files. If the original message was deleted or cannot be edited, the bot sends a replacement.
 
 Highlights require evidence such as a model catalog, a structured price, a bundled default or a feature check in multiple independent files. A keyword score alone never qualifies. Other matches remain in the Actions artifacts for review. The run retains the full reports for 14 days, including `leaks.txt` for new references, `diff.txt` for detailed changes and `scan-summary.txt` for coverage.
+
+On an idle run, the tracker can refresh one legacy baseline without a stored target. Each scan prefers the prior architecture when available. For staggered npm releases the tracker checks again on the next tick for up to 30 minutes from publication. It reports an error if native packages are still missing after that window. An exact checksummed OpenAI GitHub tarball can be used before npm finishes publishing.
 
 A missing previous text inventory, unknown or changed build target, or a greater than fivefold text inventory change with at least 10,000 strings on one side starts a fresh comparison. The bot explains why it skipped the comparison. The new inventory becomes the reference only after successful analysis and delivery.
 
 The state branch is `state/all`. Compact JSON is loaded for detection. Only selected components need their compressed history fetched. Failed checks set a failing exit status while healthy components continue. Successful attachment receipts are checkpointed and reused when the same build is retried. A crash between Telegram acceptance and a checkpoint can still duplicate a message. Avoid deleting history to recover a failed download.
 
 To recover a missed attachment during the 14-day retention period, manually run Reverse Signal Tracker with both `recovery_run` and `recovery_scan`. The workflow checks the source run, component, version, scan ID and build hash against completed delivery history. It sends only missing documents to the original component’s configured Telegram destination. It never advances release history in recovery mode.
+
+For a completed baseline report missing `changes.txt`, use workflow input `supplement` with a full previous state commit SHA, a space and comma-separated scan IDs. Both archives must match the last two entries in each product’s history. The bot sends a single captioned document per missing receipt. It never labels unmatched scan differences as confirmed changes.
 
 ## Local verification
 

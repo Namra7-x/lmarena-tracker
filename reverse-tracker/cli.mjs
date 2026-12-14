@@ -129,6 +129,12 @@ async function main() {
     return auditSources(process.env.STATE_DIR);
   }
 
+  if (command === 'supplement-reports') {
+    const { supplementReports } = await import('./pipeline/supplement.mjs');
+    return supplementReports({ stateDir: process.env.STATE_DIR, reportsDir: process.env.REPORTS_DIR,
+      request: process.env.SUPPLEMENT, prepareHistory });
+  }
+
   if (command === 'recover-reports') {
     const { recoverReports } = await import('./pipeline/recover.mjs');
     const files = await recoverReports({
@@ -187,7 +193,7 @@ async function main() {
     }
 
     requireFamily(familyArg);
-    const changes = await detectChanges(familyArg, { components: explicitComponents, onError });
+    const changes = await detectChanges(familyArg, { components: explicitComponents, migrateTargets: true, onError });
     printChanges(changes);
 
     let runnableChanges = changes;

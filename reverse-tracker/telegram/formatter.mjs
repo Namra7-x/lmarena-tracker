@@ -38,15 +38,24 @@ export function formatImmediateAlert(data) {
 }
 
 export function formatCompletionMessage(data) {
-  const { highlights = [], coverage, retrying, fileCount } = data;
+  const { highlights = [], coverage, retrying, fileCount, brief } = data;
   const rows = [heading(data, coverage?.selectedTargets?.[0]), ''];
-  if (retrying) rows.push('Scan incomplete. Retrying automatically.');
-  else if (coverage?.comparisonNote) rows.push(escapeHtml(coverage.comparisonNote));
-  else if (!highlights.length) rows.push('No clear model, pricing or feature changes found.');
-  else {
+  if (retrying) return [...rows, 'Scan incomplete. Retrying automatically.'].join('\n');
+  if (!coverage?.comparisonNote && highlights.length) {
+    rows.push('<b>Changes in the build</b>');
     for (const f of highlights.slice(0, inlineLimit)) rows.push('• ' + text(changeLine(f), lineLimit));
     if (highlights.length > inlineLimit) rows.push('+' + (highlights.length - inlineLimit) + ' more in changes.txt');
+  } else if (brief?.updates) {
+    rows.push('<b>' + escapeHtml(brief.updates.title) + '</b>');
+    for (const line of brief.updates.lines.slice(0, 3)) rows.push('• ' + text(line, 128));
+  } else if (brief?.samples.length) {
+    rows.push('<b>' + escapeHtml(brief.label) + '</b>');
+    rows.push('<blockquote>' + brief.samples.slice(0, 2).map(s => text(s, 120)).join('\n') + '</blockquote>');
+  } else if (!coverage?.comparisonNote) {
+    rows.push('No verified model, pricing or feature changes.');
   }
-  if (!retrying && fileCount) rows.push('', fileCount + ' files attached');
+  if (coverage?.comparisonNote) rows.push('<i>' + escapeHtml(coverage.comparisonNote) + '</i>');
+  if (brief) rows.push('', '<code>' + escapeHtml(brief.stats) + '</code>');
+  if (fileCount) rows.push('📎 ' + fileCount + ' files attached');
   return rows.join('\n');
 }
