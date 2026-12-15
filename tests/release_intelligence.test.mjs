@@ -163,3 +163,20 @@ test('a tiny Windows Insiders baseline gets one silent refresh, with no repeated
   saveComponentState(stateDir, id, { ...state, checkedInstaller: true });
   assert.ok(!(await detect()).some(change => change.baselineOnly));
 });
+
+test('Codex uses exact notes first and skips generated PR lists, with a source comparison for sparse tags', async t => {
+  const { publicUpdates } = await import('../reverse-tracker/sources/public-updates.mjs');
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.includes('/compare/')) return Response.json({ status: 'ahead', commits: [{ commit: { message: 'Improve terminal navigation' } }] });
+    const body = url.endsWith('0.177.0') ?
+      '## New Features\n- Search installed ChatGPT plugins with /plugins. (#66558, #66567)\n## Changelog\n- Some other raw PR' :
+      '## Changelog\nFull Changelog: https://github.com/openai/codex/compare/old...new';
+    return Response.json({ tag_name: url.split('/').at(-1), body });
+  });
+  const release = await publicUpdates('codex-cli', '0.176.0', '0.177.0');
+  assert.equal(release.kind, 'publisher');
+  assert.deepEqual(release.lines, ['Search installed ChatGPT plugins with /plugins.']);
+  const patch = await publicUpdates('codex-cli', '0.177.3', '0.177.4');
+  assert.equal(patch.kind, 'commits');
+  assert.deepEqual(patch.lines, ['Improve terminal navigation']);
+});

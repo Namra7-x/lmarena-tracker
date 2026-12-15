@@ -10,7 +10,9 @@ function rankText(value, structured) {
       !/^[A-Z][A-Za-z0-9 ,’'“”":/()!?.+–—-]+$/.test(value) ||
       !/[a-z] [a-zA-Z/]/i.test(value) ||
       /  |[.!?][a-zA-Z]|https?:|\.\w{2,4}\b|\d{6}|\b(?:error|invalid|failed|exception|password|token|secrets?|instructions?|credentials?|must|copyright|license|permission denied|timed out|prompt injection|ignore previous|stack trace)\b/i.test(value.replace(/[.!?] /g, ' ')) ||
-      /[a-z][A-Z]/.test(value) || value.includes(')') !== value.includes('(')) return 0;
+      /[a-z][A-Z]/.test(value) || !/^(?:[^()]|\([^()]*\))*$/.test(value)) return 0;
+  // Binary string tables often end in half a sentence or splice several messages.
+  if (!structured && /^(?:[A-Z] |Use this tool |Number of bytes |(?:The )?user (?:wants|asked)|Task name for )/.test(value)) return 0;
   const lead = action.test(value);
   const beta = preview.test(value);
   const product = feature.test(value);
