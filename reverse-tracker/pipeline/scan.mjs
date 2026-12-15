@@ -50,7 +50,9 @@ import { matchSignalsInText, extractJsonPricingFindings, isValidModelIdentifier,
 import { evaluateNoise, isHumanReadableString, isThirdPartyPath } from '../finder/noise.mjs';
 import { detectPlatformAsymmetry } from '../finder/asymmetry.mjs';
 import { scoreFinding, sortFindings, deduplicateAndClusterFindings } from '../finder/scorer.mjs';
+import { interfaceStrings } from '../extraction/interface.mjs';
 import { releaseBrief } from '../reports/brief.mjs';
+import { CHANGELOGS } from '../sources/changelogs.mjs';
 import { publicUpdates } from '../sources/public-updates.mjs';
 import { compareFiles } from '../diff/files.mjs';
 import { computeExactDiff } from '../diff/engine.mjs';
@@ -497,6 +499,7 @@ export async function performScan(componentId, options = {}) {
   const filesByDigest = new Map();
   const aliases = new Map();
   const inventory = [];
+  const interfaceText = new Set();
   let ignoredFiles = 0;
   let resources = resourceBudget();
 
@@ -619,6 +622,7 @@ export async function performScan(componentId, options = {}) {
           addTextLines(collector, text, platform, file.path, 'text');
           addStringsFromOverlongText(collector, text, fileBuf, platform, file.path, 'text');
           if (/\.json$/i.test(file.path)) {
+            if (!isThirdPartyPath(file.path)) interfaceStrings(file.path, text, interfaceText);
             const catalog = isThirdPartyPath(file.path) ? [] : catalogFindings(text, file.path);
             for (const finding of [...catalog, ...extractJsonPricingFindings(text, file.path, 'json')]) {
               finding.platforms = [platform];
@@ -651,6 +655,10 @@ export async function performScan(componentId, options = {}) {
           try {
             const jsCode = fileBuf.toString('utf8');
             const extracted = extractSignalsFromAst(jsCode, file.path);
+            for (const value of extracted.interfaceText || []) {
+              if (interfaceText.size >= 100000) break;
+              interfaceText.add(value);
+            }
             const parser = extracted.parser || 'failed';
             resources.parsers[parser]++;
             if (parser === 'babel') analyzerStatus.babelAst = 'completed';
@@ -730,7 +738,7 @@ export async function performScan(componentId, options = {}) {
       directFindings.length = unknownCandidates.length = inventory.length = 0;
       analyzedFileCount = binaryFilesScanned = ignoredFiles = 0;
       collector = makeStringCollector();
-      for (const index of [filesByDigest, aliases, platformsWithFiles, allExtractedUrls]) index.clear();
+      for (const index of [interfaceText, filesByDigest, aliases, platformsWithFiles, allExtractedUrls]) index.clear();
       for (const name of Object.keys(analyzerStatus)) analyzerStatus[name] = 'skipped';
     } finally {
       if (extractCleanup) extractCleanup();
@@ -809,8 +817,10 @@ export async function performScan(componentId, options = {}) {
   const artifactSha256 = acquired.length > 0
     ? crypto.createHash('sha256').update(acquired.map((artifact) => artifact.sha256).sort().join(',')).digest('hex')
     : null;
+  const fileDiff = note ? null : compareFiles(masterState.inventory, inventory);
   const identicalBuild = Boolean(!note && artifactSha256 && artifactSha256 === baseline.releaseHistory?.[0]?.artifactSha256 &&
-    !stringDiff.added.length && !stringDiff.removed.length && !stringDiff.reintroduced.length);
+    ((!stringDiff.added.length && !stringDiff.removed.length && !stringDiff.reintroduced.length) ||
+      (fileDiff && !fileDiff.changed.length && !fileDiff.added.length && !fileDiff.removed.length)));
 
   // STEP 4: Delta-First signal matching.
   const stringsToScan = (note || (isTestRun && stringDiff.added.length === 0) || options.fullScan)
@@ -980,12 +990,12 @@ export async function performScan(componentId, options = {}) {
   };
 
   const scanReportsDir = path.join(reportsDir, scanId);
-  const fileDiff = note ? null : compareFiles(masterState.inventory, inventory);
   const updates = !baselineOnly && !isTestRun && coverage.coverageState === 'COMPLETE' &&
     (options.fetchUpdates || process.env.GITHUB_ACTIONS === 'true')
     ? await (options.fetchUpdates || publicUpdates)(componentId, baseline.version, candidate.version) : null;
   const brief = releaseBrief({ current: currentCleanStrings, previous: previousStrings, note, stringDiff,
-    inventory, fileDiff, previousInventory: masterState.inventory, metadata: collector.stringMeta, updates });
+    history: stringHistory, interfaceText, priorInterface: masterState.interfaceHistory,
+    metadata: collector.stringMeta, updates, identicalBuild, allowSamples: !note || !previousStrings.length });
   const reportBundle = generateReportBundle(scanReportsDir, {
     scanId,
     componentId,
@@ -1148,6 +1158,8 @@ export async function performScan(componentId, options = {}) {
       nextActiveKeys.push(k);
       updatedKnownSignals[k] = {
         defaultEnabled: f.defaultEnabled,
+        gateFunction: f.related?.function ?? f.gateFunction,
+        rolloutPercentage: f.related?.rolloutPercentage ?? f.rolloutPercentage,
         model: f.model,
         binaryFragment: f.binaryFragment,
         sourceText: f.sourceText,
@@ -1176,6 +1188,8 @@ export async function performScan(componentId, options = {}) {
         scanId,
         scannedAt,
         deliveredAt: baselineOnly || quietRebuild ? null : scannedAt,
+        awaitingNotes: Boolean(!baselineOnly && !quietRebuild && !updates && !isTestRun &&
+          Object.hasOwn(CHANGELOGS, componentId) && candidate.version !== baseline.version),
         artifactSha256,
         target, comparisonNote: note,
         stringCount: stringDiff.counts.current,
@@ -1212,6 +1226,7 @@ export async function performScan(componentId, options = {}) {
     scannedVersion: canAdvance ? candidate.version : baseline.scannedVersion,
     availableTargets: canAdvance ? coverage.availableTargets : baseline.availableTargets,
     ...(comp.type === 'extension' && canAdvance ? { extensionManifest: candidate.extensionManifest } : {}),
+    checkedInstaller: canAdvance || baseline.checkedInstaller,
     alignedAsar: canAdvance ? analyzerStatus.asar === 'completed' : baseline.alignedAsar,
     analyzedTarget: canAdvance ? selectedArtifacts[0].target : baseline.analyzedTarget,
     analyzedChecksum: canAdvance ? selectedArtifacts[0].checksum : baseline.analyzedChecksum,
@@ -1259,6 +1274,7 @@ export async function performScan(componentId, options = {}) {
   };
 
   if (canAdvance && !isTestRun) {
+    masterState.interfaceHistory = [...new Set([...(masterState.interfaceHistory || []), ...interfaceText])];
     masterState.inventory = inventory;
     masterState.activeKeys = nextActiveKeys;
     masterState.knownSignals = updatedKnownSignals;

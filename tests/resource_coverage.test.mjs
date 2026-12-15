@@ -55,10 +55,11 @@ test('bundle reader shows versions and SQLite statistics without returning table
   assert.equal(budget.failed, 0);
 });
 
-test('a release with no new readable text still shows the exact changed file', () => {
+test('file churn alone never becomes product news', () => {
   const old = [{ target: 'darwin-arm64', path: 'Demo.app/main', bytes: 12, sha256: 'a'.repeat(64) }];
   const inventory = [{ ...old[0], sha256: 'b'.repeat(64) }];
   const brief = releaseBrief({ inventory, previousInventory: old, current: [], previous: [],
     stringDiff: { added: [], counts: { added: 0, removed: 0 } }, fileDiff: compareFiles(old, inventory) });
-  assert.match(brief.text, /Updated · Demo.app\/main · 12 B · a{12} → 12 B · b{12}/);
+  assert.doesNotMatch(brief.text, /Demo.app|a{12}|b{12}/);
+  assert.match(brief.text, /No matching announcement/);
 });

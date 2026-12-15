@@ -769,7 +769,8 @@ export function generateReportBundle(outputDir, scanData) {
     const details = highlights.length && !coverage.comparisonNote
       ? changesReport(scanData.componentName || componentId, version, coverage.selectedTargets?.[0] || '', highlights)
       : intro;
-    fs.writeFileSync(file, details + '\n' + (brief?.text || ''));
+    const overview = brief && (brief.updates || brief.samples.length || details === intro) ? brief.text : '';
+    fs.writeFileSync(file, details + (overview ? '\n' + overview : ''));
   } else if (fs.existsSync(file)) {
     fs.unlinkSync(file);
   }

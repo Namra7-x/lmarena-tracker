@@ -59,9 +59,28 @@ Subsequent releases use the same seven reports as the native tracker. Manifest c
 
 ## Results and retries
 
-A new component is scanned silently to establish history. A new version sends one Telegram alert. Same-version rebuilds without supported changes stay quiet. The bot edits it in place with up to three findings. Every completed release sends seven separate Telegram reports, even when there are no highlights. They are `changes.txt`, `leaks.txt`, `diff.txt`, `strings.txt`, `urls.txt`, `models-and-pricing.txt` and `scan-summary.txt`. The first report includes file changes with byte counts and hash prefixes or a snapshot of the largest inspected files. When evidence exists, it also includes structured findings, examples of build wording with source paths when available, or publisher context. Codex CLI uses a comparison of public OpenAI source tags. Claude Code and OpenCode check exact version tags for release notes. Source commits, package text and confirmed changes are labeled separately. The bot compresses the strings report only when it exceeds the Telegram document limit. Larger reports that still exceed the limit arrive as numbered text files. If the original message was deleted or cannot be edited, the bot sends a replacement.
+The first scan establishes history silently. A new version sends one Telegram alert, then edits it in place. The preview can show publisher notes, structured changes and relevant interface text together. It gives different kinds of findings space even if one catalog contains hundreds of models. Each completed release also sends seven separate documents.
 
-Highlights require evidence such as a model catalog, a structured price, a bundled default or a feature check in multiple independent files. A keyword score alone never qualifies. Other matches remain in the Actions artifacts for review. The run retains the full reports for 14 days, including `leaks.txt` for new references, `diff.txt` for detailed changes and `scan-summary.txt` for coverage.
+| Report | Contents |
+| --- | --- |
+| `changes.txt` | Release notes, feature checks, models, experiments and wording for this version |
+| `leaks.txt` | New structured references with supporting evidence |
+| `diff.txt` | Technical comparison |
+| `strings.txt` | Readable package text |
+| `urls.txt` | Link inventory |
+| `models-and-pricing.txt` | Model and pricing references |
+| `scan-summary.txt` | Extraction coverage and diagnostics |
+
+Large string reports are compressed when necessary. Oversized documents are split into numbered text files. The workflow retains the full reports as Actions artifacts for 14 days. If Telegram cannot edit the original message the bot sends a replacement.
+
+### How to read a release
+
+* **Publisher notes** match the exact product and version. The tracker checks [Google Antigravity App and CLI](https://antigravity.google/docs/changelog.md), [Claude Code](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [Devin CLI](https://docs.devin.ai/cli/changelog/stable.md) and [Factory](https://docs.factory.com/changelog/release-notes.md). Factory sometimes combines desktop and CLI notes. OpenCode uses the CLI sections of its exact GitHub release. Codex CLI lists source commits between tags separately.
+* **Build references** come from catalogs, explicitly named feature checks, experiments, pricing and bundled defaults. A configured percentage describes package configuration. Actual access depends on the service. A keyword alone does not qualify.
+* **New build text** includes English message tables, command titles, UI labels, and help text. Newly supported tables establish their own history quietly. Prior wording is filtered across saved releases, including changes in case and punctuation. When platform or extraction coverage breaks comparability the tracker waits for a comparable scan.
+* **Delayed notes** for the four linked changelogs are checked on idle, untargeted polls during quarter-hour minutes. Each product rotates through missing versions for up to seven days. A matching entry sends one captioned text attachment to the original product topic. Telegram confirmation is saved before the next check. A patch with no public description or readable product change can remain unexplained.
+
+Windows NSIS packages can nest the app in an architecture-specific 7-Zip archive. The tracker opens that payload and its Electron archives before comparison. Corrupt or missing payloads count as incomplete. A previous Windows Insiders scan with fewer than 5,000 strings is eligible for one silent refresh.
 
 On an idle run, the tracker can refresh one legacy baseline without a stored target. Each scan prefers the prior architecture when available. For staggered npm releases the tracker checks again on the next tick for up to 30 minutes from publication. It reports an error if native packages are still missing after that window. A matching checksummed OpenAI tarball or OpenCode ZIP from the publisher’s GitHub release can be used before npm finishes publishing.
 

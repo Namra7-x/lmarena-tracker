@@ -42,6 +42,7 @@ const RAW_DISK_IMAGE_REGEX = /\.(?:hfs|dd|iso|raw|img)$/i;
 
 // Comprehensive patterns capturing 100% of code, config, strings, and binary chunks across the entire bundle.
 const SEVEN_ZIP_INCLUDE_PATTERNS = [
+  'app-*.7z',
   '*.asar',
   '*.asar.unpacked/*',
   '*/MacOS/*',
@@ -845,6 +846,28 @@ export function extractArtifact(buffer, format, target, artifactUrl = '', option
     if (rawFiles.length === 0 && !isAsar(buffer) && format !== 'binary' && format !== 'dmg') {
       status.coverageState = 'PARTIAL';
       rawFiles = [{ path: filename, buffer, size: buffer.length }];
+    }
+
+    // Electron Builder NSIS installers can expose just an uninstaller
+    // and an architecture-specific archive. Inspect the actual app once.
+    if (format === 'exe' && sevenZipCmd) {
+      const archives = rawFiles.filter(f => /(?:^|[\\/])app-(?:64|32|arm64|x64|ia32)\.7z$/i.test(f.path));
+      const arch = target?.endsWith('arm64') ? /-arm64\.7z$/i : /-(?:64|x64)\.7z$/i;
+      if (archives.length) {
+        const payload = archives.find(f => arch.test(f.path));
+        if (!payload) throw new Error('Installer has no payload for ' + target);
+        const bytes = payload.buffer || fs.readFileSync(payload.fullPath);
+        if (bytes.subarray(0, 6).toString('hex') !== '377abcaf271c') throw new Error('Invalid installer payload');
+        const inner = extractWithSevenZip(bytes, 'payload.7z', sevenZipCmd, options);
+        if (inner.tmpDir) tempDirsToCleanup.push(inner.tmpDir);
+        if (!inner.success || inner.truncated || !inner.files.some(f => /(?:^|\/)app(?:\.asar|\/package\.json)$/i.test(f.path))) {
+          throw new Error('Incomplete Electron installer payload');
+        }
+        rawFiles = inner.files;
+        status.analyzers.installerPayload = 'completed';
+      } else if (rawFiles.every(f => /(?:^|\/)uninstall[^/]*\.exe$/i.test(f.path))) {
+        throw new Error('Installer contained only an uninstaller');
+      }
     }
 
     status.discoveredFiles = rawFiles.length;

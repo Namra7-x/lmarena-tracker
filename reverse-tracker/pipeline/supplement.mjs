@@ -49,7 +49,7 @@ export async function supplementReports({ stateDir, reportsDir, request, prepare
     const lines = updates?.lines || brief.samples;
     const caption = ['📎 Report update · ' + title, '', updates?.title || brief.label,
       ...lines.slice(0, 2).map(line => '• ' + line.slice(0, 180)), '',
-      'The older scan lacked platform details. These clues don’t confirm a rollout.', brief.stats].join('\n');
+      'The older scan lacked platform details. These clues don’t confirm a rollout.'].join('\n');
     const tg = telegramClient || new TelegramClient(null, null, comp.family, id);
     if (!telegramClient && !tg.isConfigured()) throw new Error('Telegram is not configured');
     const result = await tg.sendDocument(file, caption, { topicId: tg.getTopicId(comp.family, id) });

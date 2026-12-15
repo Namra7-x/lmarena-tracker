@@ -25,15 +25,26 @@ export function catalogFindings(text, filePath) {
     }
     for (const [field, child] of Object.entries(node)) {
       const key = field.toLowerCase().replace(/[_-]/g, '');
-      if (['features', 'featureflags', 'featuredefaults'].includes(key) &&
-          child && typeof child === 'object' && !Array.isArray(child)) {
-        for (const [name, config] of Object.entries(child)) {
-          const enabled = typeof config === 'boolean' ? config : config?.enabled;
-          if (typeof enabled !== 'boolean' || !isValidFeatureFlag(name)) continue;
-          found.set(`flag:${name}`, {
-            category: CATEGORIES.FEATURE_FLAG, value: name, filePath, artifactClass: 'json',
-            discoveryMethod: 'json_feature_default', activationStatus: 'CONFIGURED',
-            defaultEnabled: enabled, context: `${field}.${name} default = ${enabled}`,
+      if (['features', 'featureflags', 'featuredefaults', 'experiments', 'abtests'].includes(key) &&
+          child && typeof child === 'object') {
+        const experiment = key === 'experiments' || key === 'abtests';
+        for (const [entry, config] of Object.entries(child)) {
+          const name = Array.isArray(child) ? config?.key ?? config?.id ?? config?.name : entry;
+          if (!isValidFeatureFlag(name)) continue;
+          const enabled = typeof config === 'boolean' ? config :
+            config?.enabled ?? config?.defaultEnabled ?? config?.defaultValue ?? config?.default;
+          const pct = config?.rolloutPercentage ?? config?.rollout_percentage;
+          const rolloutPercentage = Number.isFinite(pct) && pct >= 0 && pct <= 100 ? pct : undefined;
+          if (typeof enabled !== 'boolean' && rolloutPercentage == null &&
+              !(experiment && Array.isArray(config?.variants) && config.variants.length >= 2)) continue;
+          const category = experiment ? CATEGORIES.EXPERIMENT : CATEGORIES.FEATURE_FLAG;
+          const defaultEnabled = typeof enabled === 'boolean' ? enabled : undefined;
+          found.set(category + ':' + name, {
+            category, value: name, filePath, artifactClass: 'json',
+            discoveryMethod: experiment ? 'json_experiment' : 'json_feature_default', activationStatus: 'CONFIGURED',
+            defaultEnabled, related: { rolloutPercentage },
+            context: [field + '.' + name, defaultEnabled == null ? '' : 'default = ' + enabled,
+              rolloutPercentage == null ? '' : 'rollout = ' + rolloutPercentage + '%'].filter(Boolean).join(' '),
           });
         }
       }

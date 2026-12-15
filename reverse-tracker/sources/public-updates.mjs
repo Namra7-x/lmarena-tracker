@@ -1,3 +1,4 @@
+import { publisherNotes } from './changelogs.mjs';
 import { assertUrlAllowed } from '../registry/allowlist.mjs';
 import { NATIVE_TARGETS } from '../registry/components.mjs';
 
@@ -46,6 +47,8 @@ async function nativeReleases(repo, pattern, nativePackage, format, filename) {
 // Source headings are context, never input to the binary change detector.
 export async function publicUpdates(componentId, previous, version) {
   if (!versionPattern.test(version) || previous === version) return null;
+  const notes = await publisherNotes(componentId, version).catch(() => null);
+  if (notes) return notes;
   try {
     if (componentId === 'codex-cli' && versionPattern.test(previous)) {
       const range = 'rust-v' + previous + '...rust-v' + version;
@@ -83,5 +86,5 @@ export async function publicUpdates(componentId, previous, version) {
 
 function context(title, lines, source) {
   const items = [...new Set(lines.filter(s => s.length >= 10 && s.length <= 350 && !/https?:|[\u0000-\u001f\u202a-\u202e]/.test(s)))];
-  return items.length ? { title, lines: items, source } : null;
+  return items.length ? { kind: source.includes('/compare/') ? 'commits' : 'publisher', title, lines: items, source } : null;
 }

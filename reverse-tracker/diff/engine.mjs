@@ -88,7 +88,10 @@ export function computeExactDiff(
 
       const defaultChanged = typeof prev.defaultEnabled === 'boolean' &&
         typeof finding.defaultEnabled === 'boolean' && prev.defaultEnabled !== finding.defaultEnabled;
-      if (statusChanged || priceChanged || defaultChanged) {
+      const priorRollout = prev.related?.rolloutPercentage ?? prev.rolloutPercentage;
+      const rollout = finding.related?.rolloutPercentage ?? finding.rolloutPercentage;
+      const rolloutChanged = Number.isFinite(priorRollout) && Number.isFinite(rollout) && priorRollout !== rollout;
+      if (statusChanged || priceChanged || defaultChanged || rolloutChanged) {
         const ctxDelta = summarizeContextDelta(prev.context, finding.context);
         changedFindings.push({
           ...finding,
@@ -99,6 +102,7 @@ export function computeExactDiff(
           previousFilePath: prev.filePath,
           changeReasons: [
             statusChanged ? `status: ${prev.activationStatus} -> ${finding.activationStatus}` : null,
+            rolloutChanged ? 'bundled rollout: ' + priorRollout + '% -> ' + rollout + '%' : null,
             priceChanged ? 'pricing updated' : null,
             defaultChanged ? `bundled default: ${prev.defaultEnabled} -> ${finding.defaultEnabled}` : null,
           ].filter(Boolean),

@@ -1,79 +1,63 @@
 import { supportedReference, changeLine } from './highlights.mjs';
 
-// Keep snippets short, standalone and readable. A line is evidence of wording
-// in a package, never evidence that the corresponding feature was released.
-function sentence(value) {
-  return value.length >= 30 && value.length <= 118 &&
-    /^[A-Z][A-Za-z0-9 ,’'-]+[.?]$/.test(value) &&
-    !/  |[a-z][A-Z]/.test(value) && !/\d{6}|\b(?:error|invalid|failed|exception|password|token|secrets?|instructions?|credentials?|must|RFC\d+|copyright|license|permission denied)\b/i.test(value) &&
-    value.split(' ').length >= 6;
+const keyOf = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const action = /^(?:Add|Allow|Ask|Change|Choose|Configure|Connect|Create|Customize|Disable|Edit|Enable|Export|Generate|Import|Install|Manage|New|Open|Preview|Run|Save|Select|Set up|Show|Start|Switch|Toggle|Try|Turn|Use|View|You can|You can now)\b/;
+const preview = /\b(?:experimental|beta|alpha|preview|early access|coming soon|now available|introducing|what.s new)\b/i;
+const feature = /\b(?:agent|model|memory|chat|voice|plugin|skills?|conversation|workspace|tools?|settings|plan|subscription|context|browser|image|video|sessions?|commands?)s?\b/i;
+
+function rankText(value, structured) {
+  if (value.length < 8 || value.length > 240 ||
+      !/^[A-Z][A-Za-z0-9 ,’'“”":/()!?.+–—-]+$/.test(value) ||
+      !/[a-z] [a-zA-Z/]/i.test(value) ||
+      /  |[.!?][a-zA-Z]|https?:|\.\w{2,4}\b|\d{6}|\b(?:error|invalid|failed|exception|password|token|secrets?|instructions?|credentials?|must|copyright|license|permission denied|timed out|prompt injection|ignore previous|stack trace)\b/i.test(value.replace(/[.!?] /g, ' ')) ||
+      /[a-z][A-Z]/.test(value) || value.includes(')') !== value.includes('(')) return 0;
+  const lead = action.test(value);
+  const beta = preview.test(value);
+  const product = feature.test(value);
+  const sentence = /[.?!]$/.test(value) && value.split(' ').length >= 5;
+  if (!structured && !lead && !beta && !(sentence && (product || /^[A-Z][a-z]{3,}s (a |an |the |whether )/.test(value)))) return 0;
+  if (!structured && !sentence && !product && !beta) return 0;
+  return 1 + 5 * beta + 4 * /(?:^| )\/[a-z]+\b/.test(value) + 3 * lead + 3 * product + 2 * structured + Number(sentence);
 }
 
-export function releaseBrief({ current, previous, note, stringDiff, inventory, fileDiff, previousInventory = [], metadata, updates }) {
-  const old = note ? new Set(previous) : null;
-  const candidates = note ? current : stringDiff.added;
-  const lines = [];
-  const seen = new Set();
-  for (const value of candidates) {
-    if (old?.has(value) || !sentence(value)) continue;
-    const key = value.toLowerCase().split(' ').slice(0, 4).join(' ');
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const file = metadata?.get(value)?.filePaths?.values().next().value;
-    // Favor descriptive controls and short UI questions over prose fragments.
-    const rank = /^[A-Z][a-z]{3,}s (?:a |an |the |[A-Z]|whether )/.test(value) ? 2
-      : /^(?:Are you |Your |Turn |Select |Choose )| (?:currently|will include) /.test(value) ? 1 : 0;
-    lines.push({ value, file, rank });
+export function releaseBrief({ current, previous, note, stringDiff, history = [], interfaceText = [],
+  priorInterface, metadata, updates, identicalBuild, allowSamples = true }) {
+  const ranked = new Map();
+  function consider(raw, structured) {
+    if (raw.length > 260 || raw.length < 8) return;
+    const value = raw.trim().replace(/:([A-Z][a-z])/g, ': $1');
+    const rank = rankText(value, structured);
+    if (!rank) return;
+    const paths = metadata?.get(raw)?.filePaths;
+    if (paths?.size && [...paths].every(p => /(?:^|\/)(?:node_modules|third_party|vendor)\//i.test(p))) return;
+    const key = keyOf(value);
+    if (rank > (ranked.get(key)?.rank || 0)) ranked.set(key, { value, rank });
   }
-  // Prefer concise, complete phrases over diagnostic lists.
-  lines.sort((a, b) => b.rank - a.rank || Math.abs(a.value.length - 64) - Math.abs(b.value.length - 64));
-  const fmt = n => n.toLocaleString('en-US');
-  const counts = [fmt(inventory.length) + ' files', fmt(current.length) + ' readable strings'];
-  if (!note) {
-    counts[1] = '+' + fmt(stringDiff.counts.added) + ' / −' + fmt(stringDiff.counts.removed) + ' strings';
-    if (fileDiff) counts[0] = fmt(fileDiff.changed.length) + ' files changed · +' +
-      fmt(fileDiff.added.length) + ' / −' + fmt(fileDiff.removed.length);
+  if (!identicalBuild && allowSamples) {
+    for (const raw of note ? current : stringDiff.added) consider(raw, false);
+    // First pass seeds a baseline for newly supported tables and AST fields.
+    if (priorInterface && !note) for (const raw of interfaceText) consider(raw, true);
   }
+  for (const source of [previous, history, priorInterface || [], updates?.lines || []]) {
+    if (!ranked.size) break;
+    for (const raw of source) {
+      if (raw.length >= 8 && raw.length <= 260 && /^[A-Za-z]/.test(raw)) ranked.delete(keyOf(raw));
+    }
+  }
+  const ordered = [...ranked.values()].sort((a, b) => b.rank - a.rank ||
+    Math.abs(a.value.length - 64) - Math.abs(b.value.length - 64)).map(x => x.value);
+  const samples = note ? ordered.slice(0, 12) : ordered;
   const label = !note ? 'New build text' : previous.length ? 'Text absent from the previous scan' : 'Current build text';
-  const stats = counts.join(' · ');
-  const rows = [stats];
-  const before = new Map((previousInventory || []).map(f => [f.path, f]));
-  const after = new Map(inventory.map(f => [f.path, f]));
-  const evidence = [];
-  const clean = value => value.replace(/[\x00-\x1f\u202a-\u202e]/g, ' ').slice(-200);
-  if (fileDiff && !note) {
-    for (const [kind, names] of [['Updated', fileDiff.changed], ['Added', fileDiff.added], ['Removed', fileDiff.removed]]) {
-      for (const name of names.slice(0, 10)) {
-        const prior = before.get(name);
-        const latest = after.get(name);
-        const detail = prior?.label && latest?.label && prior.label !== latest.label
-          ? prior.label + ' → ' + latest.label
-          : [prior, latest].filter(Boolean).map(f => fmt(f.bytes) + ' B · ' + f.sha256.slice(0, 12)).join(' → ');
-        evidence.push(kind + ' · ' + clean(name) + ' · ' + detail);
-      }
-    }
-    if (!evidence.length) rows.push(fileDiff.movedOrCopied.length
-      ? fmt(fileDiff.movedOrCopied.length) + ' files moved or copied. Existing content matched by hash.'
-      : 'Compared files have identical content hashes.');
+  const rows = [];
+  if (updates) {
+    rows.push(updates.title, ...updates.lines.map(s => '• ' + s), updates.source);
+    if (updates.kind === 'commits') rows.push('Source changes alone cannot confirm availability in the app.');
   }
-  if (evidence.length) rows.push('', 'File changes · bytes and SHA-256 prefixes', ...evidence);
-  else if (inventory.length) {
-    rows.push('', 'Current package · largest inspected files');
-    for (const f of [...inventory].sort((a, b) => b.bytes - a.bytes).slice(0, 5)) {
-      rows.push(clean(f.path) + ' · ' + fmt(f.bytes) + ' B · ' + f.sha256.slice(0, 12));
-    }
-  }
-  if (note) rows.push(note, 'Coverage or platform differences can also explain these samples.');
-  if (updates) rows.push('', updates.title, ...updates.lines.map(s => '• ' + s), updates.source,
-    updates.kind === 'manifest' ? 'Verified against the signed Chrome manifest.' : 'Source changes alone cannot confirm availability in the app.');
-  if (lines.length) {
-    rows.push('', label + ' · examples');
-    for (const { value, file } of lines.slice(0, 30)) {
-      rows.push('• ' + value);
-      if (file) rows.push('  ' + file.replace(/[\r\n]/g, ' '));
-    }
-  }
-  return { stats, label, evidence, samples: lines.slice(0, 30).map(x => x.value), updates, text: rows.join('\n') + '\n' };
+  if (note) rows.push('', note, 'Coverage changes can also explain differences in wording.');
+  if (samples.length) rows.push('', label, 'Wording in the package does not confirm a rollout.', ...samples.map(s => '• ' + s));
+  if (!rows.length) rows.push(identicalBuild ? 'The publisher reused the previous package.' :
+    'No matching announcement or new product wording was found for this version.');
+  return { label, samples, updates, text: rows.join('\n').trim() + '\n' };
 }
 
 export function currentModels(findings) {

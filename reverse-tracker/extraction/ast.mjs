@@ -264,6 +264,7 @@ export function extractSignalsFromAst(code, filePath = '') {
   if (!ast) return [];
 
   const findings = [];
+  const interfaceText = new Set();
   const unknownCandidates = [];
   const seen = new Set();
   const seenUnknowns = new Set();
@@ -300,6 +301,7 @@ export function extractSignalsFromAst(code, filePath = '') {
       discoveryMethod: options.discoveryMethod || 'ast_walker',
       activationStatus: options.activationStatus || ACTIVATION_STATUS.REFERENCED,
       related: options.related || null,
+      defaultEnabled: options.defaultEnabled,
       status: 'accepted',
     });
   }
@@ -425,6 +427,12 @@ export function extractSignalsFromAst(code, filePath = '') {
     Property(node) {
       if (!node.key) return;
       const keyName = (node.key.name || node.key.value || '').toString().toLowerCase();
+
+      if (/^(?:title|label|defaultmessage|placeholder|tooltip|arialabel|aria-label|description|helptext)$/.test(keyName)
+          && node.value?.type === 'Literal' && typeof node.value.value === 'string'
+          && node.value.value.length >= 8 && node.value.value.length <= 240 && interfaceText.size < 20000) {
+        interfaceText.add(node.value.value);
+      }
 
       if (MODEL_PROPERTY_NAMES.has(keyName)) {
         const isGenericModelKey = keyName === 'model' || keyName === 'models';
@@ -728,7 +736,8 @@ export function extractSignalsFromAst(code, filePath = '') {
             addFinding(category, flagName, idProp, 'RolloutConfigObject', {
               discoveryMethod: 'ast_config_object',
               activationStatus: status,
-              related: { rolloutPercentage: rolloutPct },
+              defaultEnabled: typeof enabledProp?.value?.value === 'boolean' ? enabledProp.value.value : undefined,
+              related: { rolloutPercentage: rolloutPct >= 0 && rolloutPct <= 100 ? rolloutPct : null },
             });
           }
         }
@@ -867,6 +876,7 @@ export function extractSignalsFromAst(code, filePath = '') {
   findings.parser = ast.parser || 'acorn';
 
   // Attach unknownCandidates array directly to findings so callers can access both without breaking array interface
+  findings.interfaceText = interfaceText;
   findings.unknownCandidates = unknownCandidates;
   return findings;
 }

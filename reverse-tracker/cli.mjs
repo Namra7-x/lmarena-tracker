@@ -211,6 +211,10 @@ async function main() {
     requireFamily(familyArg);
     const changes = await detectChanges(familyArg, { components: explicitComponents, migrateTargets: true, onError });
     printChanges(changes);
+    if (deferApfsDmg && !familyArg && !explicitComponents && !changes.length && new Date().getUTCMinutes() % 15 === 0) {
+      const { checkLateNotes } = await import('./pipeline/late-notes.mjs');
+      await checkLateNotes();
+    }
 
     let runnableChanges = changes;
     if (deferApfsDmg) {

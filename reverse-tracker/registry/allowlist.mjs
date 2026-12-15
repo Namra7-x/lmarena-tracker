@@ -50,6 +50,7 @@ export const ALLOWED_DOMAINS = new Set([
   'formulae.brew.sh',
 
   // Other (Factory / OpenCode)
+  'docs.factory.com',
   'app.factory.ai',
   'downloads.factory.ai',
   'opencode.ai',

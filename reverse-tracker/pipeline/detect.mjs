@@ -186,7 +186,9 @@ export async function detectChanges(familyId = null, options = {}) {
 
       const refreshAsar = baseline?.analyzerStatus?.asar === 'completed' &&
         !baseline.alignedAsar && candidate.releaseId === baseline.releaseId;
-      if (options.migrateTargets && (!baseline?.analyzedTarget || refreshAsar) && baseline?.scannedVersion === candidate.version &&
+      const refreshInstaller = compId === 'antigravity-insiders' && baseline?.analyzedTarget === 'win32-x64' &&
+        baseline.releaseHistory?.[0]?.stringCount < 5000 && !baseline.checkedInstaller;
+      if (options.migrateTargets && (!baseline?.analyzedTarget || refreshAsar || refreshInstaller) && baseline?.scannedVersion === candidate.version &&
           baseline.version === candidate.version && !pending && baseline.coverageState === 'COMPLETE') {
         migrations.push({ componentId: compId, family: COMPONENTS[compId].family, candidate, baseline, classification,
           baselineOnly: true, skipAlert: true });

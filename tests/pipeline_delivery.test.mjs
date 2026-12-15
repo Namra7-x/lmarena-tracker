@@ -289,7 +289,8 @@ test('failed document upload pauses advancement and retries without a second ale
     });
     assert.equal(second.delivery.status, 'DELIVERED');
     assert.deepEqual(tg.documents.map(doc => doc.name), ['changes.txt', 'leaks.txt', 'diff.txt', 'strings.txt', 'urls.txt', 'models-and-pricing.txt', 'scan-summary.txt']);
-    assert.match(fs.readFileSync(tg.documents[0].filePath, 'utf8'), /package\/catalog.json/);
+    assert.doesNotMatch(fs.readFileSync(tg.documents[0].filePath, 'utf8'), /package\/catalog.json/);
+    assert.match(fs.readFileSync(tg.documents[1].filePath, 'utf8'), /package\/catalog.json/);
     assert.match(tg.edits[0].text, /Retrying/);
     assert.match(tg.edits.at(-1).text, /more in changes.txt/);
     assert.equal(tg.edits.at(-1).id, 1);
@@ -736,4 +737,38 @@ test('a legacy Electron baseline refreshes silently once and never masks a new v
   await scan();
   assert.deepEqual(await check('3.2.0'), []);
   assert.equal(tg.messages.length + tg.documents.length, 0);
+});
+
+test('a release combines official notes, changed experiment settings and new localized wording once', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('localized');
+  t.after(() => cleanup(root));
+  const tg = new FakeTelegram();
+  const run = (version, pct, label) => performScan(COMPONENT, {
+    stateDir, reportsDir, candidate: makeCandidate(version), telegramClient: tg,
+    baselineOnly: version === '1.0.0',
+    fetchUpdates: async () => ({ kind: 'publisher', title: 'Publisher release notes', lines: ['Refined the workspace.'], source: 'https://openai.com/' }),
+    downloadArtifact: makeDownloader(),
+    extractArtifact: () => ({
+      files: [
+        { path: 'i18n/en-US.json', priority: 1, buffer: Buffer.from(JSON.stringify({ [version]: label })) },
+        { path: 'settings.json', priority: 1, buffer: Buffer.from(JSON.stringify({
+          experiments: [{ key: 'voice_controls', rolloutPercentage: pct }],
+        })) },
+      ],
+      status: { coverageState: 'COMPLETE' },
+    }),
+  });
+  await run('1.0.0', 5, 'Select a voice');
+  const received = await run('1.1.0', 25, 'Try voice mode (Beta)');
+  const message = tg.edits.at(-1).text;
+  const overview = fs.readFileSync(path.join(reportsDir, received.scanId, 'changes.txt'), 'utf8');
+  for (const text of [message, overview]) {
+    assert.match(text, /Refined the workspace/);
+    assert.match(text, /Try voice mode \(Beta\)/);
+    assert.match(text, /voice controls · bundled rollout 5% → 25%/);
+    assert.doesNotMatch(text, /Select a voice|settings\.json|SHA-256/);
+  }
+  assert.equal(tg.documents.length, 7);
+  await run('1.2.0', 25, 'Select a voice');
+  assert.doesNotMatch(tg.edits.at(-1).text, /Select a voice|voice controls|Try voice mode/);
 });

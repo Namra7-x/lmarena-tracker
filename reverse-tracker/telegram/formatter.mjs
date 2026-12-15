@@ -41,31 +41,32 @@ export function formatCompletionMessage(data) {
   const { highlights = [], coverage, retrying, fileCount, brief } = data;
   const rows = [heading(data, coverage?.selectedTargets?.[0]), ''];
   if (retrying) return [...rows, 'Scan incomplete. Retrying automatically.'].join('\n');
-  if (brief?.updates?.kind === 'manifest') {
-    rows.push('<b>Extension changes</b>');
-    for (const line of brief.updates.lines.slice(0, 3)) rows.push('• ' + text(line, 128));
-    if (highlights.length) rows.push('More findings in changes.txt');
-  } else if (!coverage?.comparisonNote && highlights.length) {
-    rows.push('<b>Changes in the build</b>');
-    for (const f of highlights.slice(0, inlineLimit)) rows.push('• ' + text(changeLine(f), lineLimit));
-    if (highlights.length > inlineLimit) rows.push('+' + (highlights.length - inlineLimit) + ' more in changes.txt');
-  } else if (brief?.updates) {
-    rows.push('<b>' + escapeHtml(brief.updates.title) + '</b>');
-    for (const line of brief.updates.lines.slice(0, 3)) rows.push('• ' + text(line, 128));
-  } else if (brief?.samples.length) {
-    rows.push('<b>' + escapeHtml(brief.label) + '</b>');
-    rows.push('<blockquote>' + brief.samples.slice(0, 2).map(s => text(s, 120)).join('\n') + '</blockquote>');
-  } else if (brief?.evidence?.length) {
-    rows.push('<b>File changes</b>');
-    for (const item of brief.evidence.slice(0, 2)) rows.push('• ' + text(item, 128));
-  } else if (!coverage?.comparisonNote) {
-    rows.push('No verified model, pricing or feature changes.');
+  const updates = brief?.updates;
+  if (updates?.lines.length) {
+    rows.push('<b>' + text(updates.kind === 'manifest' ? 'Extension changes' : updates.title, 80) + '</b>');
+    for (const line of updates.lines.slice(0, 3)) rows.push('• ' + text(line, 184));
+    if (updates.lines.length > 3) rows.push('+' + (updates.lines.length - 3) + ' more in changes.txt');
   }
-  if (coverage?.comparisonNote) rows.push('<i>' + escapeHtml(coverage.comparisonNote) + '</i>');
-  if (brief) rows.push('', '<code>' + escapeHtml(brief.stats) + '</code>');
+  if (!coverage?.comparisonNote && highlights.length) {
+    // Reserve space for different types of evidence even in large model catalogs.
+    const first = new Map();
+    for (const f of highlights) if (!first.has(f.category)) first.set(f.category, f);
+    const preview = [...new Set([...first.values(), ...highlights])].slice(0, inlineLimit);
+    if (updates) rows.push('');
+    rows.push('<b>Changes in the build</b>');
+    for (const f of preview) rows.push('• ' + text(changeLine(f), lineLimit));
+    if (highlights.length > inlineLimit) rows.push('+' + (highlights.length - inlineLimit) + ' more in changes.txt');
+  }
+  if (brief?.samples?.length) {
+    if (rows.length > 2) rows.push('');
+    rows.push('<b>' + escapeHtml(brief.label) + '</b>');
+    rows.push('<blockquote>' + brief.samples.slice(0, 2).map(s => text(s, 180)).join('\n') + '</blockquote>');
+  }
+  if (coverage?.comparisonNote) rows.push('<i>' + text(coverage.comparisonNote, 150) + '</i>');
+  if (rows.length === 2) rows.push('Build published. No feature announcement or new product wording verified for this version.');
   const readers = coverage?.resources;
   const skipped = readers && readers.failed + readers.limited + readers.parsers.failed;
   if (skipped) rows.push('Optional checks incomplete · ' + skipped + ' (see scan-summary.txt)');
-  if (fileCount) rows.push('📎 ' + fileCount + ' files attached');
+  if (fileCount) rows.push('', '📎 ' + fileCount + ' files attached');
   return rows.join('\n');
 }

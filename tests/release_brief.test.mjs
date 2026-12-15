@@ -81,12 +81,12 @@ test('tag comparison is escaped and never presented as a verified binary feature
 });
 
 const sample = 'Turns a topic into a short captioned video with music.';
-test('sampled wording preserves the evidence path and excludes machine fragments', () => {
+test('sampled wording omits internal file paths and excludes machine fragments', () => {
   const brief = releaseBrief({ current: [sample], inventory: [], previous: [], stringDiff: {
     added: [sample, 'Some brokenText from more than five other applications.'], counts: { added: 2, removed: 0 } },
     metadata: new Map([[sample, { filePaths: new Set(['app.js']) }]]) });
   assert.deepEqual(brief.samples, [sample]);
-  assert.match(brief.text, /music\.\n  app.js/);
+  assert.doesNotMatch(brief.text, /app\.js/);
 });
 
 test('supplement checks both archives and records only one accepted correction', async t => {
