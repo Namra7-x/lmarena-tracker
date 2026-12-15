@@ -5,28 +5,29 @@
   "observedVersion": "1.0.20261215010056",
   "scannedVersion": "1.0.20261215010056",
   "deliveredVersion": "1.0.20261215010056",
-  "alertedVersion": "1.0.20261215010056",
+  "alertedVersion": null,
   "releaseId": "antigravity-insiders@1.0.20261215010056",
   "releaseKey": "f03526528a47160fba6346e0005fcc46",
   "channel": "insiders",
   "versionScheme": "semver",
   "identityFingerprint": "01eec089b61a5867f1ba32bd965671f9cb8855395650f84a9ac994c691559b96",
-  "diagnosticFingerprint": "0622866e2cd33155295651034d9d8ef8e7d605f431dfcb23e4a54a9a1d68ea0e",
-  "scanId": "AI-20261215-001",
+  "diagnosticFingerprint": null,
+  "scanId": "AI-20261215-002",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-15T03:54:30.177Z",
+  "lastSuccessfulScan": "2026-12-15T05:29:15.314Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "DELIVERED",
+  "lastDeliveryStatus": "BASELINE",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
-    "acornAst": "skipped",
+    "acornAst": "completed",
     "goReSym": "skipped",
-    "sourceMap": "skipped",
+    "sourceMap": "completed",
     "sevenZip": "completed",
-    "asar": "skipped",
+    "asar": "completed",
     "tar": "skipped",
     "zip": "skipped",
-    "multiEncodingScanner": "completed"
+    "multiEncodingScanner": "completed",
+    "installerPayload": "completed"
   },
   "pendingDelivery": null,
   "deliveryLedger": [
@@ -81,6 +82,19 @@
     }
   ],
   "releaseHistory": [
+    {
+      "version": "1.0.20261215010056",
+      "releaseKey": "f03526528a47160fba6346e0005fcc46",
+      "scanId": "AI-20261215-002",
+      "scannedAt": "2026-12-15T05:29:15.314Z",
+      "deliveredAt": null,
+      "awaitingNotes": false,
+      "artifactSha256": "0e1504465e93e63987b522fa47bb1d2608e3e4aaaa608c527527f7bf6247ab07",
+      "target": "win32-x64",
+      "comparisonNote": "Saved a baseline. The amount of readable text changed too much to compare reliably.",
+      "stringCount": 1739645,
+      "urlCount": 2538
+    },
     {
       "version": "1.0.20261215010056",
       "releaseKey": "f03526528a47160fba6346e0005fcc46",
@@ -142,13 +156,6999 @@
   "recentSignals": [
     {
       "category": "model_id",
-      "value": "o3",
-      "score": 10,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "$R0/Uninstall Antigravity - Insiders.exe",
+      "value": "internal-low",
+      "score": 55,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
       "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "bubbles",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "cancelable",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "colno",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "composed",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "dispatcher",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableModuleMocking",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ifAvailable",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-118.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "lastEventId",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "lineno",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "protocols",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "reconnectionTime",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "statusText",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "steal",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-118.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "wasClean",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "withCredentials",
+      "score": 45,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-1m_840k",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-2",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-3",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-4",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-ah9",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-ah91u",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-al",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-al9",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpt-1",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpt-a",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "lyria-3.h9",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "adapter-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "all-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "allowbindings-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "antivirus-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "arnr-max",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "atomic-64-min-max",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "atomic-vec2u-min-max",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "audio-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "available-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "beam-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "bm25-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "bug1404162-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "bug1407526-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "byteorder-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "LICENSES.chromium.html",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "cess-high",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "child-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "childprocess-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "citc-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "compaction-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "container-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "cpu-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "cron-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "d3d11multithread-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "default-low",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "developer-low",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "disable-high",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "disable-low",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "doc-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "download-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "emit-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "enable-low",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "enabled-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "ext-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "extension-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "filesystem-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "filing-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "flash-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "folder-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "force-high",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "force-max",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "forced-flash",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-3.5-flash-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-3.8-flash-high",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-4-argon",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-4-carbon",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-4-hydrogen",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-4-neon",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-api-keyupdates",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-teams-premium-tierinvalid",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gemini-teams-standard-tierkeyring",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "google-max",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpu-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "guri-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "heap-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "ice-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "interaction-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "libdivsufsort-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "LICENSES.chromium.html",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "libjpeg-turbo",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "LICENSES.chromium.html",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "maps-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "media-low",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "media-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "menu-high",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "network-max",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "network-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "non-high",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "nonstable-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "opus-4-5",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "password-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "perf-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "play-services-vision-20",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "LICENSES.chromium.html",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "post-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "prefetch-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "preload-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "prism-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "processing-instruct",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "push-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "quic-max",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "redacted-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "regctrl-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "regex-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "LICENSES.chromium.html",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "reject-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "renderer-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "resolve-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "root-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "rtc-low",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "sais-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "LICENSES.chromium.html",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "scavenger-max",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "scientific-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "shaft-instruct",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "show-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "single-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "sonnet-4",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "sonnet-5-5-mediumgemini",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "stable-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "step-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "syft-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "sync-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "tensorflow-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "toner-low",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "trace-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "trace-turbo",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "ttl-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "txtconversationalgemini-3-flashvideo",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "unanswered-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "unusedbutvalid-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "upload-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "utility-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "very-low",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "wasm-max",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "webkit-pro",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "wpa-eap",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "pricing",
+      "value": "inputPricePerMillionTokens,proto3",
+      "score": 33,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "pricing",
+      "value": "outputPricePerMillionTokens,proto3",
+      "score": 33,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "pricing",
+      "value": "PricePerMillionTokens,proto3",
+      "score": 33,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "hidden_command",
+      "value": "--internal-encodingreplacement_contentM13",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://dev.chromium.org/throttling",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "exp_amd64",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "exp_month",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "exp_time",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "exp_time_index",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "exp_year",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "Experiment_builder",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_configs",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_cpu_load_estimator",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_group_modification_time_unix_epoch_millis",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_ids_go_proto",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_ids_proto_init",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_manager",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_map",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_override",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_predicates",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "EXPERIMENT_SCHEDULER",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "experiment_shard3",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "canary_cache_hours",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "canary_check_retries",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "canary_check_timeout_ms",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "CANARY_DOMAIN_SERVICE",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "canUseAICredits",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "canUseConnectEx",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "canUseWriteFastPath",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "code",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "dark_mode_filter",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "data",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_31bit_smis_on_64bit_arch",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_32dregs",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_5rto_blackhole_detection2",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_adaptive_sharpness",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_add_optimization",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_agc",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_allocation_folding",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_alpha_test",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_alt_services",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_alternative_services",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_argument_filter",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_armv7",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_armv8",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_async_hooks",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_audio_input",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_auto_alt_ref",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_auto_bwd_ref",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_auto_map",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_avx",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_avx_vnni",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_avx_vnni_int8",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_avx2",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_BACKWARDS_COMPATIBILITY",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_bgra8_overlays_with_yuv_overlay_support",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_bmi1",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_bmi2",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_browser_subagent_auto_invoke",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_browser_subagent_v2",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_browser_subagent_webview",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_bytecode_compiler_ablation",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_cast_chain_elimination",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_cdef",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_chaos_protection",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_chroma_deltaq",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_clip_planes",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_color_buffer_float",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_color_buffer_float_except_rgb32f",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_color_material",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_CONNECT_PROTOCOL",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_constant_tensors_sharing",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_cpu_overuse_detection",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_DBSTAT_VTAB",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_debug_features",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_DEBUG_MARKERS",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_debugging_sni_in_transport_param",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_deferred_submit",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_digital_adaptive",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_direct_handle",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_disable_resumption",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_draw_texture",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_dynamic_range_quantization",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_enumerated_keyed_access_bytecode",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_etw_by_custom_filter_only",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_etw_stack_walking",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_experimental_regexp_engine",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_experimental_regexp_engine_on_excessive_backtracks",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_extensible_ro_snapshotU",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_f16_on_nvidia",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_f16c",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_fast_accelerate",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_fma3",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_fog",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_for_default_hint",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_four_bit_compilation",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_FTS3_PARENTHESIS",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_gdbjitU",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_GEOPOLY",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_goog_delta",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_goog_ping",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_h3_origin_frame",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_host_mapped_pointer",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_http2",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_http3_grease_randomness",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_hugepage",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_i18n_support",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_image_input",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_image_load_priority_for_htmlimageelement",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_immediate_error_handling",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_infinite_float_capping",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_integer_range_analysis_in_robustness",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_ip_based_pooling_for_h2",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_javascript_promise_hooks",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_job_task_map",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_JOB_TASK_TYPE",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_just_in_time",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_large_model_support",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_lazy_source_positions",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_lighting",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_limiter",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_lite_mode",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_load_extension",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_load_timing",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_LOOP_FLATTEN",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_low_complexity_decode",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_lto",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_lzcnt",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_map_packing",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_mcp_tools",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_memory_accounting_checks",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_METADATA",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_metal_residency_set",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_msaa_on_newer_intel",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_mtu_discovery_at_server",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_multi_tab_annotations",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_muted_state",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_neon",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_network_tracking",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_non_sender_rtt",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_normalize",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_object_print",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_origin_frame",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_package_name_filter",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_parallel_download",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_parser_ablation",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_perfetto_etm_importer",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_perfetto_zlib",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_perfetto_zstd",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_pointer_compression",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_pointer_compression_shared_cage",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_popcnt",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_preparser_ablation",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_PREUPDATE_HOOK",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_priority_task_runner",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_project_blacklist_redirection",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_proxy_override_rules_for_users",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_PUSH",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_queue_microtask",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_quic",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_rate_guide_deltaq",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_RBU",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_reduced_reference_set",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_regexp_unaligned_accesses",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_renderdoc_process_injection",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_rescale_normal",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_rtx_handling",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_sahf",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_SECURITY_WARNINGS",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_server_on_wire_ping",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_SESSION",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_shader_print",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_shared_from_this",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_sharedarraybuffer_per_context",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_short_builtin_calls",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_silence_detection",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_slow_asserts",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_SLOW_WHOLE_DOCUMENT_DRAW",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_source_at_csa_bind",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_spellchecking",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_spin_bit",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_spirv_validation",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_sse3",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_sse4_1",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_sse4_2",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_ssse3",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_STACK_DUMPING",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_STRICTNESS",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_subagent_tools",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_subgroups_intel_gen9",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_sudiv",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_systrace",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_systrace_events",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_temporal_support",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_TENTATIVE_ERA",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_testing_opcode_in_wasm",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_texture_2d",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_texture_cube_map",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_tint_ir_validation_asserts",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_tool_summary",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_tool_timestamp",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_unadjusted_mouse_events_win",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ENABLE_UNBOUNDED_DESCRIPTOR_TABLES",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_unconditional_write_barriers",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_unweighted_entries",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_upload_progress",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_v8_checks",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_version_rfcv2",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_vertex_pulling",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_vfp3",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_webassembly",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_webgl_timer_query_extensions",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_weight_sharing",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_write_tools",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_yH3",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enable_ynnpack",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableAdditionalBlendFactorsForDithering",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableAdditionalDnsQueryTypes",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableAgentAPIShellInjection",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableALPNCb",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableAlternativeFieldForJsonArrayDeserialization",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableAppLauncher",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableAsyncPipelineCacheCompression",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableAutoSize",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableBeginFrameControl",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableBiddingSignalsPrioritization",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableBuiltInResolver",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableCallEscapeSyntax",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableCaptureLimits",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableCertCb",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableChunkHugePages",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableCompileCache",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableConfigStepWriter",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableConnectProtocol",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableConsFlag",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableContinuation",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableControlImageComputation",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableCreateContextBackwardsCompatible",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDataChannelRecordings",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDatagrams",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDecodeAVX2",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDefensive",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDeprecatedPaste",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDerivedOverride",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDerivedOverrides",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDesktop",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDeviceEmulation",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDeviceExtensions",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDoubleQuotedStringLiterals",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableDurableMessages",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableEarlyData",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableEncodeAVX2",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableEventLogRecordings",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableExtraSubmitFence",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableFaithfulContentReplay",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableFileIndexing",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableForeignKeyConstraints",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableGatewayWhenURLSet",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableHappyEyeballs",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableHealthListenerKeyType",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableHeapProfiling",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableHiddenAccumulatorName",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableHighAccuracy",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableHooks",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableIdentEscapeSyntax",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableInstanceExtensions",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableInterleaving",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableInterleavingSet",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableKeylogCallback",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLargerThanScreen",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLatencyPropagation",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLauncher",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLoadExtension",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLocalDNSResolution",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLocalEcho",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLoopback4",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableLoopback6",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMemFlag",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMergeClientAttribBuffer",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMetadataHugePages",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMtls",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMultiAgentCoord",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableMultisampledRenderToTexture",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableNetworkEmulation",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableNetworkType",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableNewAuthLibrary",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableOptionalSyntax",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableOriginAgentCluster",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableParallelCompileAndLink",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enablePartialResponse",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enablePipelineCacheDataCompression",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enablePortabilityEnumeration",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enablePrattParser",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enablePrecisionQualifiers",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enablePreferredSizeMode",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enablePresentationMode",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableProgramBinaryForCapture",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableProgrammaticClientToken",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enablePskCallback",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enablePush",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableQuotaUserOverrideWithoutIpFallback",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableRuleIds",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableRulesetIds",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableScopedEnforcement",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableServiceConfig",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSessionCallbacks",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSessionEvents",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableShaderSubstitution",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSignal",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableSnap",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTicketKeyCallback",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTimestampQueries",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTrace",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTranslatedShaderSubstitution",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTree",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableTwoUpView",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableUnifiedDesktop",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableUnknownFallback",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableUseCandidateCheckPriority",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableVariadicOperatorASTs",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableWebSQLD",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableWriteCompression",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableZeroChecksum",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-rtc.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "experimentChecker",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "experimentDuration",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "experimentEnabled",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "featureLevel",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "featureNameByID",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "featurePolicy",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "featureProvider",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "featureProviderFactory",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "featureProviderResolver",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "featureProviderSource",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "featureReports",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "featureSettings",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "featureStatusForHardwareGpu",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "filename",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gate_aggregator",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gate_forH",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-helper.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gate_forM",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-helper.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gate_modH",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/agy-desktop-helper.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gate_reviewer",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gateFlag",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gateKinds",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gateOnWorkspaceTrust",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gateReason",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "message",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "mode",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-118.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "node",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "origin",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "ports",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "priority",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "reason",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rollout_config_attributes_go_proto",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rollout_config_go_proto",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rollout_external",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rollout_percent",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rollout_signal_go_proto",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rolloutBucket",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rolloutSession",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "BASELINE",
+      "filePath": "resources/bin/language_server.exe",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "source",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "win32"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "status",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "BASELINE",
+      "filePath": "Antigravity - Insiders.exe/bunfs-module-8.js",
+      "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
         "win32"
@@ -164,15 +7164,14 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 8387,
-    "peakMemoryMb": 88
+    "executionTimeMs": 130782,
+    "peakMemoryMb": 1682
   },
   "knownSignals": {},
   "analyzedTarget": "win32-x64",
   "availableTargets": [
-    "darwin-arm64",
     "win32-x64"
   ],
-  "alignedAsar": false,
-  "analyzedChecksum": "build:Tue, 15 Dec 2026 03:53:18 GMT:192336560"
+  "alignedAsar": true,
+  "checkedInstaller": true
 }
