@@ -17422,7 +17422,7 @@
     "family": "anthropic"
   },
   "@ai-sdk/anthropic": {
-    "version": "4.0.120",
+    "version": "4.0.121",
     "models": [
       "claude-3-haiku-20240307",
       "claude-fable-5",
@@ -17511,6 +17511,7 @@
       "type AnthropicFallbackContent = InferSchema<ReturnType<typeof anthropicFallbackContentSchema>> & { cache_control?: never",
       "type AnthropicLanguageCapabilities = NonNullable<ModelCapabilities['language']> & { tools: NonNullable<ModelCapabilities['language']>['tools'] & { forcedChoice: boolean",
       "type AnthropicLanguageModelConfig = { provider: string",
+      "type AnthropicLanguageModelDefinitions = typeof languageModelDefinitions",
       "type AnthropicLanguageModelEntry = ModelEntry<{ language: AnthropicLanguageRequestConfig",
       "type AnthropicLanguageModelOptions = InferSchema<typeof anthropicLanguageModelOptions>",
       "type AnthropicLanguageProviderOption = keyof AnthropicLanguageModelOptions",
@@ -17519,9 +17520,12 @@
       "type AnthropicMessage = AnthropicUserMessage | AnthropicAssistantMessage | AnthropicSystemMessage",
       "type AnthropicModelId = AnthropicModelIds['language'] | (string & {})",
       "type AnthropicModelIds = { language: keyof typeof languageModelDefinitions",
+      "type AnthropicModelProviderOptions = string extends MODEL_ID ? ExtensibleProviderOptions<OPTIONS> : MODEL_ID extends unknown ? AnthropicOptionsForRow<OPTIONS, ResolveCatalogModelRow<AnthropicLanguageModelDefinitions, MODEL_ID>> : never",
+      "type AnthropicNarrowedOptionValues = { effort: RowReasoningEffort<Row>",
       "type AnthropicNestedDocumentContent = Omit<AnthropicDocumentContent, 'cache_control'> & { cache_control?: never",
       "type AnthropicNestedImageContent = Omit<AnthropicImageContent, 'cache_control'> & { cache_control?: never",
       "type AnthropicNestedTextContent = Omit<AnthropicTextContent, 'cache_control'> & { cache_control?: never",
+      "type AnthropicOptionsForRow = [Row] extends [never] ? ExtensibleProviderOptions<OPTIONS> : NarrowProviderOptions<OPTIONS, Row, AnthropicUnsupportedOptionKeys<Row>, AnthropicNarrowedOptionValues<Row>>",
       "type AnthropicSafeguardResult = z.infer<ReturnType<typeof anthropicSafeguardResultSchema>>",
       "type AnthropicSystemMessageProviderOptions = InferSchema<typeof anthropicSystemMessageProviderOptions>",
       "type AnthropicTextProviderMetadata = { anthropic: { citations: AnthropicCitation[]",
@@ -17529,6 +17533,8 @@
       "type AnthropicToolCallCaller = { type: 'code_execution_20250825'",
       "type AnthropicToolChangeContent = { type: 'tool_addition' | 'tool_removal'",
       "type AnthropicToolChoice = { type: 'auto' | 'any'",
+      "type AnthropicTypedLanguageModel = WithProviderOptions<LanguageModelV4, { anthropic?: AnthropicModelProviderOptions<AnthropicLanguageModelOptions, MODEL_ID>",
+      "type AnthropicUnsupportedOptionKeys = Row extends { readonly reasoningEfforts: readonly []",
       "type AnthropicUsageIteration = { type: 'compaction' | 'message' | 'advisor_message' | 'fallback_message'",
       "type Bash20241022DefaultOutput = Pick<Awaited<ReturnType<Experimental_SandboxSession['run']>>, 'exitCode' | 'stdout' | 'stderr'>",
       "type Bash20241022Input = { /** * The bash command to run. Required unless the tool is being restarted. */ command: string",
@@ -17537,11 +17543,12 @@
       "type Bash20250124Input = { /** * The bash command to run. Required unless the tool is being restarted. */ command: string",
       "type Bash20250124Options = { execute?: ToolExecuteFunction<Bash20250124Input, OUTPUT, {}>",
       "type Citation = NonNullable<(InferSchema<typeof anthropicResponseSchema>['content'][number] & { type: 'text'",
-      "type ComputerToolset_20260801Member = (typeof computerToolset_20260801Members)[number]"
+      "type ComputerToolset_20260801Member = (typeof computerToolset_20260801Members)[number]",
+      "type RowReasoningEffort = Row extends { readonly reasoningEfforts: readonly (infer EFFORT extends string)[]"
     ],
-    "lastUpdated": "2026-12-12T02:57:37.419Z",
+    "lastUpdated": "2026-12-15T18:49:23.894Z",
     "tag": "latest",
-    "shasum": "338ba0073317e5e9982ff30ee4aa62c890473c19",
+    "shasum": "9abcf1e388c3e8b03c4457b795d7e37568bd5e8a",
     "displayName": "Vercel AI SDK — Anthropic Provider",
     "family": "anthropic"
   },
