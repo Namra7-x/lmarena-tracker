@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "antigravity-desktop",
-  "version": "2.41.0",
+  "version": "2.41.1",
   "observedVersion": "2.41.1",
-  "scannedVersion": "2.41.0",
-  "deliveredVersion": "2.41.0",
+  "scannedVersion": "2.41.1",
+  "deliveredVersion": "2.41.1",
   "alertedVersion": "2.41.1",
-  "releaseId": "antigravity-desktop@2.41.0-4809739280973824",
-  "releaseKey": "d173d938121d51ee80566203d03cb36e",
+  "releaseId": "antigravity-desktop@2.41.1-6030960702128128",
+  "releaseKey": "14827b91e87846053bae99f271407b4a",
   "channel": "stable",
   "versionScheme": "semver",
-  "identityFingerprint": "64da47a0b6a0a4a685d9f7dd85ae192ea624b86395e0702e988bba5f063a34cd",
+  "identityFingerprint": "02256efb88b330ab1f59087cbd897f627933a41f1f6ec16765f8a5bbfc7bbb8f",
   "diagnosticFingerprint": null,
-  "scanId": "AD-20261215-001",
+  "scanId": "AD-20261215-002",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-15T02:19:38.286Z",
+  "lastSuccessfulScan": "2026-12-15T04:55:20.797Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -29,28 +29,25 @@
     "multiEncodingScanner": "completed",
     "hdiutil": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "AD-20261215-002",
-    "version": "2.41.1",
-    "releaseKey": "14827b91e87846053bae99f271407b4a",
-    "artifactSha256": "35df60ec3dca07cd9949418e30c0f18547a16f2c51796b941ac982bc64039e56",
-    "target": "darwin-arm64",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 1252,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "AD-20261215-002",
+      "version": "2.41.1",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-15T04:55:20.797Z"
+    },
     {
       "scanId": "AD-20261215-001",
       "version": "2.41.0",
@@ -248,6 +245,18 @@
   ],
   "releaseHistory": [
     {
+      "version": "2.41.1",
+      "releaseKey": "14827b91e87846053bae99f271407b4a",
+      "scanId": "AD-20261215-002",
+      "scannedAt": "2026-12-15T04:55:20.797Z",
+      "deliveredAt": "2026-12-15T04:55:20.797Z",
+      "artifactSha256": "35df60ec3dca07cd9949418e30c0f18547a16f2c51796b941ac982bc64039e56",
+      "target": "darwin-arm64",
+      "comparisonNote": null,
+      "stringCount": 229041,
+      "urlCount": 1047
+    },
+    {
       "version": "2.41.0",
       "releaseKey": "d173d938121d51ee80566203d03cb36e",
       "scanId": "AD-20261215-001",
@@ -397,48 +406,6 @@
   "hotSignals": [],
   "recentSignals": [
     {
-      "category": "feature_flag",
-      "value": "gate_mode",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "AGY_FRAME_PIPE_TOKEN",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/desktopHelper.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "AGY_MEDIA_PIPE_TOKEN",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/desktopHelper.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "model_id",
       "value": "grok-free.app",
       "score": 25,
@@ -587,20 +554,6 @@
       "diffStatus": "PERSISTENT",
       "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computerActuator/fakeComputerDriver.js",
       "discoveryMethod": "ast_call_gate",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "AGY_DESKTOP_PREVIEW",
-      "score": 22,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "CHANGED",
-      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/previewViewers.js",
-      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -847,6 +800,20 @@
     {
       "category": "feature_flag",
       "value": "gate_force",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/macComputerDriver.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gate_mode",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1188,6 +1155,48 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/proto/actuator_pb.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "AGY_DESKTOP_PREVIEW",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/previewViewers.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "AGY_FRAME_PIPE_TOKEN",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/desktopHelper.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "AGY_MEDIA_PIPE_TOKEN",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Antigravity.app/Contents/Resources/app.asar/dist/computer/desktopHelper.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1904,8 +1913,8 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 51464,
-    "peakMemoryMb": 682
+    "executionTimeMs": 37793,
+    "peakMemoryMb": 706
   },
   "knownSignals": {},
   "availableTargets": [
