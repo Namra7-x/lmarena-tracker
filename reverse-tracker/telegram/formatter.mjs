@@ -41,6 +41,7 @@ export function formatCompletionMessage(data) {
   const { highlights = [], coverage, retrying, fileCount, brief } = data;
   const rows = [heading(data, coverage?.selectedTargets?.[0]), ''];
   if (retrying) return [...rows, 'Scan incomplete. Retrying automatically.'].join('\n');
+  if (brief?.bundle) rows.splice(1, 0, 'App version · ' + text(brief.bundle, 116));
   const updates = brief?.updates;
   if (updates?.lines.length) {
     rows.push('<b>' + text(updates.kind === 'manifest' ? 'Extension changes' : updates.title, 80) + '</b>');
@@ -63,7 +64,7 @@ export function formatCompletionMessage(data) {
     rows.push('<blockquote>' + brief.samples.slice(0, 2).map(s => text(s, 180)).join('\n') + '</blockquote>');
   }
   if (coverage?.comparisonNote) rows.push('<i>' + text(coverage.comparisonNote, 150) + '</i>');
-  if (rows.length === 2) rows.push('Build published. No feature announcement or new product wording verified for this version.');
+  if (!coverage?.comparisonNote && !updates && !highlights.length && !brief?.samples?.length) rows.push('Build published. No feature announcement or new product wording verified for this version.');
   const readers = coverage?.resources;
   const skipped = readers && readers.failed + readers.limited + readers.parsers.failed;
   if (skipped) rows.push('Optional checks incomplete · ' + skipped + ' (see scan-summary.txt)');

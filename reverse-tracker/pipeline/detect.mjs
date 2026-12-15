@@ -188,7 +188,12 @@ export async function detectChanges(familyId = null, options = {}) {
         !baseline.alignedAsar && candidate.releaseId === baseline.releaseId;
       const refreshInstaller = compId === 'antigravity-insiders' && baseline?.analyzedTarget === 'win32-x64' &&
         baseline.releaseHistory?.[0]?.stringCount < 5000 && !baseline.checkedInstaller;
-      if (options.migrateTargets && (!baseline?.analyzedTarget || refreshAsar || refreshInstaller) && baseline?.scannedVersion === candidate.version &&
+      // New Mac readers would otherwise make old labels and bundled helper
+      // strings look like additions in the next Google release.
+      const refreshMacResources = ['antigravity-desktop', 'gemini-desktop'].includes(compId) &&
+        baseline?.analyzedTarget?.startsWith('darwin-') && !baseline.macResourcesRead &&
+        baseline.releaseId === candidate.releaseId;
+      if (options.migrateTargets && (!baseline?.analyzedTarget || refreshAsar || refreshInstaller || refreshMacResources) && baseline?.scannedVersion === candidate.version &&
           baseline.version === candidate.version && !pending && baseline.coverageState === 'COMPLETE') {
         migrations.push({ componentId: compId, family: COMPONENTS[compId].family, candidate, baseline, classification,
           baselineOnly: true, skipAlert: true });

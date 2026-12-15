@@ -180,3 +180,20 @@ test('Codex uses exact notes first and skips generated PR lists, with a source c
   assert.equal(patch.kind, 'commits');
   assert.deepEqual(patch.lines, ['Improve terminal navigation']);
 });
+
+test('Google Mac resource upgrades refresh an unchanged build silently once', async t => {
+  const { detectChanges } = await import('../reverse-tracker/pipeline/detect.mjs');
+  const stateDir = temp(t);
+  const id = 'gemini-desktop';
+  const version = 'build-20261213-232127';
+  const releaseId = 'gemini-desktop-' + version;
+  const state = { version, releaseId, deliveredVersion: version, scannedVersion: version,
+    analyzedTarget: 'darwin-arm64', coverageState: 'COMPLETE' };
+  const detect = () => detectChanges(null, { stateDir, components: [id], migrateTargets: true,
+    fetcher: async componentId => ({ componentId, version, releaseId, artifacts: [] }) });
+  saveComponentState(stateDir, id, state);
+  const [refresh] = await detect();
+  assert.ok(refresh.baselineOnly && refresh.skipAlert);
+  saveComponentState(stateDir, id, { ...state, macResourcesRead: true });
+  assert.ok(!(await detect()).some(change => change.baselineOnly));
+});

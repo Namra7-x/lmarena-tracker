@@ -63,3 +63,25 @@ test('file churn alone never becomes product news', () => {
   assert.doesNotMatch(brief.text, /Demo.app|a{12}|b{12}/);
   assert.match(brief.text, /No matching announcement/);
 });
+
+test('Gemini English Apple tables include display values, without translation keys or other locales', async () => {
+  const { appleMessages, mainBundleLabel } = await import('../reverse-tracker/extraction/resources.mjs');
+  const out = new Set(), budget = resourceBudget();
+  const data = execFileSync('python3', ['-I', '-c',
+    'import plistlib,sys;sys.stdout.buffer.write(plistlib.dumps({"internal_feature_gate":"Choose where web links clicked in chats open"},fmt=plistlib.FMT_BINARY))']);
+  appleMessages('Resources/en.lproj/App.strings', data, budget, out);
+  appleMessages('Resources/fr.lproj/App.strings', Buffer.from('"id" = "French-only text";'), budget, out);
+  appleMessages('Base.lproj/App.strings', Buffer.from('"id" = "Try voice mode";'), budget, out);
+  assert.deepEqual([...out], ['Choose where web links clicked in chats open', 'Try voice mode']);
+  assert.equal(mainBundleLabel([
+    { path: 'Gemini.app/Contents/Helpers/Child.app/Contents/Info.plist', label: 'App bundle · Child · 2.0' },
+    { path: 'Gemini.app/Contents/Info.plist', label: 'App bundle · Gemini · 1.156.8.1774 · 1.156.8.1774' },
+  ]), 'Gemini 1.156.8.1774');
+});
+
+test('whitespace, incomplete translation fragments and internal prompts stay out of summaries', () => {
+  const brief = releaseBrief({ previous: [], priorInterface: ['  Start a new conversation'],
+    interfaceText: ['Start a new conversation', 'Starting WSL distribution ', 'Your connection to', 'Cloud scheduled task (recommended)'],
+    stringDiff: { added: ['You are an agent in a team of agents collaborating to complete a task.'] } });
+  assert.deepEqual(brief.samples, ['Cloud scheduled task (recommended)']);
+});

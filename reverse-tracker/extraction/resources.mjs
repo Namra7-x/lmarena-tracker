@@ -72,3 +72,39 @@ export function releaseMetadata(name, bytes, budget) {
     return null;
   }
 }
+
+// Read only display values. A translation ID can resemble a product flag.
+export function appleMessages(name, bytes, budget, out) {
+  if (!/(?:^|\/)(?:en(?:[-_]US)?|Base)\.lproj\/[^/]+\.strings$/i.test(name)) return;
+  if (bytes.length > 4 * MiB || (budget.tables || 0) >= 16) { budget.limited++; return; }
+  budget.tables = (budget.tables || 0) + 1;
+  try {
+    let values;
+    if (bytes.subarray(0, 8).toString() === 'bplist00' || bytes[0] === 60) {
+      values = JSON.parse(helper('python3', ['-I', metadataReader, 'strings'], bytes, 4 * MiB, budget));
+    } else {
+      const text = bytes.toString(bytes.readUInt16LE(0) === 0xfeff ? 'utf16le' : 'utf8');
+      values = [];
+      for (const line of text.split(/\r?\n/)) {
+        const match = /^\s*"(?:[^"\\]|\\.)*"\s*=\s*("(?:[^"\\]|\\.)*")\s*;/.exec(line);
+        if (match) values.push(JSON.parse(match[1]));
+      }
+    }
+    for (const value of values) {
+      if (out.size >= 100000) break;
+      if (value.length >= 8 && value.length <= 240) out.add(value);
+    }
+  } catch (error) {
+    if (error instanceof RangeError) budget.limited++;
+    else budget.failed++;
+  }
+}
+
+export function mainBundleLabel(inventory) {
+  const main = inventory.find(f => /(?:^|\/)[^/]+\.app\/Contents\/Info\.plist$/i.test(f.path) &&
+    !/\.app\/Contents\/.+\.app\//i.test(f.path) && f.label?.startsWith('App bundle · '));
+  if (!main) return null;
+  const [, name, version] = main.label.split(' · ');
+  if (!/^[\w .+-]{1,64}$/.test(name) || !/^\d[\w.+-]{0,50}$/.test(version || '')) return null;
+  return name + ' ' + version;
+}

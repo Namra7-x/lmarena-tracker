@@ -13,13 +13,15 @@ function rankText(value, structured) {
       /[a-z][A-Z]/.test(value) || !/^(?:[^()]|\([^()]*\))*$/.test(value)) return 0;
   // Binary string tables often end in half a sentence or splice several messages.
   if (!structured && /^(?:[A-Z] |Use this tool |Number of bytes |(?:The )?user (?:wants|asked)|Task name for )/.test(value)) return 0;
+  if (/\b(?:and|or|the|in|to|with|a|your|for|of|from|until|on|an|by)\s*$/i.test(value) ||
+      /\)[A-Z]|\b(?:You are an? (?:agent|assistant)|user-provided data|your task is|use this tool|internal error)\b/i.test(value)) return 0;
   const lead = action.test(value);
   const beta = preview.test(value);
   const product = feature.test(value);
   const sentence = /[.?!]$/.test(value) && value.split(' ').length >= 5;
   if (!structured && !lead && !beta && !(sentence && (product || /^[A-Z][a-z]{3,}s (a |an |the |whether )/.test(value)))) return 0;
   if (!structured && !sentence && !product && !beta) return 0;
-  return 1 + 5 * beta + 4 * /(?:^| )\/[a-z]+\b/.test(value) + 3 * lead + 3 * product + 2 * structured + Number(sentence);
+  return 1 + 4 * /\b(?:recommended|scheduled task|early access)\b/i.test(value) + 5 * beta + 4 * /(?:^| )\/[a-z]+\b/.test(value) + 3 * lead + 3 * product + 2 * structured + Number(sentence);
 }
 
 export function releaseBrief({ current, previous, note, stringDiff, history = [], interfaceText = [],
@@ -27,6 +29,7 @@ export function releaseBrief({ current, previous, note, stringDiff, history = []
   const ranked = new Map();
   function consider(raw, structured) {
     if (raw.length > 260 || raw.length < 8) return;
+    if (structured && raw !== raw.trim()) return;
     const value = raw.trim().replace(/:([A-Z][a-z])/g, ': $1');
     const rank = rankText(value, structured);
     if (!rank) return;
@@ -43,7 +46,7 @@ export function releaseBrief({ current, previous, note, stringDiff, history = []
   for (const source of [previous, history, priorInterface || [], updates?.lines || []]) {
     if (!ranked.size) break;
     for (const raw of source) {
-      if (raw.length >= 8 && raw.length <= 260 && /^[A-Za-z]/.test(raw)) ranked.delete(keyOf(raw));
+      if (raw.length >= 8 && raw.length <= 260 && /^\s*[A-Za-z]/.test(raw)) ranked.delete(keyOf(raw));
     }
   }
   const ordered = [...ranked.values()].sort((a, b) => b.rank - a.rank ||

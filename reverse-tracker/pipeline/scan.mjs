@@ -39,7 +39,7 @@ import {
 import { checkpointState } from '../state/checkpoint.mjs';
 import { downloadArtifact } from '../acquisition/downloader.mjs';
 import { matchesNativeExecutable } from '../extraction/archive.mjs';
-import { decodeResource, releaseMetadata, resourceBudget } from '../extraction/resources.mjs';
+import { appleMessages, mainBundleLabel, decodeResource, releaseMetadata, resourceBudget } from '../extraction/resources.mjs';
 import { extractArtifact } from '../extraction/dispatcher.mjs';
 import { extractStrings } from '../extraction/strings.mjs';
 import { extractApplicationUrls } from '../extraction/urls.mjs';
@@ -580,6 +580,10 @@ export async function performScan(componentId, options = {}) {
 
         const digest = crypto.createHash('sha256').update(fileBuf).digest('hex');
         inventory.push({ path: file.path, bytes: fileBuf.length, sha256: digest, target: artifact.target });
+        if (lowerPath.endsWith('.strings')) {
+          if (!isThirdPartyPath(file.path)) appleMessages(file.path, fileBuf, resources, interfaceText);
+          continue;
+        }
         const key = [digest, file.priority, path.extname(lowerPath), isThirdPartyPath(file.path)].join(':');
         const original = filesByDigest.get(key);
         if (original) {
@@ -790,7 +794,10 @@ export async function performScan(componentId, options = {}) {
   const previousStrings = masterState.lastVersionStrings ?? decodeStringSet(baseline.stringBaseline);
   const previousTarget = masterState.inventory?.[0]?.target || baseline.analyzedTarget;
   const target = selectedArtifacts[0]?.target;
+  const upgradingGoogleMac = ['antigravity-desktop', 'gemini-desktop'].includes(componentId) &&
+    target?.startsWith('darwin-') && previousStrings.length && !baseline.macResourcesRead;
   const note = comparisonNote(previousTarget, target, previousStrings.length, currentCleanStrings.length) ||
+    (upgradingGoogleMac ? 'Mac resource coverage expanded. Comparisons start with this build.' : null) ||
     (baseline.analyzerStatus?.asar === 'completed' && !baseline.alignedAsar
       ? 'Electron archive alignment changed. Text differences may reflect improved extraction.' : null);
   if (note) console.log('Comparison skipped:', note);
@@ -996,6 +1003,10 @@ export async function performScan(componentId, options = {}) {
   const brief = releaseBrief({ current: currentCleanStrings, previous: previousStrings, note, stringDiff,
     history: stringHistory, interfaceText, priorInterface: masterState.interfaceHistory,
     metadata: collector.stringMeta, updates, identicalBuild, allowSamples: !note || !previousStrings.length });
+  if (candidate.version.startsWith('build-') || componentId === 'cursor-desktop') {
+    brief.bundle = mainBundleLabel(inventory);
+    if (brief.bundle) brief.text = 'App version · ' + brief.bundle + '\n\n' + brief.text;
+  }
   const reportBundle = generateReportBundle(scanReportsDir, {
     scanId,
     componentId,
@@ -1226,6 +1237,7 @@ export async function performScan(componentId, options = {}) {
     scannedVersion: canAdvance ? candidate.version : baseline.scannedVersion,
     availableTargets: canAdvance ? coverage.availableTargets : baseline.availableTargets,
     ...(comp.type === 'extension' && canAdvance ? { extensionManifest: candidate.extensionManifest } : {}),
+    macResourcesRead: canAdvance ? target?.startsWith('darwin-') : baseline.macResourcesRead,
     checkedInstaller: canAdvance || baseline.checkedInstaller,
     alignedAsar: canAdvance ? analyzerStatus.asar === 'completed' : baseline.alignedAsar,
     analyzedTarget: canAdvance ? selectedArtifacts[0].target : baseline.analyzedTarget,

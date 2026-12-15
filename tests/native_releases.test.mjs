@@ -6,7 +6,7 @@ import os from 'node:os';
 import { COMPONENTS, NATIVE_TARGETS } from '../reverse-tracker/registry/components.mjs';
 import { FETCHERS } from '../reverse-tracker/sources/index.mjs';
 import { rankedArtifacts } from '../reverse-tracker/pipeline/targets.mjs';
-import { stageMacBundle } from '../reverse-tracker/extraction/dispatcher.mjs';
+import { stageMacBundle, getFilePriority } from '../reverse-tracker/extraction/dispatcher.mjs';
 import { fetchAllowed } from '../reverse-tracker/registry/allowlist.mjs';
 import { nativePackage } from '../reverse-tracker/sources/native-npm.mjs';
 import { auditSource } from '../reverse-tracker/sources/audit.mjs';
@@ -139,4 +139,20 @@ test('the declared platform must agree with executable headers, including univer
   assert.equal(matches(exe, 'win32-arm64'), false);
   exe.writeUInt16LE(0x2002, 150);
   assert.equal(matches(exe, 'win32-x64'), false, 'a DLL is not the application');
+});
+
+test('Mac staging keeps native helpers and English UI catalogs inside Resources', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mac-resources-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const mount = path.join(root, 'mounted');
+  const files = ['bin/language_server', 'en.lproj/App.strings', 'fr.lproj/App.strings'];
+  for (const file of files) {
+    const dst = path.join(mount, 'Demo.app/Contents/Resources', file);
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.writeFileSync(dst, 'test payload');
+  }
+  const staged = stageMacBundle(mount, path.join(root, 'stage'), { streamFromDisk: true });
+  assert.equal(staged.files.length, 2);
+  assert.equal(getFilePriority(staged.files.find(f => f.path.endsWith('/language_server')).path), 2);
+  assert.ok(staged.files.some(f => f.path.endsWith('en.lproj/App.strings')));
 });

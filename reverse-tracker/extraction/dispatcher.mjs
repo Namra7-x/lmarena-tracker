@@ -47,7 +47,7 @@ const SEVEN_ZIP_INCLUDE_PATTERNS = [
   '*.asar.unpacked/*',
   '*/MacOS/*',
   '*MacOS*',
-  '*.plist', '*.gz', '*.br', '*.lz4', '*.zst', '*.zstd', '*.sqlite', '*.db',
+  '*.strings', '*.plist', '*.gz', '*.br', '*.lz4', '*.zst', '*.zstd', '*.sqlite', '*.db',
   '*.hfs',
   '*.pkg',
   '*.tar',
@@ -508,7 +508,9 @@ export function stageMacBundle(mount, destination, options = {}) {
   const result = walkExtractedFiles(mount, {
     lazyDisk: true,
     include: file => /\.app\/Contents\//i.test(file) && !file.includes('/_CodeSignature/') &&
-      (/\/Contents\/MacOS\//i.test(file) || /\.(asar|[cm]?js|[jt]sx?|gz|br|lz4|zst|zstd|sqlite|db|map|json|plist|html|toml|yaml|yml|wasm|node)$/i.test(file)),
+      (/\/Contents\/MacOS\//i.test(file) ||
+       /\.app\/Contents\/Resources\/bin\/[^/.]+$/i.test(file) ||
+       /\/(?:en(?:[-_]US)?|Base)\.lproj\/[^/]+\.strings$/i.test(file) || /\.(asar|[cm]?js|[jt]sx?|gz|br|lz4|zst|zstd|sqlite|db|map|json|plist|html|toml|yaml|yml|wasm|node)$/i.test(file)),
   });
   for (const file of result.files) {
     if (file.buffer) continue;

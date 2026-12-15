@@ -11,6 +11,11 @@ if sys.argv[1] == "plist":
               if isinstance(info.get(k), (str, int))]
     if values:
         print("App bundle · " + " · ".join(values))
+elif sys.argv[1] == "strings":
+    import json
+    table = plistlib.loads(data)
+    if isinstance(table, dict):
+        print(json.dumps([v for v in table.values() if isinstance(v, str) and 8 <= len(v) <= 240]))
 elif sys.argv[1] == "sqlite":
     db = sqlite3.connect(":memory:")
     db.deserialize(data)
