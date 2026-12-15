@@ -10039,7 +10039,7 @@
     "family": "openai"
   },
   "@google/genai": {
-    "version": "3.9.0",
+    "version": "3.10.0",
     "models": [
       "AUDIO",
       "DEPRECATED",
@@ -10104,6 +10104,7 @@
       "lyria-3-clip-preview",
       "lyria-3-pro-preview",
       "lyria-3.5",
+      "lyria-4",
       "nano-banana-pro-preview",
       "off",
       "text",
@@ -11418,7 +11419,8 @@
       "mcpToTool",
       "moveValueByPath",
       "setDefaultBaseUrls",
-      "setValueByPath"
+      "setValueByPath",
+      "validateUrlPathParameter"
     ],
     "typeSignatures": [
       "type APICall = { status: \"complete\"",
@@ -11763,13 +11765,11 @@
       "type InputEvent = InputEvent$",
       "type InputEvent_2 = { /** * Content parts making up the input (text, images, documents, etc.). * * @remarks * Reuses the existing Content message from content.proto. */ content?: Array<Content_2> | undefined",
       "type InputTokensByModality = InputTokensByModality$",
-      "type Interaction = { /** * The agent to interact with. */ agent?: AgentOption | undefined",
+      "type Interaction = Interaction$",
       "type InteractionAgentConfig = AntigravityAgentConfig | CodeMenderAgentConfig | DeepResearchAgentConfig | DynamicAgentConfig",
       "type InteractionAuthToken = InteractionAuthToken$",
       "type InteractionAuthTokenCreateParams = InteractionAuthTokenCreateParams$",
       "type InteractionAuthTokenDeleteParams = InteractionAuthTokenDeleteParams$",
-      "type InteractionCacheControl = RequestCacheControl_2 | InteractionCacheControlEnum",
-      "type InteractionCacheControlEnum = \"off\" | (string & {})",
       "type InteractionCancelParams = InteractionCancelParams$",
       "type InteractionCancelledEvent = InteractionCancelledEvent$",
       "type InteractionCompletedEvent = InteractionCompletedEvent$",
@@ -12107,9 +12107,9 @@
       "type WorldReferenceImage = { /** * Base64-encoded image bytes. */ data?: string | undefined",
       "type WorldSetupEvent = { event_type: \"world_setup\""
     ],
-    "lastUpdated": "2026-12-10T00:17:48.020Z",
+    "lastUpdated": "2026-12-15T20:41:20.659Z",
     "tag": "latest",
-    "shasum": "7a0b2d74ce0ee02cba46c28c1d657f0ca6365057",
+    "shasum": "e4deeab399b6c69283933092647095dad9f2b7ec",
     "displayName": "Google GenAI SDK (JS/TS)",
     "family": "google"
   },
