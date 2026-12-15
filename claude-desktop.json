@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "claude-desktop",
-  "version": "19.28495.0",
+  "version": "19.28495.1",
   "observedVersion": "19.28495.1",
-  "scannedVersion": "19.28495.0",
-  "deliveredVersion": "19.28495.0",
+  "scannedVersion": "19.28495.1",
+  "deliveredVersion": "19.28495.1",
   "alertedVersion": "19.28495.1",
-  "releaseId": "claude-desktop@19.28495.0",
-  "releaseKey": "1dd42f0d5dd9984076b3efef963af027",
+  "releaseId": "claude-desktop@19.28495.1",
+  "releaseKey": "de6d0c8af9ecb43af869c077b7aaeefd",
   "channel": "stable",
   "versionScheme": "semver",
-  "identityFingerprint": "530efcb09bbd119a1bd65cb3545eeed55a917ac6e60c32db4f9f78ae827e84d4",
+  "identityFingerprint": "8802809f3152403f5ecaa0190229fad5ec9ba1ab79314274c880899695e4d60d",
   "diagnosticFingerprint": null,
-  "scanId": "CA-20261215-001",
+  "scanId": "CA-20261215-002",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-15T15:43:26.694Z",
+  "lastSuccessfulScan": "2026-12-15T17:19:26.054Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -28,28 +28,25 @@
     "zip": "completed",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "CA-20261215-002",
-    "version": "19.28495.1",
-    "releaseKey": "de6d0c8af9ecb43af869c077b7aaeefd",
-    "artifactSha256": "880dd357c732cb3b739e1381f46db3944d41a1128ecda5f78dc684a60ef7e0de",
-    "target": "darwin-universal",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 977,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CA-20261215-002",
+      "version": "19.28495.1",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-15T17:19:26.054Z"
+    },
     {
       "scanId": "CA-20261215-001",
       "version": "19.28495.0",
@@ -294,6 +291,19 @@
   ],
   "releaseHistory": [
     {
+      "version": "19.28495.1",
+      "releaseKey": "de6d0c8af9ecb43af869c077b7aaeefd",
+      "scanId": "CA-20261215-002",
+      "scannedAt": "2026-12-15T17:19:26.054Z",
+      "deliveredAt": "2026-12-15T17:19:26.054Z",
+      "awaitingNotes": false,
+      "artifactSha256": "880dd357c732cb3b739e1381f46db3944d41a1128ecda5f78dc684a60ef7e0de",
+      "target": "darwin-universal",
+      "comparisonNote": null,
+      "stringCount": 546693,
+      "urlCount": 1789
+    },
+    {
       "version": "19.28495.0",
       "releaseKey": "1dd42f0d5dd9984076b3efef963af027",
       "scanId": "CA-20261215-001",
@@ -474,174 +484,6 @@
   "hotSignals": [],
   "recentSignals": [
     {
-      "category": "experiment",
-      "value": "mlb952",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cf8e5c5b5-mT5ujWt5.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "experiment",
-      "value": "n4dluj",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c72c6d9f7-Lm0cv5Z2.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enterprise_premium",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/ca56fd656-CmhDiaH3.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enterprise_standard",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/ca56fd656-CmhDiaH3.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "max_20x",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/ca56fd656-CmhDiaH3.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "max_5x",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/ca56fd656-CmhDiaH3.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "persisted.artifactAccessClosed",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c70b8a36f-CO2hZ_Qj.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_ask_owner_notice",
-      "score": 54,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cc141fa17-DNtqPjGe.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_restrictions_failed_banner",
-      "score": 54,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cca61684d-orPIoXHp.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "pricing",
-      "value": "sej0XEj6Ze | input $0/1M | output $?/1M",
-      "score": 43,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-chrome.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "pricing",
-      "value": "unknown | input $2318/1M | output $?/1M",
-      "score": 43,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-chrome.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "pricing",
-      "value": "xRl1Tn21Xw | input $1/1M | output $?/1M",
-      "score": 43,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-chrome.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "model_id",
       "value": "2.1.219",
       "score": 40,
@@ -662,7 +504,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-T1NwbgGD.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-Bx8RTp39.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -676,7 +518,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-T1NwbgGD.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-Bx8RTp39.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -690,7 +532,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-T1NwbgGD.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-Bx8RTp39.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -734,20 +576,6 @@
       "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/file-index-worker/sdk-cmz4m9sW.js",
       "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-box",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/types/slides/artifact-type/editor.js",
-      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -830,7 +658,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BVRIGM2s.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BcAzFdXi.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -844,7 +672,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BVRIGM2s.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BcAzFdXi.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -858,7 +686,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BVRIGM2s.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BcAzFdXi.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -886,7 +714,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BVRIGM2s.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BcAzFdXi.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1012,7 +840,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BVRIGM2s.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BcAzFdXi.js",
       "discoveryMethod": "ast_array_peer_cluster",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1370,510 +1198,6 @@
       ]
     },
     {
-      "category": "hidden_command",
-      "value": "edit_label",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/types/design/artifact-type/app.js",
-      "discoveryMethod": "ast_cli_hidden",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/_claude/connect",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/runtime/_runtime/_holder_updates.B1JuJdeK.js",
-      "discoveryMethod": "ast_network_call",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/frame/artifacts?rel=mine&kind=page,document&empty=exclude&audience=org,public&limit=100&",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c46656f88-C0T12OPr.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/frame/artifacts?rel=mine&kind=page,document&soft_deleted=include&include_system=true&view=lean&limit=500&org=",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c7b0a0b0b-6iiPxp7V.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/frame/artifacts/org/filter-options?org=",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cf1d8fa5a-BqpmsI0t.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/frame/artifacts/org/narrowing?org=",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c24a56891-BuHKnaH4.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/frame/deletes/",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-chrome.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/frame/feedback?",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cc5f29bb3-BXxO21oh.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/frame/feedback/",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cc5f29bb3-BXxO21oh.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/frame/mcpapp/view-state?org=",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c531c760b-B4VejOJY.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/frame/trash",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cefda477e-C2Vox0Um.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/mcp/auth_callback?silent_handoff=",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c9d3fb319-Deprw9vc.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/api/quirky-lollipop/link-state?",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c20ec04b0-Cr66Gy0i.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/code/",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/frame-shell-common-W-9AMVPS.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/code/channels?scope=joined&limit=200&include_members=true",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c9db7381d-D8nnFewJ.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/code/environment-products/",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cd9a7cb71-Db1W7Ln5.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/code/project_invitations?",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c4de39694-B0QDngER.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/code/project-conversions?",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c10f0af0c-DIt_7Xc-.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/organizations/apps/project_tag_keys/",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-DgAV-9la.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "/v1/organizations/apps/projects/",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-DgAV-9la.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://browser-intake-us5-datadoghq.com",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/index-DWfrx0pX.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cf926b3e2-CXntgcmt.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://mail.google.com/mail/u/0/?view=cm&fs=1&",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/ccaadc91e-C8mMu5JH.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "experiment",
-      "value": "in_dialog_summary",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c5ac719b0-116bxVrB.js",
-      "discoveryMethod": "ast_binary_equality_experiment",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "experiment",
-      "value": "nest",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/shared-0-CqueWY91.js",
-      "discoveryMethod": "ast_binary_equality_experiment",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "experiment",
-      "value": "secondary",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c59c32499-DG_mMVtp.js",
-      "discoveryMethod": "ast_binary_equality_experiment",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_CHAPTERS",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Frameworks/libScriptText.dylib",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "ENABLE_LOCKLESS_UPDATES",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Frameworks/libScriptText.dylib",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableDnsRebindingProtection",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/office365-mcp/office365-mcp-stdio.mjs",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "unloading",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/shared-18-CWpLczDg.js",
-      "discoveryMethod": "ast_binary_equality_flag",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "z8w8js",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cdfe41513-QiE5dcfH.js",
-      "discoveryMethod": "ast_binary_equality_flag",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_debug",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c980fdf48-CNUzQcuF.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "CONNECTOR_LIMITS_SENT",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Frameworks/libScriptText.dylib",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_config_stdio_count",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Frameworks/libScriptText.dylib",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_connector_off_user_connect_required",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c2b3e3335-iXhQSErU.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_tool_use",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c1441bb2d-J-4rfQIF.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "model_id",
       "value": "command",
       "score": 37,
@@ -2000,432 +1324,12 @@
       ]
     },
     {
-      "category": "env_var",
-      "value": "ENABLE_CHAPTERS",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Frameworks/libScriptText.dylib",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "ENABLE_LOCKLESS_UPDATES",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Frameworks/libScriptText.dylib",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "ui_string",
-      "value": "Welcome to Claude Enterprise",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/en-US.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-aktionen",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-anmeldung",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-asennuksesi",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/fi.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-aufgabe",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/frame-shell/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-aufgaben",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-browser",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-chat",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c82b155ed-CYZCgBcn.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-dateien",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-dateitypen",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-drafted",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/en-US.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-entw",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-erlebnisse",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-gastpass",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-limit",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-ohjelmisto",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/fi.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-policy.reg",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/it-IT.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-programvaran",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/sv.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-programvaren",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/nb.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-projekte",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-richtlinienschl",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-seitenleiste",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-software",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/nl.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-softwaren",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/da.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-speicherplatz",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-tab",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-verbreitung",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-vm",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "agent_mode",
-      "value": "mcp_config_http_count",
+      "value": "tool_name",
       "score": 34,
       "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "CHANGED",
       "filePath": "Claude.app/Contents/Frameworks/libScriptText.dylib",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2434,84 +1338,28 @@
       ]
     },
     {
-      "category": "agent_mode",
-      "value": "tool_call_token",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Frameworks/libScriptText.dylib",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "TOOL_UPDATE_CODE_SCANNING_ALERT_DESCRIPTIONfailed",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar.unpacked/resources/github-mcp/github-mcp-server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "CLAUDE_CODE_OAUTH_REFRESH_TOKEN",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Frameworks/libScriptText.dylib",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "GITHUB_PERSONAL_ACCESS_TOKEN",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "Claude.app/Contents/Resources/app.asar.unpacked/resources/github-mcp/github-mcp-server",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "hidden_command",
-      "value": "epitaxy-document-outline-tick",
+      "category": "experiment",
+      "value": "mlb952",
       "score": 30,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c3fde7009-CAfqa3eb.js",
-      "discoveryMethod": null,
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cf8e5c5b5-mT5ujWt5.js",
+      "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
       ]
     },
     {
-      "category": "hidden_command",
-      "value": "invisible",
+      "category": "experiment",
+      "value": "n4dluj",
       "score": 30,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cf74bc599-ByAUzDhq.js",
-      "discoveryMethod": null,
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c72c6d9f7-Lm0cv5Z2.js",
+      "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -2743,6 +1591,34 @@
     },
     {
       "category": "feature_flag",
+      "value": "enterprise_premium",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/ca56fd656-CmhDiaH3.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enterprise_standard",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/ca56fd656-CmhDiaH3.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
       "value": "expires",
       "score": 30,
       "tier": "WEAK SIGNAL",
@@ -2917,6 +1793,34 @@
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c21f11e6d-DC_Fb7Bf.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "max_20x",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/ca56fd656-CmhDiaH3.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "max_5x",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/ca56fd656-CmhDiaH3.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3121,6 +2025,20 @@
     },
     {
       "category": "feature_flag",
+      "value": "persisted.artifactAccessClosed",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c70b8a36f-CO2hZ_Qj.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
       "value": "persisted.desktop.hostImportNoticeDismissed",
       "score": 30,
       "tier": "WEAK SIGNAL",
@@ -3293,7 +2211,7 @@
       "score": 30,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "REINTRODUCED",
+      "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cc32965c2-Co_0goe4.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
@@ -3512,34 +2430,6 @@
       ]
     },
     {
-      "category": "ui_string",
-      "value": "Live Artifacts are turned off for your organization. Existing ones show as a preview only",
-      "score": 27,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/en-US.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "ui_string",
-      "value": "Welcome to Claude on",
-      "score": 27,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/en-US.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "model_id",
       "value": "as_is",
       "score": 25,
@@ -3667,7 +2557,35 @@
     },
     {
       "category": "model_id",
+      "value": "claude-aktionen",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "claude-anfragen",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-anmeldung",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -3741,8 +2659,22 @@
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
+      "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cf641793b-D7YzftIH.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-asennuksesi",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/fi.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3779,12 +2711,82 @@
     },
     {
       "category": "model_id",
+      "value": "claude-aufgabe",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/frame-shell/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-aufgaben",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "claude-background",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/runtime/_runtime/ui.DESaWhmX.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-box",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/types/slides/artifact-type/editor.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-browser",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-chat",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c82b155ed-CYZCgBcn.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3826,7 +2828,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-DtsX5qT6.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-HwASNpgf.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3840,7 +2842,35 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-k3jeJw_4.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-CGPQuC0t.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-dateien",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-dateitypen",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3905,6 +2935,20 @@
     },
     {
       "category": "model_id",
+      "value": "claude-drafted",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/en-US.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "claude-einrichtung",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -3920,6 +2964,34 @@
     {
       "category": "model_id",
       "value": "claude-einstellungen",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-entw",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-erlebnisse",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -4018,6 +3090,20 @@
     {
       "category": "model_id",
       "value": "claude-funktionen",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-gastpass",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -4507,6 +3593,20 @@
     },
     {
       "category": "model_id",
+      "value": "claude-limit",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "claude-m365-addin",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -4597,6 +3697,20 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-ohjelmisto",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/fi.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4731,6 +3845,20 @@
     },
     {
       "category": "model_id",
+      "value": "claude-policy.reg",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/it-IT.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "claude-produkte",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -4746,6 +3874,48 @@
     {
       "category": "model_id",
       "value": "claude-produkten",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-programvaran",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/sv.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-programvaren",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/nb.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-projekte",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -4801,6 +3971,20 @@
     },
     {
       "category": "model_id",
+      "value": "claude-richtlinienschl",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "claude-s",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -4847,8 +4031,22 @@
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
+      "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/ca29616bd--puDvyke.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-seitenleiste",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4899,12 +4097,54 @@
     },
     {
       "category": "model_id",
+      "value": "claude-software",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/nl.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-softwaren",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/da.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "claude-sovellus",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/fi.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-speicherplatz",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4960,7 +4200,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BUymrzFt.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BUZJzZdF.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4970,6 +4210,20 @@
     {
       "category": "model_id",
       "value": "claude-symbol",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-tab",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -5193,6 +4447,20 @@
     },
     {
       "category": "model_id",
+      "value": "claude-verbreitung",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "claude-verlauf",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -5269,6 +4537,20 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/app.asar/resources/i18n/da.json",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-vm",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/i18n/de-DE.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5562,7 +4844,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-Dp7tKcW_.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-C0fAdzZl.js",
       "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5716,7 +4998,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-T1NwbgGD.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-Bx8RTp39.js",
       "discoveryMethod": "ast_property_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5856,7 +5138,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-CmHZB-gE.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-DO4bxpHL.js",
       "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5884,7 +5166,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-CEWnSlXg.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-7t3-C89Q.js",
       "discoveryMethod": "ast_property_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5949,6 +5231,20 @@
     },
     {
       "category": "pricing",
+      "value": "sej0XEj6Ze | input $0/1M | output $?/1M",
+      "score": 18,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-chrome.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "pricing",
       "value": "settings | input $1/1M | output $?/1M",
       "score": 18,
       "tier": "WEAK SIGNAL",
@@ -5982,7 +5278,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-sQ4nDeLN.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-hw9Dk30I.js",
       "discoveryMethod": "ast_pricing_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6066,7 +5362,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-CmHZB-gE.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-DO4bxpHL.js",
       "discoveryMethod": "ast_pricing_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6082,6 +5378,20 @@
       "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c10f0af0c-DIt_7Xc-.js",
       "discoveryMethod": "ast_pricing_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "pricing",
+      "value": "unknown | input $2318/1M | output $?/1M",
+      "score": 18,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-chrome.js",
+      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -6164,7 +5474,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-T1NwbgGD.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-Bx8RTp39.js",
       "discoveryMethod": "ast_pricing_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6200,6 +5510,62 @@
       ]
     },
     {
+      "category": "pricing",
+      "value": "xRl1Tn21Xw | input $1/1M | output $?/1M",
+      "score": 18,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-chrome.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "hidden_command",
+      "value": "edit_label",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/types/design/artifact-type/app.js",
+      "discoveryMethod": "ast_cli_hidden",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "hidden_command",
+      "value": "epitaxy-document-outline-tick",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c3fde7009-CAfqa3eb.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "hidden_command",
+      "value": "invisible",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cf74bc599-ByAUzDhq.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
       "category": "hidden_command",
       "value": "name",
       "score": 15,
@@ -6229,12 +5595,26 @@
     },
     {
       "category": "endpoint_domain",
+      "value": "/_claude/connect",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/runtime/_runtime/_holder_updates.B1JuJdeK.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
       "value": "/api/",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-T1NwbgGD.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-Bx8RTp39.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6612,7 +5992,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-BiZlPKJ8.js",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/index.chunk-DWCVJ4us.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7055,6 +6435,34 @@
     },
     {
       "category": "endpoint_domain",
+      "value": "/api/frame/artifacts?rel=mine&kind=page,document&empty=exclude&audience=org,public&limit=100&",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c46656f88-C0T12OPr.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/artifacts?rel=mine&kind=page,document&soft_deleted=include&include_system=true&view=lean&limit=500&org=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c7b0a0b0b-6iiPxp7V.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
       "value": "/api/frame/artifacts?rel=mine&kind=page&view=lean&limit=1&search_soon=1&org=",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -7103,6 +6511,34 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cf1d8fa5a-BqpmsI0t.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/artifacts/org/filter-options?org=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cf1d8fa5a-BqpmsI0t.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/artifacts/org/narrowing?org=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c24a56891-BuHKnaH4.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7223,6 +6659,20 @@
     },
     {
       "category": "endpoint_domain",
+      "value": "/api/frame/deletes/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-chrome.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
       "value": "/api/frame/duplicate/",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -7293,6 +6743,34 @@
     },
     {
       "category": "endpoint_domain",
+      "value": "/api/frame/feedback?",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cc5f29bb3-BXxO21oh.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/feedback/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cc5f29bb3-BXxO21oh.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
       "value": "/api/frame/files/",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -7312,7 +6790,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/74784331a4e8363da6139b25c5eb4e5af26619feea065af1-DebwYmpZ.js",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/462965ba58c6b5cf07c92091be9967d9aee479a01790f37f-DebwYmpZ.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7326,7 +6804,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/79cc0cc72f14d8e531463980b8196723994b8486206c7115-CzVQcEhW.js",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/66a597a5a617c87a7a066da07168155313d74843cfce8b4e-B-F3FEY5.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7340,7 +6818,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/92666fe5be37223ebf4e2599d738649702edb6cd0000e14d-D2qSOnR5.js",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/7414c5972b357c3deca74857491bbfb8b1dbaa3038b52101-CFExZwSt.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7354,7 +6832,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/92666fe5be37223ebf4e2599d738649702edb6cd0000e14d-D2qSOnR5.js",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/7414c5972b357c3deca74857491bbfb8b1dbaa3038b52101-CFExZwSt.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7472,6 +6950,538 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/invitation/mine/pending?org=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c0fcfa104-DTmILr88.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/invitation/mine/resend?org=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c0fcfa104-DTmILr88.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/invite/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cf1d8fa5a-BqpmsI0t.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/invites/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c07c94932-Dt5bJN_P.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/invites/org/enabled?org=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c2ac5672e-CXve2_Ri.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/lane/framebase/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/runtime/_runtime/_holder_data.B3Bca9LB.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/mcp/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-broker.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/mcp/servers",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-broker.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/mcpapp/view-state?org=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c531c760b-B4VejOJY.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/member-org",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/page-health/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-deferred.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/participants/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/chunk-DOrBQTTp.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/perm/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/chunk-B0LNx09M.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/pre-publish/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-deferred.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/public/docs/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-deferred.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/quiet-harbor/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/chunk-DPMzEUPJ.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/read-token/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-deferred.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/report/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-chrome.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/resident/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-broker.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/retitle/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/frame-local-worker/frameLocalWorker.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/sample/call",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-broker.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/self/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/.vite/build/frame-local-worker/frameLocalWorker.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/session/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/chunk-D4C2Bxpr.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/share-key/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-chrome.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/sync/hold?slug=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/frame-shell-deferred-BYNE9CfW.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/telemetry",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/template/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cb15bff45-CwhHO2x3.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/track",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/chunk-DOrBQTTp.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/track?org=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c0fcfa104-DTmILr88.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/trash",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/cefda477e-C2Vox0Um.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/types?org=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/shared-12-C09Gfeog.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/types/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/chunk-DOrBQTTp.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/user/mint/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/runtime/_runtime/_holder_user.C6J7FlVz.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/user/resolve/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/runtime/_runtime/_holder_data.B3Bca9LB.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/versions/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/app.asar/resources/frame/shell/frame-shell-base.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/frame/viewed/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c0fcfa104-DTmILr88.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/github/organizations/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c15cfdbef-DPwsfUYo.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/internal/accounts/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "Claude.app/Contents/Resources/ion-dist.asar/assets/v1/c50a441b7-XL1HAQaj.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
     }
   ],
   "historicalSeenHashes": [],
@@ -7483,8 +7493,8 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 147438,
-    "peakMemoryMb": 1465
+    "executionTimeMs": 92775,
+    "peakMemoryMb": 1653
   },
   "knownSignals": {},
   "availableTargets": [
