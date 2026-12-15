@@ -32,12 +32,16 @@ test('Gemini compares real package dates, never the newer Google Update timestam
     }
     if (opts.method !== 'HEAD') return Response.redirect(url.includes('windows') ? setup : 'https://dl.google.com/mac.dmg');
     heads.push(url);
-    return new Response(null, { headers: url.endsWith('.dmg') ? { 'last-modified': '2026-12-13T23:21:27Z' } :
+    assert.equal(opts.headers['Accept-Encoding'], url.endsWith('.dmg') ? undefined : 'identity');
+    return new Response(null, { headers: url.endsWith('.dmg') ? {
+      'last-modified': '2026-12-13T23:21:27Z', 'content-length': '218957386', 'x-identity-content-length': '219051486',
+    } :
       { 'last-modified': winDate, 'content-length': '181136868', 'x-identity-content-length': String(pkg.size) } });
   });
   const mac = await fetchGeminiDesktop();
   assert.equal(mac.version, 'build-20261213-232127');
   assert.equal(mac.artifacts[0].target, 'darwin-arm64');
+  assert.equal(mac.artifacts[0].checksum, 'build:2026-12-13T23:21:27Z:218957386');
   assert.ok(heads.includes(base + pkg.name));
   assert.ok(!heads.includes(setup));
   winDate = '2026-12-16T01:02:03Z';

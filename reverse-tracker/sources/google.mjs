@@ -29,8 +29,12 @@ export async function fetchGeminiDesktop() {
     const link = new URL(location, route.url).href;
     const pkg = route.target === 'win32-x64' ? await resolveGeminiWindows(link) : { url: link };
     const url = pkg.url;
+    // The updater manifest describes uncompressed bytes. Preserve the
+    // existing Mac HEAD fingerprint, which uses the negotiated transfer size.
+    const headers = { 'User-Agent': UA };
+    if (pkg.size) headers['Accept-Encoding'] = 'identity';
     const head = await fetchAllowed(url, {
-      method: 'HEAD', headers: { 'User-Agent': UA, 'Accept-Encoding': 'identity' }, signal: AbortSignal.timeout(10000),
+      method: 'HEAD', headers, signal: AbortSignal.timeout(10000),
     });
     if (!head.ok || /text\/html/i.test(head.headers.get('content-type') || '')) {
       throw new Error('No installer returned for ' + route.target);
@@ -38,7 +42,8 @@ export async function fetchGeminiDesktop() {
     const lastModified = head.headers.get('last-modified');
     const modifiedMs = Date.parse(lastModified);
     if (!Number.isFinite(modifiedMs)) throw new Error('Missing build timestamp for ' + route.target);
-    const contentLength = head.headers.get('x-identity-content-length') || head.headers.get('content-length');
+    const contentLength = (pkg.size && head.headers.get('x-identity-content-length')) ||
+      head.headers.get('content-length');
     if (pkg.size && contentLength && Number(contentLength) !== pkg.size) throw new Error('Gemini installer size mismatch');
     const stamp = new Date(modifiedMs).toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-');
     return {
