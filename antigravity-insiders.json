@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "antigravity-insiders",
-  "version": "1.0.20261214110037",
+  "version": "1.0.20261215010056",
   "observedVersion": "1.0.20261215010056",
-  "scannedVersion": "1.0.20261214110037",
-  "deliveredVersion": "1.0.20261214110037",
+  "scannedVersion": "1.0.20261215010056",
+  "deliveredVersion": "1.0.20261215010056",
   "alertedVersion": "1.0.20261215010056",
-  "releaseId": "antigravity-insiders@1.0.20261214110037",
-  "releaseKey": "68f38dad1217db3f6ac4b7903f11609e",
+  "releaseId": "antigravity-insiders@1.0.20261215010056",
+  "releaseKey": "f03526528a47160fba6346e0005fcc46",
   "channel": "insiders",
   "versionScheme": "semver",
-  "identityFingerprint": "77c52e5b4ecfb0ba2da622af76d5348396b9da8fd4fd9eef346d6a11b15a3cf5",
+  "identityFingerprint": "91c94a5ec2c14d94ad0be1788602f2b767fcd50a1365ee30f01216220a84be5c",
   "diagnosticFingerprint": null,
-  "scanId": "AI-20261214-003",
+  "scanId": "AI-20261215-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-14T18:55:08.302Z",
+  "lastSuccessfulScan": "2026-12-15T03:54:30.177Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -28,28 +28,25 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "AI-20261215-001",
-    "version": "1.0.20261215010056",
-    "releaseKey": "f03526528a47160fba6346e0005fcc46",
-    "artifactSha256": "0e1504465e93e63987b522fa47bb1d2608e3e4aaaa608c527527f7bf6247ab07",
-    "target": "win32-x64",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 1244,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "AI-20261215-001",
+      "version": "1.0.20261215010056",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-15T03:54:30.177Z"
+    },
     {
       "scanId": "AI-20261214-002",
       "version": "1.0.20261214110037",
@@ -84,6 +81,18 @@
     }
   ],
   "releaseHistory": [
+    {
+      "version": "1.0.20261215010056",
+      "releaseKey": "f03526528a47160fba6346e0005fcc46",
+      "scanId": "AI-20261215-001",
+      "scannedAt": "2026-12-15T03:54:30.177Z",
+      "deliveredAt": "2026-12-15T03:54:30.177Z",
+      "artifactSha256": "0e1504465e93e63987b522fa47bb1d2608e3e4aaaa608c527527f7bf6247ab07",
+      "target": "win32-x64",
+      "comparisonNote": null,
+      "stringCount": 1913,
+      "urlCount": 2
+    },
     {
       "version": "1.0.20261214110037",
       "releaseKey": "68f38dad1217db3f6ac4b7903f11609e",
@@ -134,10 +143,10 @@
     {
       "category": "model_id",
       "value": "o3",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
+      "score": 10,
+      "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
+      "diffStatus": "REINTRODUCED",
       "filePath": "$R0/Uninstall Antigravity - Insiders.exe",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -155,13 +164,15 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 6220,
-    "peakMemoryMb": 117
+    "executionTimeMs": 8387,
+    "peakMemoryMb": 88
   },
   "knownSignals": {},
   "analyzedTarget": "win32-x64",
   "availableTargets": [
+    "darwin-arm64",
     "win32-x64"
   ],
-  "alignedAsar": false
+  "alignedAsar": false,
+  "analyzedChecksum": "build:Tue, 15 Dec 2026 03:53:18 GMT:192336560"
 }
