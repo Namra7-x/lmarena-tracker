@@ -28869,7 +28869,7 @@
     "family": "openai"
   },
   "@ai-sdk/google": {
-    "version": "4.0.140",
+    "version": "4.0.141",
     "models": [
       "decision",
       "embedding",
@@ -28913,6 +28913,7 @@
       "gemini-4-hydrogen",
       "gemini-4-neon",
       "gemini-decision-1",
+      "gemini-decision-2",
       "gemini-embedding-001",
       "gemini-embedding-2",
       "gemini-embedding-2-preview",
@@ -28965,6 +28966,7 @@
     ],
     "envVars": [],
     "exportedSymbols": [
+      "DecisionGoogleModel",
       "Experimental_GoogleSpeechTranslationModelConfig",
       "Experimental_GoogleSpeechTranslationModelId",
       "Experimental_GoogleSpeechTranslationModelOptions",
@@ -28996,6 +28998,7 @@
     ],
     "typeSignatures": [
       "type CandidateSchema = NonNullable<InferSchema<typeof responseSchema>['candidates']>[number]",
+      "type DecisionGoogleModelConfig = { provider: string",
       "type Experimental_GoogleSpeechTranslationModel = GoogleSpeechTranslationModel",
       "type Experimental_GoogleSpeechTranslationModelConfig = GoogleSpeechTranslationModelConfig",
       "type Experimental_GoogleSpeechTranslationModelId = GoogleSpeechTranslationModelId",
@@ -29073,9 +29076,9 @@
       "type UrlContextMetadataSchema = NonNullable<CandidateSchema['urlContextMetadata']>",
       "type UsageMetadataSchema = NonNullable<InferSchema<typeof responseSchema>['usageMetadata']>"
     ],
-    "lastUpdated": "2026-12-15T18:48:22.291Z",
+    "lastUpdated": "2026-12-15T23:31:29.301Z",
     "tag": "latest",
-    "shasum": "18c1fe126926e948cf79e3283beb87815a1a6ffb",
+    "shasum": "c72432814b8074b7de2d75bb0950d199987a9ae8",
     "displayName": "Vercel AI SDK — Google Provider",
     "family": "google"
   },
