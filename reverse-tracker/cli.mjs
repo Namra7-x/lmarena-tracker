@@ -209,7 +209,15 @@ async function main() {
     }
 
     requireFamily(familyArg);
-    const changes = await detectChanges(familyArg, { components: explicitComponents, migrateTargets: true, onError });
+    if (deferApfsDmg && !familyArg && !explicitComponents && process.env.GITHUB_ACTIONS === 'true') {
+      const { retireGeminiUpdater } = await import('./pipeline/gemini-recovery.mjs');
+      try { await retireGeminiUpdater(process.env.STATE_DIR || 'state'); }
+      catch (err) { onError('gemini-desktop', err); }
+    }
+    const automatic = ['repository_dispatch', 'schedule'].includes(process.env.GITHUB_EVENT_NAME);
+    const changes = await detectChanges(familyArg, {
+      components: explicitComponents, migrateTargets: true, automatic, onError,
+    });
     printChanges(changes);
     if (deferApfsDmg && !familyArg && !explicitComponents && !changes.length && new Date().getUTCMinutes() % 15 === 0) {
       const { checkLateNotes } = await import('./pipeline/late-notes.mjs');

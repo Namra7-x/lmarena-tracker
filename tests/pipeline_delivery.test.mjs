@@ -772,3 +772,25 @@ test('a release combines official notes, changed experiment settings and new loc
   await run('1.2.0', 25, 'Select a voice');
   assert.doesNotMatch(tg.edits.at(-1).text, /Select a voice|voice controls|Try voice mode/);
 });
+
+test('repeated extraction failure backs off only for unchanged automatic retries', async t => {
+  const { root, stateDir, reportsDir } = makeTempDirs('repeated-failure');
+  t.after(() => cleanup(root));
+  const tg = new FakeTelegram();
+  const candidate = makeCandidate('0.2.0');
+  const scan = () => performScan(COMPONENT, { candidate, stateDir, reportsDir, telegramClient: tg,
+    downloadArtifact: makeDownloader(), extractArtifact: () => ({
+      status: { coverageState: 'COMPLETE' }, files: [{ path: 'updater.7z', priority: 3, buffer: Buffer.from('empty') }],
+    }) });
+  const poll = (automatic = true) => detectChanges(null, { stateDir, components: [COMPONENT], automatic,
+    fetcher: async () => candidate, onError: (_, e) => assert.fail(e.message) });
+  assert.equal((await scan()).pendingDelivery.extractionFailures, 1);
+  assert.equal((await poll()).length, 1);
+  assert.equal((await scan()).pendingDelivery.extractionFailures, 2);
+  assert.equal((await poll()).length, 0);
+  assert.equal((await poll(false)).length, 1);
+  candidate.artifacts[0].checksum = 'sha256:' + 'c'.repeat(64);
+  assert.equal((await poll()).length, 1);
+  assert.equal(tg.messages.length, 1);
+  assert.equal(tg.documents.length, 0);
+});

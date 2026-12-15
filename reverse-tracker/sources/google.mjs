@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import path from 'node:path';
+import { resolveGeminiWindows } from './gemini-windows.mjs';
 import { compareVersions } from '../fingerprint/classifier.mjs';
 import { assertUrlAllowed, fetchAllowed } from '../registry/allowlist.mjs';
 
@@ -22,10 +23,14 @@ export async function fetchGeminiDesktop() {
     const redirect = await fetch(route.url, {
       headers: { 'User-Agent': UA }, redirect: 'manual', signal: AbortSignal.timeout(10000),
     });
-    const url = new URL(redirect.headers.get('location') || route.url, route.url).href;
+    const location = redirect.headers.get('location');
     await redirect.body?.cancel();
+    if (!location || redirect.status < 300 || redirect.status >= 400) throw new Error('Missing Gemini redirect');
+    const link = new URL(location, route.url).href;
+    const pkg = route.target === 'win32-x64' ? await resolveGeminiWindows(link) : { url: link };
+    const url = pkg.url;
     const head = await fetchAllowed(url, {
-      method: 'HEAD', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(10000),
+      method: 'HEAD', headers: { 'User-Agent': UA, 'Accept-Encoding': 'identity' }, signal: AbortSignal.timeout(10000),
     });
     if (!head.ok || /text\/html/i.test(head.headers.get('content-type') || '')) {
       throw new Error('No installer returned for ' + route.target);
@@ -33,17 +38,22 @@ export async function fetchGeminiDesktop() {
     const lastModified = head.headers.get('last-modified');
     const modifiedMs = Date.parse(lastModified);
     if (!Number.isFinite(modifiedMs)) throw new Error('Missing build timestamp for ' + route.target);
-    const contentLength = head.headers.get('content-length');
+    const contentLength = head.headers.get('x-identity-content-length') || head.headers.get('content-length');
+    if (pkg.size && contentLength && Number(contentLength) !== pkg.size) throw new Error('Gemini installer size mismatch');
     const stamp = new Date(modifiedMs).toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-');
     return {
-      ...route, url, type: route.format, contentLength, modifiedMs, lastModified,
+      ...route, ...pkg, type: route.format, contentLength, modifiedMs, lastModified,
       manifestVersion: 'build-' + stamp,
-      checksum: contentLength ? 'build:' + lastModified + ':' + contentLength : null,
+      checksum: pkg.checksum ?? (contentLength ? 'build:' + lastModified + ':' + contentLength : null),
     };
   }));
   const published = responses.filter(r => r.status === 'fulfilled').map(r => r.value)
     .sort((a, b) => b.modifiedMs - a.modifiedMs);
   if (!published.length) throw new Error('Gemini Desktop has no dated Mac or Windows installer');
+  for (const [i, response] of responses.entries()) {
+    if (response.status === 'rejected') console.warn('::warning::Gemini ' + routes[i].target +
+      ' release source unavailable. Checking the other platform and retrying next poll.');
+  }
   // Never label older Mac bytes with the time of a Windows update or vice versa.
   const normalizedVersion = published[0].manifestVersion;
   const artifacts = published.filter(a => a.manifestVersion === normalizedVersion);

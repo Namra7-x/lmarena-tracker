@@ -25,7 +25,7 @@ function rankText(value, structured) {
 }
 
 export function releaseBrief({ current, previous, note, stringDiff, history = [], interfaceText = [],
-  priorInterface, metadata, updates, identicalBuild, allowSamples = true }) {
+  priorInterface, metadata, updates, identicalBuild, preferLabels = false, allowSamples = true }) {
   const ranked = new Map();
   function consider(raw, structured) {
     if (raw.length > 260 || raw.length < 8) return;
@@ -39,7 +39,14 @@ export function releaseBrief({ current, previous, note, stringDiff, history = []
     if (rank > (ranked.get(key)?.rank || 0)) ranked.set(key, { value, rank });
   }
   if (!identicalBuild && allowSamples) {
-    for (const raw of note ? current : stringDiff.added) consider(raw, false);
+    // The outer Electron executable ships hundreds of Chromium developer
+    // switches. On first inventory, prefer the app's own translated controls.
+    const hasLabels = preferLabels && note && !previous.length && interfaceText.size > 0;
+    if (hasLabels) {
+      for (const raw of interfaceText) consider(raw, true);
+    } else {
+      for (const raw of note ? current : stringDiff.added) consider(raw, false);
+    }
     // First pass seeds a baseline for newly supported tables and AST fields.
     if (priorInterface && !note) for (const raw of interfaceText) consider(raw, true);
   }

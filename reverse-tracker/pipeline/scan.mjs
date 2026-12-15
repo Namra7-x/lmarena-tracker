@@ -1002,9 +1002,12 @@ export async function performScan(componentId, options = {}) {
     ? await (options.fetchUpdates || publicUpdates)(componentId, baseline.version, candidate.version) : null;
   const brief = releaseBrief({ current: currentCleanStrings, previous: previousStrings, note, stringDiff,
     history: stringHistory, interfaceText, priorInterface: masterState.interfaceHistory,
+    preferLabels: analyzerStatus.asar === 'completed' && target?.startsWith('win32-'),
     metadata: collector.stringMeta, updates, identicalBuild, allowSamples: !note || !previousStrings.length });
   if (candidate.version.startsWith('build-') || componentId === 'cursor-desktop') {
-    brief.bundle = mainBundleLabel(inventory);
+    const windowsVersion = selectedArtifacts[0]?.productVersion;
+    brief.bundle = componentId === 'gemini-desktop' && windowsVersion
+      ? 'Gemini ' + windowsVersion : mainBundleLabel(inventory);
     if (brief.bundle) brief.text = 'App version · ' + brief.bundle + '\n\n' + brief.text;
   }
   const reportBundle = generateReportBundle(scanReportsDir, {
@@ -1140,7 +1143,16 @@ export async function performScan(componentId, options = {}) {
   );
 
   const scannedAt = new Date().toISOString();
+  const extractionIdentity = computeIdentityFingerprint(candidate);
+  const repeatedExtraction = samePending && pending.extractionIdentity === extractionIdentity &&
+    pending.failedArtifact === artifactSha256;
+  const failures = repeatedExtraction ? (pending.extractionFailures || 0) + 1 : 1;
   const pendingDelivery = canAdvance || baselineOnly ? null : {
+    ...(artifactSha256 && coverage.coverageState !== 'COMPLETE' ? {
+      extractionIdentity, failedArtifact: artifactSha256, extractionFailures: failures,
+      retryAfter: failures < 2 ? null :
+        new Date(Date.parse(scannedAt) + Math.min(30, 5 * 2 ** (failures - 2)) * 60000).toISOString(),
+    } : {}),
     target,
     artifactSha256: coverage.coverageState !== 'COMPLETE' && samePending ? pending.artifactSha256 : artifactSha256,
     scanId,

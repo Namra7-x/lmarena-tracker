@@ -167,6 +167,14 @@ export async function detectChanges(familyId = null, options = {}) {
       const queue = (extra = {}) => changes.push({
         componentId: compId, family: COMPONENTS[compId].family, candidate, baseline, classification, ...extra,
       });
+      // Keep polling the publisher every minute. Only defer the expensive
+      // re-extraction of the same repeatedly failing package.
+      if (options.automatic && pendingResume && pending.status === 'PARTIAL' &&
+          pending.releaseKey === releaseKey && pending.extractionIdentity === computeIdentityFingerprint(candidate) &&
+          Date.parse(pending.retryAfter) > Date.now()) {
+        console.warn('::warning::' + compId + ' extraction still pending. Retrying after ' + pending.retryAfter);
+        return;
+      }
       if (pendingResume || legacyResume) {
         queue({ resume: true, skipAlert: true });
         return;

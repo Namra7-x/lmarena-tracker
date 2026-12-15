@@ -14,7 +14,7 @@ The native tracker covers seven desktop applications and seven CLIs. A separate 
 | OpenAI | Codex CLI | [@openai/codex](https://www.npmjs.com/package/@openai/codex), and [OpenAI release JSON](https://api.github.com/repos/openai/codex/releases?per_page=5), newest stable or alpha with exact native package | Mac, Windows |
 | Anthropic | Claude Desktop | [Universal Mac update feed](https://downloads.claude.ai/releases/darwin/universal/RELEASES.json), current release ZIP | Mac universal |
 | Anthropic | Claude Code | [Release channel](https://downloads.claude.ai/claude-code-releases/latest) and [npm](https://www.npmjs.com/package/@anthropic-ai/claude-code) latest and next. Use the matching manifest or native package | Mac, Windows |
-| Google | Gemini Desktop | [Mac](https://gemini.google/download/mac/) and [Windows](https://gemini.google/download/windows/) redirects, newest dated installer | Mac ARM64, Windows x64 |
+| Google | Gemini Desktop | [Mac](https://gemini.google/download/mac/) and [Windows](https://gemini.google/download/windows/) downloads, newest dated app package | Mac ARM64, Windows x64 |
 | Google | Antigravity Desktop | [Hub updater](https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/releases), newest stable version and execution ID in the public distribution bucket | Mac, Windows |
 | Google | Antigravity Insiders | Timestamp-based discovery in the antigravity-public bucket. Windows publication is currently required for discovery | Mac ARM64 ZIP, Windows x64 EXE |
 | Google | Antigravity CLI | [Mac](https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/darwin_arm64.json) and [Windows](https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/windows_amd64.json) updater manifests | Mac ARM64, Windows x64 |
@@ -28,6 +28,8 @@ The native tracker covers seven desktop applications and seven CLIs. A separate 
 ## Build selection and verification
 
 Each version gets one successful analysis. Among matching builds the preference is Apple Silicon, Windows x64, Intel Mac, then Windows ARM64 where offered. A universal Mac build serves both Mac architectures. An unavailable or incomplete package can fall back to another eligible build of that release. A Windows-only feature can be absent from the Mac build and vice versa.
+
+The Windows link for Gemini Desktop can deliver a small Google Update bootstrapper. The tracker checks the tagged Gemini app ID and production channel, queries [Google Update](https://update.googleapis.com/service/update2/json), and uses the dated HTTPS app package with a publisher SHA-256. Only the dates of actual app packages participate in platform selection. If one platform is unavailable the workflow warns and retries discovery on the next poll.
 
 Ubuntu runs the release checks and can read Mac and Windows archives. Native Mac runners mount DMGs read-only with hdiutil. The tracker never selects a Linux product build. The first migration from a known Linux build to a supported target on the same version refreshes the baseline silently.
 
@@ -83,6 +85,8 @@ Large string reports are compressed when necessary. Oversized documents are spli
 Windows NSIS packages can nest the app in an architecture-specific 7-Zip archive. The tracker opens that payload and its Electron archives before comparison. Corrupt or missing payloads count as incomplete. A previous Windows Insiders scan with fewer than 5,000 strings is eligible for one silent refresh.
 
 On an idle run, the tracker can refresh one legacy baseline without a stored target. Each scan prefers the prior architecture when available. For staggered npm releases the tracker checks again on the next tick for up to 30 minutes from publication. It reports an error if native packages are still missing after that window. A matching checksummed OpenAI tarball or OpenCode ZIP from the publisher’s GitHub release can be used before npm finishes publishing.
+
+After two failed extractions of identical bytes, automatic scans of that package wait 5, 10, 20 and then 30 minutes between attempts. Source checks continue at every poll. A changed package identity or manual run bypasses the wait. Failed attempts still fail the job. Upload retries continue as usual.
 
 A missing previous text inventory, unknown or changed build target, or a greater than fivefold text inventory change with at least 10,000 strings on one side starts a fresh comparison. The bot explains why it skipped the comparison. The new inventory becomes the reference only after successful analysis and delivery.
 

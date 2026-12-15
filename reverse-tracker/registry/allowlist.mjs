@@ -27,6 +27,7 @@ export const ALLOWED_DOMAINS = new Set([
 
   // Google
   'gemini.google',
+  'update.googleapis.com',
   'antigravity.google',
   'dl.google.com',
   'storage.googleapis.com',
