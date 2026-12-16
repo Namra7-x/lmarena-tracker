@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "claude-code",
-  "version": "2.1.349",
+  "version": "2.1.350",
   "observedVersion": "2.1.350",
-  "scannedVersion": "2.1.349",
-  "deliveredVersion": "2.1.349",
+  "scannedVersion": "2.1.350",
+  "deliveredVersion": "2.1.350",
   "alertedVersion": "2.1.350",
-  "releaseId": "@anthropic-ai/claude-code@2.1.349",
-  "releaseKey": "70c4dd3f9978faa1f5c9037109f1194d",
-  "channel": "cdn-latest",
+  "releaseId": "@anthropic-ai/claude-code@2.1.350",
+  "releaseKey": "5cf41563c4065524763538e82d2c980c",
+  "channel": "next",
   "versionScheme": null,
-  "identityFingerprint": "769e5da467d64cc85e9d970d1184ea379d6dfa548349526b28b079e47129c848",
-  "diagnosticFingerprint": "7ef099a24201cee7ae2889265b6c14fbce11c6daa363d07060d4b2840fd458b9",
-  "scanId": "CC-20261216-001",
+  "identityFingerprint": "e37be4bd5490ba5233b788c00880c9c40873486eb0ec39b1abe033f302f22d02",
+  "diagnosticFingerprint": null,
+  "scanId": "CC-20261216-002",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-16T15:18:58.765Z",
+  "lastSuccessfulScan": "2026-12-16T19:19:29.337Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -28,28 +28,25 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "CC-20261216-002",
-    "version": "2.1.350",
-    "releaseKey": "5cf41563c4065524763538e82d2c980c",
-    "artifactSha256": "e91690ef49686779ee594d6262ae006495a00e0aac71ff00e8172c56b3032df3",
-    "target": "darwin-arm64",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 1033,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CC-20261216-002",
+      "version": "2.1.350",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-16T19:19:29.337Z"
+    },
     {
       "scanId": "CC-20261216-001",
       "version": "2.1.349",
@@ -329,6 +326,19 @@
   ],
   "releaseHistory": [
     {
+      "version": "2.1.350",
+      "releaseKey": "5cf41563c4065524763538e82d2c980c",
+      "scanId": "CC-20261216-002",
+      "scannedAt": "2026-12-16T19:19:29.337Z",
+      "deliveredAt": "2026-12-16T19:19:29.337Z",
+      "awaitingNotes": true,
+      "artifactSha256": "e91690ef49686779ee594d6262ae006495a00e0aac71ff00e8172c56b3032df3",
+      "target": "darwin-arm64",
+      "comparisonNote": null,
+      "stringCount": 132361,
+      "urlCount": 565
+    },
+    {
       "version": "2.1.349",
       "releaseKey": "d9a5e079e59152126e13840c1de1093f",
       "scanId": "CC-20261216-001",
@@ -512,188 +522,6 @@
   "hotSignals": [],
   "recentSignals": [
     {
-      "category": "agent_mode",
-      "value": "mcp_server",
-      "score": 54,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "claude/bunfs-module-18.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-3-5-sonnet-20240620axmenubuttonendchecker",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "claude/bunfs-module-7.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableWatch",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "claude/bunfs-module-18.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "gateCouldn",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "claude/bunfs-module-14.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_decision",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "claude/bunfs-module-14.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_not_allowed",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "claude/bunfs-module-14.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "ANTHROPIC_API_KEY",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "claude/bunfs-module-13.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-code.d.ts-e54bdef5.txt.zst",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "claude/bunfs-module-8.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-nativehost",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "claude/bunfs-module-7.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "fable-current-gen-description",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "claude/bunfs-module-7.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "hidden_command",
-      "value": "--debug-token-dir",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "claude/bunfs-module-7.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_kind",
-      "score": 29,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "claude/bunfs-module-18.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "CLAUDE_CODE_SHELL_HANDOVER_KEY",
-      "score": 27,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "claude/bunfs-module-13.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "model_id",
       "value": "adapter-pro",
       "score": 25,
@@ -727,7 +555,7 @@
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
+      "diffStatus": "PERSISTENT",
       "filePath": "claude/bunfs-module-7.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -807,6 +635,20 @@
     },
     {
       "category": "model_id",
+      "value": "claude-3-5-sonnet-20240620axmenubuttonendchecker",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-7.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "claude-3-opus-20240229",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -863,6 +705,20 @@
     },
     {
       "category": "model_id",
+      "value": "claude-code.d.ts-e54bdef5.txt.zst",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-8.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "claude-codeonanydrive",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -897,6 +753,20 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "claude/bunfs-module-14.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-nativehost",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-7.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -965,7 +835,7 @@
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
+      "diffStatus": "PERSISTENT",
       "filePath": "claude/bunfs-module-7.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1149,6 +1019,20 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "claude/bunfs-module-14.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "fable-current-gen-description",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-7.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1464,13 +1348,13 @@
       ]
     },
     {
-      "category": "agent_mode",
-      "value": "mcp_tool",
-      "score": 24,
+      "category": "env_var",
+      "value": "ANTHROPIC_AUTH_TOKEN",
+      "score": 22,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "CHANGED",
-      "filePath": "claude/bunfs-module-21.js",
+      "filePath": "claude/bunfs-module-18.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1478,13 +1362,13 @@
       ]
     },
     {
-      "category": "agent_mode",
-      "value": "tool_use",
-      "score": 24,
+      "category": "hidden_command",
+      "value": "--debug-token-dir",
+      "score": 15,
       "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "CHANGED",
-      "filePath": "claude/bunfs-module-21.js",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-7.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2473,6 +2357,20 @@
     },
     {
       "category": "feature_flag",
+      "value": "enableWatch",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-18.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
       "value": "enableWorkflows",
       "score": 15,
       "tier": "WEAK SIGNAL",
@@ -2815,6 +2713,20 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "claude/bunfs-module-11.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gateCouldn",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-14.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3313,6 +3225,20 @@
     },
     {
       "category": "agent_mode",
+      "value": "mcp_server",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-18.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
       "value": "mcp_server_name",
       "score": 14,
       "tier": "HIDDEN",
@@ -3359,7 +3285,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
+      "diffStatus": "PERSISTENT",
       "filePath": "claude/bunfs-module-14.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -3403,6 +3329,20 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "claude/bunfs-module-18.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_tool",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-21.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3457,7 +3397,7 @@
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
+      "diffStatus": "PERSISTENT",
       "filePath": "claude/bunfs-module-14.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -3509,6 +3449,20 @@
     },
     {
       "category": "agent_mode",
+      "value": "tool_decision",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-14.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
       "value": "TOOL_FILES",
       "score": 14,
       "tier": "HIDDEN",
@@ -3537,12 +3491,54 @@
     },
     {
       "category": "agent_mode",
+      "value": "tool_kind",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-18.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
       "value": "tool_name",
       "score": 14,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "claude/bunfs-module-14.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_not_allowed",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-14.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_use",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-21.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3635,12 +3631,26 @@
     },
     {
       "category": "env_var",
-      "value": "ANTHROPIC_AUTH_TOKEN",
+      "value": "1ANTHROPIC_API_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "REINTRODUCED",
+      "filePath": "claude/bunfs-module-18.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "ANTHROPIC_API_KEY",
       "score": 12,
       "tier": "HIDDEN",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "claude/bunfs-module-21.js",
+      "filePath": "claude/bunfs-module-13.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3879,6 +3889,20 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "claude/bunfs-module-14.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "CLAUDE_CODE_SHELL_HANDOVER_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "claude/bunfs-module-13.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5057,8 +5081,8 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 16873,
-    "peakMemoryMb": 214
+    "executionTimeMs": 23215,
+    "peakMemoryMb": 206
   },
   "knownSignals": {},
   "availableTargets": [
@@ -5068,7 +5092,7 @@
     "win32-arm64"
   ],
   "analyzedTarget": "darwin-arm64",
-  "analyzedChecksum": "sha256:772efbb8ed75c3506235e2fcdeb5a2cb823f8dc660971e0f9e6316b36c8b9e5f",
+  "analyzedChecksum": "sha256:eb81ad4c5b05ceb6a96d090a8ca6e5fb0c70b62c40ebc867340b2959c3e9b2b3",
   "macResourcesRead": true,
   "checkedInstaller": true,
   "alignedAsar": false
