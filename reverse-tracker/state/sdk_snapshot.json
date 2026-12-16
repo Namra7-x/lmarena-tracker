@@ -6020,7 +6020,7 @@
     "family": "anthropic"
   },
   "openai": {
-    "version": "7.75.0",
+    "version": "7.76.0",
     "models": [
       "audio",
       "chatgpt-4o-latest",
@@ -8226,6 +8226,12 @@
       "OrganizationUpdateParams",
       "OrganizationUser",
       "OrganizationUsersPage",
+      "OrganizationWebhookDeletion",
+      "OrganizationWebhookEndpoint",
+      "OrganizationWebhookEndpointWithSecret",
+      "OrganizationWebhookEndpointsPage",
+      "OrganizationWebhookEventTypeList",
+      "OrganizationWebhookTestResult",
       "OtherFileChunkingStrategyObject",
       "OutputAudioBufferClearEvent",
       "OutputAudioDeltaEvent",
@@ -9773,6 +9779,7 @@
       "type OrganizationSpendAlertsPage = ConversationCursorPage<OrganizationSpendAlert>",
       "type OrganizationUpdateParams = OrganizationUpdateParams.TitleUpdate | OrganizationUpdateParams.DescriptionUpdate",
       "type OrganizationUsersPage = ConversationCursorPage<OrganizationUser>",
+      "type OrganizationWebhookEndpointsPage = CursorPage<OrganizationWebhookEndpoint>",
       "type Output = ResponseCreate.Moderation.Policy.Output",
       "type OutputItemListResponsesPage = CursorPage<OutputItemListResponse>",
       "type OutputTextContent = ResponsesAPI.ResponseOutputText",
@@ -10046,9 +10053,9 @@
       "type _WebSocket = typeof globalThis extends { /** Runtime-provided WebSocket constructor used for native Realtime connections. */ WebSocket: infer ws extends abstract new (...args: any) => any",
       "type _WritableStream = NeverToAny<([0] extends [1 & _DOMWritableStream<R>] ? never : _DOMWritableStream<R>) | ([0] extends [1 & _ConditionalNodeWritableStream<R>] ? never : _ConditionalNodeWritableStream<R>)>"
     ],
-    "lastUpdated": "2026-12-16T02:17:29.921Z",
+    "lastUpdated": "2026-12-16T07:04:22.931Z",
     "tag": "latest",
-    "shasum": "94975647fe5d11176116d2201da4ac12f056ad2b",
+    "shasum": "32528aaf5b5250c46e3862196cbb45ce123ab498",
     "displayName": "OpenAI SDK (JS/TS)",
     "family": "openai"
   },
