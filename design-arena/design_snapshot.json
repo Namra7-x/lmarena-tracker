@@ -12267,6 +12267,36 @@
         ]
       }
     },
+    "buoy": {
+      "displayName": "P-Image-2 (Cost)",
+      "provider": "pruna",
+      "active": true,
+      "openSource": false,
+      "router": false,
+      "vision": false,
+      "inputModalities": [],
+      "arenas": {
+        "models": [
+          "image",
+          "imagetoimage"
+        ]
+      }
+    },
+    "shoal": {
+      "displayName": "P-Image-2 (Quality)",
+      "provider": "pruna",
+      "active": true,
+      "openSource": false,
+      "router": false,
+      "vision": false,
+      "inputModalities": [],
+      "arenas": {
+        "models": [
+          "image",
+          "imagetoimage"
+        ]
+      }
+    },
     "gpt-6.3-astra-max": {
       "displayName": "GPT-6.3 Astra (max)",
       "provider": "openai",
@@ -12311,6 +12341,24 @@
         ]
       }
     },
+    "titanium_pegasus": {
+      "displayName": "Muse Video 2",
+      "provider": "meta",
+      "active": true,
+      "openSource": false,
+      "router": false,
+      "vision": false,
+      "inputModalities": [],
+      "arenas": {
+        "models": [
+          "imagetovideo",
+          "multimodaltovideo",
+          "multitovideo",
+          "video",
+          "videotovideo"
+        ]
+      }
+    },
     "inlet": {
       "displayName": "Arrow 2.5 Telos",
       "provider": "quiver",
@@ -12322,6 +12370,26 @@
       "arenas": {
         "models": [
           "svg"
+        ]
+      }
+    },
+    "muse-image-2.0": {
+      "displayName": "Muse Image 2",
+      "provider": "meta",
+      "active": true,
+      "openSource": false,
+      "router": false,
+      "vision": false,
+      "inputModalities": [
+        "image",
+        "text"
+      ],
+      "arenas": {
+        "models": [
+          "graphicdesign",
+          "image",
+          "imagetoimage",
+          "logo"
         ]
       }
     }
@@ -14732,6 +14800,12 @@
       "text.output": 0.35,
       "text.cachedInput": 0.002
     },
+    "buoy": {
+      "image.perImage": 0.003
+    },
+    "shoal": {
+      "image.perImage": 0.008
+    },
     "gpt-6.3-astra-max": {
       "text.input": 8,
       "text.output": 40,
@@ -14741,6 +14815,9 @@
     "inlet": {
       "text.input": 6,
       "text.output": 30
+    },
+    "muse-image-2.0": {
+      "image.perImage": 0.01
     }
   },
   "missCounts": {
@@ -14778,6 +14855,7 @@
     "bolt-mobile",
     "bonsai",
     "boogu-image",
+    "buoy",
     "caffeine",
     "california",
     "camellia",
@@ -15210,6 +15288,7 @@
     "muse-ember-1.1",
     "muse-glimmer-30b",
     "muse-image-1.0",
+    "muse-image-2.0",
     "muse-spark-1.2",
     "muse-spark-1.3",
     "muse-spark-1.3-max",
@@ -15323,6 +15402,7 @@
     "seedream-v4-edit-4k",
     "seedream-v45-edit",
     "sequoia",
+    "shoal",
     "silk-mulberry-1.5",
     "slidesgpt",
     "snapdeck",
@@ -15341,6 +15421,7 @@
     "summerset",
     "tangerine",
     "thistle",
+    "titanium_pegasus",
     "tomato",
     "trellis-2",
     "trinity-large-thinking",
