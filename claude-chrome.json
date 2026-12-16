@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "componentId": "claude-chrome",
-  "version": "1.0.112",
+  "version": "1.0.117",
   "observedVersion": "1.0.117",
-  "scannedVersion": "1.0.112",
+  "scannedVersion": "1.0.117",
   "availableTargets": [
     "chrome"
   ],
@@ -56,15 +56,15 @@
   },
   "alignedAsar": false,
   "analyzedTarget": "chrome",
-  "deliveredVersion": null,
+  "deliveredVersion": "1.0.117",
   "alertedVersion": "1.0.117",
-  "releaseId": "fcoeoabgfenejglbffodgkkbkcdhcgfn@1.0.112",
-  "releaseKey": "b0026c8e9646cc390f18fe2bbd82ac94",
+  "releaseId": "fcoeoabgfenejglbffodgkkbkcdhcgfn@1.0.117",
+  "releaseKey": "a2c78f2e94d63541cee072e942a9f651",
   "channel": "chrome",
   "versionScheme": null,
-  "identityFingerprint": "b74abee6237eeb26ea5c695a0e4608a98feeec46b1fdc34fae66fa866405cb11",
+  "identityFingerprint": "1a8f3931340e7cd0225b5c27214beecffa8b0ff273028c372b4527fc5a2c98e3",
   "diagnosticFingerprint": null,
-  "scanId": "CH-20261214-001",
+  "scanId": "CH-20261216-001",
   "coverageState": "COMPLETE",
   "analyzerStatus": {
     "acornAst": "completed",
@@ -77,33 +77,44 @@
     "multiEncodingScanner": "skipped",
     "crx3": "completed"
   },
-  "lastSuccessfulScan": "2026-12-14T19:03:24.315Z",
+  "lastSuccessfulScan": "2026-12-16T17:32:43.183Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
-  "pendingDelivery": {
-    "scanId": "CH-20261216-001",
-    "version": "1.0.117",
-    "releaseKey": "a2c78f2e94d63541cee072e942a9f651",
-    "artifactSha256": "a5126378c97f02d127b7b7335e02c9b1e32a716e6b9a951d9e91b89756a4617e",
-    "target": "chrome",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 1018,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
-  "deliveryLedger": [],
+  "pendingDelivery": null,
+  "deliveryLedger": [
+    {
+      "scanId": "CH-20261216-001",
+      "version": "1.0.117",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-16T17:32:43.183Z"
+    }
+  ],
   "releaseHistory": [
+    {
+      "version": "1.0.117",
+      "releaseKey": "a2c78f2e94d63541cee072e942a9f651",
+      "scanId": "CH-20261216-001",
+      "scannedAt": "2026-12-16T17:32:43.183Z",
+      "deliveredAt": "2026-12-16T17:32:43.183Z",
+      "awaitingNotes": false,
+      "artifactSha256": "a5126378c97f02d127b7b7335e02c9b1e32a716e6b9a951d9e91b89756a4617e",
+      "target": "chrome",
+      "comparisonNote": null,
+      "stringCount": 17967,
+      "urlCount": 280
+    },
     {
       "version": "1.0.112",
       "releaseKey": "b0026c8e9646cc390f18fe2bbd82ac94",
@@ -120,29 +131,155 @@
   "hotSignals": [],
   "recentSignals": [
     {
-      "category": "model_id",
-      "value": "claude-mythos-preview",
-      "score": 55,
+      "category": "endpoint_domain",
+      "value": "/v1/organizations/apps/project_tag_keys/",
+      "score": 40,
       "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": true,
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
       "platforms": [
         "chrome"
       ]
     },
     {
-      "category": "model_id",
-      "value": "claude-opus-4-6",
-      "score": 55,
+      "category": "endpoint_domain",
+      "value": "/v1/organizations/apps/projects/",
+      "score": 40,
       "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
-      "discoveryMethod": "ast_array_peer_cluster",
-      "isMajorEarlySignal": true,
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/organizations/connector_request_blocks/",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/organizations/connector_requests/",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/organizations/connectors/",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/organizations/ip_allowlist",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "experiment",
+      "value": "danger",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/FieldTextInput-ClQ_0N1o.js",
+      "discoveryMethod": "ast_binary_equality_experiment",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "enableBackground",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/highlightWorkerWithoutWasm-Dzmwrlt0.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "gate_blocked_domain",
+      "score": 40,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "connector_request_blocks",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "connector_requests",
+      "score": 39,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
       "platforms": [
         "chrome"
       ]
@@ -150,13 +287,13 @@
     {
       "category": "model_id",
       "value": "command",
-      "score": 52,
+      "score": 37,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/diagram-VSXAHHWV-D9LSepNz.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/diagram-VSXAHHWV-ChNV0i7x.js",
       "discoveryMethod": "ast_switch_case_model",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
       "platforms": [
         "chrome"
       ]
@@ -164,13 +301,13 @@
     {
       "category": "model_id",
       "value": "event",
-      "score": 52,
+      "score": 37,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/diagram-VSXAHHWV-D9LSepNz.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/diagram-VSXAHHWV-ChNV0i7x.js",
       "discoveryMethod": "ast_switch_case_model",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
       "platforms": [
         "chrome"
       ]
@@ -178,13 +315,13 @@
     {
       "category": "model_id",
       "value": "processor",
-      "score": 52,
+      "score": 37,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/diagram-VSXAHHWV-D9LSepNz.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/diagram-VSXAHHWV-ChNV0i7x.js",
       "discoveryMethod": "ast_switch_case_model",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
       "platforms": [
         "chrome"
       ]
@@ -192,13 +329,55 @@
     {
       "category": "model_id",
       "value": "readmodel",
-      "score": 52,
+      "score": 37,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/diagram-VSXAHHWV-D9LSepNz.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/diagram-VSXAHHWV-ChNV0i7x.js",
       "discoveryMethod": "ast_switch_case_model",
-      "isMajorEarlySignal": true,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "ANTHROPIC_ENVIRONMENT_KEY",
+      "score": 37,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "ANTHROPIC_WORK_SECRET",
+      "score": 37,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "object-lite",
+      "score": 34,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "assets/highlightWorkerWithoutWasm-Dzmwrlt0.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
       "platforms": [
         "chrome"
       ]
@@ -206,10 +385,10 @@
     {
       "category": "feature_flag",
       "value": "name",
-      "score": 45,
-      "tier": "EARLY SIGNAL",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "BASELINE",
+      "diffStatus": "PERSISTENT",
       "filePath": "assets/chunk-FOHPRMQF-DGexO10D.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
@@ -220,10 +399,10 @@
     {
       "category": "model_id",
       "value": "claude-aktion",
-      "score": 34,
+      "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
+      "diffStatus": "PERSISTENT",
       "filePath": "i18n/de-DE.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -234,10 +413,10 @@
     {
       "category": "model_id",
       "value": "claude-inhalte",
-      "score": 34,
+      "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
+      "diffStatus": "PERSISTENT",
       "filePath": "i18n/de-DE.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -248,10 +427,10 @@
     {
       "category": "model_id",
       "value": "claude-konto",
-      "score": 34,
+      "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
+      "diffStatus": "PERSISTENT",
       "filePath": "i18n/de-DE.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -262,10 +441,10 @@
     {
       "category": "model_id",
       "value": "claude-nachrichten",
-      "score": 34,
+      "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
+      "diffStatus": "PERSISTENT",
       "filePath": "i18n/de-DE.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -276,10 +455,10 @@
     {
       "category": "model_id",
       "value": "claude-vervollst",
-      "score": 34,
+      "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
+      "diffStatus": "PERSISTENT",
       "filePath": "i18n/de-DE.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -290,10 +469,10 @@
     {
       "category": "model_id",
       "value": "onboarding-pro",
-      "score": 34,
+      "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
+      "diffStatus": "PERSISTENT",
       "filePath": "manifest.json",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -304,11 +483,11 @@
     {
       "category": "pricing",
       "value": "unknown | input $1/1M | output $?/1M",
-      "score": 33,
+      "score": 18,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/accessibility-tree.js-CJXZbGu5.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/accessibility-tree.js-DBjVlS5T.js",
       "discoveryMethod": "ast_pricing_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -318,11 +497,11 @@
     {
       "category": "pricing",
       "value": "unknown | input $57548/1M | output $?/1M",
-      "score": 33,
+      "score": 18,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/focusables-DtDSfFC8.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/focusables-REb3PTmY.js",
       "discoveryMethod": "ast_pricing_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -332,10 +511,10 @@
     {
       "category": "hidden_command",
       "value": "name",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "BASELINE",
+      "diffStatus": "PERSISTENT",
       "filePath": "assets/chunk-FOHPRMQF-DGexO10D.js",
       "discoveryMethod": "ast_cli_hidden",
       "isMajorEarlySignal": false,
@@ -346,11 +525,11 @@
     {
       "category": "endpoint_domain",
       "value": "/api/bootstrap/features/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/earlyRequests-BXx25j1f.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/earlyRequests-Brwuoe6f.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -360,11 +539,11 @@
     {
       "category": "endpoint_domain",
       "value": "/api/oauth/account/settings",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/boot-BQ71VmTq.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/boot-DMqnccak.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -374,11 +553,11 @@
     {
       "category": "endpoint_domain",
       "value": "/api/oauth/organizations/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/boot-BQ71VmTq.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/boot-DMqnccak.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -388,11 +567,11 @@
     {
       "category": "endpoint_domain",
       "value": "/api/organizations/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/links-HewuPB8Z.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/links-DxEH2Mom.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -402,11 +581,11 @@
     {
       "category": "endpoint_domain",
       "value": "/api/v2/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/esm-CCk5Gr_P.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/esm-CJIVXFbh.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -416,11 +595,11 @@
     {
       "category": "endpoint_domain",
       "value": "/claudeai-rpc/anthropic.claudeai_edge.v1.ClientMetricsService/ReportMetrics",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -430,11 +609,11 @@
     {
       "category": "endpoint_domain",
       "value": "/claudeai-rpc/anthropic.claudeai_edge.v1.FeedbackService/RequestFeedbackRetention",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/boot-BQ71VmTq.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/boot-DMqnccak.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -444,11 +623,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/esm-CCk5Gr_P.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/esm-CJIVXFbh.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -458,11 +637,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/agents",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -472,11 +651,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/agents/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -486,11 +665,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/compliance/review/cases/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -500,11 +679,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/compliance/review/items/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -514,11 +693,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/deployment_runs/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -528,11 +707,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/deployments",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -542,11 +721,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/deployments/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -556,11 +735,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/dreams",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -570,11 +749,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/dreams/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -584,11 +763,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/environments",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -598,11 +777,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/environments/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -612,11 +791,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/files",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -626,11 +805,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/files/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -640,11 +819,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/memory_stores",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -654,11 +833,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/memory_stores/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -668,11 +847,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/messages",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -682,11 +861,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/messages/batches",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -696,11 +875,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/messages/batches/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -710,11 +889,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/messages/count_tokens",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -724,11 +903,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/models/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -738,11 +917,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/api_keys/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -752,11 +931,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/claude_code/managed_settings/configuration",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -766,11 +945,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/claude_code/managed_settings/rbac_group_default",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -780,11 +959,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/claude_code/managed_settings/rbac_groups/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -794,11 +973,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/claude_tag/bundles/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -808,11 +987,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/claude_tag/slack_channels",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -822,11 +1001,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/claude_tag/slack_channels/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -836,11 +1015,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/claude_tag/slack_workspaces/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -850,11 +1029,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/compliance_settings",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -864,11 +1043,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/external_keys",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -878,11 +1057,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/external_keys/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -892,11 +1071,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/external_storage",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -906,11 +1085,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/external_storage/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -920,11 +1099,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/federation_issuers",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -934,11 +1113,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/federation_issuers/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -948,11 +1127,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/federation_rules",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -962,11 +1141,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/federation_rules/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -976,11 +1155,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/invites",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -990,11 +1169,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/invites/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1004,11 +1183,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/me",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1018,11 +1197,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/plugin_marketplaces/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1032,11 +1211,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/plugin_marketplaces/validate_archive",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1046,11 +1225,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/plugin_marketplaces/validate_repository",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1060,11 +1239,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/plugins",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1074,11 +1253,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/plugins/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1088,11 +1267,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/providers/google/projects/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1102,11 +1281,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/rbac_groups",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1116,11 +1295,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/rbac_groups/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1130,11 +1309,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/rbac_roles/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1144,11 +1323,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/service_accounts",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1158,11 +1337,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/service_accounts/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1172,11 +1351,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/spend_limit_increase_requests/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1186,11 +1365,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/spend_limits",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1200,11 +1379,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/spend_limits/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1214,11 +1393,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/telemetry_destinations",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1228,11 +1407,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/telemetry_destinations/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1242,11 +1421,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/users/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1256,11 +1435,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/webhooks",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1270,11 +1449,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/webhooks/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1284,11 +1463,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/workspaces",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1298,11 +1477,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/organizations/workspaces/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1312,11 +1491,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/privacy-consents/check",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1326,11 +1505,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/sessions",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1340,11 +1519,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/sessions/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1354,11 +1533,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/skills",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1368,11 +1547,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/skills/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1382,11 +1561,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/tunnels",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1396,11 +1575,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/tunnels/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1410,11 +1589,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/user_profiles",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1424,11 +1603,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/user_profiles/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1438,11 +1617,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/user_profiles/eligibility_lists/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1452,11 +1631,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/vaults",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1466,11 +1645,11 @@
     {
       "category": "endpoint_domain",
       "value": "/v1/vaults/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1480,11 +1659,11 @@
     {
       "category": "endpoint_domain",
       "value": "http://",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1494,11 +1673,11 @@
     {
       "category": "endpoint_domain",
       "value": "http://[",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1508,11 +1687,11 @@
     {
       "category": "endpoint_domain",
       "value": "https://",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/EditorImpl-DFKDK6Oq.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/EditorImpl-CNtMXhLm.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1522,11 +1701,11 @@
     {
       "category": "endpoint_domain",
       "value": "https://meet.google.com/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/service-worker.ts-BXodBueK.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/service-worker.ts-B5bqkcSy.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1536,11 +1715,11 @@
     {
       "category": "endpoint_domain",
       "value": "https://www.google.com/s2/favicons?sz=64&domain=",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/boot-BQ71VmTq.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/boot-DMqnccak.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1550,11 +1729,11 @@
     {
       "category": "endpoint_domain",
       "value": "https://www.gstatic.com/marketing-cms/assets/images/",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/boot-BQ71VmTq.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/boot-DMqnccak.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1564,26 +1743,12 @@
     {
       "category": "endpoint_domain",
       "value": "wss://",
-      "score": 30,
+      "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/ShortcutExecutionService-BHjf32Os.js",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/ShortcutExecutionService-Pk5CW_i7.js",
       "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "chrome"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_response",
-      "score": 29,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/service-worker.ts-BXodBueK.js",
-      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "chrome"
@@ -1592,25 +1757,11 @@
     {
       "category": "plan_entitlement",
       "value": "available for teams",
-      "score": 27,
-      "tier": "WEAK SIGNAL",
+      "score": 12,
+      "tier": "HIDDEN",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "BASELINE",
+      "diffStatus": "PERSISTENT",
       "filePath": "i18n/en-US.json",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "chrome"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "o1",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "BASELINE",
-      "filePath": "assets/boot-BQ71VmTq.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1627,8 +1778,10 @@
   "urlHistory": null,
   "lastCoverageGaps": [],
   "benchmark": {
-    "executionTimeMs": 4269,
-    "peakMemoryMb": 592
+    "executionTimeMs": 7140,
+    "peakMemoryMb": 217
   },
-  "lastAlertDigest": null
+  "lastAlertDigest": null,
+  "macResourcesRead": false,
+  "checkedInstaller": true
 }
