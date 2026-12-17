@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "opencode-cli",
-  "version": "2.6.1",
+  "version": "2.6.3",
   "observedVersion": "2.6.3",
-  "scannedVersion": "2.6.1",
-  "deliveredVersion": "2.6.1",
+  "scannedVersion": "2.6.3",
+  "deliveredVersion": "2.6.3",
   "alertedVersion": "2.6.3",
-  "releaseId": "@opencode/cli@2.6.1",
-  "releaseKey": "ad33761e000458c41a86a09ef30c1d34",
+  "releaseId": "@opencode/cli@2.6.3",
+  "releaseKey": "cb8183dbb4255be4be4e451191ed0925",
   "channel": "v2",
   "versionScheme": "semver",
-  "identityFingerprint": "df7221b95249e22569dd03d149f7337a83086cab00998d8ef2ab44fef90e1c10",
-  "diagnosticFingerprint": "9da9c4d2fc99e569b7e9ed90d98c5d464191ab9f6fe96d4f62b48e57b23f5b96",
-  "scanId": "OC-20261217-002",
+  "identityFingerprint": "e2b3b66542ed8c7b40e2d5453243a7bb964c01eb7d82ca9c39b8867d1ff1115f",
+  "diagnosticFingerprint": null,
+  "scanId": "OC-20261217-003",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-17T12:58:55.618Z",
+  "lastSuccessfulScan": "2026-12-17T20:42:02.875Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -28,28 +28,25 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "OC-20261217-003",
-    "version": "2.6.3",
-    "releaseKey": "cb8183dbb4255be4be4e451191ed0925",
-    "artifactSha256": "e1c312fa5700bb7456f9713dda621d74675d1d4a303962ad650573cbd51ba0e5",
-    "target": "darwin-arm64",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 1046,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "OC-20261217-003",
+      "version": "2.6.3",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-17T20:42:02.875Z"
+    },
     {
       "scanId": "OC-20261217-002",
       "version": "2.6.1",
@@ -319,6 +316,19 @@
   ],
   "releaseHistory": [
     {
+      "version": "2.6.3",
+      "releaseKey": "cb8183dbb4255be4be4e451191ed0925",
+      "scanId": "OC-20261217-003",
+      "scannedAt": "2026-12-17T20:42:02.875Z",
+      "deliveredAt": "2026-12-17T20:42:02.875Z",
+      "awaitingNotes": false,
+      "artifactSha256": "e1c312fa5700bb7456f9713dda621d74675d1d4a303962ad650573cbd51ba0e5",
+      "target": "darwin-arm64",
+      "comparisonNote": null,
+      "stringCount": 111454,
+      "urlCount": 623
+    },
+    {
       "version": "2.6.1",
       "releaseKey": "ad33761e000458c41a86a09ef30c1d34",
       "scanId": "OC-20261217-002",
@@ -439,6 +449,20 @@
   ],
   "hotSignals": [],
   "recentSignals": [
+    {
+      "category": "model_id",
+      "value": "gpt-4o-mini",
+      "score": 50,
+      "tier": "EARLY SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/bin/opencode/bunfs-module-6.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": true,
+      "platforms": [
+        "darwin"
+      ]
+    },
     {
       "category": "model_id",
       "value": "associated-pro",
@@ -2135,20 +2159,6 @@
     },
     {
       "category": "env_var",
-      "value": "BASETEN_API_KEY",
-      "score": 12,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "package/bin/opencode/bunfs-module-6.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
       "value": "BUN_DISABLE_SOURCE_CODE_PREVIEW",
       "score": 12,
       "tier": "HIDDEN",
@@ -2295,48 +2305,6 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "package/bin/opencode",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "DIGITALOCEAN_ACCESS_TOKEN",
-      "score": 12,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "package/bin/opencode/bunfs-module-6.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "DIGITALOCEAN_API_KEY",
-      "score": 12,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "package/bin/opencode/bunfs-module-6.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "DO_INFERENCE_API_KEY",
-      "score": 12,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "package/bin/opencode/bunfs-module-6.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3529,8 +3497,8 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 10621,
-    "peakMemoryMb": 239
+    "executionTimeMs": 10580,
+    "peakMemoryMb": 231
   },
   "knownSignals": {},
   "availableTargets": [
@@ -3540,7 +3508,7 @@
     "win32-arm64"
   ],
   "analyzedTarget": "darwin-arm64",
-  "analyzedChecksum": "sha512-Q331qdT9Rq1cYh4lR4E/qy9kfEQeXBMXs015g1KrcE4gU/HFO2IXEr0aNly/C53MNeNBMHWFIPWqFsUhRZof+g==",
+  "analyzedChecksum": "sha512-HMwReamduDfxdEVGklFtbM1qa8IuqgccgEnmgQjdV+1TDNOvPHCpKtip08YB2/6R0WhvmVEoNoHx8vTwnGY9og==",
   "macResourcesRead": true,
   "checkedInstaller": true,
   "alignedAsar": false
