@@ -22684,7 +22684,7 @@
     "family": "anthropic"
   },
   "@ai-sdk/openai": {
-    "version": "4.0.138",
+    "version": "4.0.139",
     "models": [
       "api",
       "capabilities",
@@ -23115,9 +23115,9 @@
       "type SerializedOpenAIConfig = Omit<Partial<OpenAIConfig>, 'headers'> & { headers?: (() => OpenAIHeaders) | OpenAIHeaders",
       "type ShellArgs = { environment?: { type: 'containerAuto'"
     ],
-    "lastUpdated": "2026-12-17T05:02:17.736Z",
+    "lastUpdated": "2026-12-17T16:47:44.636Z",
     "tag": "latest",
-    "shasum": "e091810bf36acd21080e08c7bfce4ad1dcf1ce73",
+    "shasum": "6c3414fa9b6edd2a5a236246140abee59b2c9609",
     "displayName": "Vercel AI SDK — OpenAI Provider",
     "family": "openai"
   },
@@ -29083,7 +29083,7 @@
     "family": "openai"
   },
   "@ai-sdk/google": {
-    "version": "4.0.143",
+    "version": "4.0.144",
     "models": [
       "decision",
       "embedding",
@@ -29244,6 +29244,9 @@
       "type GoogleInteractionsModelId = GoogleModelIds['interactions'] | (string & {})",
       "type GoogleInteractionsModelInput = GoogleInteractionsModelId | { agent: string",
       "type GoogleInteractionsProviderMetadata = { /** * Gemini-server-side interaction id (`Interaction.id`). Pass back in * `providerOptions.google.previousInteractionId` to chain stateful turns. */ interactionId?: string",
+      "type GoogleInteractionsRealtimeConversation = 'continuous' | 'turn-based'",
+      "type GoogleInteractionsRealtimeModelConfig = GoogleRealtimeModelConfig & { conversation?: GoogleInteractionsRealtimeConversation",
+      "type GoogleInteractionsRealtimeModelOptions = { /** * BCP-47 language code for speech, sent with the voice in `speech_config`. */ language?: string",
       "type GoogleInteractionsSystemMessageOptions = z.infer<typeof googleInteractionsSystemMessageOptionsSchema>",
       "type GoogleInteractionsToolOptions = { /** * Omit this function from the top-level tools list. Keep it registered in the * SDK to validate and execute calls after adding it through addedTools. */ omitFromRequestTools?: boolean",
       "type GoogleLanguageCapabilities = NonNullable<ModelCapabilities['language']> & { /** The generateContent endpoint does not accept system_input steps. */ systemInput: false",
@@ -29265,6 +29268,7 @@
       "type GooglePromptFeedback = PromptFeedbackSchema",
       "type GoogleRealtimeModelConfig = { provider: string",
       "type GoogleRealtimeModelId = string",
+      "type GoogleRealtimeOptions = { /** * Selects the realtime API. Defaults to `live` (the Gemini Live API). * `interactions` uses the Gemini Live Interactions API. */ api?: 'live' | 'interactions'",
       "type GoogleSafetyRating = SafetyRatingSchema",
       "type GoogleSearchToolArgs = z.infer<ReturnType<typeof googleSearchToolArgsBaseSchema>>",
       "type GoogleSpeechModelId = GoogleModelIds['speech'] | (string & {})",
@@ -29290,9 +29294,9 @@
       "type UrlContextMetadataSchema = NonNullable<CandidateSchema['urlContextMetadata']>",
       "type UsageMetadataSchema = NonNullable<InferSchema<typeof responseSchema>['usageMetadata']>"
     ],
-    "lastUpdated": "2026-12-16T20:23:16.183Z",
+    "lastUpdated": "2026-12-17T16:47:46.870Z",
     "tag": "latest",
-    "shasum": "2e8b6c388303cfe6f4168fc9c454e94207b81240",
+    "shasum": "60ea52be0b6a3b2db75d7e4a5f8e17acc0a2e10c",
     "displayName": "Vercel AI SDK — Google Provider",
     "family": "google"
   },
