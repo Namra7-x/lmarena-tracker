@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "opencode-cli",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "observedVersion": "2.6.1",
-  "scannedVersion": "2.6.0",
-  "deliveredVersion": "2.6.0",
+  "scannedVersion": "2.6.1",
+  "deliveredVersion": "2.6.1",
   "alertedVersion": "2.6.1",
-  "releaseId": "@opencode/cli@2.6.0",
-  "releaseKey": "d8f70f5aa537f5373370f2f498e2ed12",
+  "releaseId": "@opencode/cli@2.6.1",
+  "releaseKey": "ad33761e000458c41a86a09ef30c1d34",
   "channel": "v2",
   "versionScheme": "semver",
-  "identityFingerprint": "d51f78629d15e93a1c0c7789c57a6ec3de4406418a83f66ae59d0babdc826582",
+  "identityFingerprint": "f451fd85ee133bfa7c1052c6fe1085253da89e0cee9c539bd35e4ed010dfb861",
   "diagnosticFingerprint": null,
-  "scanId": "OC-20261217-001",
+  "scanId": "OC-20261217-002",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-17T08:43:47.094Z",
+  "lastSuccessfulScan": "2026-12-17T12:58:55.618Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -28,28 +28,25 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "OC-20261217-002",
-    "version": "2.6.1",
-    "releaseKey": "ad33761e000458c41a86a09ef30c1d34",
-    "artifactSha256": "cbf9b4684c02b20c5d0e3b686e0765644a3b9a47b8ea5bcb27568d00f56dab97",
-    "target": "darwin-arm64",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 1038,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "OC-20261217-002",
+      "version": "2.6.1",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-17T12:58:55.618Z"
+    },
     {
       "scanId": "OC-20261217-001",
       "version": "2.6.0",
@@ -302,6 +299,19 @@
   ],
   "releaseHistory": [
     {
+      "version": "2.6.1",
+      "releaseKey": "ad33761e000458c41a86a09ef30c1d34",
+      "scanId": "OC-20261217-002",
+      "scannedAt": "2026-12-17T12:58:55.618Z",
+      "deliveredAt": "2026-12-17T12:58:55.618Z",
+      "awaitingNotes": false,
+      "artifactSha256": "cbf9b4684c02b20c5d0e3b686e0765644a3b9a47b8ea5bcb27568d00f56dab97",
+      "target": "darwin-arm64",
+      "comparisonNote": null,
+      "stringCount": 111432,
+      "urlCount": 623
+    },
+    {
       "version": "2.6.0",
       "releaseKey": "d8f70f5aa537f5373370f2f498e2ed12",
       "scanId": "OC-20261217-001",
@@ -409,62 +419,6 @@
   ],
   "hotSignals": [],
   "recentSignals": [
-    {
-      "category": "agent_mode",
-      "value": "subagent_join",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "package/bin/opencode/bunfs-module-6.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "DIGITALOCEAN_ACCESS_TOKEN",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "package/bin/opencode/bunfs-module-6.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "DIGITALOCEAN_API_KEY",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "package/bin/opencode/bunfs-module-6.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "DO_INFERENCE_API_KEY",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "package/bin/opencode/bunfs-module-6.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
     {
       "category": "model_id",
       "value": "associated-pro",
@@ -2090,6 +2044,20 @@
       ]
     },
     {
+      "category": "agent_mode",
+      "value": "subagent_join",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "package/bin/opencode/bunfs-module-6.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
       "category": "plan_entitlement",
       "value": "hasMax",
       "score": 12,
@@ -2307,6 +2275,48 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "package/bin/opencode",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "DIGITALOCEAN_ACCESS_TOKEN",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "package/bin/opencode/bunfs-module-6.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "DIGITALOCEAN_API_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "package/bin/opencode/bunfs-module-6.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "DO_INFERENCE_API_KEY",
+      "score": 12,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "package/bin/opencode/bunfs-module-6.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3499,8 +3509,8 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 13154,
-    "peakMemoryMb": 226
+    "executionTimeMs": 10621,
+    "peakMemoryMb": 239
   },
   "knownSignals": {},
   "availableTargets": [
@@ -3510,7 +3520,7 @@
     "win32-arm64"
   ],
   "analyzedTarget": "darwin-arm64",
-  "analyzedChecksum": "sha512-U9hnDXtOTCYrWQU9MB+YkgLIuu5nj2WXSN9wNPEG1R5h9OOGfU0UWnkT1PRFsJ90dfg3PXzPfAgBA7wkZshAkQ==",
+  "analyzedChecksum": "sha512-Q331qdT9Rq1cYh4lR4E/qy9kfEQeXBMXs015g1KrcE4gU/HFO2IXEr0aNly/C53MNeNBMHWFIPWqFsUhRZof+g==",
   "macResourcesRead": true,
   "checkedInstaller": true,
   "alignedAsar": false
