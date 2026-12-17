@@ -12,11 +12,11 @@
   "versionScheme": "semver",
   "identityFingerprint": "e9a122c4b88abb3c6c5d66988dbd01e5f65001b3452cf37bf2a8ba22a48e85ed",
   "diagnosticFingerprint": null,
-  "scanId": "DR-20261217-001",
-  "coverageState": "COMPLETE",
+  "scanId": "DR-20261217-002",
+  "coverageState": "FAILED",
   "lastSuccessfulScan": "2026-12-17T06:15:49.550Z",
-  "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastFailureTime": "2026-12-17T20:49:45.714Z",
+  "lastDeliveryStatus": "PARTIAL",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -26,22 +26,42 @@
     "asar": "skipped",
     "tar": "skipped",
     "zip": "skipped",
-    "multiEncodingScanner": "completed"
+    "multiEncodingScanner": "skipped"
   },
   "pendingDelivery": {
+    "target": "darwin-x64",
+    "artifactSha256": null,
     "scanId": "DR-20261217-002",
     "version": "1.36.1",
     "releaseKey": "7dd27d5414ae45c1511079e42bd774bf",
-    "status": "ALERTED",
+    "status": "PARTIAL",
     "alertSent": true,
     "alertMessageId": 1054,
-    "expectedFiles": [],
+    "expectedFiles": [
+      "changes.txt",
+      "leaks.txt",
+      "diff.txt",
+      "strings.txt",
+      "urls.txt",
+      "models-and-pricing.txt",
+      "scan-summary.txt"
+    ],
     "deliveredFiles": [],
     "failedFiles": [],
-    "createdAt": "2026-12-17T20:49:31.606Z",
-    "updatedAt": "2026-12-17T20:49:31.606Z"
+    "coverageState": "FAILED",
+    "createdAt": "2026-12-17T20:49:45.714Z",
+    "updatedAt": "2026-12-17T20:49:45.714Z"
   },
   "deliveryLedger": [
+    {
+      "scanId": "DR-20261217-002",
+      "version": "1.36.1",
+      "status": "PARTIAL",
+      "coverageState": "FAILED",
+      "deliveredFiles": [],
+      "failedFiles": [],
+      "at": "2026-12-17T20:49:45.714Z"
+    },
     {
       "scanId": "DR-20261217-001",
       "version": "1.36.0",
@@ -590,15 +610,6 @@
       "deliveredFiles": [],
       "failedFiles": [],
       "at": "2026-12-01T01:49:34.476Z"
-    },
-    {
-      "scanId": "DR-20261201-001",
-      "version": "1.24.0",
-      "status": "PARTIAL",
-      "coverageState": "FAILED",
-      "deliveredFiles": [],
-      "failedFiles": [],
-      "at": "2026-12-01T01:48:36.387Z"
     }
   ],
   "releaseHistory": [
@@ -3575,11 +3586,14 @@
   "stringHistory": null,
   "urlBaseline": null,
   "urlHistory": null,
-  "lastCoverageGaps": [],
+  "lastCoverageGaps": [
+    "darwin-x64: Failed to download https://downloads.factory.ai/factory-cli/releases/1.36.1/darwin/x64/droid: Checksum HTTP 403",
+    "No usable strings or structured product data"
+  ],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 9756,
-    "peakMemoryMb": 335
+    "executionTimeMs": 14498,
+    "peakMemoryMb": 181
   },
   "knownSignals": {},
   "availableTargets": [
