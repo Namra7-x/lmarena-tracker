@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "codex-cli",
-  "version": "0.180.0-alpha.2",
+  "version": "0.180.0-alpha.3",
   "observedVersion": "0.180.0-alpha.3",
-  "scannedVersion": "0.180.0-alpha.2",
-  "deliveredVersion": "0.180.0-alpha.2",
+  "scannedVersion": "0.180.0-alpha.3",
+  "deliveredVersion": "0.180.0-alpha.3",
   "alertedVersion": "0.180.0-alpha.3",
-  "releaseId": "@openai/codex@0.180.0-alpha.2",
-  "releaseKey": "997746b0a8b71fc48d2c0882108a19b9",
+  "releaseId": "@openai/codex@0.180.0-alpha.3",
+  "releaseKey": "220070fb021d9206b4fd78e13820528e",
   "channel": "alpha",
   "versionScheme": null,
-  "identityFingerprint": "30527e839fcc8f8cd32b2998f7702cef3b139d78e40124c9a53211b1ee2c0aaf",
-  "diagnosticFingerprint": "15d2e5f0bacd71882f91edf53b64c04dc729d6af17d5adca651fe01ac6f1d55d",
-  "scanId": "CX-20261216-002",
+  "identityFingerprint": "2c10afe14de74828ba769ac7da4d74b139a70d707dc57182a44342e84cc22830",
+  "diagnosticFingerprint": null,
+  "scanId": "CX-20261217-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-16T04:56:55.870Z",
+  "lastSuccessfulScan": "2026-12-17T21:42:33.195Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "skipped",
@@ -28,28 +28,25 @@
     "zip": "skipped",
     "multiEncodingScanner": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "CX-20261217-001",
-    "version": "0.180.0-alpha.3",
-    "releaseKey": "220070fb021d9206b4fd78e13820528e",
-    "artifactSha256": "b23cfc643a12a7673395d242c7ad6436cc311a198e5fbf2ce77216b660c1f298",
-    "target": "darwin-x64",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 1674,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CX-20261217-001",
+      "version": "0.180.0-alpha.3",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-17T21:42:33.195Z"
+    },
     {
       "scanId": "CX-20261216-002",
       "version": "0.180.0-alpha.2",
@@ -593,6 +590,19 @@
   ],
   "releaseHistory": [
     {
+      "version": "0.180.0-alpha.3",
+      "releaseKey": "220070fb021d9206b4fd78e13820528e",
+      "scanId": "CX-20261217-001",
+      "scannedAt": "2026-12-17T21:42:33.195Z",
+      "deliveredAt": "2026-12-17T21:42:33.195Z",
+      "awaitingNotes": false,
+      "artifactSha256": "b23cfc643a12a7673395d242c7ad6436cc311a198e5fbf2ce77216b660c1f298",
+      "target": "darwin-x64",
+      "comparisonNote": null,
+      "stringCount": 204328,
+      "urlCount": 186
+    },
+    {
       "version": "0.180.0-alpha.2",
       "releaseKey": "997746b0a8b71fc48d2c0882108a19b9",
       "scanId": "CX-20261216-002",
@@ -904,49 +914,7 @@
   "recentSignals": [
     {
       "category": "model_id",
-      "value": "blockedx-pro",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "codex-app-server-compressionzstd-stream-v1x-codex-websocket-max",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-oss-20b",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "smcp-pro",
+      "value": "gpt-daybreak-bluor",
       "score": 30,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -960,7 +928,77 @@
     },
     {
       "category": "feature_flag",
-      "value": "rollout_ordinalupdated_at_ordinallocal",
+      "value": "enable_socks5_udcredential_brokemespaces",
+      "score": 20,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rollout_budgetcurrent_time_reminderidnamedescription",
+      "score": 20,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rollout_image_hydration",
+      "score": 20,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rollout_images",
+      "score": 20,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rolloutIdsMemoryCitationEntrylineStartlineEndnote",
+      "score": 20,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "rolloutPathconversationIdincludeTokenrefreshToken",
       "score": 20,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -974,7 +1012,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "agent_inq",
+      "value": "agent_activitypre_",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -988,7 +1026,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "agent_usage_hint",
+      "value": "AGENT_IDENTITY_JWKS_BASE_URLplain",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1002,21 +1040,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "mcp_resultcode_mode",
-      "score": 19,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex-code-mode-host",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_serversappsapproval_mode",
+      "value": "agent_messagesub_",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1030,7 +1054,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "mcp_tool_exposure",
+      "value": "agent_nameformatconst",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1044,7 +1068,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "mcp_tool_exposurecore",
+      "value": "agent_nicknaeiver_",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1058,7 +1082,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "mcp_tool_hookpermissions",
+      "value": "agent_private_ke",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1072,7 +1096,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "TOOL_CALL_ATTRIBUTION_PROXY",
+      "value": "agent_reasoning_effort",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1086,7 +1110,7 @@
     },
     {
       "category": "agent_mode",
-      "value": "tool_idcode_mode_runtim_visible_call_idmodel_visible_ca",
+      "value": "agent_startsub",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1100,7 +1124,231 @@
     },
     {
       "category": "agent_mode",
-      "value": "tool_task",
+      "value": "agent_typedetail",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "agent_usage_hintmulti_",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "connector_openaier",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_SERVER_CONFIGSUBAGENTSHOOKSMEMORY",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_serversconfig",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_toolr",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_call_received",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_call_truncatedname",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_callthread",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_namespacesrouting_instructions",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_outputed_configurationharness_authoredrces",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_params_disp",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_result_metadataid",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_resultthread_idpayloadmodel",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_search_toolcodex_core",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_sugg",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "tool_useprogramsinactivetemplatehostname",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1114,7 +1362,7 @@
     },
     {
       "category": "capability",
-      "value": "apitool_searchweb_searchlegacyindependentthread_owned",
+      "value": "unavailableweb_searchfeatures",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1128,7 +1376,7 @@
     },
     {
       "category": "capability",
-      "value": "searchweb_search",
+      "value": "web_search_cachedinternal",
       "score": 19,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -1141,12 +1389,12 @@
       ]
     },
     {
-      "category": "agent_mode",
-      "value": "mcp_oauth_credentials_store",
-      "score": 9,
-      "tier": "HIDDEN",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "REINTRODUCED",
+      "category": "capability",
+      "value": "web_search_modecalled",
+      "score": 19,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "NEW",
       "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -1156,7 +1404,7 @@
     },
     {
       "category": "capability",
-      "value": "defaultweb_search_mode",
+      "value": "no_memories_if_mcp_or_web_searchghost_snapshot",
       "score": 9,
       "tier": "HIDDEN",
       "activationStatus": "CONFIGURED",
@@ -1171,20 +1419,6 @@
     {
       "category": "env_var",
       "value": "CODEX_API_KEY",
-      "score": 7,
-      "tier": "HIDDEN",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "TEAM_API_KEY",
       "score": 7,
       "tier": "HIDDEN",
       "activationStatus": "CONFIGURED",
@@ -1246,6 +1480,20 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "package/vendor/x86_64-apple-darwin/bin/codex-code-mode-host",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "blockedx-pro",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -1590,20 +1838,6 @@
     },
     {
       "category": "model_id",
-      "value": "gpt-5.6-luna",
-      "score": 5,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
       "value": "gpt-5.6-sol",
       "score": 5,
       "tier": "HIDDEN",
@@ -1898,20 +2132,6 @@
     },
     {
       "category": "model_id",
-      "value": "gpt-daybreak-blu",
-      "score": 5,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
       "value": "gpt-daybreak-blue-latest",
       "score": 5,
       "tier": "HIDDEN",
@@ -2015,6 +2235,20 @@
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpt-oss-20bfailed",
+      "score": 5,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "REINTRODUCED",
       "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -2793,9 +3027,23 @@
       ]
     },
     {
-      "category": "agent_mode",
-      "value": "mcp_manager_initfailed",
+      "category": "capability",
+      "value": "defaultweb_search_mode",
       "score": 4,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "CHANGED",
+      "filePath": "package/vendor/x86_64-apple-darwin/bin/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "env_var",
+      "value": "TEAM_API_KEY",
+      "score": 2,
       "tier": "HIDDEN",
       "activationStatus": "REFERENCED",
       "diffStatus": "CHANGED",
@@ -2816,8 +3064,8 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 15224,
-    "peakMemoryMb": 262
+    "executionTimeMs": 17952,
+    "peakMemoryMb": 268
   },
   "knownSignals": {},
   "availableTargets": [
@@ -2827,7 +3075,7 @@
     "win32-arm64"
   ],
   "analyzedTarget": "darwin-x64",
-  "analyzedChecksum": "sha256:249d73bb7c1f21cd4f7903491ab1fe4095490048896c65f486417894fab9adb3",
+  "analyzedChecksum": "sha256:58ebedab6bd08c4a835713ea81a363368183428d744b442b260284617fbeb6a2",
   "alignedAsar": false,
   "macResourcesRead": true,
   "checkedInstaller": true
