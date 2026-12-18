@@ -9811,14 +9811,34 @@
         ]
       }
     },
-    "meshy-7.1": {
+    "meshy-7.1-v2": {
       "displayName": "Meshy 7.1",
       "provider": "meshy",
       "active": true,
       "openSource": false,
       "router": false,
       "vision": false,
-      "inputModalities": [],
+      "inputModalities": [
+        "image",
+        "text"
+      ],
+      "arenas": {
+        "agents": [
+          "agon_blender"
+        ]
+      }
+    },
+    "meshy-7.5": {
+      "displayName": "Meshy 7.5",
+      "provider": "meshy",
+      "active": true,
+      "openSource": false,
+      "router": false,
+      "vision": false,
+      "inputModalities": [
+        "image",
+        "text"
+      ],
       "arenas": {
         "agents": [
           "agon_blender"
@@ -12589,6 +12609,20 @@
           "imagetoimage"
         ]
       }
+    },
+    "meshy-7.1": {
+      "displayName": "Meshy 7.1",
+      "provider": "meshy",
+      "active": true,
+      "openSource": false,
+      "router": false,
+      "vision": false,
+      "inputModalities": [],
+      "arenas": {
+        "agents": [
+          "agon_blender"
+        ]
+      }
     }
   },
   "providers": {
@@ -15047,7 +15081,9 @@
     }
   },
   "missCounts": {
-    "models": {},
+    "models": {
+      "meshy-7.1": 1
+    },
     "pricing": {}
   },
   "seenModels": [
@@ -15482,6 +15518,8 @@
     "mercury-2",
     "mercury-3",
     "meshy-7.1",
+    "meshy-7.1-v2",
+    "meshy-7.5",
     "mimo-v2-flash",
     "mimo-v2.5",
     "mimo-v2.5-pro",
