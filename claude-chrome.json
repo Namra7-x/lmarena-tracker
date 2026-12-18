@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "componentId": "claude-chrome",
-  "version": "1.0.118",
+  "version": "1.0.120",
   "observedVersion": "1.0.120",
-  "scannedVersion": "1.0.118",
+  "scannedVersion": "1.0.120",
   "availableTargets": [
     "chrome"
   ],
@@ -56,15 +56,15 @@
   },
   "alignedAsar": false,
   "analyzedTarget": "chrome",
-  "deliveredVersion": "1.0.118",
+  "deliveredVersion": "1.0.120",
   "alertedVersion": "1.0.120",
-  "releaseId": "fcoeoabgfenejglbffodgkkbkcdhcgfn@1.0.118",
-  "releaseKey": "a7a70c113444398666042a7a2a2d090d",
+  "releaseId": "fcoeoabgfenejglbffodgkkbkcdhcgfn@1.0.120",
+  "releaseKey": "47c7301c5388d967e00757ff2dabf5e9",
   "channel": "chrome",
   "versionScheme": null,
-  "identityFingerprint": "4fbbef578d378b96235326e47ef2483bb0d7f7615f56807e3eecea1affdb65f4",
+  "identityFingerprint": "045ef57944033dac9f9004dc0109a7c00183ea3cec71dd30212716de7b8074b6",
   "diagnosticFingerprint": null,
-  "scanId": "CH-20261217-001",
+  "scanId": "CH-20261218-001",
   "coverageState": "COMPLETE",
   "analyzerStatus": {
     "acornAst": "completed",
@@ -77,32 +77,29 @@
     "multiEncodingScanner": "skipped",
     "crx3": "completed"
   },
-  "lastSuccessfulScan": "2026-12-17T00:25:41.787Z",
+  "lastSuccessfulScan": "2026-12-18T17:17:46.996Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
-  "pendingDelivery": {
-    "scanId": "CH-20261218-001",
-    "version": "1.0.120",
-    "releaseKey": "47c7301c5388d967e00757ff2dabf5e9",
-    "artifactSha256": "d542a8fa24c2b6dd65364e0d9cdfd364c5abab9d829d17cfe27ca207dd8c7ef8",
-    "target": "chrome",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 1114,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CH-20261218-001",
+      "version": "1.0.120",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-18T17:17:46.996Z"
+    },
     {
       "scanId": "CH-20261217-001",
       "version": "1.0.118",
@@ -139,6 +136,19 @@
     }
   ],
   "releaseHistory": [
+    {
+      "version": "1.0.120",
+      "releaseKey": "47c7301c5388d967e00757ff2dabf5e9",
+      "scanId": "CH-20261218-001",
+      "scannedAt": "2026-12-18T17:17:46.996Z",
+      "deliveredAt": "2026-12-18T17:17:46.996Z",
+      "awaitingNotes": false,
+      "artifactSha256": "d542a8fa24c2b6dd65364e0d9cdfd364c5abab9d829d17cfe27ca207dd8c7ef8",
+      "target": "chrome",
+      "comparisonNote": null,
+      "stringCount": 19975,
+      "urlCount": 133
+    },
     {
       "version": "1.0.118",
       "releaseKey": "a7a70c113444398666042a7a2a2d090d",
@@ -182,26 +192,12 @@
   "recentSignals": [
     {
       "category": "agent_mode",
-      "value": "MCP_PERMISSION_RESPONSE",
+      "value": "mcp__Claude_Browser__",
       "score": 39,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "NEW",
-      "filePath": "assets/boot-BrPnWXa0.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "chrome"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_popup",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "assets/sidePanelContexts-EqpyO-Wh.js",
+      "filePath": "assets/chatWindowHandover-CQnUcxSY.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -215,7 +211,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/diagram-VSXAHHWV-Dq37741c.js",
+      "filePath": "assets/diagram-VSXAHHWV-Tv5rmwhU.js",
       "discoveryMethod": "ast_switch_case_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -229,7 +225,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/diagram-VSXAHHWV-Dq37741c.js",
+      "filePath": "assets/diagram-VSXAHHWV-Tv5rmwhU.js",
       "discoveryMethod": "ast_switch_case_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -243,7 +239,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/diagram-VSXAHHWV-Dq37741c.js",
+      "filePath": "assets/diagram-VSXAHHWV-Tv5rmwhU.js",
       "discoveryMethod": "ast_switch_case_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -257,7 +253,7 @@
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/diagram-VSXAHHWV-Dq37741c.js",
+      "filePath": "assets/diagram-VSXAHHWV-Tv5rmwhU.js",
       "discoveryMethod": "ast_switch_case_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -266,12 +262,12 @@
     },
     {
       "category": "model_id",
-      "value": "claude-code",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
+      "value": "o3",
+      "score": 35,
+      "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "NEW",
-      "filePath": "assets/sidePanelContexts-EqpyO-Wh.js",
+      "filePath": "assets/SidePanel-Bmn8SLpg.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -369,7 +365,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/highlightWorkerWithoutWasm-Dzmwrlt0.js",
+      "filePath": "assets/highlightWorkerWithoutWasm-B9AnDDfu.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -397,7 +393,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/accessibility-tree.js-CcjTOnNr.js",
+      "filePath": "assets/accessibility-tree.js-CFdLdnX0.js",
       "discoveryMethod": "ast_pricing_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -411,7 +407,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/focusables-Ckf6Wn8g.js",
+      "filePath": "assets/focusables-Goq6TYZp.js",
       "discoveryMethod": "ast_pricing_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -439,7 +435,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/sidePanelContexts-EqpyO-Wh.js",
+      "filePath": "assets/sidePanelContexts-XeTAHocU.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -453,7 +449,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/SidePanel-DhqappfB.js",
+      "filePath": "assets/SidePanel-Bmn8SLpg.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -467,7 +463,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/SidePanel-DhqappfB.js",
+      "filePath": "assets/SidePanel-Bmn8SLpg.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -481,7 +477,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/useCopyToClipboard-65BiLJtJ.js",
+      "filePath": "assets/useCopyToClipboard-CYJ9zEMR.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -495,7 +491,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/main-CSHmq7mE.js",
+      "filePath": "assets/esm-Dj3HD7Nh.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -509,7 +505,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/chatWindowHandover-CBBhqkRt.js",
+      "filePath": "assets/chatWindowHandover-CQnUcxSY.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -523,7 +519,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/SidePanel-DhqappfB.js",
+      "filePath": "assets/SidePanel-Bmn8SLpg.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -537,7 +533,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/main-CSHmq7mE.js",
+      "filePath": "assets/esm-Dj3HD7Nh.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -551,7 +547,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/ShortcutExecutionService-l1Jq8o_V.js",
+      "filePath": "assets/ShortcutExecutionService-4qGM21Kh.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -565,7 +561,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/ShortcutExecutionService-l1Jq8o_V.js",
+      "filePath": "assets/ShortcutExecutionService-4qGM21Kh.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -579,7 +575,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/ShortcutExecutionService-l1Jq8o_V.js",
+      "filePath": "assets/ShortcutExecutionService-4qGM21Kh.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -593,7 +589,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/ShortcutExecutionService-l1Jq8o_V.js",
+      "filePath": "assets/ShortcutExecutionService-4qGM21Kh.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -607,7 +603,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/ShortcutExecutionService-l1Jq8o_V.js",
+      "filePath": "assets/ShortcutExecutionService-4qGM21Kh.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -621,7 +617,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/SidePanel-DhqappfB.js",
+      "filePath": "assets/SidePanel-Bmn8SLpg.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -635,7 +631,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/chatWindowHandover-CBBhqkRt.js",
+      "filePath": "assets/chatWindowHandover-CQnUcxSY.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -649,7 +645,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/EditorImpl-C1PMa2AQ.js",
+      "filePath": "assets/EditorImpl-AaM47PRs.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -663,7 +659,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/service-worker.ts-4tUoowdT.js",
+      "filePath": "assets/service-worker.ts-DN8lYn00.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -677,7 +673,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/SidePanel-DhqappfB.js",
+      "filePath": "assets/SidePanel-Bmn8SLpg.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -691,7 +687,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/SidePanel-DhqappfB.js",
+      "filePath": "assets/SidePanel-Bmn8SLpg.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -705,7 +701,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/sidepanelVoiceAuthRule-DGbWMPHy.js",
+      "filePath": "assets/sidepanelVoiceAuthRule-WZ0hYvMF.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -719,7 +715,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/ExtensionCdsRoot-DSN8r_Xz.js",
+      "filePath": "assets/ExtensionCdsRoot-VFLQVifO.js",
       "discoveryMethod": "ast_binary_equality_experiment",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -733,7 +729,35 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "assets/highlightWorkerWithoutWasm-Dzmwrlt0.js",
+      "filePath": "assets/highlightWorkerWithoutWasm-B9AnDDfu.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "MCP_PERMISSION_RESPONSE",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/boot-DV1-DNm0.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "chrome"
+      ]
+    },
+    {
+      "category": "agent_mode",
+      "value": "mcp_popup",
+      "score": 14,
+      "tier": "HIDDEN",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "assets/boot-DV1-DNm0.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -753,20 +777,6 @@
       "platforms": [
         "chrome"
       ]
-    },
-    {
-      "category": "model_id",
-      "value": "o1",
-      "score": 10,
-      "tier": "HIDDEN",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "assets/SidePanel-DhqappfB.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "chrome"
-      ]
     }
   ],
   "knownSignals": {},
@@ -778,8 +788,8 @@
   "urlHistory": null,
   "lastCoverageGaps": [],
   "benchmark": {
-    "executionTimeMs": 8103,
-    "peakMemoryMb": 209
+    "executionTimeMs": 7693,
+    "peakMemoryMb": 241
   },
   "lastAlertDigest": null,
   "macResourcesRead": false,
