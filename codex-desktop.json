@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "codex-desktop",
-  "version": "build-20261217-173609",
+  "version": "build-20261218-171125",
   "observedVersion": "build-20261218-171125",
-  "scannedVersion": "build-20261217-173609",
-  "deliveredVersion": "build-20261217-173609",
+  "scannedVersion": "build-20261218-171125",
+  "deliveredVersion": "build-20261218-171125",
   "alertedVersion": "build-20261218-171125",
-  "releaseId": "codex-desktop-build-20261217-173609",
-  "releaseKey": "c1d64c11afd9d619a6b3b965407a9150",
+  "releaseId": "codex-desktop-build-20261218-171125",
+  "releaseKey": "b4753691736de946d73f414c6621c567",
   "channel": "prod",
   "versionScheme": "build",
-  "identityFingerprint": "fd2595acb8adb23e9e5e11ec5c2704951c7c040589923deebedf36a9b38f8ab9",
+  "identityFingerprint": "eaca5914296db69e5bea2f2763e999f1dbfd36d52608797688aa41e64e0fdbe4",
   "diagnosticFingerprint": null,
-  "scanId": "CD-20261217-001",
+  "scanId": "CD-20261218-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-17T18:19:17.218Z",
+  "lastSuccessfulScan": "2026-12-18T17:41:51.306Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -29,28 +29,25 @@
     "multiEncodingScanner": "completed",
     "hdiutil": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "CD-20261218-001",
-    "version": "build-20261218-171125",
-    "releaseKey": "b4753691736de946d73f414c6621c567",
-    "artifactSha256": "b6d960fb81ac289795e76fde6947b8fa5ecf072532f8043be5fd50799cd0560c",
-    "target": "darwin-universal",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 1724,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CD-20261218-001",
+      "version": "build-20261218-171125",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-18T17:41:51.306Z"
+    },
     {
       "scanId": "CD-20261217-001",
       "version": "build-20261217-173609",
@@ -173,6 +170,19 @@
   ],
   "releaseHistory": [
     {
+      "version": "build-20261218-171125",
+      "releaseKey": "b4753691736de946d73f414c6621c567",
+      "scanId": "CD-20261218-001",
+      "scannedAt": "2026-12-18T17:41:51.306Z",
+      "deliveredAt": "2026-12-18T17:41:51.306Z",
+      "awaitingNotes": false,
+      "artifactSha256": "b6d960fb81ac289795e76fde6947b8fa5ecf072532f8043be5fd50799cd0560c",
+      "target": "darwin-universal",
+      "comparisonNote": null,
+      "stringCount": 441184,
+      "urlCount": 2236
+    },
+    {
       "version": "build-20261217-173609",
       "releaseKey": "c1d64c11afd9d619a6b3b965407a9150",
       "scanId": "CD-20261217-001",
@@ -276,334 +286,12 @@
   "recentSignals": [
     {
       "category": "feature_flag",
-      "value": "about_cyber_notice",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.af01a9c505.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableDataSwizzling",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableFileManagerSwizzling",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSwizzling",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "learn_why",
-      "score": 55,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/760816.cfdb2867de.js",
-      "discoveryMethod": "ast_config_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-haiku-4-5-2025100",
+      "value": "codex-app-skydive",
       "score": 50,
       "tier": "EARLY SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-opus-4-1-2025080",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-sonnet-4-5-2025092",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-6-as",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-live-transcribe",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-messaging",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-realtime-2",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-spaces-sheets-desktop-cloud-tools",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-staging",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-team.site",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "llama-4-maverick-1",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "llama-4-scout-1",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "mistral-large-240",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "mistral-small-240",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": true,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "chatgpt-spaces-sheets-desktop-cloud-tools",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
-      "discoveryMethod": "ast_call_gate",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "codex_desktop_webview_delivery",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
-      "discoveryMethod": "ast_call_gate",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "codex_desktop_webview_kill_switch",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
-      "discoveryMethod": "ast_call_gate",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "codex-app-defer-thread-images",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
-      "discoveryMethod": "ast_call_gate",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "dot_listen_eligible",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -849,1308 +537,6 @@
       ]
     },
     {
-      "category": "endpoint_domain",
-      "value": "https://admin.openai.com/workspace/",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/979217.179e6dc9e1.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://chatgpt.com/trusted-contact/",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/135365.176bf7427a.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://help.openai.com/articles/",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/564381.d0cd0ce1f1.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "endpoint_domain",
-      "value": "https://openai.sentry.io/issues/?project=4510999349821440&query=",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/129494.e3b739dd4d.js",
-      "discoveryMethod": "ast_walker",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableAppHangTracking",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableAppLaunchProfiling",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableAutoBreadcrumbTracking",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableAutoPerformanceTracing",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableAutoSessionTracking",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableCancellation",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableCaptureFailedRequests",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableCoreDataTracing",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableCrashHandler",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableEditMode",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/document-search-worker.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableExperimentalViewRenderer",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableFastViewRendering",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableFileIOTracing",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableGraphQLOperationTracking",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableMetricKit",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableMetricKitRawPayload",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableNetworkBreadcrumbs",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableNetworkTracking",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enablePerformanceV2",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enablePersistingTracesWhenCrashing",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableReportingUncaughtExceptions",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableReportNonFullyBlockingAppHangs",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSigtermReporting",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableSpotlight",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableTimeToFullDisplayTracing",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableUncaughtNSExceptionReporting",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableViewRendererV2",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableWatchdogTerminationTracking",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "rollout_contentsema_registration",
-      "score": 40,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_idnicknamepath_prefixagents",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_messageresponse",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_public_keycapabilitiesttl",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_rolememory_consolidationother",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_roleother",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_rolestarted_seqended_seq",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_statusesstatuses",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_taskwait_agentoperation_idtarget_",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_connect_no_link",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_description",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_nameplugin_display_namesscope",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_openai_automations",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_openai_codex_dream_memorybrowser",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_openai_openai_settings",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_openai_orbit_user_channel",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_openai_phone",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_openai_plugin_management",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "connector_openai_wallet",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_elicitationsdanger",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_elicitationsi",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_integration_preference",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_resourcedeferred_nested_tools_guidance",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_resourcesnamespacesbuiltin_",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_server_sse",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_server_stdio",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_utilscollab",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_approval_response",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_audio_transcriptsguardian_review_idsguardian_",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_call_idswait_",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_call_input",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_callcodex_conversation_grant",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_callcollab_",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_callcontext_compactioncodex",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_callresponse",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_callseverity",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_callsub_",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_choice",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_completed",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_count",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_duration",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_idsuggest_reasoncompleteduser_confirmed",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_namearguments",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_outputs",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_preference",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_response_metadata",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_resultis_widget_closedentered_catch_up",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_search_callresponse",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_typehas_skillsapp_",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_update_hintinvalidate_scoreinitial_cua_callcustom_",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "falseweb_search_mode",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "importIdweb_search",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "namespaceweb_search",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_20250305",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_call",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_preview",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_result",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_result_location",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_usage",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "weekdayscodex_error_kindweb_search_count",
-      "score": 39,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "model_id",
       "value": "command",
       "score": 37,
@@ -2235,406 +621,14 @@
       ]
     },
     {
-      "category": "env_var",
-      "value": "AWS_SECRET_ACCESS_KEY",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "SENTRY_TRACKING_COUNTER_KEY",
-      "score": 37,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "baklava_product_feed",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/333632.21b7eb276f.js",
-      "discoveryMethod": "ast_binary_equality_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "claude-codeenabled",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "continuous-pro",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "Google Drive",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/90543.41a425c7d6.js",
-      "discoveryMethod": "ast_binary_equality_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-6.3",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-62-astra",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "gpt-oss-20blocal",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "idthread-idthread_sourcex-codex-turn-metadataaudiogpt-4o-mini",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "interleaved-thinking-2025-05",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "metric-pro",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "sonar-pro",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_message_board_mcp",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_plugin_mcp_overlay",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "agent_plugin_mcp_overlaycore",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_utilsrequest_plugin_install",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_call_outputresponse",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_callskipping",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_search_outputresponse",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "defaultweb_search_modePATH",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "searchweb_searchCODEX_EXEC_SERVER_URL",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_callresponse",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "feature_flag",
-      "value": "enable_experimental_windows_sandboxstop_agent",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
-      "value": "enableProfiling",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "CODEX_ACCESS_TOKEN",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "OPENAI_API_KEY",
-      "score": 34,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "hidden_command",
-      "value": "size-5",
+      "value": "about_cyber_notice",
       "score": 30,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/507710.a6114926ea.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "hidden_command",
-      "value": "size-6",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/312610.7488d85526.js",
-      "discoveryMethod": null,
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.af01a9c505.js",
+      "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -3314,20 +1308,6 @@
     },
     {
       "category": "feature_flag",
-      "value": "enableOopifAutoAttach",
-      "score": 30,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/plugins/openai-bundled/plugins/browser/scripts/browser-service.mjs",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "feature_flag",
       "value": "entries",
       "score": 30,
       "tier": "WEAK SIGNAL",
@@ -3782,6 +1762,20 @@
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
       "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-559-2951aee2dfc6169c.js",
+      "discoveryMethod": "ast_config_object",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "learn_why",
+      "score": 30,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/760816.cfdb2867de.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5077,48 +3071,6 @@
       ]
     },
     {
-      "category": "pricing",
-      "value": "20261105220000_add_automation_prompt_authorship | input $4/1M | output $?/1M",
-      "score": 28,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "CHANGED",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/sqlite-writer.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "ui_string",
-      "value": "Linear two-variable equation visualization coming soon",
-      "score": 27,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/622856.de70c6c72d.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "ui_string",
-      "value": "Linear two-variable equation visualization placeholder. Interactive visualization coming soon",
-      "score": 27,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/622856.de70c6c72d.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
       "category": "model_id",
       "value": "aligned-high",
       "score": 25,
@@ -5141,6 +3093,20 @@
       "diffStatus": "PERSISTENT",
       "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/browser-page-preload.js",
       "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "baklava_product_feed",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/333632.21b7eb276f.js",
+      "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -5237,8 +3203,22 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_binary_equality_model",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-codeenabled",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -5251,8 +3231,50 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_binary_equality_model",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-haiku-4-5-2025100",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-opus-4-1-2025080",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "claude-sonnet-4-5-2025092",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -5294,6 +3316,20 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/928735.fcb56a8dc9.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "continuous-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5349,7 +3385,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5463,6 +3499,20 @@
       "diffStatus": "PERSISTENT",
       "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/orbit-character-0c00b3b7469cd4fd/runtime/orbit-characters.wasm",
       "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "Google Drive",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/90543.41a425c7d6.js",
+      "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -5652,12 +3702,26 @@
     },
     {
       "category": "model_id",
+      "value": "gpt-6-as",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "gpt-6-luna",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_property_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5750,6 +3814,20 @@
     },
     {
       "category": "model_id",
+      "value": "gpt-6.3",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "gpt-6.3-astra",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -5765,6 +3843,20 @@
     {
       "category": "model_id",
       "value": "gpt-61-sol",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpt-62-astra",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
@@ -5932,12 +4024,124 @@
     },
     {
       "category": "model_id",
+      "value": "gpt-live-transcribe",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpt-messaging",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpt-oss-20blocal",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpt-realtime-2",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "gpt-remote-name",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/547247.3063fbe528.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpt-spaces-sheets-desktop-cloud-tools",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpt-staging",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "gpt-team.site",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "idthread-idthread_sourcex-codex-turn-metadataaudiogpt-4o-mini",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5966,6 +4170,20 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/152222.befc652067.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "interleaved-thinking-2025-05",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6030,12 +4248,54 @@
     },
     {
       "category": "model_id",
+      "value": "llama-4-maverick-1",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "llama-4-scout-1",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "map-preview",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/392225.30389fba24.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "metric-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6064,6 +4324,34 @@
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
       "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/dotnet.native.tmz90ublax.wasm",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "mistral-large-240",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
+      "value": "mistral-small-240",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6119,22 +4407,8 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_binary_equality_model",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "model_id",
-      "value": "o1",
-      "score": 25,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "CONFIGURED",
-      "diffStatus": "REINTRODUCED",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/682262.caf9f4531c.js",
-      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -6394,6 +4668,20 @@
     },
     {
       "category": "model_id",
+      "value": "sonar-pro",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/Spot.app/Contents/MacOS/ChatGPT Dot",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "model_id",
       "value": "sparkle-pro",
       "score": 25,
       "tier": "WEAK SIGNAL",
@@ -6413,7 +4701,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.7467f067ef.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
       "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6576,12 +4864,26 @@
     },
     {
       "category": "feature_flag",
+      "value": "chatgpt-spaces-sheets-desktop-cloud-tools",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
       "value": "codex_app_daily_mac_push_registration",
       "score": 25,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6595,7 +4897,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6609,7 +4911,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6623,7 +4925,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6637,7 +4939,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6651,7 +4953,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6665,7 +4967,35 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-928-18f157ec8c963441.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-928-ecf9ab24033fcbc6.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "codex_desktop_webview_delivery",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "codex_desktop_webview_kill_switch",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6679,7 +5009,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6693,7 +5023,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6707,7 +5037,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6721,7 +5051,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6735,7 +5065,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6749,7 +5079,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6763,7 +5093,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6777,7 +5107,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6791,7 +5121,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6805,7 +5135,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6819,7 +5149,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6833,7 +5163,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6847,7 +5177,21 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "codex-app-defer-thread-images",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6875,7 +5219,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6889,7 +5233,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6903,7 +5247,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6917,7 +5261,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6931,7 +5275,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6945,7 +5289,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6959,7 +5303,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6973,7 +5317,21 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "dot_listen_eligible",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7001,7 +5359,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7015,7 +5373,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-240d1bfc12bd2703.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7023,69 +5381,13 @@
       ]
     },
     {
-      "category": "feature_flag",
-      "value": "rollout_compression",
-      "score": 25,
+      "category": "pricing",
+      "value": "20261105220000_add_automation_prompt_authorship | input $4/1M | output $?/1M",
+      "score": 18,
       "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "CHANGED",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "mcp_manager_initfailed",
-      "score": 24,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "CHANGED",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "capability",
-      "value": "web_search_source",
-      "score": 24,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "CHANGED",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/437288.9960dc9baf.js",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "TEAM_API_KEY",
-      "score": 22,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "CHANGED",
-      "filePath": "ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
-      "discoveryMethod": null,
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "agent_mode",
-      "value": "tool_description",
-      "score": 19,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/cua_node/lib/node_modules/@oai/browser-desktop/scripts/browser-service-core.mjs",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/sqlite-writer.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7098,7 +5400,7 @@
       "score": 18,
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
-      "diffStatus": "REINTRODUCED",
+      "diffStatus": "PERSISTENT",
       "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/248810.e59e00c793.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
@@ -7141,22 +5443,8 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.7467f067ef.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
       "discoveryMethod": "ast_pricing_object",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
-    {
-      "category": "env_var",
-      "value": "SKYDIVE_COMPUTER_USE_ACTION_KEY",
-      "score": 17,
-      "tier": "WEAK SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/cua_node/lib/node_modules/@oai/sky/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient",
-      "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
         "darwin"
@@ -7177,13 +5465,41 @@
       ]
     },
     {
+      "category": "hidden_command",
+      "value": "size-5",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/507710.a6114926ea.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "hidden_command",
+      "value": "size-6",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "CONFIGURED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/312610.7488d85526.js",
+      "discoveryMethod": null,
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
       "category": "endpoint_domain",
       "value": "/__codex-dev/pages-realtime",
       "score": 15,
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.7467f067ef.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7273,6 +5589,1700 @@
       "platforms": [
         "darwin"
       ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/auth/_log",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/162956.c8329d0578.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/auth/account-picker?",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/330351.1edaa3a031.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/auth/csrf",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/114405.e8cea6aff8.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/auth/session",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/322281.8aff8c9b7f.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/library/files/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.214c9f7121.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/pages/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/533698.df95bf2dde.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/record/local-meetings/{session_id}/end",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/record/stream/v2/sessions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/record/stream/v2/sessions/{session_id}/end",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/record/stream/v2/sessions/{session_id}/file",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/v2/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/673156.3fe2c6439e.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/api/v2/logs?",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-928-ecf9ab24033fcbc6.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/assistants",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/audio/speech",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/audio/transcriptions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/audio/translations",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/audio/voice_consents",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/audio/voices",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/batches",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/chat/completions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/chatkit/sessions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/completions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/containers",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/content_provenance_checks",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/conversations",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/decisions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/embeddings",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/evals",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/files",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/fine_tuning/alpha/graders/run",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/fine_tuning/alpha/graders/validate",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/fine_tuning/jobs",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/grpc",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/images/edits",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/images/generations",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/images/variations",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/live/sessions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/moderations",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/organization/admin_api_keys",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/organization/certificates",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/organization/data_retention",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/organization/external_storage",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/organization/groups",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/organization/invites",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/organization/projects",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/organization/roles",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/organization/spend_alerts",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/organization/spend_limit",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/pets/create",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/pronunciation/synthesize?format=mp3",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/153782.cd5386b59d.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/realtime/calls",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/realtime/client_secrets",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/realtime/sessions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/realtime/transcription_sessions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/realtime/translations/client_secrets",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/responses",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/responses?beta=true",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/responses/compact",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/responses/compact?beta=true",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/responses/input_tokens",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/responses/input_tokens?beta=true",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/skills",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/threads",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/threads/runs",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/transcribe",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/242160.59e45ba223.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/uploads",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/673156.3fe2c6439e.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/environment-configs?",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/environment-configs/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/environment-operations/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/environments/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/personal-environment-variables/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/personal-secrets",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v1/threads/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/app-server-host.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v2/threads/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/app-server-host.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/v4/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/182005.215815c066.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/vaults",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/vector_stores",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/videos",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/videos/characters",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/videos/edits",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/videos/extensions",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/webhook_endpoints",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-55-8fccee9182f79b11.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/wham/analytics-events/events",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/359513.1a1943213e.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/wham/apps/google_drive/upload",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/119966.8de3861ab8.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/wham/onboarding/role/classify",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "/wham/realtime/calls?intent=quicksilver&architecture=avas",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/574892.1784e1a4c5.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "http://",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/app-server-host.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "http://[",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/app-server-host.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "http://127.0.0.1:",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/app-server-host-856-29f6c852b079739f.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "http://localhost:",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/app-server-host.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://admin.openai.com/workspace/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/979217.179e6dc9e1.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://api.chatgpt.com/v1/workspace_agents/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/558367.b2cdc286d8.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://api.github.com/repos/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://api.mapbox.com/styles/v1/mapbox/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/643279.58c0511684.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://app.box.com/embed/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://app.box.com/file/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.214c9f7121.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://app.slack.com/client/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/10638.02b8329aa6.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://auth-cdn.oaistatic.com/static/3p/logos/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/65289.601846bcc3.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://avatars.githubusercontent.com/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/319561.f6fa75ea85.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://bedrock-mantle.",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/184541.84c505144e.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://bedrock-runtime.",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/184541.84c505144e.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://bzr.",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.214c9f7121.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://cdn.jsdelivr.net/npm/vega-embed@",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/334777.ae01879a80.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://cdn.jsdelivr.net/npm/vega-lite@",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/334777.ae01879a80.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://cdn.jsdelivr.net/npm/vega@",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/334777.ae01879a80.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://cdn.openai.com/1b5df12c-f279-4e36-a2ea-30388340d792/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/317201.fcc7cd91b8.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://cdn.openai.com/chatgpt/clients/bazaar/business-agent-disclosure/2026-09-23/business-disclosure-animation-1754caf3cef014e7.lottie",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/171654.4e95bec045.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://cdn.openai.com/chatgpt/clients/bazaar/consent/2026-12-03/consent-blur-to-color-v1.lottie",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/411994.ae28715688.js",
+      "discoveryMethod": "ast_network_call",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://cdn.platform.openai.com/deployments/dil/v",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/458841.ac16d42e1c.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://cdn.platform.openai.com/deployments/widgets/index.html?dilPayloadId=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/333632.21b7eb276f.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://chat.openai.com/app?dlid=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/8421.2768999263.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://chatgpt-staging.com/backend-api",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://chatgpt.com",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/25888.2a17f609e4.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://chatgpt.com/?source=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/643279.58c0511684.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://chatgpt.com/admin/apps#available?connector=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/558367.b2cdc286d8.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://chatgpt.com/admin/apps#drafts?publish=",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/178725.668939cf4a.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://chatgpt.com/agents/a/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.214c9f7121.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://chatgpt.com/api/library/files/",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/638000.9758a97982.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "endpoint_domain",
+      "value": "https://chatgpt.com/auth/login?",
+      "score": 15,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/525807.19733da713.js",
+      "discoveryMethod": "ast_walker",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
     }
   ],
   "historicalSeenHashes": [],
@@ -7284,15 +7294,15 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 241090,
-    "peakMemoryMb": 1551
+    "executionTimeMs": 240770,
+    "peakMemoryMb": 1399
   },
   "knownSignals": {},
   "availableTargets": [
     "darwin-universal"
   ],
   "analyzedTarget": "darwin-universal",
-  "analyzedChecksum": "build:Thu, 17 Dec 2026 17:36:09 GMT:602866764",
+  "analyzedChecksum": "build:Fri, 18 Dec 2026 17:11:25 GMT:602818824",
   "alignedAsar": true,
   "macResourcesRead": true,
   "checkedInstaller": true
