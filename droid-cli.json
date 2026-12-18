@@ -15,7 +15,7 @@
   "scanId": "DR-20261218-001",
   "coverageState": "FAILED",
   "lastSuccessfulScan": "2026-12-17T20:53:37.545Z",
-  "lastFailureTime": "2026-12-18T03:17:39.647Z",
+  "lastFailureTime": "2026-12-18T03:18:35.963Z",
   "lastDeliveryStatus": "PARTIAL",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
@@ -29,7 +29,7 @@
     "multiEncodingScanner": "skipped"
   },
   "pendingDelivery": {
-    "target": "darwin-x64",
+    "target": "win32-x64",
     "artifactSha256": null,
     "scanId": "DR-20261218-001",
     "version": "1.37.0",
@@ -50,9 +50,18 @@
     "failedFiles": [],
     "coverageState": "FAILED",
     "createdAt": "2026-12-18T03:17:39.647Z",
-    "updatedAt": "2026-12-18T03:17:39.647Z"
+    "updatedAt": "2026-12-18T03:18:35.963Z"
   },
   "deliveryLedger": [
+    {
+      "scanId": "DR-20261218-001",
+      "version": "1.37.0",
+      "status": "PARTIAL",
+      "coverageState": "FAILED",
+      "deliveredFiles": [],
+      "failedFiles": [],
+      "at": "2026-12-18T03:18:35.963Z"
+    },
     {
       "scanId": "DR-20261218-001",
       "version": "1.37.0",
@@ -595,22 +604,6 @@
       ],
       "failedFiles": [],
       "at": "2026-12-03T03:25:50.960Z"
-    },
-    {
-      "scanId": "DR-20261202-001",
-      "version": "1.25.0",
-      "status": "DELIVERED",
-      "coverageState": "COMPLETE",
-      "deliveredFiles": [
-        "leaks.txt",
-        "diff.txt",
-        "strings.txt",
-        "urls.txt",
-        "models-and-pricing.txt",
-        "scan-summary.txt"
-      ],
-      "failedFiles": [],
-      "at": "2026-12-02T03:19:36.951Z"
     }
   ],
   "releaseHistory": [
@@ -7899,13 +7892,13 @@
   "urlBaseline": null,
   "urlHistory": null,
   "lastCoverageGaps": [
-    "darwin-x64: Failed to download https://downloads.factory.ai/factory-cli/releases/1.37.0/darwin/x64/droid: Checksum HTTP 403",
+    "win32-x64: Failed to download https://downloads.factory.ai/factory-cli/releases/1.37.0/windows/x64/droid.exe: Checksum HTTP 403",
     "No usable strings or structured product data"
   ],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 16597,
-    "peakMemoryMb": 309
+    "executionTimeMs": 13415,
+    "peakMemoryMb": 370
   },
   "knownSignals": {},
   "availableTargets": [
