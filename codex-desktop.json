@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
   "componentId": "codex-desktop",
-  "version": "build-20261218-171125",
+  "version": "build-20261219-044525",
   "observedVersion": "build-20261219-044525",
-  "scannedVersion": "build-20261218-171125",
-  "deliveredVersion": "build-20261218-171125",
+  "scannedVersion": "build-20261219-044525",
+  "deliveredVersion": "build-20261219-044525",
   "alertedVersion": "build-20261219-044525",
-  "releaseId": "codex-desktop-build-20261218-171125",
-  "releaseKey": "b4753691736de946d73f414c6621c567",
+  "releaseId": "codex-desktop-build-20261219-044525",
+  "releaseKey": "e8cde8c83027cf445da686f1bab51bee",
   "channel": "prod",
   "versionScheme": "build",
-  "identityFingerprint": "eaca5914296db69e5bea2f2763e999f1dbfd36d52608797688aa41e64e0fdbe4",
+  "identityFingerprint": "e56e6d3f70f5f7f14a437c686b089d0c2f0190eac0e222957f429becb8235ea4",
   "diagnosticFingerprint": null,
-  "scanId": "CD-20261218-001",
+  "scanId": "CD-20261219-001",
   "coverageState": "COMPLETE",
-  "lastSuccessfulScan": "2026-12-18T17:41:51.306Z",
+  "lastSuccessfulScan": "2026-12-19T05:41:20.271Z",
   "lastFailureTime": null,
-  "lastDeliveryStatus": "ALERT_SENT",
+  "lastDeliveryStatus": "DELIVERED",
   "lastTestAlertVersion": null,
   "analyzerStatus": {
     "acornAst": "completed",
@@ -29,28 +29,25 @@
     "multiEncodingScanner": "completed",
     "hdiutil": "completed"
   },
-  "pendingDelivery": {
-    "scanId": "CD-20261219-001",
-    "version": "build-20261219-044525",
-    "releaseKey": "e8cde8c83027cf445da686f1bab51bee",
-    "artifactSha256": "d7294b14da231f829b0f19af4610c58a859ace1532efa1cc00b5aa19e9a23749",
-    "target": "darwin-universal",
-    "status": "UPLOADING",
-    "alertSent": true,
-    "alertMessageId": 1746,
-    "completionSent": false,
-    "deliveredFiles": [
-      "changes.txt",
-      "leaks.txt",
-      "diff.txt",
-      "strings.txt",
-      "urls.txt",
-      "models-and-pricing.txt",
-      "scan-summary.txt"
-    ],
-    "failedFiles": []
-  },
+  "pendingDelivery": null,
   "deliveryLedger": [
+    {
+      "scanId": "CD-20261219-001",
+      "version": "build-20261219-044525",
+      "status": "DELIVERED",
+      "coverageState": "COMPLETE",
+      "deliveredFiles": [
+        "changes.txt",
+        "leaks.txt",
+        "diff.txt",
+        "strings.txt",
+        "urls.txt",
+        "models-and-pricing.txt",
+        "scan-summary.txt"
+      ],
+      "failedFiles": [],
+      "at": "2026-12-19T05:41:20.271Z"
+    },
     {
       "scanId": "CD-20261218-001",
       "version": "build-20261218-171125",
@@ -190,6 +187,19 @@
   ],
   "releaseHistory": [
     {
+      "version": "build-20261219-044525",
+      "releaseKey": "e8cde8c83027cf445da686f1bab51bee",
+      "scanId": "CD-20261219-001",
+      "scannedAt": "2026-12-19T05:41:20.271Z",
+      "deliveredAt": "2026-12-19T05:41:20.271Z",
+      "awaitingNotes": false,
+      "artifactSha256": "d7294b14da231f829b0f19af4610c58a859ace1532efa1cc00b5aa19e9a23749",
+      "target": "darwin-universal",
+      "comparisonNote": null,
+      "stringCount": 441196,
+      "urlCount": 2236
+    },
+    {
       "version": "build-20261218-171125",
       "releaseKey": "b4753691736de946d73f414c6621c567",
       "scanId": "CD-20261218-001",
@@ -304,20 +314,6 @@
   ],
   "hotSignals": [],
   "recentSignals": [
-    {
-      "category": "feature_flag",
-      "value": "codex-app-skydive",
-      "score": 50,
-      "tier": "EARLY SIGNAL",
-      "activationStatus": "REFERENCED",
-      "diffStatus": "NEW",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
-      "discoveryMethod": "ast_call_gate",
-      "isMajorEarlySignal": false,
-      "platforms": [
-        "darwin"
-      ]
-    },
     {
       "category": "model_id",
       "value": "deep_research",
@@ -647,7 +643,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.af01a9c505.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.e9eb0003bc.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -843,7 +839,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.af01a9c505.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.e9eb0003bc.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2397,7 +2393,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/118345.f1d45986cc.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/118345.74d73018d3.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2551,7 +2547,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.af01a9c505.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.e9eb0003bc.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2565,7 +2561,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.af01a9c505.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.e9eb0003bc.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2957,7 +2953,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.af01a9c505.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.e9eb0003bc.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -2971,7 +2967,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.af01a9c505.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/725967.e9eb0003bc.js",
       "discoveryMethod": "ast_config_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3223,7 +3219,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3251,7 +3247,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3405,7 +3401,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -3741,7 +3737,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_property_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4119,7 +4115,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": null,
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4427,7 +4423,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4721,7 +4717,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.26d6a92a2e.js",
       "discoveryMethod": "ast_binary_equality_model",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4889,7 +4885,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4903,7 +4899,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4917,7 +4913,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4931,7 +4927,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4945,7 +4941,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4959,7 +4955,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4973,7 +4969,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -4987,7 +4983,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-928-ecf9ab24033fcbc6.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-928-658cc41b92052989.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5001,7 +4997,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5015,7 +5011,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5029,7 +5025,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5043,7 +5039,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5057,7 +5053,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5071,7 +5067,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5085,7 +5081,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5099,7 +5095,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5113,7 +5109,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5127,7 +5123,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5141,7 +5137,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5155,7 +5151,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5169,7 +5165,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5183,7 +5179,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5197,7 +5193,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5211,7 +5207,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5225,7 +5221,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5239,7 +5235,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5253,7 +5249,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5267,7 +5263,21 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
+      "discoveryMethod": "ast_call_gate",
+      "isMajorEarlySignal": false,
+      "platforms": [
+        "darwin"
+      ]
+    },
+    {
+      "category": "feature_flag",
+      "value": "codex-app-skydive",
+      "score": 25,
+      "tier": "WEAK SIGNAL",
+      "activationStatus": "REFERENCED",
+      "diffStatus": "PERSISTENT",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5281,7 +5291,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5295,7 +5305,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5309,7 +5319,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5323,7 +5333,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5337,7 +5347,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5351,7 +5361,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5379,7 +5389,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5393,7 +5403,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_call_gate",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5463,7 +5473,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "CONFIGURED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.26d6a92a2e.js",
       "discoveryMethod": "ast_pricing_object",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5519,7 +5529,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.26d6a92a2e.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5673,7 +5683,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.214c9f7121.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.21c3b50baa.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5701,7 +5711,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5715,7 +5725,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5729,7 +5739,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5743,7 +5753,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -5771,7 +5781,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-928-ecf9ab24033fcbc6.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-928-658cc41b92052989.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6065,7 +6075,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6289,7 +6299,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.26d6a92a2e.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6555,7 +6565,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6569,7 +6579,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6583,7 +6593,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6597,7 +6607,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6611,7 +6621,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6625,7 +6635,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6807,7 +6817,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.26d6a92a2e.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6821,7 +6831,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/574892.1784e1a4c5.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/792831.00c5117c3c.js",
       "discoveryMethod": "ast_network_call",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6863,7 +6873,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/app-server-host-856-29f6c852b079739f.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/app-server-host-856-f501cf0263fff2a5.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6877,7 +6887,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6933,7 +6943,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.26d6a92a2e.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6961,7 +6971,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.e60e3ca6cf.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/749749.26d6a92a2e.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -6975,7 +6985,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.214c9f7121.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.21c3b50baa.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7059,7 +7069,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.214c9f7121.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.21c3b50baa.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7199,7 +7209,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-76439ed34385c179.js",
+      "filePath": "ChatGPT.app/Contents/Resources/app.asar/.vite/build/early-bootstrap-134-ff7c3f7718821ee0.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7269,7 +7279,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.214c9f7121.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/245081.21c3b50baa.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7283,7 +7293,7 @@
       "tier": "WEAK SIGNAL",
       "activationStatus": "REFERENCED",
       "diffStatus": "PERSISTENT",
-      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/638000.9758a97982.js",
+      "filePath": "ChatGPT.app/Contents/Resources/webview.asar/webview/assets/async/638000.00c596b4e3.js",
       "discoveryMethod": "ast_walker",
       "isMajorEarlySignal": false,
       "platforms": [
@@ -7314,15 +7324,15 @@
   "lastCoverageGaps": [],
   "lastAlertDigest": null,
   "benchmark": {
-    "executionTimeMs": 240770,
-    "peakMemoryMb": 1399
+    "executionTimeMs": 203831,
+    "peakMemoryMb": 1635
   },
   "knownSignals": {},
   "availableTargets": [
     "darwin-universal"
   ],
   "analyzedTarget": "darwin-universal",
-  "analyzedChecksum": "build:Fri, 18 Dec 2026 17:11:25 GMT:602818824",
+  "analyzedChecksum": "build:Sat, 19 Dec 2026 04:45:25 GMT:602831601",
   "alignedAsar": true,
   "macResourcesRead": true,
   "checkedInstaller": true
