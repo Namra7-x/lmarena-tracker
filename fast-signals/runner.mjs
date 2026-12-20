@@ -1,27 +1,25 @@
 #!/usr/bin/env node
 /**
  * Fast Signals Unified Orchestrator
- * Runs all lightweight API, benchmark, SDK type, and Hugging Face monitors
+ * Runs all lightweight API, benchmark, and Hugging Face monitors
  * concurrently via non-blocking async execution in under 3 seconds.
  */
 
 import { runTracker as runApiTracker } from '../api-tracker/tracker.mjs';
 import { runRadar } from '../early-radar/radar.mjs';
 import { runHfTracker } from '../hf-tracker/tracker.mjs';
-import { runSdkTracker } from '../reverse-tracker/sdk/tracker.mjs';
 import { runDesignTracker } from '../design-arena/design_tracker.mjs';
 import { runClaudeCatalogTracker } from '../claude-tracker/tracker.mjs';
 import { runLeakTracker } from '../leak-tracker/tracker.mjs';
 
 export async function runAllFastSignals(options = {}) {
   const startTime = Date.now();
-  console.log('⚡ [Fast Signals] Starting parallel scan across all 7 lightweight monitors...');
+  console.log('⚡ [Fast Signals] Starting parallel scan across all 6 lightweight monitors...');
 
   const tasks = [
     { name: 'API Signal Tracker', fn: () => runApiTracker(options) },
     { name: 'Early Signal Radar', fn: () => runRadar(options) },
     { name: 'Hugging Face Tracker', fn: () => runHfTracker(options) },
-    { name: 'Official AI SDK Tracker', fn: () => runSdkTracker(options) },
     { name: 'DesignArena Tracker', fn: () => runDesignTracker(options) },
     { name: 'Claude Model Catalog Tracker', fn: () => runClaudeCatalogTracker(options) },
     { name: 'Leak & Pre-Release Tracker', fn: () => runLeakTracker(options) },
