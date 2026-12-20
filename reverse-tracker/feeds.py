@@ -1,0 +1,409 @@
+"""Public metadata only. No credentials are forwarded to upstreams."""
+
+import base64
+import hashlib
+import json
+import re
+import threading
+import urllib.request as http
+from collections import defaultdict
+from pathlib import Path
+from urllib.parse import quote, urlsplit
+from xml.etree import ElementTree as ET
+
+SOURCES = json.loads(Path(__file__).with_name("sources.json").read_text())
+HOSTS = {urlsplit(s["url"]).hostname for s in SOURCES.values()} | {
+    "storage.googleapis.com",
+    "windsurf-stable.codeiumdata.com",
+    "files.pythonhosted.org",
+    "clients2.google.com",
+    "release-assets.githubusercontent.com",
+    "objects.githubusercontent.com",
+    "clients2.googleusercontent.com",
+    "api.github.com",
+}
+limits = defaultdict(lambda: threading.Semaphore(4))
+
+
+def safe(url):
+    p = urlsplit(url)
+    if (
+        p.scheme != "https"
+        or p.username
+        or p.port
+        or not (
+            p.hostname in HOSTS
+            or (p.hostname or "").endswith(
+                (".vsassets.io", ".gallerycdn.vsassets.io", ".googleusercontent.com")
+            )
+        )
+    ):
+        raise ValueError("untrusted URL")
+    return url
+
+
+class Redirect(http.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        safe(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def request(url, timeout=10, **headers):
+    return http.build_opener(Redirect()).open(
+        http.Request(
+            safe(url),
+            headers={
+                "User-Agent": "ReleaseTracker/1.0 (+https://github.com/Namra7-x/lmarena-tracker)",
+                **headers,
+            },
+        ),
+        timeout=timeout,
+    )
+
+
+cache = threading.local()
+
+
+def read(url, **headers):
+    if getattr(cache, "etag", None):
+        headers["If-None-Match"] = cache.etag
+
+    with limits[urlsplit(url).hostname], request(url, **headers) as r:
+        cache.new = r.headers.get("ETag")
+        data = r.read(48_000_001)
+        if len(data) > 48_000_000:
+            raise ValueError("metadata size")
+        return data.decode("utf-8-sig")
+
+
+def digest(data):
+    return hashlib.sha256(data.encode()).hexdigest()
+
+
+def normalized(s):
+    if len(s) < 80 or "Page Not Found" in s[:500] or "<html" in s[:300].lower():
+        raise ValueError("invalid document")
+    return "\n".join(
+        l.rstrip()
+        for l in s.splitlines()
+        if l.strip() and not re.match("^(last_updated|lastModified):", l)
+    )
+
+
+def channel(v):
+    m = re.search(r"\d-([a-zA-Z]+)", v)
+    return m[1] if m else "stable"
+
+
+def release(v, url, ch=None, build="", published="", checksum="", **extra):
+    if not re.fullmatch(r"[\w.+-]{1,120}", v):
+        raise ValueError("version")
+    return dict(
+        version=v,
+        url=safe(url),
+        channel=ch or channel(v),
+        build=build,
+        published=published,
+        checksum=checksum,
+        **extra,
+    )
+
+
+def discover(name, full=False):
+    s = SOURCES[name]
+    u = s["url"]
+    k = s["kind"]
+    if k == "redirect":
+        try:
+            http.build_opener(NoRedirect()).open(
+                http.Request(u, method="HEAD"), timeout=10
+            )
+        except http.HTTPError as e:
+            if e.code not in (301, 302, 307, 308):
+                raise
+            url = e.headers["Location"]
+            return [
+                release(
+                    re.search(r"arm64-([a-z0-9.+-]+)\.dmg", url)[1],
+                    url,
+                    "next" if "Next" in name else "stable",
+                    url.split("/")[-2],
+                )
+            ]
+        raise ValueError("missing redirect")
+    if k == "npm":
+        pkg = u.split(".org/")[1]
+        j = (
+            json.loads(read(u, Accept="application/vnd.npm.install-v1+json"))
+            if full
+            else {}
+        )
+        tags = j.get("dist-tags") or json.loads(
+            read(
+                "https://registry.npmjs.org/-/package/"
+                + pkg.replace("/", "%2f")
+                + "/dist-tags"
+            )
+        )
+        tags = dict(
+            sorted(
+                tags.items(),
+                key=lambda x: x[0] in ("nightly", "preview", "alpha", "beta", "latest"),
+            )
+        )
+        heads = {
+            v: ("stable" if key == "latest" else key)
+            for key, v in sorted(tags.items(), key=lambda x: x[0] == "latest")
+            if not key.startswith("release-")
+        }
+
+        def npm(v):
+            row = release(v, u + "/" + v, heads.get(v), head=v in heads)
+            if full:
+                dist = j["versions"][v]["dist"]
+                row["integrity"] = dist.get("integrity", "")
+            return row
+
+        return [
+            npm(v)
+            for v in (j.get("versions") or heads)
+            if not re.search(r"-(linux|darwin|win32)-(arm64|x64)$", v)
+        ]
+    text = read(u)
+    if k == "doc":
+        return [release(digest(normalized(text))[:20], u)]
+    if k == "vsix":
+        pub, ext = u.split("=")[-1].split(".")
+        if (
+            f'"PublisherName":"{pub}"' not in text
+            or f'"ExtensionName":"{ext}"' not in text
+        ):
+            raise ValueError("publisher")
+        v = re.search(r'"Version":"([\d.]+)"', text)[1]
+        return [
+            release(
+                v,
+                f"https://marketplace.visualstudio.com/_apis/public/gallery/publishers/{pub}/vsextensions/{ext}/{v}/vspackage?targetPlatform=linux-x64",
+            )
+        ]
+    if k == "chrome":
+        v = re.search(r"Version</div><div[^>]*>([\d.]+)", text)[1]
+        return [
+            release(
+                v,
+                "https://clients2.google.com/service/update2/crx?response=redirect&prodversion=140.0.0.0&acceptformat=crx3&x=id%3D"
+                + u.split("/")[-1]
+                + "%26uc",
+            )
+        ]
+    if k in ("atom", "codex", "sparkle"):
+        rows = []
+        for x in ET.fromstring(text).iter():
+            if x.tag == "item":
+                a = x.find("enclosure")
+                rows.append(
+                    release(
+                        x.findtext("title"),
+                        a.get("url"),
+                        build=x.findtext("{*}version"),
+                        published=x.findtext("pubDate"),
+                        size=int(a.get("length")),
+                    )
+                )
+            elif x.tag.endswith("}entry"):
+                tag = x.findtext("{*}id").split("/")[-1]
+                if k == "codex" and not re.fullmatch(r"rust-v\d+[\d.]+[-.\w]*", tag):
+                    continue
+                rows.append(
+                    release(
+                        tag.removeprefix("rust-v"),
+                        u,
+                        published=x.findtext("{*}updated"),
+                        tag=tag,
+                    )
+                )
+        if k == "sparkle" or not full:
+            return rows[::-1]
+        # Backfill public releases outside the current Atom window on reconciliation.
+        atom_etag = cache.new
+        repo = u.split("github.com/")[1].split("/releases")[0]
+        recent = {r["tag"]: r for r in rows}
+        for page in (1, 2):
+            releases = json.loads(
+                read(
+                    f"https://api.github.com/repos/{repo}/releases?per_page=20&page={page}"
+                )
+            )
+            for item in releases:
+                tag = item["tag_name"]
+                if item["draft"] or not re.fullmatch(r"[\w.+-]+", tag):
+                    continue
+                if k == "codex" and not re.fullmatch(r"rust-v\d+[\d.]+[-.\w]*", tag):
+                    continue
+                recent[tag] = release(
+                    tag.removeprefix("rust-v"),
+                    u,
+                    published=item["published_at"],
+                    tag=tag,
+                    release_id=item["id"],
+                )
+            if len(releases) < 20:
+                break
+        cache.new = atom_etag
+        return sorted(recent.values(), key=lambda row: row["published"])
+    if k == "native":
+        v = text.strip()
+        root = u.rsplit("/", 1)[0] + "/" + v
+        j = json.loads(read(root + "/manifest.json"))
+        a = j["platforms"]["linux-x64"]
+        return [
+            release(
+                v,
+                root + "/linux-x64/claude",
+                checksum=a["checksum"],
+                size=a["size"],
+                published=j["buildDate"],
+                commit=j["commit"],
+            )
+        ]
+    j = json.loads(text)
+    if k == "pypi":
+        rows = []
+        for v, files in j["releases"].items():
+            a = next(
+                (
+                    f
+                    for f in files
+                    if not f["yanked"]
+                    and f["filename"].endswith(("none-any.whl", "x86_64.whl"))
+                ),
+                None,
+            ) or next(
+                (
+                    f
+                    for f in files
+                    if not f["yanked"] and f["filename"].endswith(".tar.gz")
+                ),
+                None,
+            )
+            if a:
+                rows.append(
+                    release(
+                        v,
+                        a["url"],
+                        published=a["upload_time_iso_8601"],
+                        checksum=a["digests"]["sha256"],
+                        size=a["size"],
+                    )
+                )
+        return sorted(rows, key=lambda r: r["published"])
+    if k == "electron":
+        return [
+            release(
+                i["version"], i["updateTo"]["url"], published=i["updateTo"]["pub_date"]
+            )
+            for i in reversed(j["releases"])
+        ]
+    if k == "hub":
+        return [
+            release(
+                i["version"],
+                "https://storage.googleapis.com/antigravity-public/antigravity-hub/"
+                + i["version"]
+                + "-"
+                + i["execution_id"]
+                + "/darwin-arm/Antigravity.dmg",
+                build=i["execution_id"],
+            )
+            for i in reversed(j)
+        ]
+    a = j["platforms"]["x86_64-unknown-linux"] if k == "manifest" else j
+    return [release(j["version"], a["url"], checksum=a.get("sha256") or a["sha512"])]
+
+
+class NoRedirect(http.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def resolve(name, row):
+    k = SOURCES[name]["kind"]
+    url = row["url"]
+    if k == "npm":
+        j = json.loads(read(url))
+        if (
+            j["name"] != SOURCES[name]["url"].split(".org/")[1]
+            or j["version"] != row["version"]
+        ):
+            raise ValueError("package mismatch")
+        d = j["dist"]
+        if row.get("integrity") and d["integrity"] != row["integrity"]:
+            raise ValueError("integrity changed")
+        algo, val = d["integrity"].split("-", 1)
+        if algo != "sha512":
+            raise ValueError("integrity")
+        row.update(url=safe(d["tarball"]), checksum=base64.b64decode(val).hex())
+    if k in ("atom", "codex"):
+        repo = url.split("github.com/")[1].split("/releases")[0]
+        j = json.loads(
+            read(
+                "https://api.github.com/repos/"
+                + repo
+                + "/releases/tags/"
+                + quote(row["tag"], safe="")
+            )
+        )
+        if j["tag_name"] != row["tag"]:
+            raise ValueError("release mismatch")
+        if k == "atom":
+            return ((j["name"] or j["tag_name"]) + "\n" + (j["body"] or "")).encode()
+        a = next(
+            a
+            for a in j["assets"]
+            if a["name"] == "codex-x86_64-unknown-linux-musl.tar.gz"
+        )
+        row.update(
+            url=safe(a["browser_download_url"]),
+            size=a["size"],
+            checksum=(a.get("digest") or "").removeprefix("sha256:"),
+        )
+    if k == "doc":
+        data = normalized(read(url))
+        if digest(data)[:20] != row["version"]:
+            raise ValueError("revision moved")
+        return data.encode()
+
+
+def download(name, row, path):
+    data = resolve(name, row)
+    sha = hashlib.sha256()
+    wide = hashlib.sha512()
+    with path.open("wb") as f:
+        if data is not None:
+            f.write(data)
+            sha.update(data)
+        else:
+            with request(row["url"], 60) as r:
+                while buf := r.read(1024 * 1024):
+                    f.write(buf)
+                    sha.update(buf)
+                    wide.update(buf)
+                    if f.tell() > 2_000_000_000:
+                        raise ValueError("file limit")
+                if (
+                    r.headers.get("Content-Length")
+                    and int(r.headers["Content-Length"]) != f.tell()
+                ):
+                    raise ValueError("short read")
+        if not f.tell() or f.tell() != row.get("size", f.tell()):
+            raise ValueError("length")
+        if row["checksum"] and row["checksum"] not in [
+            sha.hexdigest(),
+            wide.hexdigest(),
+        ]:
+            raise ValueError("digest mismatch")
+        return {
+            "sha256": sha.hexdigest(),
+            "bytes": f.tell(),
+            "integrity": row["checksum"],
+        }

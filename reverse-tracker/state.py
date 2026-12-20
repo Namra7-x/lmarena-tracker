@@ -1,0 +1,320 @@
+"""Pure queue transitions. Replay on fast-forward conflicts, never replay network sends."""
+
+import base64
+import json
+import os
+import random
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+from feeds import SOURCES, digest
+
+BRANCH = "reverse-tracker-state"
+
+
+def empty():
+    return {
+        "feeds": {},
+        "jobs": {},
+        "outbox": {},
+        "history": {},
+        "baselines": {},
+        "matches": {},
+    }
+
+
+def transaction(change, remote=None):
+    env = os.environ.copy()
+    if not remote:
+        remote = "https://github.com/" + env["GITHUB_REPOSITORY"] + ".git"
+        auth = base64.b64encode(("x-access-token:" + env["GH_TOKEN"]).encode()).decode()
+        env.update(
+            GIT_CONFIG_COUNT="1",
+            GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic " + auth,
+        )
+    with tempfile.TemporaryDirectory() as folder:
+
+        def git(*args, check=True):
+            return subprocess.run(
+                ["git", *args],
+                cwd=folder,
+                env=env,
+                capture_output=True,
+                check=check,
+                timeout=40,
+            )
+
+        git("init", "-q")
+        git("remote", "add", "origin", remote)
+        file = Path(folder) / "state.json"
+        for attempt in range(7):
+            if git("ls-remote", "--heads", "origin", BRANCH).stdout:
+                git("fetch", "-q", "--depth=1", "origin", BRANCH)
+                git("checkout", "-q", "-f", "--detach", "FETCH_HEAD")
+                current = json.loads(file.read_text())
+            else:
+                current = empty()
+            before = json.dumps(current, sort_keys=True)
+            result = change(current)
+            if before == json.dumps(current, sort_keys=True):
+                return result
+            file.write_text(json.dumps(current, sort_keys=True, indent=1))
+            git("add", "state.json")
+            git(
+                "-c",
+                "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+                "-c",
+                "user.name=github-actions[bot]",
+                "commit",
+                "-qm",
+                "Update release ledger [skip ci]",
+            )
+            if (
+                git(
+                    "push", "origin", "HEAD:refs/heads/" + BRANCH, check=False
+                ).returncode
+                == 0
+            ):
+                return result
+            time.sleep(random.uniform(0.2, 1.2))
+    raise RuntimeError("state push conflict or permission denied")
+
+
+def alert(state, key, name, message):
+    state["outbox"].setdefault(key, {"name": name, "text": message})
+
+
+def fail(item, now, error, delay=0):
+    count = item.get("failures", 0) + 1
+    item.update(
+        failures=count,
+        error=error,
+        retry=now
+        + max(delay, min(21600, 60 * 2 ** min(count, 8)) + random.randrange(50)),
+    )
+    if count >= 5:
+        item["dead"] = True
+
+
+def integrate(state, name, rows, now, full=False):
+    if not rows:
+        raise ValueError("empty feed")
+    feeds = state["feeds"]
+    source = SOURCES[name]
+    k = source["kind"]
+    f = feeds.setdefault(name, {"seen": {}, "heads": {}})
+    first = not f["seen"]
+    ids = {r["version"] + "@" + str(r["build"] or ""): r for r in rows}
+    if full and k in ("npm", "pypi") and len(ids) < len(f["seen"]) * 0.65:
+        raise ValueError("history collapsed")
+    heads = {r["channel"]: i for i, r in ids.items() if r.get("head", True)}
+    original_heads = f["heads"].copy()
+    if first and k != "npm":
+        heads = {
+            ch: i for ch, i in heads.items() if ch == "stable" or i in list(ids)[-12:]
+        }
+    for order, (ident, row) in enumerate(ids.items()):
+        ch = row["channel"]
+        lane = name + "@" + ch
+        ref = digest(name + "|" + ident)[:32]
+        if ident in f["seen"]:
+            signature = row["checksum"] or row.get("integrity")
+            if signature and f["seen"][ident] and f["seen"][ident] != signature:
+                alert(
+                    state,
+                    "checksum" + ref + signature,
+                    name,
+                    "Published checksum changed for " + ident,
+                )
+            if signature:
+                f["seen"][ident] = signature
+            continue
+        f["seen"][ident] = row["checksum"] or row.get("integrity", "")
+        if first and ident not in heads.values():
+            continue
+        prev = f["heads"].get(ch, "").partition("@")[0]
+        job = {
+            "order": order,
+            "name": name,
+            "lane": lane,
+            "row": row,
+            "seen": now,
+            "initial": first,
+            "status": "QUEUED",
+            "previous": prev,
+        }
+        state["jobs"][ref] = job
+        if not first:
+            state["outbox"][ref] = {"name": name, "phase": "new"}
+        if not first:
+            f["heads"][ch] = ident
+    if full and k in ("npm", "pypi"):
+        missing = sorted(set(f["seen"]) - ids.keys())
+        for i in set(f.get("removed", [])) - set(missing):
+            state["history"].setdefault(name, []).append([now, "REINTRODUCED", i])
+        for i in set(missing) - set(f.get("removed", [])):
+            state["history"].setdefault(name, []).append([now, "REMOVED", i])
+        f.update(removed=missing, reconciled=now)
+    for ch, i in heads.items():
+        old = original_heads.get(ch)
+        if old and old != i:
+            state["history"].setdefault(name, []).append([now, ch, old, i])
+    f["heads"].update(heads)
+    if f.get("failures", 0) >= 3:
+        alert(state, "up" + name + str(now), name, "Source recovered")
+    for key in ("failures", "retry", "error", "dead"):
+        f.pop(key, None)
+
+
+def finish(state, ref, owner, result, now):
+    job = state["jobs"][ref]
+    if job.get("owner") != owner or job["status"] != "CLAIMED":
+        return
+    job.pop("owner")
+    job.pop("lease")
+    name = job["name"]
+    lane = job["lane"]
+    if "error" in result:
+        fail(job, now, result["error"])
+        job["status"] = "FAILED" if job.get("dead") else "RETRY_PENDING"
+        if job.get("dead"):
+            if job["initial"]:
+                alert(
+                    state, "error" + ref, name, "Baseline failed · " + result["error"]
+                )
+            else:
+                state["outbox"][ref] = {"name": name, "phase": "failed"}
+        return
+    last = state["jobs"].get(state["baselines"].get(lane), {})
+    if (job["seen"], job.get("order", 0)) >= (
+        last.get("seen", 0),
+        last.get("order", 0),
+    ):
+        state["baselines"][lane] = ref
+    else:
+        result["historical"] = True
+    job.update(status="COMPLETED", result=result, completed=now)
+    for fp in result.get("fingerprints", []):
+        state["matches"].setdefault(fp, []).append(ref)
+    if not job["initial"]:
+        if job.get("failures"):
+            result["recovered"] = True
+        state["outbox"][ref] = {"name": name, "phase": "final"}
+
+
+def ready(item, now):
+    return not item.get("dead") and item.get("retry", 0) <= now
+
+
+def initialization(s):
+    for lab in sorted({src["lab"] for src in SOURCES.values()}):
+        if lab in s.get("initialized", []):
+            continue
+        names = [n for n, v in SOURCES.items() if v["lab"] == lab]
+        if not all(
+            s["feeds"].get(n, {}).get("seen")
+            or s["feeds"].get(n, {}).get("failures", 0) >= 3
+            for n in names
+        ):
+            continue
+        jobs = [j for j in s["jobs"].values() if j["name"] in names and j["initial"]]
+        if not jobs or any(j["status"] not in ("COMPLETED", "FAILED") for j in jobs):
+            continue
+        success = sum(j["status"] == "COMPLETED" for j in jobs)
+        unavailable = sum(not s["feeds"][n].get("seen") for n in names)
+        alert(
+            s,
+            "init-" + lab,
+            names[0],
+            f"{lab.upper()} • {success}/{len(jobs)} baselines validated. {unavailable} sources unavailable.",
+        )
+        s.setdefault("initialized", []).append(lab)
+
+
+def schedule(state, now, owner):
+    jobs = state["jobs"]
+    busy = set()
+    slots = set()
+    matrix = []
+    for ref, j in jobs.items():
+        if j["status"] == "CLAIMED":
+            if j["lease"] <= now:
+                finish(state, ref, j["owner"], {"error": "lease expired"}, now)
+            else:
+                busy.add(j["lane"])
+                slots.add(j["slot"])
+
+    def priority(pair):
+        j = pair[1]
+        k = SOURCES[j["name"]]["platform"]
+        if j.get("refresh"):
+            return 4 + j["seen"] / 900
+        if k.startswith("Linux") and j["row"]["channel"] != "stable":
+            return j["seen"] / 900
+        return (
+            3
+            if k == "vsix" or k == "chrome"
+            else 2
+            if k.startswith("mac")
+            else 1
+            if k.startswith("Linux")
+            else 0
+        ) + j["seen"] / 900
+
+    waiting = {}
+    for ref, j in sorted(
+        jobs.items(), key=lambda x: (x[1]["seen"], x[1].get("order", 0))
+    ):
+        if j["status"] in ("QUEUED", "RETRY_PENDING"):
+            waiting.setdefault(j["lane"], (ref, j))
+    for ref, j in sorted(waiting.values(), key=priority):
+        if len(slots) >= 6:
+            break
+        if j["lane"] in busy or not ready(j, now):
+            continue
+        k = SOURCES[j["name"]]["platform"]
+        group = (
+            "desktop"
+            if k.startswith("mac")
+            else "extension"
+            if k in ("vsix", "chrome")
+            else "native"
+            if k.startswith("Linux")
+            else "sdk"
+        )
+        slot = next(
+            (
+                group + str(i)
+                for i in range(4 if group == "sdk" else 2)
+                if group + str(i) not in slots
+            ),
+            None,
+        )
+        if not slot:
+            continue
+        slots.add(slot)
+        busy.add(j["lane"])
+        j.update(
+            owner=owner, slot=slot, lease=now + 2400, status="CLAIMED", claimed=now
+        )
+        matrix.append({"ref": ref, "slot": slot})
+    return matrix
+
+
+def group_related(s, now):
+    """Join only known upstream/wrapper pairs discovered in this transaction."""
+    pairs = {"Codex CLI": "Codex npm", "Claude Code CLI": "Claude Code npm"}
+    batch = {
+        (j["name"], j["row"]["version"], j["row"]["channel"]): ref
+        for ref, j in s["jobs"].items()
+        if j["seen"] == now and not j["initial"]
+    }
+    for (name, v, ch), ref in batch.items():
+        child = batch.get((pairs.get(name), v, ch))
+        if child:
+            s["jobs"][ref]["wrapper"] = child
+            s["jobs"][child]["upstream"] = ref
+            s["outbox"].pop(child, None)

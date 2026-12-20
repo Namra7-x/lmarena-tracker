@@ -1,0 +1,131 @@
+name: Reverse Tracker
+on:
+  repository_dispatch:
+    types: [tracker]
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        default: check
+        options: [check, reconcile, recover, self-test]
+
+permissions: {}
+defaults:
+  run:
+    working-directory: reverse-tracker
+env:
+  OWNER: ${{ github.run_id }}-${{ github.run_attempt }}
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: reverse-check
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      notify: ${{ steps.plan.outputs.notify }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          sparse-checkout: reverse-tracker
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode || 'check' }}
+        run: python3 tracker.py "$MODE"
+  analyze:
+    needs: check
+    if: needs.check.outputs.matrix != '' && needs.check.outputs.matrix != '[]'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include: ${{ fromJSON(needs.check.outputs.matrix) }}
+    concurrency:
+      group: reverse-${{ matrix.slot }}
+      cancel-in-progress: false
+    env:
+      REF: ${{ matrix.ref }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          sparse-checkout: reverse-tracker
+      - run: python3 tracker.py prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify the desktop archive reader
+        if: startsWith(matrix.slot, 'desktop')
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz -o work/reader.tar.xz
+          echo '2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e  work/reader.tar.xz' | sha256sum --check
+          tar -C work -xJf work/reader.tar.xz 7zz
+      - name: Inspect published materials
+        run: env -i PATH="$PWD/work:/usr/bin:/bin" LANG=C.UTF-8 timeout 1500 python3 tracker.py analyze
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-${{ matrix.ref }}-${{ env.OWNER }}
+          path: reverse-tracker/work/reports/
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && hashFiles('reverse-tracker/work/result.json') != ''
+        with:
+          name: receipt-${{ matrix.ref }}-${{ env.OWNER }}
+          path: reverse-tracker/work/result.json
+          retention-days: 7
+  notify:
+    needs: check
+    if: needs.check.outputs.notify == 'true'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    concurrency:
+      group: reverse-telegram
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          sparse-checkout: reverse-tracker
+      - run: python3 tracker.py notify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_REPORT_CHANNEL_ID: ${{ secrets.TELEGRAM_REPORT_CHANNEL_ID }}
+          TELEGRAM_TOKEN_ANTHROPIC: ${{ secrets.TELEGRAM_TOKEN_ANTHROPIC }}
+          TELEGRAM_TOKEN_OPENAI: ${{ secrets.TELEGRAM_TOKEN_OPENAI }}
+          TELEGRAM_TOKEN_GOOGLE: ${{ secrets.TELEGRAM_TOKEN_GOOGLE }}
+          TELEGRAM_TOKEN_DEVIN: ${{ secrets.TELEGRAM_TOKEN_DEVIN }}
+          TELEGRAM_TOKEN_CHATGPT: ${{ secrets.TELEGRAM_TOKEN_CHATGPT }}
+          TELEGRAM_TOKEN_GEMINI: ${{ secrets.TELEGRAM_TOKEN_GEMINI }}
+          TELEGRAM_TOKEN_CLAUDE: ${{ secrets.TELEGRAM_TOKEN_CLAUDE }}
+          TELEGRAM_CHAT_ID_ANTHROPIC: ${{ secrets.TELEGRAM_CHAT_ID_ANTHROPIC }}
+          TELEGRAM_CHAT_ID_OPENAI: ${{ secrets.TELEGRAM_CHAT_ID_OPENAI }}
+          TELEGRAM_CHAT_ID_GOOGLE: ${{ secrets.TELEGRAM_CHAT_ID_GOOGLE }}
+          TELEGRAM_CHAT_ID_DEVIN: ${{ secrets.TELEGRAM_CHAT_ID_DEVIN }}
+          TELEGRAM_CHAT_ID_CHATGPT: ${{ secrets.TELEGRAM_CHAT_ID_CHATGPT }}
+          TELEGRAM_CHAT_ID_GEMINI: ${{ secrets.TELEGRAM_CHAT_ID_GEMINI }}
+          TELEGRAM_CHAT_ID_CLAUDE: ${{ secrets.TELEGRAM_CHAT_ID_CLAUDE }}
+          TELEGRAM_TOPIC_ANTHROPIC: ${{ secrets.TELEGRAM_TOPIC_ANTHROPIC }}
+          TELEGRAM_TOPIC_OPENAI: ${{ secrets.TELEGRAM_TOPIC_OPENAI }}
+          TELEGRAM_TOPIC_GOOGLE: ${{ secrets.TELEGRAM_TOPIC_GOOGLE }}
+          TELEGRAM_TOPIC_DEVIN: ${{ secrets.TELEGRAM_TOPIC_DEVIN }}
+          TELEGRAM_TOPIC_CHATGPT: ${{ secrets.TELEGRAM_TOPIC_CHATGPT }}
+          TELEGRAM_TOPIC_GEMINI: ${{ secrets.TELEGRAM_TOPIC_GEMINI }}
+          TELEGRAM_TOPIC_CLAUDE: ${{ secrets.TELEGRAM_TOPIC_CLAUDE }}
