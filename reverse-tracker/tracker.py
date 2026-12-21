@@ -21,6 +21,7 @@ from urllib.error import HTTPError
 
 from feeds import SOURCES, cache, codex_asset, discover, download, prepare_release
 from inspect_release import Inspector, clean, database
+from publications import NOTES, TAGS, apply_signals, check_availability, early, tag_feed
 from reports import compare, validate
 from state import (
     alert,
@@ -136,6 +137,9 @@ def check(mode):
     owner = os.environ["OWNER"]
     state = transaction(lambda s: s)
 
+    note_signals = {}
+    incomplete = {}
+
     def probe(name):
         f = state["feeds"].get(name, {})
         if mode == "recover" or (mode != "reconcile" and f.get("retry", 0) > now):
@@ -158,15 +162,36 @@ def check(mode):
                     "electron",
                 )
                 and mode != "reconcile"
+                and (
+                    name not in NOTES
+                    or all(
+                        SOURCES[name]["url"]
+                        in state.get("signal_history", {}).get(target, {})
+                        for target in NOTES[name]
+                    )
+                )
                 else None
             )
+            cache.listed = None
+            cache.document = None
             rows = discover(name, full)
+            if name in NOTES and cache.document:
+                note_signals[name] = [
+                    (
+                        target,
+                        SOURCES[name]["url"],
+                        re.findall(pattern, cache.document, re.MULTILINE)[:20],
+                    )
+                    for target, pattern in NOTES[name].items()
+                ]
             if not rows:
                 raise ValueError("empty feed")
             return rows, full, cache.new
         except Exception as exc:  # noqa: BLE001 - isolate external inputs and keep diagnostics secret-free
             if isinstance(exc, HTTPError) and exc.code == 304:
                 return [], False, None
+            if getattr(cache, "listed", None):
+                incomplete[name] = cache.listed
             print("::warning::Source unavailable", name, type(exc).__name__)
             return (
                 type(exc).__name__,
@@ -176,8 +201,20 @@ def check(mode):
 
     with ThreadPoolExecutor(20) as pool:
         pending = pool.submit(receipts, state)
-        observations = dict(zip(SOURCES, pool.map(probe, SOURCES)))
+        primary = pool.map(probe, SOURCES)
+        additional = pool.map(tag_feed, TAGS) if mode != "recover" else []
+        observations = dict(zip(SOURCES, primary))
+        signals = [
+            (name, url, versions) for name, (url, versions) in zip(TAGS, additional)
+        ]
+        for notes in note_signals.values():
+            signals.extend(notes)
         completed = pending.result()
+    print(
+        "Early version lists parsed (unchanged cached notes skipped)",
+        sum(bool(versions) for _, _, versions in signals),
+    )
+    availability = {}
 
     @lru_cache(maxsize=32)
     def lookup(tag):
@@ -252,6 +289,19 @@ def check(mode):
                         "status": "QUEUED",
                         "row": job["row"],
                     }
+        for name, version in incomplete.items():
+            seen = s["feeds"][name]["seen"]
+            if seen and version + "@" not in seen:
+                early(
+                    s,
+                    name,
+                    version,
+                    now,
+                    SOURCES[name]["url"],
+                    "Version listed before complete platform metadata.",
+                )
+        apply_signals(s, signals, now)
+        check_availability(s, now, availability)
         group_related(s, now)
         initialization(s)
         matrix = schedule(s, now, owner, lookup)

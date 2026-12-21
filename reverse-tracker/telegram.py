@@ -94,8 +94,25 @@ def message(job, phase):
     if r.get("published"):
         lines.append("Published " + r["published"])
     lines.append("Detected " + when)
+    if job.get("live_at"):
+        live = datetime.fromtimestamp(
+            job["live_at"], timezone(timedelta(hours=5, minutes=30))
+        )
+        lines.insert(0, "🟢 LIVE RELEASE")
+        lines.append(f"Download confirmed {live:%d %b %Y · %H:%M IST}")
+    elif s["kind"] in ("atom", "doc"):
+        lines.insert(
+            0, "📄 RELEASE NOTES" if s["kind"] == "atom" else "📄 DOCUMENT UPDATED"
+        )
     if phase == "new":
-        lines += ["", "🔎 Analysis queued"]
+        lines += [
+            "",
+            "🔎 Processing release"
+            if job.get("status") == "CLAIMED"
+            else "🔎 Analysis queued",
+        ]
+    elif phase == "unavailable":
+        lines += ["", "⚠ Download still unconfirmed after retries. Review required."]
     elif phase == "failed":
         lines += ["", "⚠ Analysis incomplete. Review required."]
     else:
@@ -137,6 +154,19 @@ def deliver(ref, item, job, artifact, save):
     name = item["name"]
     s = SOURCES[name]
     token, chat, thread = route(s["lab"])
+    if item.get("phase") == "early":
+        fields = {
+            "chat_id": chat,
+            "text": item["text"],
+            "link_preview_options": json.dumps({"is_disabled": True}),
+        }
+        if item.get("edit"):
+            fields["message_id"] = item["edit"]
+            call(token, "editMessageText", fields)
+        else:
+            fields["message_thread_id"] = thread
+            call(token, "sendMessage", fields)
+        return
     if "text" in item:
         call(
             token,

@@ -245,7 +245,9 @@ def discover(name, full=False):
         full = True
         cache.new = None
     if k == "doc":
-        return [release(digest(normalized(text))[:20], u)]
+        normalized_text = normalized(text)
+        cache.document = normalized_text
+        return [release(digest(normalized_text)[:20], u)]
     if k == "vsix":
         pub, ext = u.split("=")[-1].split(".")
         if (
@@ -323,6 +325,9 @@ def discover(name, full=False):
         return sorted(recent.values(), key=lambda row: row["published"])
     if k == "native":
         v = text.strip()
+        if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:[-+][\w.-]+)?", v):
+            raise ValueError("invalid native version")
+        cache.listed = v
         root = u.rsplit("/", 1)[0] + "/" + v
         j = json.loads(read(root + "/manifest.json"))
         a = j["platforms"]["linux-x64"]
@@ -387,6 +392,10 @@ def discover(name, full=False):
             )
             for i in reversed(j)
         ]
+    if k in ("manifest", "agy") and re.fullmatch(
+        r"[0-9]+\.[0-9]+\.[0-9]+", j.get("version", "")
+    ):
+        cache.listed = j["version"]
     a = j["platforms"]["x86_64-unknown-linux"] if k == "manifest" else j
     return [release(j["version"], a["url"], checksum=a.get("sha256") or a["sha512"])]
 

@@ -197,6 +197,8 @@ def finish(state, ref, owner, result, now):
     else:
         result["historical"] = True
     job.update(status="COMPLETED", result=result, completed=now)
+    if job.get("verify_manifest"):
+        job["live_at"] = now
     for fp in result.get("fingerprints", []):
         state["matches"].setdefault(fp, []).append(ref)
     if not job["initial"]:
@@ -295,7 +297,11 @@ def schedule(state, now, owner, asset_lookup=None):
         )
         if not slot:
             continue
-        if asset_lookup and SOURCES[j["name"]]["kind"] == "codex":
+        if (
+            asset_lookup
+            and SOURCES[j["name"]]["kind"] == "codex"
+            and not j["row"].get("asset")
+        ):
             asset, reason = asset_lookup(j["row"]["tag"])
             if not asset:
                 waits = j.get("publication_checks", 0) + 1
@@ -335,7 +341,9 @@ def group_related(s, now):
     }
     for (name, v, ch), ref in batch.items():
         child = batch.get((pairs.get(name), v, ch))
-        if child:
+        if child and not any(
+            s["jobs"][key].get("status") == "RETRY_PENDING" for key in (ref, child)
+        ):
             s["jobs"][ref]["wrapper"] = child
             s["jobs"][child]["upstream"] = ref
             s["outbox"].pop(child, None)

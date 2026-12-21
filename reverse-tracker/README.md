@@ -58,3 +58,17 @@ Comparison uses JSON paths, source lines and declaration context, selected JavaS
 The state machine checkpoints whole jobs and Telegram uploads. Interrupted inspection restarts from the artifact. Identical consecutive bytes can reuse the same channel baseline. Cross-source fingerprints cover top findings only. No universal cross-product deduplication, complete AST or semantic schema comparison, daily health digest, or independent heartbeat service is provided. Large reports may exceed the 600 MB compressed retrieval guard. The ledger retains release history and needs periodic size review.
 
 Review [Actions limits](https://docs.github.com/en/actions/reference/limits) and [GitHub additional product terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) before enabling continuous dispatch. A minute cadence is about 1440 checker runs per day in addition to Fast Signals. Standard Ubuntu runners on a public repository remain subject to fair use, concurrency limits and storage policy. GitHub can restrict excessive use. Neither a precise start time nor unlimited capacity is guaranteed. Account-specific billing, branch rules, effective retention, runner capacity and secrets require administrator verification.
+
+## Early sightings and live releases
+
+The 53 primary feeds remain authoritative for analysis. [publications.py](publications.py) also watches 12 public GitHub tag feeds. For the exact URL, append `/tags.atom` to each GitHub repository URL in TAGS. Claude Code, Antigravity and both Devin changelogs provide five additional version lists from pages the checker already reads. The first read of each list is silent. The checker matches explicit version headings, publisher repositories and tag prefixes. It never treats a document hash as a software version.
+
+| Telegram status | Evidence and behavior |
+| --- | --- |
+| 🟡 EARLY VERSION DETECTED | A new tag, version heading, incomplete platform manifest or published listing appeared before download confirmation. The alert is deduplicated by product and version. An alpha or beta channel can itself be live. |
+| 🟢 LIVE RELEASE | The exact version's distribution URL returned recognizable file bytes. The checker requests bytes 0–15 and compares the advertised size where possible. It sends a separate message and queues analysis. Full integrity checks still run in the worker. |
+| Completed report | The bot edits the live message with findings and coverage. The existing two-file and confidence rules still apply. |
+
+If the first observation is already downloadable, only the live alert is needed. If a tag never ships, it cannot trigger a release or advance a baseline. Untagged documentation and release notes keep separate labels. The Chrome update URL can return a previous build, so Chrome's live confirmation waits for a matching manifest in a successful worker report.
+
+Only new or pending distributions get a download probe. For an early listing with a missing download, the checker retries on approximately each minute dispatch for the first 60 checks, then at five-minute intervals up to 84 checks, respecting longer server retry times. An exhausted entry needs review. A tag-only sighting without a release job continues to rely on normal polling. There is no guarantee that a vendor will expose an early signal. The tracker uses public vendor URLs, including documented distribution manifests and release storage links, without listing cloud buckets.
