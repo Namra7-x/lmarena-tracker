@@ -11435,14 +11435,16 @@
    "status": "COMPLETED"
   },
   "a895588c51ec3d5d869fa2241a289679": {
-   "error": "HTTP 404",
+   "claimed": 1797877269,
    "initial": false,
    "lane": "Claude Code npm@next",
+   "lease": 1797879669,
+   "live_at": 1797877269,
    "name": "Claude Code npm",
    "order": 1,
+   "owner": "50868120885-1",
    "previous": "",
    "publication_checks": 4,
-   "retry": 1797877252,
    "row": {
     "build": "",
     "channel": "next",
@@ -11453,7 +11455,8 @@
     "version": "2.1.354"
    },
    "seen": 1797877028,
-   "status": "RETRY_PENDING"
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "aa7aa02821225fb1b9c7e006b4110f4b": {
    "claimed": 1797833518,
@@ -13163,7 +13166,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "a895588c51ec3d5d869fa2241a289679": {
+   "name": "Claude Code npm",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
