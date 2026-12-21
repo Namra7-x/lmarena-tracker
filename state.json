@@ -29,10 +29,10 @@
   "Codex CLI@stable": "a0b16a05e0cff73152c6a95a3607dc4a",
   "Codex Desktop@stable": "61e4af2786167efca698b0cf55a1c0f9",
   "Codex Python@stable": "e81ce0e986c61acf47699897e93380eb",
-  "Codex TS@alpha": "13d428cff81051cd504c2d1e0c7296c5",
+  "Codex TS@alpha": "c48d84bf62327e5bc75ba0f1f771eb75",
   "Codex TS@stable": "cbdf847bc4b380a510ee509adbe747f9",
   "Codex VS Code@stable": "3aa769892f028278742857d4a2be7447",
-  "Codex npm@alpha": "52603f2b99c60ece724bf4b42bbe5a0e",
+  "Codex npm@alpha": "ab990f18c9e301ee2c6056ff4cd87ee6",
   "Codex npm@beta": "2d0a068318d29525b46581221563fefd",
   "Codex npm@native": "153a9d1b4c948f86bac7c019f2219029",
   "Codex npm@stable": "aa7aa02821225fb1b9c7e006b4110f4b",
@@ -10477,14 +10477,48 @@
   },
   "ab990f18c9e301ee2c6056ff4cd87ee6": {
    "claimed": 1797849309,
+   "completed": 1797849357,
    "initial": false,
    "lane": "Codex npm@alpha",
-   "lease": 1797851709,
    "message": 1761,
    "name": "Codex npm",
    "order": 2,
-   "owner": "50781607358-1",
    "previous": "0.180.0-alpha.15",
+   "result": {
+    "artifact": 17429301318,
+    "bytes": 4967,
+    "counts": {
+     "MODIFIED": 1,
+     "UNCHANGED": 267,
+     "UNKNOWN": 1
+    },
+    "download": 0.22,
+    "expires": "2027-03-21T10:35:03Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.01,
+    "integrity": "4577d348f3fabbb3e8c06cb0e78f88cd9b8a3272eca15dc2eac634cd512aecbe959c2f523e02053d56af5b94ec4c309d4778d8ccf2cce696659ec9436837605b",
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.180.0-alpha.15",
+    "restored": false,
+    "run": "50781607358",
+    "seconds": 0.24,
+    "sha256": "67236c3382069255599e56daf349aff74e197e040b9ab8fab0f4e64792ac565a",
+    "stats": {
+     "expanded": 13769,
+     "members": 3,
+     "records": 341,
+     "redacted": 8,
+     "structured": 1,
+     "text": 2,
+     "unique": 268
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -10496,7 +10530,7 @@
    },
    "seen": 1797849309,
    "slot": "sdk1",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "b04159f6dfefcdf61f30f430e87e0897": {
    "claimed": 1797849194,
@@ -11111,14 +11145,51 @@
   },
   "c48d84bf62327e5bc75ba0f1f771eb75": {
    "claimed": 1797849298,
+   "completed": 1797849357,
    "initial": false,
    "lane": "Codex TS@alpha",
-   "lease": 1797851698,
    "message": 1760,
    "name": "Codex TS",
    "order": 0,
-   "owner": "50781581775-1",
    "previous": "0.180.0-alpha.15",
+   "result": {
+    "artifact": 17429840186,
+    "bytes": 22365,
+    "counts": {
+     "DEPENDENCIES": 1,
+     "MODIFIED": 2,
+     "UNCHANGED": 836,
+     "UNKNOWN": 1
+    },
+    "download": 0.23,
+    "expires": "2027-03-21T10:34:54Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.02,
+    "integrity": "f103597d4827fa086eaabea5b7ea23fd7c3b0495c0ef40fe0f106f0d5314a69539ec68c759a5e866156d75f25e0b55064c8db46d7132588857ef171b603c4d36",
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "DEPENDENCIES": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.180.0-alpha.15",
+    "restored": false,
+    "run": "50781581775",
+    "seconds": 0.27,
+    "sha256": "105d5d679c2e9d88c86e99a11a8ff09df3d1ee1a22bd26d2f27c4023726afe10",
+    "stats": {
+     "expanded": 84763,
+     "members": 6,
+     "records": 1039,
+     "redacted": 3,
+     "structured": 1,
+     "text": 3,
+     "unique": 838,
+     "unsupported": 2
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -11130,7 +11201,7 @@
    },
    "seen": 1797849298,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "c8e61744bc1055b9b9e2d2ff4961d499": {
    "claimed": 1797832978,
@@ -11882,5 +11953,14 @@
   }
  },
  "matches": {},
- "outbox": {}
+ "outbox": {
+  "ab990f18c9e301ee2c6056ff4cd87ee6": {
+   "name": "Codex npm",
+   "phase": "final"
+  },
+  "c48d84bf62327e5bc75ba0f1f771eb75": {
+   "name": "Codex TS",
+   "phase": "final"
+  }
+ }
 }
