@@ -14,7 +14,7 @@
   "App Server Requests@stable": "a79b3d41d87535605e639ba8d82dede0",
   "CLI Changelog@stable": "c8e61744bc1055b9b9e2d2ff4961d499",
   "ChatGPT Classic@stable": "637246487dd03a6193815802afaf2280",
-  "Claude Agent Python@stable": "692da864c73ee44eec513a00b86f9c96",
+  "Claude Agent Python@stable": "b5f4f28e9564e7d0ebdff12e7d01c92e",
   "Claude Agent TS@next": "8d82481907d0639bb770f7ae7ac0871d",
   "Claude Agent TS@stable": "b6442a52641cba1e5e11f8d14ef06d91",
   "Claude Chrome@stable": "88acd5c6fc1599b8b69a79d0cb2264e7",
@@ -839,9 +839,9 @@
    }
   },
   "Claude Agent Python": {
-   "etag": "\"dydzDnzIBps/9jk2HN7shg\"",
+   "etag": "\"q8jlw/YwOehVYu/a0hfc/w\"",
    "heads": {
-    "stable": "0.2.201@"
+    "stable": "0.2.200@"
    },
    "reconciled": 1797884349,
    "removed": [],
@@ -8137,6 +8137,12 @@
     "stable",
     "0.2.200@",
     "0.2.201@"
+   ],
+   [
+    1797884408,
+    "stable",
+    "0.2.201@",
+    "0.2.200@"
    ]
   ],
   "Claude Agent TS": [
@@ -12591,15 +12597,84 @@
   },
   "b5f4f28e9564e7d0ebdff12e7d01c92e": {
    "claimed": 1797884349,
+   "completed": 1797884408,
    "initial": false,
    "lane": "Claude Agent Python@stable",
-   "lease": 1797886749,
    "live_at": 1797884349,
    "message": 1211,
    "name": "Claude Agent Python",
    "order": 147,
-   "owner": "50890142412-1",
    "previous": "0.2.200",
+   "result": {
+    "artifact": 17476052325,
+    "bytes": 152669875,
+    "counts": {
+     "ADDED": 18131,
+     "COUNT_CHANGED": 2708,
+     "DEPENDENCIES": 113,
+     "FEATURES": 55,
+     "FLAGS": 773,
+     "MODELS": 764,
+     "REMOVED": 17527,
+     "RPC": 38,
+     "SETTINGS": 1048,
+     "TOOLS": 1368,
+     "UNCHANGED": 217019,
+     "UNKNOWN": 34207
+    },
+    "download": 1.0,
+    "expires": "2027-03-21T20:19:04Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 9.71,
+    "integrity": "641b807215fa4023b636ff1292f6d122a081af212d371e2d6b2cf7030213e869",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17477295040,
+      "COVERAGE": 17475368498,
+      "DEPENDENCIES": 17476366758,
+      "FEATURES": 17476731129,
+      "FLAGS": 17474924204,
+      "MODELS": 17477090397,
+      "REMOVED": 17475483123,
+      "RPC": 17475059039,
+      "SETTINGS": 17476052340,
+      "TOOLS": 17477000679,
+      "UNKNOWN": 17475188776
+     },
+     "run": 50890142412
+    },
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "DEPENDENCIES": 1,
+     "FEATURES": 1,
+     "FLAGS": 1,
+     "MODELS": 1,
+     "REMOVED": 1,
+     "RPC": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.2.200",
+    "restored": false,
+    "run": "50890142412",
+    "seconds": 16.64,
+    "sha256": "641b807215fa4023b636ff1292f6d122a081af212d371e2d6b2cf7030213e869",
+    "stats": {
+     "expanded": 318754174,
+     "members": 36,
+     "native": 1,
+     "oversized": 1,
+     "records": 523172,
+     "redacted": 265,
+     "text": 28,
+     "unique": 237858,
+     "unsupported": 7
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -12611,7 +12686,7 @@
    },
    "seen": 1797884349,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "b6442a52641cba1e5e11f8d14ef06d91": {
    "claimed": 1797833281,
@@ -12825,8 +12900,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.180.0-alpha.18",
-   "publication_checks": 41,
-   "retry": 1797884394,
+   "publication_checks": 42,
+   "retry": 1797884453,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -14374,7 +14449,12 @@
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "b5f4f28e9564e7d0ebdff12e7d01c92e": {
+   "name": "Claude Agent Python",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
@@ -14461,7 +14541,6 @@
   },
   "Claude Agent Python": {
    "https://github.com/anthropics/claude-agent-sdk-python/tags.atom": [
-    "0.2.189",
     "0.2.190",
     "0.2.191",
     "0.2.192",
@@ -14470,7 +14549,8 @@
     "0.2.197",
     "0.2.198",
     "0.2.199",
-    "0.2.200"
+    "0.2.200",
+    "0.2.201"
    ]
   },
   "Claude Agent TS": {
