@@ -25,6 +25,7 @@
   "Claude Code npm@stable": "b76993321cb4b046e313855fa51c346d",
   "Claude Desktop@stable": "1619da4d922e1cd1e8e9638b21ea05ed",
   "Claude MCP@stable": "d51379c910031b9af4644e969a006bcf",
+  "Codex CLI@alpha": "507ac94b053131ddabee331474efaec1",
   "Codex CLI@stable": "a0b16a05e0cff73152c6a95a3607dc4a",
   "Codex Desktop@stable": "61e4af2786167efca698b0cf55a1c0f9",
   "Codex Python@stable": "e81ce0e986c61acf47699897e93380eb",
@@ -7992,7 +7993,8 @@
  "initialized": [
   "anthropic",
   "devin",
-  "google"
+  "google",
+  "openai"
  ],
  "jobs": {
   "039dfc6bbcde97a1aa7867995a3691bc": {
@@ -9243,15 +9245,42 @@
   },
   "507ac94b053131ddabee331474efaec1": {
    "claimed": 1797835561,
+   "completed": 1797835618,
    "error": "lease expired",
    "failures": 1,
    "initial": true,
    "lane": "Codex CLI@alpha",
-   "lease": 1797837961,
    "name": "Codex CLI",
    "order": 44,
-   "owner": "50745560682-1",
    "previous": "",
+   "result": {
+    "artifact": 17413423592,
+    "bytes": 128186989,
+    "counts": {},
+    "download": 2.69,
+    "expires": "2027-03-21T06:45:53Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 4.59,
+    "integrity": "015b76e4c14e05a74652e3818304a2cdca9c518e91b43499f3c4c6daef48e093",
+    "parts": {
+     "COVERAGE": 1
+    },
+    "previous": "",
+    "restored": false,
+    "run": "50745560682",
+    "seconds": 7.55,
+    "sha256": "015b76e4c14e05a74652e3818304a2cdca9c518e91b43499f3c4c6daef48e093",
+    "stats": {
+     "expanded": 320084664,
+     "members": 1,
+     "native": 1,
+     "records": 523256,
+     "redacted": 96,
+     "unique": 81422
+    },
+    "top": []
+   },
    "retry": 1797835505,
    "row": {
     "build": "",
@@ -9264,7 +9293,7 @@
    },
    "seen": 1797832876,
    "slot": "native0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "51921c2dfea3aa45a1a919701d12e4aa": {
    "claimed": 1797832876,
@@ -11702,5 +11731,10 @@
   }
  },
  "matches": {},
- "outbox": {}
+ "outbox": {
+  "init-openai": {
+   "name": "Codex CLI",
+   "text": "OPENAI \u2022 21/21 baselines validated. 0 sources unavailable."
+  }
+ }
 }
