@@ -6,6 +6,7 @@
   "Anthropic TS@stable": "29797cccc099b382cb9b23ec15aeb25e",
   "Antigravity CLI@stable": "a258f959ddee90b8f63f4db2ec4ebbbb",
   "Antigravity Changelog@stable": "191d49f16208ddcc13cc0aa6d5dca400",
+  "Antigravity Desktop@stable": "b5017bab779b241e45c6cc00c7749ba3",
   "Antigravity Python@stable": "33a26bb561a8e9a097020d2368034447",
   "App Server JSON@stable": "fe1dbe3abd4260848a71fe0e0411b7d6",
   "App Server Notifications@stable": "5b7dee2471bebd11094440fdbea9d657",
@@ -25,6 +26,7 @@
   "Claude Desktop@stable": "1619da4d922e1cd1e8e9638b21ea05ed",
   "Claude MCP@stable": "d51379c910031b9af4644e969a006bcf",
   "Codex CLI@stable": "a0b16a05e0cff73152c6a95a3607dc4a",
+  "Codex Desktop@stable": "61e4af2786167efca698b0cf55a1c0f9",
   "Codex Python@stable": "e81ce0e986c61acf47699897e93380eb",
   "Codex TS@alpha": "b2535c2b86dfd905a43930d9245dfdcc",
   "Codex TS@stable": "cbdf847bc4b380a510ee509adbe747f9",
@@ -7970,7 +7972,8 @@
  "history": {},
  "initialized": [
   "anthropic",
-  "devin"
+  "devin",
+  "google"
  ],
  "jobs": {
   "039dfc6bbcde97a1aa7867995a3691bc": {
@@ -9372,13 +9375,46 @@
   },
   "61e4af2786167efca698b0cf55a1c0f9": {
    "claimed": 1797833638,
+   "completed": 1797833820,
    "initial": true,
    "lane": "Codex Desktop@stable",
-   "lease": 1797836038,
    "name": "Codex Desktop",
    "order": 9,
-   "owner": "50741250670-1",
    "previous": "",
+   "result": {
+    "artifact": 17412152542,
+    "bytes": 746238987,
+    "counts": {},
+    "download": 1.89,
+    "expires": "2027-03-21T06:13:52Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 92.23,
+    "integrity": "",
+    "parts": {
+     "COVERAGE": 1
+    },
+    "previous": "",
+    "restored": false,
+    "run": "50741250670",
+    "seconds": 110.0,
+    "sha256": "a2afcb283cd841ed70979664b9de7d114f62f70d920076f7cd447fbfcc12b6a8",
+    "stats": {
+     "expanded": 1958052364,
+     "links": 1118,
+     "members": 14749,
+     "minified_lines": 8550,
+     "native": 23,
+     "oversized": 142,
+     "records": 6323453,
+     "redacted": 3915,
+     "structured": 387,
+     "text": 13070,
+     "unique": 4113465,
+     "unsupported": 6175
+    },
+    "top": []
+   },
    "row": {
     "build": "45005",
     "channel": "stable",
@@ -9390,7 +9426,7 @@
    },
    "seen": 1797832802,
    "slot": "desktop1",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "637246487dd03a6193815802afaf2280": {
    "claimed": 1797833459,
@@ -10410,13 +10446,46 @@
   },
   "b5017bab779b241e45c6cc00c7749ba3": {
    "claimed": 1797833759,
+   "completed": 1797833820,
    "initial": true,
    "lane": "Antigravity Desktop@stable",
-   "lease": 1797836159,
    "name": "Antigravity Desktop",
    "order": 64,
-   "owner": "50741520056-1",
    "previous": "",
+   "result": {
+    "artifact": 17411429660,
+    "bytes": 258847490,
+    "counts": {},
+    "download": 1.12,
+    "expires": "2027-03-21T06:15:54Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 2.45,
+    "integrity": "",
+    "parts": {
+     "COVERAGE": 1
+    },
+    "previous": "",
+    "restored": false,
+    "run": "50741520056",
+    "seconds": 4.08,
+    "sha256": "b09381027574fc6a62a7fe1c4ea626007212fbe8084797116469e3c7701f1f58",
+    "stats": {
+     "expanded": 15343061,
+     "image_entries_unselected": 1022,
+     "links": 378,
+     "members": 767,
+     "minified_lines": 15,
+     "records": 170679,
+     "redacted": 32,
+     "selective_images": 1,
+     "structured": 25,
+     "text": 739,
+     "unique": 123749,
+     "unsupported": 75
+    },
+    "top": []
+   },
    "row": {
     "build": "6194469217894400",
     "channel": "stable",
@@ -10427,7 +10496,7 @@
    },
    "seen": 1797832802,
    "slot": "desktop0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "b6442a52641cba1e5e11f8d14ef06d91": {
    "claimed": 1797833281,
@@ -11494,5 +11563,10 @@
   }
  },
  "matches": {},
- "outbox": {}
+ "outbox": {
+  "init-google": {
+   "name": "Antigravity CLI",
+   "text": "GOOGLE \u2022 23/23 baselines validated. 0 sources unavailable."
+  }
+ }
 }
