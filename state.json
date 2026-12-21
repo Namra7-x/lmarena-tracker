@@ -10,11 +10,13 @@
   "App Server Protocol@stable": "3bd6a23bd05ea9183ee4f5f18f322abc",
   "App Server Requests@stable": "a79b3d41d87535605e639ba8d82dede0",
   "CLI Changelog@stable": "c8e61744bc1055b9b9e2d2ff4961d499",
+  "Claude Agent Python@stable": "692da864c73ee44eec513a00b86f9c96",
   "Claude Code CLI@stable": "ce2209297cbea54318a06af2221d95f8",
   "Claude Code Changelog@stable": "d60e490d9ef203a602f94e36b38dc014",
   "Claude Code Headless@stable": "a35e16c6f0cebf889790f461c8ded7a2",
   "Claude Code VS Code@stable": "cbfa76c9d9b7acd1eae8ef482fae44f4",
   "Claude MCP@stable": "d51379c910031b9af4644e969a006bcf",
+  "Codex CLI@stable": "a0b16a05e0cff73152c6a95a3607dc4a",
   "Codex Python@stable": "e81ce0e986c61acf47699897e93380eb",
   "Codex VS Code@stable": "3aa769892f028278742857d4a2be7447",
   "Codex npm@beta": "2d0a068318d29525b46581221563fefd",
@@ -31,9 +33,12 @@
   "Gemini ACP@stable": "5af68688626d0c141d560f0b8f7807db",
   "Gemini MCP@stable": "416328361056f36021be0a553b6380a7",
   "Generative Service@stable": "4af48113534b40ed0558b256134ea1ab",
+  "Google GenAI Python@stable": "40e85556d5028fc18e28efa9ce8afbdf",
   "Google GenAI TS@next": "28dfb89ca141eb08a7210e26a7ecb3cd",
+  "Google GenAI TS@stable": "2269f3cde95b0e2486f817fb84428209",
   "Model Proto@stable": "51921c2dfea3aa45a1a919701d12e4aa",
   "Model Service@stable": "cc7bd8486c5b5686df8560da41343454",
+  "OpenAI TS@alpha": "f4457ffbc9e3a8766fb2d23cefd5ae7a",
   "OpenAI TS@next": "f99da7b24c9d9b39ced73ac5310f89ca"
  },
  "feeds": {
@@ -8048,10 +8053,13 @@
    "status": "COMPLETED"
   },
   "1619da4d922e1cd1e8e9638b21ea05ed": {
+   "claimed": 1797833281,
    "initial": true,
    "lane": "Claude Desktop@stable",
+   "lease": 1797835681,
    "name": "Claude Desktop",
    "order": 0,
+   "owner": "50740480305-1",
    "previous": "",
    "row": {
     "build": "",
@@ -8062,13 +8070,17 @@
     "version": "19.39161.4"
    },
    "seen": 1797832802,
-   "status": "QUEUED"
+   "slot": "desktop0",
+   "status": "CLAIMED"
   },
   "16bf1ad74dbadb8c151c52d779d830cf": {
+   "claimed": 1797833281,
    "initial": true,
    "lane": "OpenAI TS@beta",
+   "lease": 1797835681,
    "name": "OpenAI TS",
    "order": 242,
+   "owner": "50740480305-1",
    "previous": "",
    "row": {
     "build": "",
@@ -8081,7 +8093,8 @@
     "version": "5.0.0-beta.0"
    },
    "seen": 1797832802,
-   "status": "QUEUED"
+   "slot": "sdk1",
+   "status": "CLAIMED"
   },
   "191d49f16208ddcc13cc0aa6d5dca400": {
    "claimed": 1797832860,
@@ -8180,10 +8193,13 @@
    "status": "COMPLETED"
   },
   "2057791103b4f7068277df11799aae1a": {
+   "claimed": 1797833281,
    "initial": true,
    "lane": "Anthropic Python@stable",
+   "lease": 1797835681,
    "name": "Anthropic Python",
    "order": 253,
+   "owner": "50740480305-1",
    "previous": "",
    "row": {
     "build": "",
@@ -8195,17 +8211,48 @@
     "version": "2.23.0"
    },
    "seen": 1797832802,
-   "status": "QUEUED"
+   "slot": "sdk2",
+   "status": "CLAIMED"
   },
   "2269f3cde95b0e2486f817fb84428209": {
    "claimed": 1797833218,
+   "completed": 1797833281,
    "initial": true,
    "lane": "Google GenAI TS@stable",
-   "lease": 1797835618,
    "name": "Google GenAI TS",
    "order": 124,
-   "owner": "50740348335-1",
    "previous": "",
+   "result": {
+    "artifact": 17411767823,
+    "bytes": 2065922,
+    "counts": {},
+    "download": 0.29,
+    "expires": "2027-03-21T06:06:54Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 2.86,
+    "integrity": "ab747a6f644eb0bd8d053f8926463019d2cf82b768cd4f495fba995c17e3c0a597e8cebeccb23b3f7edeb71adb47d1081cea3d511d3e915cab22b3d4abfbe2ae",
+    "parts": {
+     "COVERAGE": 1
+    },
+    "previous": "",
+    "restored": false,
+    "run": "50740348335",
+    "seconds": 3.62,
+    "sha256": "27ee1533ef4567a04e7c4e9225a6040ca824ba91668f208c5eef2e438cc02d61",
+    "stats": {
+     "expanded": 13982460,
+     "members": 25,
+     "minified_lines": 3,
+     "records": 260914,
+     "redacted": 148,
+     "structured": 3,
+     "text": 15,
+     "unique": 115395,
+     "unsupported": 7
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -8218,7 +8265,7 @@
    },
    "seen": 1797832802,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "263048031bbc007126338e8b93623f8e": {
    "claimed": 1797832860,
@@ -8322,10 +8369,13 @@
    "status": "COMPLETED"
   },
   "29797cccc099b382cb9b23ec15aeb25e": {
+   "claimed": 1797833281,
    "initial": true,
    "lane": "Anthropic TS@stable",
+   "lease": 1797835681,
    "name": "Anthropic TS",
    "order": 241,
+   "owner": "50740480305-1",
    "previous": "",
    "row": {
     "build": "",
@@ -8338,7 +8388,8 @@
     "version": "1.23.0"
    },
    "seen": 1797832802,
-   "status": "QUEUED"
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "2d0a068318d29525b46581221563fefd": {
    "claimed": 1797833099,
@@ -8567,13 +8618,41 @@
   },
   "40e85556d5028fc18e28efa9ce8afbdf": {
    "claimed": 1797833218,
+   "completed": 1797833281,
    "initial": true,
    "lane": "Google GenAI Python@stable",
-   "lease": 1797835618,
    "name": "Google GenAI Python",
    "order": 136,
-   "owner": "50740348335-1",
    "previous": "",
+   "result": {
+    "artifact": 17411849122,
+    "bytes": 1581887,
+    "counts": {},
+    "download": 0.03,
+    "expires": "2027-03-21T06:06:54Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 1.78,
+    "integrity": "5e4568139b26829212b5925462a3d3d17d76f68958289b44575a9c80fb01103c",
+    "parts": {
+     "COVERAGE": 1
+    },
+    "previous": "",
+    "restored": false,
+    "run": "50740348335",
+    "seconds": 2.11,
+    "sha256": "5e4568139b26829212b5925462a3d3d17d76f68958289b44575a9c80fb01103c",
+    "stats": {
+     "expanded": 7321222,
+     "members": 736,
+     "records": 182298,
+     "redacted": 420,
+     "text": 730,
+     "unique": 104911,
+     "unsupported": 6
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -8585,7 +8664,7 @@
    },
    "seen": 1797832802,
    "slot": "sdk1",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "416328361056f36021be0a553b6380a7": {
    "claimed": 1797832860,
@@ -8986,13 +9065,43 @@
   },
   "692da864c73ee44eec513a00b86f9c96": {
    "claimed": 1797833218,
+   "completed": 1797833281,
    "initial": true,
    "lane": "Claude Agent Python@stable",
-   "lease": 1797835618,
    "name": "Claude Agent Python",
    "order": 146,
-   "owner": "50740348335-1",
    "previous": "",
+   "result": {
+    "artifact": 17412186349,
+    "bytes": 151627763,
+    "counts": {},
+    "download": 1.2,
+    "expires": "2027-03-21T06:06:54Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 9.68,
+    "integrity": "c3ac4d729f1655200d5612c9aa9b45f60c17793e25c2fd39cbe4094edbaa04bf",
+    "parts": {
+     "COVERAGE": 1
+    },
+    "previous": "",
+    "restored": false,
+    "run": "50740348335",
+    "seconds": 12.05,
+    "sha256": "c3ac4d729f1655200d5612c9aa9b45f60c17793e25c2fd39cbe4094edbaa04bf",
+    "stats": {
+     "expanded": 316723198,
+     "members": 36,
+     "native": 1,
+     "oversized": 1,
+     "records": 521042,
+     "redacted": 264,
+     "text": 28,
+     "unique": 237254,
+     "unsupported": 7
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -9004,7 +9113,7 @@
    },
    "seen": 1797832802,
    "slot": "sdk2",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "6bab6ad886e41c2b4e4e5c865d8f3163": {
    "initial": true,
@@ -9249,13 +9358,40 @@
   },
   "a0b16a05e0cff73152c6a95a3607dc4a": {
    "claimed": 1797833218,
+   "completed": 1797833281,
    "initial": true,
    "lane": "Codex CLI@stable",
-   "lease": 1797835618,
    "name": "Codex CLI",
    "order": 32,
-   "owner": "50740348335-1",
    "previous": "",
+   "result": {
+    "artifact": 17412605213,
+    "bytes": 125716598,
+    "counts": {},
+    "download": 0.73,
+    "expires": "2027-03-21T06:06:54Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 5.78,
+    "integrity": "8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74",
+    "parts": {
+     "COVERAGE": 1
+    },
+    "previous": "",
+    "restored": false,
+    "run": "50740348335",
+    "seconds": 6.86,
+    "sha256": "8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74",
+    "stats": {
+     "expanded": 313966136,
+     "members": 1,
+     "native": 1,
+     "records": 513804,
+     "redacted": 93,
+     "unique": 80927
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -9268,7 +9404,7 @@
    },
    "seen": 1797832876,
    "slot": "native0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "a258f959ddee90b8f63f4db2ec4ebbbb": {
    "claimed": 1797833158,
@@ -9560,10 +9696,13 @@
    "status": "QUEUED"
   },
   "b6442a52641cba1e5e11f8d14ef06d91": {
+   "claimed": 1797833281,
    "initial": true,
    "lane": "Claude Agent TS@stable",
+   "lease": 1797835681,
    "name": "Claude Agent TS",
    "order": 368,
+   "owner": "50740480305-1",
    "previous": "",
    "row": {
     "build": "",
@@ -9576,7 +9715,8 @@
     "version": "0.3.353"
    },
    "seen": 1797832802,
-   "status": "QUEUED"
+   "slot": "sdk3",
+   "status": "CLAIMED"
   },
   "b76993321cb4b046e313855fa51c346d": {
    "initial": true,
@@ -10209,13 +10349,44 @@
   },
   "f4457ffbc9e3a8766fb2d23cefd5ae7a": {
    "claimed": 1797833218,
+   "completed": 1797833281,
    "initial": true,
    "lane": "OpenAI TS@alpha",
-   "lease": 1797835618,
    "name": "OpenAI TS",
    "order": 218,
-   "owner": "50740348335-1",
    "previous": "",
+   "result": {
+    "artifact": 17411827639,
+    "bytes": 534500,
+    "counts": {},
+    "download": 0.19,
+    "expires": "2027-03-21T06:06:54Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.65,
+    "integrity": "b1fc4ba5441e3c6b77151440a610d6db60397ddc3f1d8183fe8e87946827188f43886a7c3b181627e5a4cdef6b81083235e6c2deab85de9f18f2049902dc714b",
+    "parts": {
+     "COVERAGE": 1
+    },
+    "previous": "",
+    "restored": false,
+    "run": "50740348335",
+    "seconds": 0.98,
+    "sha256": "26bb2754e32ceb123510585a6252b2ad3b7b032df4a6b2684701933ac803855b",
+    "stats": {
+     "expanded": 3371037,
+     "links": 47,
+     "members": 1125,
+     "records": 48430,
+     "redacted": 27,
+     "structured": 1,
+     "text": 509,
+     "text_fallback": 1,
+     "unique": 32085,
+     "unsupported": 615
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -10228,7 +10399,7 @@
    },
    "seen": 1797832802,
    "slot": "sdk3",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "f99da7b24c9d9b39ced73ac5310f89ca": {
    "claimed": 1797833158,
