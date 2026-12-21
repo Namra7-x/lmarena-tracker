@@ -10,7 +10,7 @@
   "Antigravity Python@stable": "33a26bb561a8e9a097020d2368034447",
   "App Server JSON@stable": "fe6c78c3ac60e9cbcb0ca6d716367303",
   "App Server Notifications@stable": "5b7dee2471bebd11094440fdbea9d657",
-  "App Server Protocol@stable": "3bd6a23bd05ea9183ee4f5f18f322abc",
+  "App Server Protocol@stable": "ce8d092c17093dd019759fc872e3d985",
   "App Server Requests@stable": "a79b3d41d87535605e639ba8d82dede0",
   "CLI Changelog@stable": "c8e61744bc1055b9b9e2d2ff4961d499",
   "ChatGPT Classic@stable": "637246487dd03a6193815802afaf2280",
@@ -771,9 +771,9 @@
    }
   },
   "App Server Protocol": {
-   "etag": "\"5010dde541c32feb9ca9bd6578421ee8b5d7372db8bc0983bb34bafcc49d168e\"",
+   "etag": "\"d1ca19abb496c06b1888d9235aba41c13c40bf2eb42a8a39b19f3ca6322dac28\"",
    "heads": {
-    "stable": "6cd3654eba916350ccc8@"
+    "stable": "033c3e056a9b1d5e9f72@"
    },
    "seen": {
     "033c3e056a9b1d5e9f72@": "",
@@ -8062,6 +8062,12 @@
     "stable",
     "033c3e056a9b1d5e9f72@",
     "6cd3654eba916350ccc8@"
+   ],
+   [
+    1797877753,
+    "stable",
+    "6cd3654eba916350ccc8@",
+    "033c3e056a9b1d5e9f72@"
    ]
   ],
   "Claude Code VS Code": [
@@ -12546,14 +12552,57 @@
   },
   "ce8d092c17093dd019759fc872e3d985": {
    "claimed": 1797877694,
+   "completed": 1797877753,
    "initial": false,
    "lane": "App Server Protocol@stable",
-   "lease": 1797880094,
    "message": 1795,
    "name": "App Server Protocol",
    "order": 0,
-   "owner": "50869425141-1",
    "previous": "033c3e056a9b1d5e9f72",
+   "result": {
+    "artifact": 17467606651,
+    "bytes": 93041,
+    "counts": {
+     "ADDED": 2,
+     "FLAGS": 1,
+     "UNCHANGED": 1228,
+     "UNKNOWN": 1
+    },
+    "download": 0.05,
+    "expires": "2027-03-21T18:28:04Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.02,
+    "integrity": "",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17468215256,
+      "COVERAGE": 17467851926,
+      "FLAGS": 17467014344,
+      "UNKNOWN": 17466919407
+     },
+     "run": 50869425141
+    },
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "FLAGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "033c3e056a9b1d5e9f72",
+    "restored": false,
+    "run": "50869425141",
+    "seconds": 0.09,
+    "sha256": "6cd3654eba916350ccc873753321008fc00b06c526c8ccd0f028c9a71ecf8c39",
+    "stats": {
+     "expanded": 93041,
+     "members": 1,
+     "records": 1277,
+     "text": 1,
+     "unique": 1230
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -12564,7 +12613,7 @@
    },
    "seen": 1797877694,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "d51379c910031b9af4644e969a006bcf": {
    "claimed": 1797832802,
@@ -13316,7 +13365,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "ce8d092c17093dd019759fc872e3d985": {
+   "name": "App Server Protocol",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
