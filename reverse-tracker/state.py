@@ -234,7 +234,7 @@ def initialization(s):
         s.setdefault("initialized", []).append(lab)
 
 
-def schedule(state, now, owner):
+def schedule(state, now, owner, asset_lookup=None):
     jobs = state["jobs"]
     busy = set()
     slots = set()
@@ -295,6 +295,27 @@ def schedule(state, now, owner):
         )
         if not slot:
             continue
+        if asset_lookup and SOURCES[j["name"]]["kind"] == "codex":
+            asset, reason = asset_lookup(j["row"]["tag"])
+            if not asset:
+                waits = j.get("publication_checks", 0) + 1
+                j.update(
+                    publication_checks=waits,
+                    status="RETRY_PENDING",
+                    error=reason,
+                    retry=now + min(300, 60 * 2 ** min(waits - 1, 3)),
+                )
+                print("Codex release deferred", reason, "check", waits)
+                if waits >= 30:
+                    j.update(status="FAILED", dead=True)
+                    if j["initial"]:
+                        alert(state, "error" + ref, j["name"], reason)
+                    else:
+                        state["outbox"][ref] = {"name": j["name"], "phase": "failed"}
+                continue
+            j["row"]["asset"] = asset
+            j.pop("error", None)
+            j.pop("retry", None)
         slots.add(slot)
         busy.add(j["lane"])
         j.update(

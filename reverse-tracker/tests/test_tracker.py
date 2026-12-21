@@ -463,3 +463,82 @@ class Workflow(unittest.TestCase):
                 result = tracker.analyze(job, root)
             self.assertTrue(result["reused"])
             parser.assert_not_called()
+
+
+class CodexPublication(unittest.TestCase):
+    tag = "rust-v1.0.0-alpha.1"
+    name = "Codex CLI"
+
+    def setUp(self):
+        self.s = state.empty()
+        row = feeds.release(self.tag[6:], feeds.SOURCES[self.name]["url"], tag=self.tag)
+        state.integrate(self.s, self.name, [row], 1)
+        self.ref = next(iter(self.s["jobs"]))
+        self.job = self.s["jobs"][self.ref]
+        filename = "codex-x86_64-unknown-linux-musl.tar.gz"
+        self.asset = {
+            "name": filename,
+            "size": 123,
+            "state": "uploaded",
+            "browser_download_url": f"https://github.com/openai/codex/releases/download/{self.tag}/{filename}",
+        }
+
+    def test_early_tag_and_partial_upload(self):
+        with patch(
+            "feeds.github_release",
+            side_effect=subprocess.CalledProcessError(
+                1, ["gh"], output=b'{"status":"404"}'
+            ),
+        ):
+            self.assertIsNone(feeds.codex_asset(self.tag))
+        with patch(
+            "feeds.github_release",
+            return_value={
+                "id": 7,
+                "tag_name": self.tag,
+                "assets": [{**self.asset, "state": "starter"}],
+            },
+        ):
+            self.assertIsNone(feeds.codex_asset(self.tag))
+
+    def test_no_slot_until_downloadable(self):
+        state.integrate(self.s, NAME, [release()], 1)
+        matrix = state.schedule(self.s, 1, "1-1", lambda tag: (None, "waiting"))
+        self.assertEqual(len(matrix), 1)
+        self.assertNotEqual(matrix[0]["ref"], self.ref)
+        self.assertEqual(self.job["status"], "RETRY_PENDING")
+        self.assertNotIn("owner", self.job)
+        self.assertFalse(self.s["baselines"])
+        self.assertEqual(
+            state.schedule(self.s, 20, "2-1", lambda tag: self.fail("early retry")), []
+        )
+        with patch(
+            "feeds.github_release",
+            return_value={"id": 7, "tag_name": self.tag, "assets": [self.asset]},
+        ) as api:
+            jobs = state.schedule(
+                self.s, 62, "3-1", lambda tag: (feeds.codex_asset(tag), "")
+            )
+            self.assertEqual(jobs[0]["ref"], self.ref)
+            row = copy.deepcopy(self.job["row"])
+            feeds.prepare_release(self.name, row)
+            feeds.resolve(self.name, row)
+            self.assertEqual(row["url"], self.asset["browser_download_url"])
+            api.assert_called_once()
+        self.assertEqual(state.schedule(self.s, 63, "4-1"), [])
+
+    def test_finished_worker_reclaimed(self):
+        import tracker
+
+        state.schedule(self.s, 1, "123-1")
+        with patch(
+            "tracker.gh",
+            side_effect=[
+                b'{"artifacts":[]}',
+                b'{"status":"completed","conclusion":"failure"}',
+            ],
+        ):
+            owner, result = tracker.receipts(self.s)[self.ref]
+        state.finish(self.s, self.ref, owner, result, 120)
+        self.assertEqual(self.job["status"], "RETRY_PENDING")
+        self.assertNotIn("owner", self.job)

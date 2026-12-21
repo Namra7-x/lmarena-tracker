@@ -125,9 +125,51 @@ def github_release(path):
     return json.loads(read("https://api.github.com/repos/" + path))
 
 
+def codex_asset(tag):
+    """Atom can expose a tag before the corresponding release and Linux upload."""
+    if not re.fullmatch(r"rust-v[0-9][a-zA-Z0-9.+-]*", tag):
+        raise ValueError("invalid Codex tag")
+    try:
+        data = github_release("openai/codex/releases/tags/" + quote(tag, safe=""))
+    except HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise
+    except subprocess.CalledProcessError as exc:
+        # gh returns the API JSON on stdout even on a 404.
+        if str(json.loads(exc.output or b"{}").get("status")) == "404":
+            return None
+        raise
+    if data["tag_name"] != tag or data.get("draft"):
+        raise ValueError("release mismatch")
+    for platform in ("gnu", "musl"):
+        name = f"codex-x86_64-unknown-linux-{platform}.tar.gz"
+        for item in data["assets"]:
+            if item["name"] != name or item["state"] != "uploaded" or item["size"] <= 0:
+                continue
+            url = f"https://github.com/openai/codex/releases/download/{tag}/{name}"
+            if item["browser_download_url"] != url:
+                raise ValueError("unexpected Codex asset URL")
+            checksum = (item.get("digest") or "").removeprefix("sha256:")
+            if checksum and not re.fullmatch("[a-f0-9]{64}", checksum):
+                raise ValueError("invalid digest")
+            return {
+                "url": url,
+                "size": item["size"],
+                "checksum": checksum,
+                "release_id": data["id"],
+            }
+    return None
+
+
 def prepare_release(name, row):
     source = SOURCES[name]
-    if source["kind"] in ("atom", "codex"):
+    if source["kind"] == "codex":
+        if "asset" not in row:
+            row["asset"] = codex_asset(row["tag"])
+        if not row["asset"]:
+            raise ValueError("Codex artifact unavailable")
+    elif source["kind"] == "atom":
         repo = source["url"].split("github.com/")[1].split("/releases")[0]
         row["metadata"] = github_release(
             repo + "/releases/tags/" + quote(row["tag"], safe="")
@@ -371,24 +413,16 @@ def resolve(name, row):
         if algo != "sha512":
             raise ValueError("integrity")
         row.update(url=safe(d["tarball"]), checksum=base64.b64decode(val).hex())
-    if k in ("atom", "codex"):
+    if k == "codex":
+        prepare_release(name, row)
+        row.update(row.pop("asset"))
+    if k == "atom":
         if "metadata" not in row:
             prepare_release(name, row)
         j = row.pop("metadata")
         if j["tag_name"] != row["tag"]:
             raise ValueError("release mismatch")
-        if k == "atom":
-            return ((j["name"] or j["tag_name"]) + "\n" + (j["body"] or "")).encode()
-        a = next(
-            a
-            for a in j["assets"]
-            if a["name"] == "codex-x86_64-unknown-linux-musl.tar.gz"
-        )
-        row.update(
-            url=safe(a["browser_download_url"]),
-            size=a["size"],
-            checksum=(a.get("digest") or "").removeprefix("sha256:"),
-        )
+        return ((j["name"] or j["tag_name"]) + "\n" + (j["body"] or "")).encode()
     if k == "doc":
         data = normalized(read(url))
         if digest(data)[:20] != row["version"]:

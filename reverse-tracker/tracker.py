@@ -15,10 +15,11 @@ import tempfile
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 from urllib.error import HTTPError
 
-from feeds import SOURCES, cache, discover, download, prepare_release
+from feeds import SOURCES, cache, codex_asset, discover, download, prepare_release
 from inspect_release import Inspector, clean, database
 from reports import compare, validate
 from state import (
@@ -77,12 +78,26 @@ def receipts(state):
             run = owner.split("-")[0]
             items = json.loads(gh("runs/" + run + "/artifacts"))["artifacts"]
             index = {x["name"]: x for x in items if not x["expired"]}
+            ended = None
             for ref, j in state["jobs"].items():
                 if j.get("owner") != owner:
                     continue
                 suffix = ref + "-" + owner
                 receipt = index.get("receipt-" + suffix)
                 if not receipt:
+                    # Allow time for artifact indexing, then check the exact run attempt.
+                    if time.time() - j["claimed"] >= 90:
+                        if ended is None:
+                            attempt = owner.split("-")[1]
+                            info = json.loads(gh(f"runs/{run}/attempts/{attempt}"))
+                            ended = info["status"] == "completed" and info[
+                                "conclusion"
+                            ] in ("failure", "cancelled", "timed_out")
+                        if ended:
+                            results[ref] = (
+                                owner,
+                                {"error": "worker ended without receipt"},
+                            )
                     continue
                 if receipt["size_in_bytes"] > 50000:
                     raise ValueError("large receipt")
@@ -164,11 +179,19 @@ def check(mode):
         observations = dict(zip(SOURCES, pool.map(probe, SOURCES)))
         completed = pending.result()
 
+    @lru_cache(maxsize=32)
+    def lookup(tag):
+        try:
+            return codex_asset(tag), "waiting for GitHub release or Linux artifact"
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            print("::warning::Codex metadata lookup failed", type(exc).__name__)
+            return None, "GitHub release metadata unavailable"
+
     def apply(s):
         if mode == "recover":
             for j in [*s["jobs"].values(), *s["outbox"].values()]:
                 if j.pop("dead", False):
-                    j.update(failures=0, retry=0)
+                    j.update(failures=0, retry=0, publication_checks=0)
                     if "status" in j:
                         j["status"] = "QUEUED"
         for ref, (run, result) in completed.items():
@@ -231,7 +254,7 @@ def check(mode):
                     }
         group_related(s, now)
         initialization(s)
-        matrix = schedule(s, now, owner)
+        matrix = schedule(s, now, owner, lookup)
         return matrix, any(ready(v, now) for v in s["outbox"].values())
 
     matrix, notify = transaction(apply)
