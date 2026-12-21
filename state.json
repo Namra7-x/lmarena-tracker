@@ -731,9 +731,9 @@
    }
   },
   "App Server JSON": {
-   "etag": "\"a1920adb55049bf4c3ba44c0536fe5f5b02f87e651bc1bb783adc7e3cfb7a050\"",
+   "etag": "\"47f39e8325f86451df8d6458f84e17f4037c950248b484fb52f3e0a2d21fa919\"",
    "heads": {
-    "stable": "a1643aca0d06a1e63e00@"
+    "stable": "60467931bfae85974aad@"
    },
    "seen": {
     "60467931bfae85974aad@": "",
@@ -3422,10 +3422,11 @@
   },
   "Codex VS Code": {
    "heads": {
-    "stable": "26.51215.41732@"
+    "stable": "26.5609.30741@"
    },
    "seen": {
-    "26.51215.41732@": ""
+    "26.51215.41732@": "",
+    "26.5609.30741@": ""
    }
   },
   "Codex npm": {
@@ -7999,6 +8000,12 @@
     "stable",
     "60467931bfae85974aad@",
     "a1643aca0d06a1e63e00@"
+   ],
+   [
+    1797861789,
+    "stable",
+    "a1643aca0d06a1e63e00@",
+    "60467931bfae85974aad@"
    ]
   ],
   "Codex CLI": [
@@ -8037,6 +8044,14 @@
     "0.180.0-alpha.16@"
    ]
   ],
+  "Codex VS Code": [
+   [
+    1797861789,
+    "stable",
+    "26.51215.41732@",
+    "26.5609.30741@"
+   ]
+  ],
   "Codex npm": [
    [
     1797835381,
@@ -8059,6 +8074,28 @@
   "openai"
  ],
  "jobs": {
+  "037a8fad9119f9924b2f201428ad10ac": {
+   "claimed": 1797861789,
+   "initial": false,
+   "lane": "Codex VS Code@stable",
+   "lease": 1797864189,
+   "live_at": 1797861789,
+   "name": "Codex VS Code",
+   "order": 0,
+   "owner": "50817460754-1",
+   "previous": "26.51215.41732",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/openai/vsextensions/chatgpt/26.5609.30741/vspackage?targetPlatform=linux-x64",
+    "version": "26.5609.30741"
+   },
+   "seen": 1797861789,
+   "slot": "native0",
+   "status": "CLAIMED"
+  },
   "039dfc6bbcde97a1aa7867995a3691bc": {
    "claimed": 1797833459,
    "completed": 1797833518,
@@ -9954,14 +9991,16 @@
    "status": "COMPLETED"
   },
   "6fe322f9a05b18a26359aa41a14fb9bf": {
-   "claimed": 1797861549,
+   "claimed": 1797861789,
    "error": "download or integrity ValueError",
    "failures": 1,
    "initial": false,
    "lane": "App Server JSON@stable",
+   "lease": 1797864189,
    "message": 1764,
    "name": "App Server JSON",
    "order": 0,
+   "owner": "50817460754-1",
    "previous": "a1643aca0d06a1e63e00",
    "retry": 1797861757,
    "row": {
@@ -9974,7 +10013,7 @@
    },
    "seen": 1797861549,
    "slot": "sdk0",
-   "status": "RETRY_PENDING"
+   "status": "CLAIMED"
   },
   "74315cdaf5c9d8b1564d0136c1b6d389": {
    "claimed": 1797833400,
@@ -12124,7 +12163,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "037a8fad9119f9924b2f201428ad10ac": {
+   "name": "Codex VS Code",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
