@@ -27,7 +27,7 @@
   "Claude MCP@stable": "d51379c910031b9af4644e969a006bcf",
   "Codex CLI@alpha": "b04159f6dfefcdf61f30f430e87e0897",
   "Codex CLI@stable": "a0b16a05e0cff73152c6a95a3607dc4a",
-  "Codex Desktop@stable": "61e4af2786167efca698b0cf55a1c0f9",
+  "Codex Desktop@stable": "2fdb4c0caa8b0b91e57058e361015eb8",
   "Codex Python@stable": "e81ce0e986c61acf47699897e93380eb",
   "Codex TS@alpha": "c48d84bf62327e5bc75ba0f1f771eb75",
   "Codex TS@stable": "cbdf847bc4b380a510ee509adbe747f9",
@@ -8833,15 +8833,76 @@
   },
   "2fdb4c0caa8b0b91e57058e361015eb8": {
    "claimed": 1797859989,
+   "completed": 1797860168,
    "initial": false,
    "lane": "Codex Desktop@stable",
-   "lease": 1797862389,
    "live_at": 1797859989,
    "message": 1763,
    "name": "Codex Desktop",
    "order": 9,
-   "owner": "50812062675-1",
    "previous": "26.1215.41732",
+   "result": {
+    "artifact": 17442742784,
+    "bytes": 746241968,
+    "counts": {
+     "ADDED": 94229,
+     "COUNT_CHANGED": 855,
+     "DEPENDENCIES": 180,
+     "FEATURES": 1171,
+     "FLAGS": 469,
+     "MODELS": 1031,
+     "MODIFIED": 50,
+     "POSSIBLE_RENAME": 11,
+     "REMOVED": 94160,
+     "RPC": 348,
+     "SETTINGS": 8247,
+     "TOOLS": 1761,
+     "UI": 263,
+     "UNCHANGED": 4018400,
+     "UNKNOWN": 175824
+    },
+    "download": 2.23,
+    "expires": "2027-03-21T13:33:04Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 98.69,
+    "integrity": "",
+    "parts": {
+     "ALL_CHANGES": 2,
+     "COVERAGE": 1,
+     "DEPENDENCIES": 1,
+     "FEATURES": 1,
+     "FLAGS": 1,
+     "HISTORY": 1,
+     "MODELS": 1,
+     "REMOVED": 1,
+     "RPC": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UI": 1,
+     "UNKNOWN": 2
+    },
+    "previous": "26.1215.41732",
+    "restored": false,
+    "run": "50812062675",
+    "seconds": 156.82,
+    "sha256": "84d8e11a6dace2518e60f03845df37f9f998aaef3629c532264940330c425142",
+    "stats": {
+     "expanded": 1958153574,
+     "links": 1118,
+     "members": 14749,
+     "minified_lines": 8550,
+     "native": 23,
+     "oversized": 142,
+     "records": 6323471,
+     "redacted": 3909,
+     "structured": 387,
+     "text": 13070,
+     "unique": 4113534,
+     "unsupported": 6175
+    },
+    "top": []
+   },
    "row": {
     "build": "46709",
     "channel": "stable",
@@ -8853,7 +8914,7 @@
    },
    "seen": 1797859989,
    "slot": "desktop0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "33a26bb561a8e9a097020d2368034447": {
    "claimed": 1797833099,
@@ -12022,7 +12083,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "2fdb4c0caa8b0b91e57058e361015eb8": {
+   "name": "Codex Desktop",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
