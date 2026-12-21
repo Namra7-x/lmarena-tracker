@@ -39,6 +39,7 @@
   "Devin Adaptive@stable": "d626a6fe7e578b3ffc2013469c27aba8",
   "Devin CLI@stable": "9b52bfd2db183dbc17632718025403b6",
   "Devin Commands@stable": "263048031bbc007126338e8b93623f8e",
+  "Devin Desktop@stable": "c4061afbfe5c451c648e2ca4f983e47f",
   "Devin Fusion@stable": "dcb55f1d47f0944f89cf6feb6f23f5ae",
   "Devin MCP@stable": "bd3a1cbee067c6cab89ed9056f803e1f",
   "Devin Models@stable": "df2d0b726e64f02359c04a9f834a7367",
@@ -7968,7 +7969,8 @@
  },
  "history": {},
  "initialized": [
-  "anthropic"
+  "anthropic",
+  "devin"
  ],
  "jobs": {
   "039dfc6bbcde97a1aa7867995a3691bc": {
@@ -10407,10 +10409,13 @@
    "status": "COMPLETED"
   },
   "b5017bab779b241e45c6cc00c7749ba3": {
+   "claimed": 1797833759,
    "initial": true,
    "lane": "Antigravity Desktop@stable",
+   "lease": 1797836159,
    "name": "Antigravity Desktop",
    "order": 64,
+   "owner": "50741520056-1",
    "previous": "",
    "row": {
     "build": "6194469217894400",
@@ -10421,7 +10426,8 @@
     "version": "2.42.0"
    },
    "seen": 1797832802,
-   "status": "QUEUED"
+   "slot": "desktop0",
+   "status": "CLAIMED"
   },
   "b6442a52641cba1e5e11f8d14ef06d91": {
    "claimed": 1797833281,
@@ -10684,13 +10690,48 @@
   },
   "c4061afbfe5c451c648e2ca4f983e47f": {
    "claimed": 1797833638,
+   "completed": 1797833759,
    "initial": true,
    "lane": "Devin Desktop@stable",
-   "lease": 1797836038,
    "name": "Devin Desktop",
    "order": 0,
-   "owner": "50741250670-1",
    "previous": "",
+   "result": {
+    "artifact": 17412721445,
+    "bytes": 436693445,
+    "counts": {},
+    "download": 1.85,
+    "expires": "2027-03-21T06:13:52Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 65.31,
+    "integrity": "",
+    "parts": {
+     "COVERAGE": 1
+    },
+    "previous": "",
+    "restored": false,
+    "run": "50741250670",
+    "seconds": 80.24,
+    "sha256": "eb157deeda472c3d1cd7fe1be0190be1267eeeef1b15f3f738640e8e42125d92",
+    "stats": {
+     "expanded": 582538473,
+     "image_entries_unselected": 8058,
+     "links": 50,
+     "members": 9743,
+     "minified_lines": 5243,
+     "oversized": 7,
+     "records": 3962091,
+     "redacted": 4654,
+     "selective_images": 1,
+     "structured": 635,
+     "text": 9106,
+     "text_fallback": 14,
+     "unique": 2371036,
+     "unsupported": 4676
+    },
+    "top": []
+   },
    "row": {
     "build": "42de450d5a72459c003a41cb0c267ac27fadd7ca-6313aaa7a7fcc6fbfb6fdfd897eeac00",
     "channel": "stable",
@@ -10701,7 +10742,7 @@
    },
    "seen": 1797832802,
    "slot": "desktop0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "c8e61744bc1055b9b9e2d2ff4961d499": {
    "claimed": 1797832978,
@@ -11453,5 +11494,10 @@
   }
  },
  "matches": {},
- "outbox": {}
+ "outbox": {
+  "init-devin": {
+   "name": "Devin Desktop",
+   "text": "DEVIN \u2022 12/12 baselines validated. 0 sources unavailable."
+  }
+ }
 }
