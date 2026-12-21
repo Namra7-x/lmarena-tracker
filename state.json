@@ -2026,13 +2026,14 @@
   },
   "Claude MCP": {
    "heads": {
-    "stable": "01458cd4a90e0cbe1a36@"
+    "stable": "672c45cac5f13656d0bf@"
    },
    "seen": {
     "01458cd4a90e0cbe1a36@": "",
     "1e0de769872b8d206c54@": "",
     "3dbb78e60266b974926e@": "",
-    "4bd5e349e1c6026b5ba5@": ""
+    "4bd5e349e1c6026b5ba5@": "",
+    "672c45cac5f13656d0bf@": ""
    }
   },
   "Codex CLI": {
@@ -8065,6 +8066,12 @@
     "stable",
     "4bd5e349e1c6026b5ba5@",
     "01458cd4a90e0cbe1a36@"
+   ],
+   [
+    1797869355,
+    "stable",
+    "01458cd4a90e0cbe1a36@",
+    "672c45cac5f13656d0bf@"
    ]
   ],
   "Codex CLI": [
@@ -10409,14 +10416,15 @@
   },
   "80ab4db531ce336889177c6bebb3df43": {
    "claimed": 1797869288,
+   "error": "published document changed during download",
+   "failures": 1,
    "initial": false,
    "lane": "Claude MCP@stable",
-   "lease": 1797871688,
    "message": 1162,
    "name": "Claude MCP",
    "order": 0,
-   "owner": "50842168700-1",
    "previous": "4bd5e349e1c6026b5ba5",
+   "retry": 1797869489,
    "row": {
     "build": "",
     "channel": "stable",
@@ -10427,7 +10435,7 @@
    },
    "seen": 1797869288,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "RETRY_PENDING"
   },
   "820ec196cbdfc39e9c6f16adcf67a49d": {
    "claimed": 1797833580,
@@ -12239,6 +12247,23 @@
    "slot": "sdk1",
    "status": "COMPLETED"
   },
+  "db929e9235082bba8956766e437b0755": {
+   "initial": false,
+   "lane": "Claude MCP@stable",
+   "name": "Claude MCP",
+   "order": 0,
+   "previous": "01458cd4a90e0cbe1a36",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://code.claude.com/docs/en/mcp.md",
+    "version": "672c45cac5f13656d0bf"
+   },
+   "seen": 1797869355,
+   "status": "QUEUED"
+  },
   "dcb55f1d47f0944f89cf6feb6f23f5ae": {
    "claimed": 1797833042,
    "completed": 1797833099,
@@ -12596,7 +12621,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "db929e9235082bba8956766e437b0755": {
+   "name": "Claude MCP",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
