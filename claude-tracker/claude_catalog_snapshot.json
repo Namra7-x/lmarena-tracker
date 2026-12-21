@@ -1,7 +1,7 @@
 {
-  "version": 5817,
-  "issuedAt": "2026-11-23T18:53:07Z",
-  "expiresAt": "2026-11-30T18:53:07Z",
+  "version": 8503,
+  "issuedAt": "2026-12-21T19:37:19Z",
+  "expiresAt": "2026-12-28T19:37:19Z",
   "keyId": "claude-code-release-signing-key",
   "surfaces": [
     "cc",
@@ -11,9 +11,9 @@
     "cowork"
   ],
   "surfaceDefaults": {
-    "cc": "claude-opus-5-5",
-    "ccd": "claude-opus-5-5",
-    "ccr": "claude-opus-5-5",
+    "cc": "claude-opus-5-6",
+    "ccd": "claude-opus-5-6",
+    "ccr": "claude-opus-5-6",
     "chat": "claude-sonnet-4-6",
     "cowork": "claude-sonnet-4-6"
   },
@@ -28,21 +28,21 @@
       "default": "claude-haiku-5-5"
     },
     "opus": {
-      "default": "claude-opus-5-5",
+      "default": "claude-opus-5-6",
       "per_provider": {
-        "anthropic_aws": "claude-opus-5-5",
-        "bedrock": "claude-opus-5-5",
+        "anthropic_aws": "claude-opus-5-6",
+        "bedrock": "claude-opus-5-6",
         "foundry": "claude-opus-4-6",
-        "gateway": "claude-opus-4-7",
+        "gateway": "claude-opus-5-5",
         "mantle": "claude-opus-5-5",
-        "vertex": "claude-opus-5-5"
+        "vertex": "claude-opus-5-6"
       }
     },
     "sonnet": {
-      "default": "claude-sonnet-5-5",
+      "default": "claude-sonnet-5-6",
       "per_provider": {
-        "anthropic_aws": "claude-sonnet-4-6",
-        "gateway": "claude-sonnet-4-6"
+        "anthropic_aws": "claude-sonnet-5-6",
+        "gateway": "claude-sonnet-5-5"
       }
     }
   },
@@ -480,7 +480,7 @@
         "mm_pdf",
         "web_search"
       ],
-      "fastMode": true,
+      "fastMode": false,
       "offeredOn": [
         "first_party",
         "anthropic_aws",
@@ -623,7 +623,7 @@
         "mm_pdf",
         "web_search"
       ],
-      "fastMode": true,
+      "fastMode": false,
       "offeredOn": [
         "first_party",
         "anthropic_aws",
@@ -800,6 +800,82 @@
           "max"
         ],
         "min_claude_code_version": "2.1.280",
+        "offered_on": [
+          "first_party",
+          "anthropic_aws",
+          "bedrock",
+          "vertex",
+          "foundry",
+          "mantle",
+          "gateway"
+        ]
+      }
+    },
+    "claude-opus-5-6": {
+      "id": "claude-opus-5-6",
+      "name": "Opus 5.6",
+      "shortName": "Opus",
+      "description": "For complex work and everyday tasks",
+      "family": "opus",
+      "section": "main",
+      "disabled": false,
+      "disabledReason": null,
+      "earlyAccess": false,
+      "confidential": false,
+      "voiceModel": "claude-opus-5",
+      "hardLimit": null,
+      "minClaudeCodeVersion": null,
+      "maxInputTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "effortLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "defaultEffort": "medium",
+      "capabilities": [
+        "adaptive_thinking",
+        "compass",
+        "gsuite_tools",
+        "mm_images",
+        "mm_pdf",
+        "rejects_disabled_thinking",
+        "tool_loaded_text",
+        "web_search"
+      ],
+      "fastMode": false,
+      "offeredOn": [
+        "first_party",
+        "anthropic_aws",
+        "bedrock",
+        "vertex",
+        "foundry",
+        "mantle",
+        "gateway"
+      ],
+      "surfaces": [
+        "cc",
+        "ccd",
+        "ccr",
+        "chat",
+        "cowork"
+      ],
+      "rawSpecs": {
+        "id": "claude-opus-5-6",
+        "name": "Opus 5.6",
+        "family": "opus",
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "effort_levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "min_claude_code_version": null,
         "offered_on": [
           "first_party",
           "anthropic_aws",
@@ -1004,6 +1080,82 @@
       "rawSpecs": {
         "id": "claude-sonnet-5-5",
         "name": "Sonnet 5.5",
+        "family": "sonnet",
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "effort_levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "min_claude_code_version": null,
+        "offered_on": [
+          "first_party",
+          "anthropic_aws",
+          "bedrock",
+          "vertex",
+          "foundry",
+          "mantle",
+          "gateway"
+        ]
+      }
+    },
+    "claude-sonnet-5-6": {
+      "id": "claude-sonnet-5-6",
+      "name": "Sonnet 5.6",
+      "shortName": "Sonnet",
+      "description": "Most efficient for simpler tasks",
+      "family": "sonnet",
+      "section": "main",
+      "disabled": false,
+      "disabledReason": null,
+      "earlyAccess": false,
+      "confidential": false,
+      "voiceModel": "claude-sonnet-5",
+      "hardLimit": null,
+      "minClaudeCodeVersion": null,
+      "maxInputTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "effortLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "defaultEffort": "medium",
+      "capabilities": [
+        "adaptive_thinking",
+        "compass",
+        "gsuite_tools",
+        "mm_images",
+        "mm_pdf",
+        "rejects_disabled_thinking",
+        "tool_loaded_text",
+        "web_search"
+      ],
+      "fastMode": false,
+      "offeredOn": [
+        "first_party",
+        "anthropic_aws",
+        "bedrock",
+        "vertex",
+        "foundry",
+        "mantle",
+        "gateway"
+      ],
+      "surfaces": [
+        "cc",
+        "ccd",
+        "ccr",
+        "chat",
+        "cowork"
+      ],
+      "rawSpecs": {
+        "id": "claude-sonnet-5-6",
+        "name": "Sonnet 5.6",
         "family": "sonnet",
         "max_input_tokens": 1000000,
         "max_output_tokens": 128000,
@@ -1461,7 +1613,7 @@
         "mm_pdf",
         "web_search"
       ],
-      "fastMode": true,
+      "fastMode": false,
       "offeredOn": [
         "first_party",
         "anthropic_aws",
@@ -1604,7 +1756,7 @@
         "mm_pdf",
         "web_search"
       ],
-      "fastMode": true,
+      "fastMode": false,
       "offeredOn": [
         "first_party",
         "anthropic_aws",
@@ -1781,6 +1933,82 @@
           "max"
         ],
         "min_claude_code_version": "2.1.280",
+        "offered_on": [
+          "first_party",
+          "anthropic_aws",
+          "bedrock",
+          "vertex",
+          "foundry",
+          "mantle",
+          "gateway"
+        ]
+      }
+    },
+    {
+      "id": "claude-opus-5-6",
+      "name": "Opus 5.6",
+      "shortName": "Opus",
+      "description": "For complex work and everyday tasks",
+      "family": "opus",
+      "section": "main",
+      "disabled": false,
+      "disabledReason": null,
+      "earlyAccess": false,
+      "confidential": false,
+      "voiceModel": "claude-opus-5",
+      "hardLimit": null,
+      "minClaudeCodeVersion": null,
+      "maxInputTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "effortLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "defaultEffort": "medium",
+      "capabilities": [
+        "adaptive_thinking",
+        "compass",
+        "gsuite_tools",
+        "mm_images",
+        "mm_pdf",
+        "rejects_disabled_thinking",
+        "tool_loaded_text",
+        "web_search"
+      ],
+      "fastMode": false,
+      "offeredOn": [
+        "first_party",
+        "anthropic_aws",
+        "bedrock",
+        "vertex",
+        "foundry",
+        "mantle",
+        "gateway"
+      ],
+      "surfaces": [
+        "cc",
+        "ccd",
+        "ccr",
+        "chat",
+        "cowork"
+      ],
+      "rawSpecs": {
+        "id": "claude-opus-5-6",
+        "name": "Opus 5.6",
+        "family": "opus",
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "effort_levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "min_claude_code_version": null,
         "offered_on": [
           "first_party",
           "anthropic_aws",
@@ -2006,8 +2234,84 @@
           "gateway"
         ]
       }
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "name": "Sonnet 5.6",
+      "shortName": "Sonnet",
+      "description": "Most efficient for simpler tasks",
+      "family": "sonnet",
+      "section": "main",
+      "disabled": false,
+      "disabledReason": null,
+      "earlyAccess": false,
+      "confidential": false,
+      "voiceModel": "claude-sonnet-5",
+      "hardLimit": null,
+      "minClaudeCodeVersion": null,
+      "maxInputTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "effortLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "defaultEffort": "medium",
+      "capabilities": [
+        "adaptive_thinking",
+        "compass",
+        "gsuite_tools",
+        "mm_images",
+        "mm_pdf",
+        "rejects_disabled_thinking",
+        "tool_loaded_text",
+        "web_search"
+      ],
+      "fastMode": false,
+      "offeredOn": [
+        "first_party",
+        "anthropic_aws",
+        "bedrock",
+        "vertex",
+        "foundry",
+        "mantle",
+        "gateway"
+      ],
+      "surfaces": [
+        "cc",
+        "ccd",
+        "ccr",
+        "chat",
+        "cowork"
+      ],
+      "rawSpecs": {
+        "id": "claude-sonnet-5-6",
+        "name": "Sonnet 5.6",
+        "family": "sonnet",
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "effort_levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "min_claude_code_version": null,
+        "offered_on": [
+          "first_party",
+          "anthropic_aws",
+          "bedrock",
+          "vertex",
+          "foundry",
+          "mantle",
+          "gateway"
+        ]
+      }
     }
   ],
-  "totalModels": 14,
-  "lastUpdated": "2026-11-23T18:54:49.344Z"
+  "totalModels": 16,
+  "lastUpdated": "2026-12-21T19:38:21.711Z"
 }
