@@ -731,11 +731,12 @@
    }
   },
   "App Server JSON": {
-   "etag": "\"a1920adb55049bf4c3ba44c0536fe5f5b02f87e651bc1bb783adc7e3cfb7a050\"",
+   "etag": "\"47f39e8325f86451df8d6458f84e17f4037c950248b484fb52f3e0a2d21fa919\"",
    "heads": {
-    "stable": "a1643aca0d06a1e63e00@"
+    "stable": "60467931bfae85974aad@"
    },
    "seen": {
+    "60467931bfae85974aad@": "",
     "a1643aca0d06a1e63e00@": ""
    }
   },
@@ -7986,6 +7987,14 @@
   }
  },
  "history": {
+  "App Server JSON": [
+   [
+    1797861549,
+    "stable",
+    "a1643aca0d06a1e63e00@",
+    "60467931bfae85974aad@"
+   ]
+  ],
   "Codex CLI": [
    [
     1797844677,
@@ -9934,6 +9943,27 @@
    "seen": 1797832876,
    "slot": "sdk3",
    "status": "COMPLETED"
+  },
+  "6fe322f9a05b18a26359aa41a14fb9bf": {
+   "claimed": 1797861549,
+   "initial": false,
+   "lane": "App Server JSON@stable",
+   "lease": 1797863949,
+   "name": "App Server JSON",
+   "order": 0,
+   "owner": "50816708729-1",
+   "previous": "a1643aca0d06a1e63e00",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/app-server-protocol/schema/json/codex_app_server_protocol.schemas.json",
+    "version": "60467931bfae85974aad"
+   },
+   "seen": 1797861549,
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "74315cdaf5c9d8b1564d0136c1b6d389": {
    "claimed": 1797833400,
@@ -12083,7 +12113,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "6fe322f9a05b18a26359aa41a14fb9bf": {
+   "name": "App Server JSON",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
