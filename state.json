@@ -8,7 +8,7 @@
   "Antigravity Changelog@stable": "191d49f16208ddcc13cc0aa6d5dca400",
   "Antigravity Desktop@stable": "b5017bab779b241e45c6cc00c7749ba3",
   "Antigravity Python@stable": "33a26bb561a8e9a097020d2368034447",
-  "App Server JSON@stable": "fe1dbe3abd4260848a71fe0e0411b7d6",
+  "App Server JSON@stable": "6fe322f9a05b18a26359aa41a14fb9bf",
   "App Server Notifications@stable": "5b7dee2471bebd11094440fdbea9d657",
   "App Server Protocol@stable": "3bd6a23bd05ea9183ee4f5f18f322abc",
   "App Server Requests@stable": "a79b3d41d87535605e639ba8d82dede0",
@@ -3422,7 +3422,7 @@
   },
   "Codex VS Code": {
    "heads": {
-    "stable": "26.5609.30741@"
+    "stable": "26.51215.41732@"
    },
    "seen": {
     "26.51215.41732@": "",
@@ -8050,6 +8050,12 @@
     "stable",
     "26.51215.41732@",
     "26.5609.30741@"
+   ],
+   [
+    1797861851,
+    "stable",
+    "26.5609.30741@",
+    "26.51215.41732@"
    ]
   ],
   "Codex npm": [
@@ -8076,15 +8082,16 @@
  "jobs": {
   "037a8fad9119f9924b2f201428ad10ac": {
    "claimed": 1797861789,
+   "error": "coverage validation ValueError",
+   "failures": 1,
    "initial": false,
    "lane": "Codex VS Code@stable",
-   "lease": 1797864189,
    "live_at": 1797861789,
    "message": 1768,
    "name": "Codex VS Code",
    "order": 0,
-   "owner": "50817460754-1",
    "previous": "26.51215.41732",
+   "retry": 1797862019,
    "row": {
     "build": "",
     "channel": "stable",
@@ -8095,7 +8102,7 @@
    },
    "seen": 1797861789,
    "slot": "native0",
-   "status": "CLAIMED"
+   "status": "RETRY_PENDING"
   },
   "039dfc6bbcde97a1aa7867995a3691bc": {
    "claimed": 1797833459,
@@ -9993,16 +10000,51 @@
   },
   "6fe322f9a05b18a26359aa41a14fb9bf": {
    "claimed": 1797861789,
+   "completed": 1797861851,
    "error": "download or integrity ValueError",
    "failures": 1,
    "initial": false,
    "lane": "App Server JSON@stable",
-   "lease": 1797864189,
    "message": 1764,
    "name": "App Server JSON",
    "order": 0,
-   "owner": "50817460754-1",
    "previous": "a1643aca0d06a1e63e00",
+   "result": {
+    "artifact": 17444579001,
+    "bytes": 861650,
+    "counts": {
+     "ADDED": 2,
+     "UNCHANGED": 10321,
+     "UNKNOWN": 2
+    },
+    "download": 0.23,
+    "expires": "2027-03-21T14:03:03Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.25,
+    "integrity": "",
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "a1643aca0d06a1e63e00",
+    "recovered": true,
+    "restored": false,
+    "run": "50817460754",
+    "seconds": 0.59,
+    "sha256": "60467931bfae85974aad5d857d71607d8f4a484b658318dc16d54dc509963270",
+    "stats": {
+     "expanded": 861650,
+     "members": 1,
+     "model_fields": 93,
+     "records": 12344,
+     "redacted": 1,
+     "structured": 1,
+     "unique": 10323
+    },
+    "top": []
+   },
    "retry": 1797861757,
    "row": {
     "build": "",
@@ -10014,7 +10056,7 @@
    },
    "seen": 1797861549,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "74315cdaf5c9d8b1564d0136c1b6d389": {
    "claimed": 1797833400,
@@ -12164,7 +12206,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "6fe322f9a05b18a26359aa41a14fb9bf": {
+   "name": "App Server JSON",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
