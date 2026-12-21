@@ -771,12 +771,13 @@
    }
   },
   "App Server Protocol": {
-   "etag": "\"d1ca19abb496c06b1888d9235aba41c13c40bf2eb42a8a39b19f3ca6322dac28\"",
+   "etag": "\"5010dde541c32feb9ca9bd6578421ee8b5d7372db8bc0983bb34bafcc49d168e\"",
    "heads": {
-    "stable": "033c3e056a9b1d5e9f72@"
+    "stable": "6cd3654eba916350ccc8@"
    },
    "seen": {
-    "033c3e056a9b1d5e9f72@": ""
+    "033c3e056a9b1d5e9f72@": "",
+    "6cd3654eba916350ccc8@": ""
    }
   },
   "App Server Requests": {
@@ -8055,6 +8056,14 @@
     "102d2a4218a24bf49bcb@"
    ]
   ],
+  "App Server Protocol": [
+   [
+    1797877694,
+    "stable",
+    "033c3e056a9b1d5e9f72@",
+    "6cd3654eba916350ccc8@"
+   ]
+  ],
   "Claude Code VS Code": [
    [
     1797862569,
@@ -12535,6 +12544,27 @@
    "slot": "native0",
    "status": "COMPLETED"
   },
+  "ce8d092c17093dd019759fc872e3d985": {
+   "claimed": 1797877694,
+   "initial": false,
+   "lane": "App Server Protocol@stable",
+   "lease": 1797880094,
+   "name": "App Server Protocol",
+   "order": 0,
+   "owner": "50869425141-1",
+   "previous": "033c3e056a9b1d5e9f72",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/app-server/README.md",
+    "version": "6cd3654eba916350ccc8"
+   },
+   "seen": 1797877694,
+   "slot": "sdk0",
+   "status": "CLAIMED"
+  },
   "d51379c910031b9af4644e969a006bcf": {
    "claimed": 1797832802,
    "completed": 1797832860,
@@ -13285,7 +13315,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "ce8d092c17093dd019759fc872e3d985": {
+   "name": "App Server Protocol",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
