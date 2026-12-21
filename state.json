@@ -10650,14 +10650,15 @@
    "status": "COMPLETED"
   },
   "a257ca6f77b818b47086a163898a174c": {
+   "dead": true,
    "error": "Waiting for GitHub release or Linux artifact",
    "initial": false,
    "lane": "Codex CLI@alpha",
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.180.0-alpha.16",
-   "publication_checks": 83,
-   "retry": 1797864432,
+   "publication_checks": 84,
+   "retry": 1797864788,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -10668,7 +10669,7 @@
     "version": "0.180.0-alpha.17"
    },
    "seen": 1797852491,
-   "status": "RETRY_PENDING"
+   "status": "FAILED"
   },
   "a258f959ddee90b8f63f4db2ec4ebbbb": {
    "claimed": 1797833158,
@@ -12399,7 +12400,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "a257ca6f77b818b47086a163898a174c": {
+   "name": "Codex CLI",
+   "phase": "unavailable"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
