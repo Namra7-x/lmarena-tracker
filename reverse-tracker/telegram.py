@@ -318,7 +318,33 @@ def publish_reports(channel, token, job, archive, reports, save):
     return buttons
 
 
-def completion(job, artifact, save, token, chat, thread, buttons):
+def github_buttons(result):
+    """Use GitHub-issued artifact IDs only. Never build a link from a report value."""
+    links = result.get("links", {})
+    run = links.get("run")
+    if not isinstance(run, int) or run <= 0:
+        return []
+    buttons = []
+    for category in REPORTS:
+        number = links["ids"].get(category)
+        if not isinstance(number, int) or number <= 0:
+            continue
+        title = (
+            category
+            if category in ("RPC", "UI")
+            else category.replace("_", " ").title()
+        )
+        count = result["counts"].get(category)
+        buttons.append(
+            {
+                "text": "TXT · " + title + (f" ({count:,})" if count else ""),
+                "url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}/artifacts/{number}",
+            }
+        )
+    return buttons
+
+
+def completion(job, artifact, save, token, chat, thread, buttons, links_only=False):
     result = job["result"]
     buttons.append(
         {
@@ -326,19 +352,42 @@ def completion(job, artifact, save, token, chat, thread, buttons):
             "url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{result['run']}/artifacts/{result['artifact']}",
         }
     )
+    buttons.append(
+        {
+            "text": "Action logs",
+            "url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{result['run']}",
+        }
+    )
+    fallback = github_buttons(result)
     mid = job.get("completion_message")
+    if links_only:
+        if not mid or not fallback:
+            raise DeliveryError()
+        call(
+            token,
+            "editMessageReplyMarkup",
+            {
+                "chat_id": chat,
+                "message_id": mid,
+                "reply_markup": keyboard(fallback + buttons),
+            },
+        )
+        save("github_buttons", len(fallback))
+        return
     if not mid:
         fields = {
             "chat_id": chat,
             "message_thread_id": thread,
             "text": message(job, "final"),
-            "reply_markup": keyboard(buttons),
+            "reply_markup": keyboard(fallback + buttons),
             "link_preview_options": '{"is_disabled":true}',
         }
         if job.get("message"):
             fields["reply_parameters"] = reply(job["message"])
         mid = call(token, "sendMessage", fields)
         save("completion_message", mid)
+        if fallback:
+            save("github_buttons", len(fallback))
 
     always = os.getenv("REVERSE_REPORT_MODE", "always") != "significant"
     pending = [
@@ -445,8 +494,10 @@ def deliver(ref, item, job, artifact, save):
         return
     phase = item["phase"]
     buttons = [{"text": "Official source", "url": s["url"]}]
-    if phase == "final":
-        completion(job, artifact, save, token, chat, thread, buttons)
+    if phase in ("final", "buttons"):
+        completion(
+            job, artifact, save, token, chat, thread, buttons, phase == "buttons"
+        )
         return
     mid = job.get("message")
     fields = {

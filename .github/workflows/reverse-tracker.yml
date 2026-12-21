@@ -7,9 +7,9 @@ on:
       mode:
         type: choice
         default: check
-        options: [check, reconcile, recover, self-test, deliver]
+        options: [check, reconcile, recover, self-test, deliver, links]
       release_ref:
-        description: Completed release ID for deliver (only missing messages, files or links)
+        description: Completed release ID for deliver or links
         type: string
         required: false
 
@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     concurrency:
-      group: reverse-check
+      group: reverse-check-${{ inputs.mode == 'links' && 'links' || 'poll' }}
       cancel-in-progress: false
     permissions:
       contents: write
@@ -44,6 +44,13 @@ jobs:
           RELEASE_REF: ${{ inputs.release_ref }}
           MODE: ${{ inputs.mode || 'check' }}
         run: python3 tracker.py "$MODE"
+      - if: inputs.mode == 'links'
+        uses: ./reverse-tracker/publish
+      - if: inputs.mode == 'links'
+        run: python3 tracker.py link-ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_REF: ${{ inputs.release_ref }}
   analyze:
     needs: check
     if: needs.check.outputs.matrix != '' && needs.check.outputs.matrix != '[]'
@@ -85,6 +92,11 @@ jobs:
           path: reverse-tracker/work/reports/
           retention-days: 90
           if-no-files-found: error
+      - name: Stage individual reports
+        if: hashFiles('reverse-tracker/work/reports/baseline.jsonl.gz') != ''
+        run: python3 tracker.py stage-links
+      - if: hashFiles('reverse-tracker/work/links/**/*.txt') != ''
+        uses: ./reverse-tracker/publish
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && hashFiles('reverse-tracker/work/result.json') != ''
         with:

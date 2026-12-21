@@ -30,6 +30,7 @@ from feeds import (
 )
 from inspect_release import Inspector, clean, database
 from publications import NOTES, TAGS, apply_signals, check_availability, early, tag_feed
+from report_links import REPORTS, confirmed, stage
 from reports import compare, validate
 from state import (
     alert,
@@ -86,7 +87,9 @@ def receipts(state):
     }:
         try:
             run = owner.split("-")[0]
-            items = json.loads(gh("runs/" + run + "/artifacts"))["artifacts"]
+            items = json.loads(gh("runs/" + run + "/artifacts?per_page=100"))[
+                "artifacts"
+            ]
             index = {x["name"]: x for x in items if not x["expired"]}
             ended = None
             for ref, j in state["jobs"].items():
@@ -130,6 +133,10 @@ def receipts(state):
                     ):
                         raise ValueError("unsafe receipt")
                     result.update(artifact=a["id"], run=run, expires=a["expires_at"])
+                    result.pop("links", None)
+                    links = confirmed(index, dict(j, result=result), ref, run)
+                    if links["ids"]:
+                        result["links"] = links
                 results[ref] = (owner, result)
         except Exception as exc:  # noqa: BLE001 - isolate external inputs and keep diagnostics secret-free
             print("::warning::Cannot reconcile run", run, type(exc).__name__)
@@ -139,6 +146,51 @@ def receipts(state):
 def output(key, val):
     with open(os.environ["GITHUB_OUTPUT"], "a") as f:
         print(key + "=" + json.dumps(val, separators=(",", ":")), file=f)
+
+
+def backfill_links(ref, publish):
+    """Attach missing buttons to a past completion without resending the reports."""
+    if not re.fullmatch("[a-f0-9]{32}", ref):
+        raise ValueError("Invalid release ID")
+
+    def eligible(s):
+        job = s["jobs"][ref]
+        if (
+            job["status"] != "COMPLETED"
+            or job["initial"]
+            or not job.get("completion_message")
+            or job.get("report_buttons")
+            or ref in s["outbox"]
+        ):
+            raise ValueError(
+                "Expected an already delivered completion without private buttons"
+            )
+        return job
+
+    job = transaction(eligible)
+    if not publish:
+        WORK.mkdir(exist_ok=True)
+        artifact(job["result"]["artifact"], WORK / "download.zip", 600000000)
+        stage(WORK, ref, job)
+        output("matrix", [])
+        output("notify", True)
+        return
+    run = os.environ["GITHUB_RUN_ID"]
+    for attempt in range(4):
+        items = json.loads(gh(f"runs/{run}/artifacts?per_page=100"))["artifacts"]
+        links = confirmed({a["name"]: a for a in items}, job, ref, run)
+        if links["ids"].keys() == set(job["result"]["parts"]).intersection(REPORTS):
+            break
+        time.sleep(2**attempt)
+    else:
+        raise ValueError("Report upload incomplete")
+
+    def update(s):
+        current = eligible(s)
+        current["result"]["links"] = links
+        s["outbox"][ref] = {"name": current["name"], "phase": "buttons"}
+
+    transaction(update)
 
 
 def queue_delivery(state, ref):
@@ -528,6 +580,9 @@ if __name__ == "__main__":
             "prepare",
             "notify",
             "deliver",
+            "links",
+            "link-ready",
+            "stage-links",
             "self-test",
             "replay",
         ],
@@ -545,6 +600,10 @@ if __name__ == "__main__":
         sys.exit(worker())
     elif args.mode == "prepare":
         prepare()
+    elif args.mode in ("links", "link-ready"):
+        backfill_links(os.environ.get("RELEASE_REF", ""), args.mode == "link-ready")
+    elif args.mode == "stage-links":
+        stage(WORK, os.environ["REF"])
     elif args.mode == "deliver":
         ref = os.environ.get("RELEASE_REF", "")
         output("notify", transaction(lambda s: queue_delivery(s, ref)))

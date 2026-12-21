@@ -1,0 +1,109 @@
+name: Publish individual TXT reports
+description: Upload only the prepared readable categories. Keep snapshots in the separate comparison artifact.
+runs:
+  using: composite
+  steps:
+    - name: MODELS
+      if: hashFiles('reverse-tracker/work/links/MODELS/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/MODELS/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: FEATURES
+      if: hashFiles('reverse-tracker/work/links/FEATURES/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/FEATURES/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: FLAGS
+      if: hashFiles('reverse-tracker/work/links/FLAGS/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/FLAGS/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: RPC
+      if: hashFiles('reverse-tracker/work/links/RPC/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/RPC/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: TOOLS
+      if: hashFiles('reverse-tracker/work/links/TOOLS/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/TOOLS/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: SETTINGS
+      if: hashFiles('reverse-tracker/work/links/SETTINGS/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/SETTINGS/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: UI
+      if: hashFiles('reverse-tracker/work/links/UI/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/UI/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: REMOVED
+      if: hashFiles('reverse-tracker/work/links/REMOVED/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/REMOVED/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: UNKNOWN
+      if: hashFiles('reverse-tracker/work/links/UNKNOWN/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/UNKNOWN/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: DEPENDENCIES
+      if: hashFiles('reverse-tracker/work/links/DEPENDENCIES/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/DEPENDENCIES/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: ALL_CHANGES
+      if: hashFiles('reverse-tracker/work/links/ALL_CHANGES/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/ALL_CHANGES/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: COVERAGE
+      if: hashFiles('reverse-tracker/work/links/COVERAGE/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/COVERAGE/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
+    - name: HISTORY
+      if: hashFiles('reverse-tracker/work/links/HISTORY/*.txt') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        path: reverse-tracker/work/links/HISTORY/*.txt
+        archive: false
+        retention-days: 14
+        if-no-files-found: error
