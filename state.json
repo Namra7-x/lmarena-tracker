@@ -24,7 +24,7 @@
   "Claude Code VS Code@stable": "cbfa76c9d9b7acd1eae8ef482fae44f4",
   "Claude Code npm@stable": "b76993321cb4b046e313855fa51c346d",
   "Claude Desktop@stable": "1619da4d922e1cd1e8e9638b21ea05ed",
-  "Claude MCP@stable": "7b1262e0cbb3b5cd545574471ea32a68",
+  "Claude MCP@stable": "db929e9235082bba8956766e437b0755",
   "Codex CLI@alpha": "b04159f6dfefcdf61f30f430e87e0897",
   "Codex CLI@stable": "a0b16a05e0cff73152c6a95a3607dc4a",
   "Codex Desktop@stable": "2fdb4c0caa8b0b91e57058e361015eb8",
@@ -10625,8 +10625,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.180.0-alpha.17",
-   "publication_checks": 4,
-   "retry": 1797871673,
+   "publication_checks": 5,
+   "retry": 1797871736,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -12284,14 +12284,64 @@
   },
   "db929e9235082bba8956766e437b0755": {
    "claimed": 1797871628,
+   "completed": 1797871691,
    "initial": false,
    "lane": "Claude MCP@stable",
-   "lease": 1797874028,
    "message": 1163,
    "name": "Claude MCP",
    "order": 0,
-   "owner": "50849995678-1",
    "previous": "01458cd4a90e0cbe1a36",
+   "result": {
+    "artifact": 17458038900,
+    "bytes": 195497,
+    "counts": {
+     "ADDED": 9,
+     "REMOVED": 7,
+     "SETTINGS": 3,
+     "TOOLS": 3,
+     "UNCHANGED": 1191,
+     "UNKNOWN": 10
+    },
+    "download": 0.16,
+    "expires": "2027-03-21T16:47:04Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.04,
+    "integrity": "",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17459157830,
+      "COVERAGE": 17459515961,
+      "REMOVED": 17458168460,
+      "SETTINGS": 17458238416,
+      "TOOLS": 17458492818,
+      "UNKNOWN": 17459162686
+     },
+     "run": 50849995678
+    },
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "REMOVED": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "4bd5e349e1c6026b5ba5",
+    "restored": false,
+    "run": "50849995678",
+    "seconds": 0.22,
+    "sha256": "672c45cac5f13656d0bf9e9050fa84ea22fdb4c1eae79aa2482197f9ef1c20e9",
+    "stats": {
+     "expanded": 195497,
+     "members": 1,
+     "records": 1539,
+     "redacted": 19,
+     "text": 1,
+     "unique": 1200
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -12302,7 +12352,7 @@
    },
    "seen": 1797869355,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "dcb55f1d47f0944f89cf6feb6f23f5ae": {
    "claimed": 1797833042,
@@ -12661,7 +12711,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "db929e9235082bba8956766e437b0755": {
+   "name": "Claude MCP",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
