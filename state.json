@@ -2026,9 +2026,10 @@
   },
   "Claude MCP": {
    "heads": {
-    "stable": "3dbb78e60266b974926e@"
+    "stable": "1e0de769872b8d206c54@"
    },
    "seen": {
+    "1e0de769872b8d206c54@": "",
     "3dbb78e60266b974926e@": ""
    }
   },
@@ -8044,6 +8045,14 @@
     "2.1.352@"
    ]
   ],
+  "Claude MCP": [
+   [
+    1797867070,
+    "stable",
+    "3dbb78e60266b974926e@",
+    "1e0de769872b8d206c54@"
+   ]
+  ],
   "Codex CLI": [
    [
     1797844677,
@@ -10353,6 +10362,27 @@
    "slot": "sdk1",
    "status": "COMPLETED"
   },
+  "83665283a276a526f937e31b8312b3d8": {
+   "claimed": 1797867070,
+   "initial": false,
+   "lane": "Claude MCP@stable",
+   "lease": 1797869470,
+   "name": "Claude MCP",
+   "order": 0,
+   "owner": "50834765134-1",
+   "previous": "3dbb78e60266b974926e",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://code.claude.com/docs/en/mcp.md",
+    "version": "1e0de769872b8d206c54"
+   },
+   "seen": 1797867070,
+   "slot": "sdk0",
+   "status": "CLAIMED"
+  },
   "8689234bfe08c6f6f21915c4687a884b": {
    "claimed": 1797832918,
    "completed": 1797832978,
@@ -12401,7 +12431,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "83665283a276a526f937e31b8312b3d8": {
+   "name": "Claude MCP",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
