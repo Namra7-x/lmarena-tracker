@@ -237,7 +237,7 @@ class Notifications(unittest.TestCase):
                 telegram.call("bot", "sendMessage", {})
             self.assertEqual(e.exception.delay, 150)
 
-    def test_edit_files(self):
+    def test_fresh_completion_and_files(self):
         job = {
             "row": release(),
             "name": NAME,
@@ -285,7 +285,14 @@ class Notifications(unittest.TestCase):
                 )
             methods = [c.args[1] for c in api.call_args_list]
             self.assertEqual(methods.count("sendDocument"), 2)
-            self.assertEqual(methods.count("editMessageText"), 2)
+            self.assertEqual(methods.count("editMessageText"), 0)
+            self.assertEqual(methods.count("sendMessage"), 1)
+            self.assertEqual(
+                json.loads(api.call_args_list[0].args[2]["reply_parameters"])[
+                    "message_id"
+                ],
+                22,
+            )
             self.assertLess(
                 len(api.call_args_list[0].args[2]["text"].encode("utf-16-le")), 7600
             )
@@ -371,26 +378,36 @@ class Workflow(unittest.TestCase):
         }
         with (
             patch.dict(os.environ, env, clear=True),
-            patch("telegram.call", side_effect=[1, 2, 3, 4]) as api,
+            patch("telegram.call", side_effect=[1, 2, 3, 4, 5, 1]) as api,
             patch("telegram.time.sleep"),
         ):
             telegram.deliver(
                 "x", {"name": NAME, "phase": "final"}, job, fixture, job.__setitem__
             )
-            self.assertIn("t.me/c/12345/3", api.call_args.args[2]["reply_markup"])
-            self.assertEqual(api.call_count, 4)
+            self.assertIn("t.me/c/12345/4", api.call_args.args[2]["reply_markup"])
+            self.assertIn("t.me/c/12345/5", api.call_args.args[2]["reply_markup"])
+            self.assertEqual(api.call_args.args[1], "editMessageReplyMarkup")
+            self.assertEqual(job["report_buttons"], 2)
+            self.assertEqual(api.call_count, 6)
         with (
             patch.dict(os.environ, env, clear=True),
-            patch("telegram.call", side_effect=[telegram.DeliveryError(), 5]) as api,
+            patch(
+                "telegram.call", side_effect=[5, 6, 7, telegram.DeliveryError()]
+            ) as api,
+            patch("telegram.time.sleep"),
         ):
             telegram.deliver(
                 "x",
                 {"name": NAME, "phase": "final"},
-                {k: v for k, v in job.items() if not k.startswith(("file_", "index_"))},
+                {
+                    k: v
+                    for k, v in job.items()
+                    if not k.startswith(("file_", "sent_", "completion_", "report_"))
+                },
                 fixture,
                 job.__setitem__,
             )
-            self.assertNotIn("t.me/", api.call_args.args[2]["reply_markup"])
+            self.assertNotIn("t.me/", api.call_args_list[0].args[2]["reply_markup"])
 
     def test_npm_head(self):
         tags = json.dumps(

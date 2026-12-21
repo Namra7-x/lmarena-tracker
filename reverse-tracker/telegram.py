@@ -1,8 +1,10 @@
 """Plain text Bot API delivery. No callbacks or chat identifiers in Git."""
 
+import contextlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -63,9 +65,10 @@ def call(token, method, fields, file=None):
     )
     data = json.loads(response.stdout)
     if not data.get("ok"):
-        if method == "editMessageText" and "message is not modified" in data.get(
-            "description", ""
-        ):
+        if method in (
+            "editMessageText",
+            "editMessageReplyMarkup",
+        ) and "message is not modified" in data.get("description", ""):
             return fields["message_id"]
         raise DeliveryError(int(data.get("parameters", {}).get("retry_after", 0)))
     return int(data["result"]["message_id"])
@@ -104,6 +107,10 @@ def message(job, phase):
         lines.insert(
             0, "📄 RELEASE NOTES" if s["kind"] == "atom" else "📄 DOCUMENT UPDATED"
         )
+    if phase == "final":
+        if job.get("live_at") or s["kind"] in ("atom", "doc"):
+            lines.pop(0)
+        lines.insert(0, "✅ ANALYSIS COMPLETE")
     if phase == "new":
         lines += [
             "",
@@ -131,6 +138,11 @@ def message(job, phase):
             )
         if result.get("recovered"):
             lines.append("Recovered after retry.")
+        lines += [
+            "",
+            f"{c.get('MODELS', 0):,} model references · {c.get('FEATURES', 0):,} feature references",
+            "Changed references may include removals and unverified strings.",
+        ]
         lines += (
             ["", "Strong evidence • availability unverified", *result["top"]]
             if result["top"]
@@ -148,6 +160,252 @@ def message(job, phase):
             f"Coverage • {stats.get('unsupported', 0)} unsupported · {stats.get('redacted', 0)} redacted · {stats.get('oversized', 0)} oversized",
         ]
     return "\n".join(lines).encode("utf-16-le")[:7400].decode("utf-16-le", "ignore")
+
+
+MAIN = ("MODELS", "FEATURES")
+REPORTS = (
+    *MAIN,
+    "FLAGS",
+    "RPC",
+    "TOOLS",
+    "SETTINGS",
+    "UI",
+    "REMOVED",
+    "UNKNOWN",
+    "DEPENDENCIES",
+    "ALL_CHANGES",
+    "COVERAGE",
+    "HISTORY",
+)
+MAX_FILE = 44_000_000
+
+
+def keyboard(buttons):
+    return json.dumps(
+        {"inline_keyboard": [buttons[i : i + 2] for i in range(0, len(buttons), 2)]}
+    )
+
+
+def reports_in(archive, parts):
+    """Only use declared text reports. Never unpack paths or the internal baseline."""
+    reports = {}
+    for info in archive.infolist():
+        if not re.fullmatch(r"[\w.-]{1,220}\.txt", info.filename):
+            continue
+        for category in (*("IMPORTANT_" + c for c in MAIN), *REPORTS):
+            if not re.search(r"(?:^|_)" + category + r"(?:_\d+)?\.txt$", info.filename):
+                continue
+            if category in parts and 0 < info.file_size <= MAX_FILE:
+                reports.setdefault(category, []).append(info)
+            break
+    for entries in reports.values():
+        entries.sort(key=lambda info: info.filename)
+    return reports
+
+
+def attachment(job, category, root, archive, reports, always):
+    r = job["result"]
+    name = job["name"]
+    source = SOURCES[name]
+    version = job["row"]["version"]
+    previous = r.get("previous") or job.get("previous")
+    prefix = re.sub(r"[^A-Za-z0-9_.-]", "_", f"{source['lab']}_{name}_{version}")[:180]
+    path = root / f"{prefix}_{category}.txt"
+    important = "IMPORTANT_" + category
+    n = r["counts"].get(category, 0)
+    highlights = r["important"].get(category, 0)
+    lines = [
+        f"{name} · {category}",
+        f"{previous or 'First observation'} → {version} · {job['row']['channel']}",
+        source["url"],
+        "",
+        f"{n:,} changed {category.lower().rstrip('s')} references · {highlights:,} high-confidence highlights",
+        f"{r['stats']['records']:,} records inspected in supported content.",
+        "References can include bundled strings, examples and removals.",
+        "A reference alone does not establish availability or a launch.",
+    ]
+    if r.get("reused"):
+        lines.append("The downloaded bytes matched the previous release.")
+    elif not previous:
+        lines.append(
+            "First validated snapshot. No earlier version was available to compare."
+        )
+    elif not n and not highlights:
+        lines.append(
+            "No changes in this category were classified in the supported content."
+        )
+    if category == "FEATURES":
+        lines.append(
+            "Highlights may also include flags, tools, settings and RPC changes."
+        )
+    with path.open("wb") as f:
+        f.write(("\n".join(lines) + "\n").encode())
+        for label, title, expected in [
+            (important, "High-confidence highlights", highlights),
+            (
+                category,
+                "All classified references · includes lower-confidence evidence",
+                n if always else 0,
+            ),
+        ]:
+            if not expected:
+                continue
+            entries = reports.get(label, [])
+            if not entries or len(entries) != r["parts"].get(label):
+                raise DeliveryError()
+            heading = f"\n{title}\n\n".encode()
+            if (
+                f.tell() + len(heading) + sum(i.file_size for i in entries)
+                > MAX_FILE - 512
+            ):
+                f.write(
+                    f"\n{title} exceed the attachment budget. See the complete {category.title()} report in the report links.\n".encode()
+                )
+                continue
+            f.write(heading)
+            for info in entries:
+                with archive.open(info) as src:
+                    shutil.copyfileobj(src, f)
+    return path
+
+
+def publish_reports(channel, token, job, archive, reports, save):
+    """Only link complete sets. Each split document has its own one-tap button."""
+    buttons = []
+    r = job["result"]
+    for category in REPORTS:
+        entries = reports.get(category, [])
+        if not entries or len(entries) != r["parts"].get(category):
+            continue
+        count = r["counts"].get(category)
+        title = (
+            category.replace("_", " ").title()
+            if category not in ("RPC", "UI")
+            else category
+        )
+        if count:
+            title += f" ({count:,})"
+        group = []
+        for number, info in enumerate(entries, 1):
+            key = "file_" + info.filename
+            mid = job.get(key)
+            if not mid:
+                with tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / info.filename
+                    with archive.open(info) as src, path.open("wb") as out:
+                        shutil.copyfileobj(src, out)
+                    mid = call(
+                        token,
+                        "sendDocument",
+                        {"chat_id": channel, "disable_notification": "true"},
+                        path,
+                    )
+                save(key, mid)
+                time.sleep(1.1)
+            suffix = f" · {number}/{len(entries)}" if len(entries) > 1 else ""
+            group.append(
+                {"text": title + suffix, "url": f"https://t.me/c/{channel[4:]}/{mid}"}
+            )
+        if len(buttons) + len(group) <= 96:
+            buttons.extend(group)
+    return buttons
+
+
+def completion(job, artifact, save, token, chat, thread, buttons):
+    result = job["result"]
+    buttons.append(
+        {
+            "text": "GitHub reports",
+            "url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{result['run']}/artifacts/{result['artifact']}",
+        }
+    )
+    mid = job.get("completion_message")
+    if not mid:
+        fields = {
+            "chat_id": chat,
+            "message_thread_id": thread,
+            "text": message(job, "final"),
+            "reply_markup": keyboard(buttons),
+            "link_preview_options": '{"is_disabled":true}',
+        }
+        if job.get("message"):
+            fields["reply_parameters"] = reply(job["message"])
+        mid = call(token, "sendMessage", fields)
+        save("completion_message", mid)
+
+    always = os.getenv("REVERSE_REPORT_MODE", "always") != "significant"
+    pending = [
+        c
+        for c in MAIN
+        if not job.get("sent_" + c)
+        and (
+            always
+            or (
+                result["important"].get(c)
+                and result["parts"].get("IMPORTANT_" + c) == 1
+            )
+        )
+    ]
+    channel = os.getenv("TELEGRAM_REPORT_CHANNEL_ID", "")
+    if (
+        not re.fullmatch("-100[0-9]+", channel)
+        or channel == chat
+        or job.get("report_buttons")
+    ):
+        channel = ""
+    if not pending and not channel:
+        return
+    parts = result.get("parts", {})
+    with tempfile.TemporaryDirectory() as folder, contextlib.ExitStack() as stack:
+        root = Path(folder)
+        archive = None
+        reports = {}
+        if channel or any(
+            result["counts"].get(c) or result["important"].get(c) for c in pending
+        ):
+            path = root / "release.zip"
+            artifact(result["artifact"], path, 600000000)
+            archive = stack.enter_context(zipfile.ZipFile(path))
+            reports = reports_in(archive, parts)
+        for category in pending:
+            path = attachment(job, category, root, archive, reports, always)
+            time.sleep(1.1)
+            doc = call(
+                token,
+                "sendDocument",
+                {
+                    "chat_id": chat,
+                    "message_thread_id": thread,
+                    "reply_parameters": reply(mid),
+                    "disable_notification": "true",
+                },
+                path,
+            )
+            save("sent_" + category, doc)
+        if channel:
+            try:
+                links = publish_reports(channel, token, job, archive, reports, save)
+                if links:
+                    call(
+                        token,
+                        "editMessageReplyMarkup",
+                        {
+                            "chat_id": chat,
+                            "message_id": mid,
+                            "reply_markup": keyboard(links + buttons),
+                        },
+                    )
+                    save("report_buttons", len(links))
+            except DeliveryError as exc:
+                if exc.delay:
+                    raise
+                print(
+                    "::warning::Private report delivery unavailable. GitHub link retained."
+                )
+
+
+def reply(mid):
+    return json.dumps({"message_id": mid, "allow_sending_without_reply": True})
 
 
 def deliver(ref, item, job, artifact, save):
@@ -179,137 +437,21 @@ def deliver(ref, item, job, artifact, save):
         )
         return
     phase = item["phase"]
-    if job.get("upstream") and phase == "final" and not job["result"]["important"]:
-        return
     buttons = [{"text": "Official source", "url": s["url"]}]
-
-    def send():
-        markup = json.dumps(
-            {"inline_keyboard": [buttons[i : i + 2] for i in range(0, len(buttons), 2)]}
-        )
-        mid = job.get("message")
-        fields = {"chat_id": chat, "text": message(job, phase), "reply_markup": markup}
-        if mid:
-            fields["message_id"] = mid
-        else:
-            fields["message_thread_id"] = thread
-        save(
-            "message", call(token, "editMessageText" if mid else "sendMessage", fields)
-        )
-
-    if phase != "final":
-        send()
+    if phase == "final":
+        completion(job, artifact, save, token, chat, thread, buttons)
         return
-    result = job["result"]
-    channel = os.getenv("TELEGRAM_REPORT_CHANNEL_ID", "")
-    if not re.fullmatch("-100[0-9]+", channel) or channel == chat:
-        channel = ""
-    buttons.append(
-        {
-            "text": "GitHub reports",
-            "url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{result['run']}/artifacts/{result['artifact']}",
-        }
-    )
-    if not channel and not result["important"]:
-        send()
-        return
-    with tempfile.TemporaryDirectory() as folder:
-        root = Path(folder)
-        archive = root / "release.zip"
-        artifact(result["artifact"], archive, 600000000)
-        main = {}
-        prepared = {}
-        with zipfile.ZipFile(archive) as z:
-            for info in sorted(z.infolist(), key=lambda f: f.filename):
-                filename = info.filename
-                if (
-                    not re.fullmatch(r"[\w.-]+\.txt", filename)
-                    or not 0 < info.file_size <= 44000000
-                ):
-                    continue
-                key = "file_" + filename
-                if "_IMPORTANT_" in filename:
-                    category = filename.split("_IMPORTANT_")[-1].split(".")[0]
-                    if (
-                        category in ("MODELS", "FEATURES")
-                        and result["parts"]["IMPORTANT_" + category] == 1
-                        and key not in job
-                    ):
-                        path = root / filename.replace("_IMPORTANT_", "_")
-                        path.write_bytes(z.read(info))
-                        main[category] = (key, path)
-                elif channel:
-                    mid = job.get(key)
-                    if not mid:
-                        path = root / filename
-                        path.write_bytes(z.read(info))
-                        try:
-                            mid = call(
-                                token, "sendDocument", {"chat_id": channel}, path
-                            )
-                        except (DeliveryError, OSError, ValueError, KeyError) as exc:
-                            if getattr(exc, "delay", 0):
-                                raise
-                            print("::warning::Private channel unavailable")
-                            channel = ""
-                            continue
-                        save(key, mid)
-                        time.sleep(1.1)
-                    category = next(
-                        (
-                            label
-                            for label in sorted(result["parts"], key=len, reverse=True)
-                            if re.search(
-                                "_" + re.escape(label) + r"(?:_\d+)?\.txt$", filename
-                            )
-                        ),
-                        None,
-                    )
-                    if category:
-                        prepared.setdefault(category, []).append((filename, mid))
-        for category, entries in prepared.items():
-            if not channel or len(entries) != result["parts"][category]:
-                continue
-            mid = entries[0][1]
-            if len(entries) > 1:
-                key = "index_" + category
-                mid = job.get(key)
-                if not mid:
-                    path = root / (category + "_INDEX.txt")
-                    path.write_text(
-                        "\n".join(
-                            f"{file}\nhttps://t.me/c/{channel[4:]}/{message}"
-                            for file, message in entries
-                        )
-                    )
-                    try:
-                        mid = call(token, "sendDocument", {"chat_id": channel}, path)
-                    except (DeliveryError, OSError, ValueError, KeyError) as exc:
-                        if getattr(exc, "delay", 0):
-                            raise
-                        print("::warning::Report index unavailable")
-                        continue
-                    save(key, mid)
-                    time.sleep(1.1)
-            count = result["counts"].get(category)
-            label = category.replace("_", " ").title() + (
-                f" ({count})" if count else ""
-            )
-            buttons.append(
-                {"text": label, "url": f"https://t.me/c/{channel[4:]}/{mid}"}
-            )
-        send()
-        for key, path in main.values():
-            time.sleep(1.1)
-            save(
-                key,
-                call(
-                    token,
-                    "sendDocument",
-                    {"chat_id": chat, "message_thread_id": thread},
-                    path,
-                ),
-            )
+    mid = job.get("message")
+    fields = {
+        "chat_id": chat,
+        "text": message(job, phase),
+        "reply_markup": keyboard(buttons),
+    }
+    if mid:
+        fields["message_id"] = mid
+    else:
+        fields["message_thread_id"] = thread
+    save("message", call(token, "editMessageText" if mid else "sendMessage", fields))
 
 
 def notify(artifact):

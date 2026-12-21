@@ -61,7 +61,7 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(len(self.s["outbox"]), 1)
         self.assertNotIn(self.ref, self.s["outbox"])
 
-    def test_pre_then_live_then_edit(self):
+    def test_pre_then_live_then_completion(self):
         self.add()
         check_availability(self.s, 60, {self.ref: Availability(False, "404")})
         self.assertEqual(state.schedule(self.s, 60, "first"), [])
@@ -69,8 +69,9 @@ class PublishTests(unittest.TestCase):
         self.assertIn("EARLY VERSION", before["text"])
         with (
             patch("telegram.route", return_value=("bot", "chat", "1")),
-            patch("telegram.call", side_effect=[100, 101, 101]) as api,
-            patch.dict("os.environ", GITHUB_REPOSITORY="repo/test"),
+            patch("telegram.call", side_effect=[100, 101, 102, 103, 104]) as api,
+            patch.dict("os.environ", GITHUB_REPOSITORY="repo/test", clear=True),
+            patch("telegram.time.sleep"),
         ):
             telegram.deliver("hint", before, None, None, None)
             check_availability(
@@ -103,10 +104,14 @@ class PublishTests(unittest.TestCase):
             )
             self.assertEqual(
                 [c.args[1] for c in api.call_args_list],
-                ["sendMessage", "sendMessage", "editMessageText"],
+                ["sendMessage"] * 3 + ["sendDocument"] * 2,
             )
             self.assertIn("LIVE RELEASE", api.call_args_list[1].args[2]["text"])
-            self.assertEqual(api.call_args.args[2]["message_id"], 101)
+            self.assertIn("ANALYSIS COMPLETE", api.call_args_list[2].args[2]["text"])
+            self.assertEqual(self.job["message"], 101)
+            self.assertEqual(self.job["completion_message"], 102)
+            self.assertEqual(self.job["sent_MODELS"], 103)
+            self.assertEqual(self.job["sent_FEATURES"], 104)
 
     def test_existing_queue_message_is_migrated_once(self):
         self.add()

@@ -7,7 +7,11 @@ on:
       mode:
         type: choice
         default: check
-        options: [check, reconcile, recover, self-test]
+        options: [check, reconcile, recover, self-test, deliver]
+      release_ref:
+        description: Completed release ID for deliver (only missing messages, files or links)
+        type: string
+        required: false
 
 permissions: {}
 defaults:
@@ -37,6 +41,7 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_REF: ${{ inputs.release_ref }}
           MODE: ${{ inputs.mode || 'check' }}
         run: python3 tracker.py "$MODE"
   analyze:
@@ -104,6 +109,7 @@ jobs:
       - run: python3 tracker.py notify
         env:
           GH_TOKEN: ${{ github.token }}
+          REVERSE_REPORT_MODE: ${{ vars.REVERSE_REPORT_MODE || 'always' }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

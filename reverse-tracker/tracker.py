@@ -132,6 +132,32 @@ def output(key, val):
         print(key + "=" + json.dumps(val, separators=(",", ":")), file=f)
 
 
+def queue_delivery(state, ref):
+    job = state["jobs"].get(ref)
+    if (
+        not re.fullmatch("[a-f0-9]{32}", ref)
+        or not job
+        or job["status"] != "COMPLETED"
+        or job["initial"]
+        or not job["result"].get("artifact")
+    ):
+        raise ValueError("Expected a completed, non-baseline release ID")
+    if ref in state["outbox"]:
+        raise ValueError("Delivery already pending. Use recover for failed deliveries.")
+    if not all(
+        job.get(k)
+        for k in (
+            "completion_message",
+            "sent_MODELS",
+            "sent_FEATURES",
+            "report_buttons",
+        )
+    ):
+        state["outbox"][ref] = {"name": job["name"], "phase": "final"}
+        return True
+    return False
+
+
 def check(mode):
     now = int(time.time())
     owner = os.environ["OWNER"]
@@ -462,6 +488,7 @@ if __name__ == "__main__":
             "analyze",
             "prepare",
             "notify",
+            "deliver",
             "self-test",
             "replay",
         ],
@@ -479,6 +506,10 @@ if __name__ == "__main__":
         sys.exit(worker())
     elif args.mode == "prepare":
         prepare()
+    elif args.mode == "deliver":
+        ref = os.environ.get("RELEASE_REF", "")
+        output("notify", transaction(lambda s: queue_delivery(s, ref)))
+        output("matrix", [])
     elif args.mode == "notify":
         from telegram import notify
 
