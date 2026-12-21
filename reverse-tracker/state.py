@@ -9,7 +9,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from feeds import SOURCES, digest
+from feeds import SOURCES, digest, vsix_order
 
 BRANCH = "reverse-tracker-state"
 
@@ -108,6 +108,21 @@ def integrate(state, name, rows, now, full=False):
     f = feeds.setdefault(name, {"seen": {}, "heads": {}})
     first = not f["seen"]
     ids = {r["version"] + "@" + str(r["build"] or ""): r for r in rows}
+    if k == "vsix" and not first:
+        # Seed old history without treating a stale Marketplace page as a release.
+        floor = max((vsix_order(v.partition("@")[0]) for v in f["seen"]), default=())
+        for ident, row in list(ids.items()):
+            ref = digest(name + "|" + ident)[:32]
+            existing = state["jobs"].get(ref)
+            if existing and existing["status"] in ("QUEUED", "RETRY_PENDING"):
+                existing["row"].update(row)
+            if vsix_order(row["version"]) < floor:
+                if ident not in f["seen"]:
+                    f["seen"][ident] = ""
+                    state["history"].setdefault(name, []).append(
+                        [now, "OLDER_LISTING", ident]
+                    )
+                del ids[ident]
     if full and k in ("npm", "pypi") and len(ids) < len(f["seen"]) * 0.65:
         raise ValueError("history collapsed")
     heads = {r["channel"]: i for i, r in ids.items() if r.get("head", True)}
@@ -196,6 +211,8 @@ def finish(state, ref, owner, result, now):
         state["baselines"][lane] = ref
     else:
         result["historical"] = True
+    for key in ("error", "retry", "dead"):
+        job.pop(key, None)
     job.update(status="COMPLETED", result=result, completed=now)
     if job.get("verify_manifest"):
         job["live_at"] = now
@@ -236,6 +253,28 @@ def initialization(s):
         s.setdefault("initialized", []).append(lab)
 
 
+def retire_old_extensions(state, now):
+    """Retire only pre-migration regressions older than a validated baseline."""
+    for ref, j in state["jobs"].items():
+        if (
+            SOURCES[j["name"]]["kind"] != "vsix"
+            or j["initial"]
+            or j["row"].get("target")
+            or j["status"] not in ("QUEUED", "RETRY_PENDING", "FAILED")
+        ):
+            continue
+        base = state["jobs"].get(state["baselines"].get(j["lane"]))
+        if not base or vsix_order(j["row"]["version"]) >= vsix_order(
+            base["row"]["version"]
+        ):
+            continue
+        j.update(status="OLDER_LISTING", retired=now)
+        j.pop("dead", None)
+        state["outbox"].pop(ref, None)
+        if j.get("message"):
+            state["outbox"][ref] = {"name": j["name"], "phase": "older"}
+
+
 def schedule(state, now, owner, asset_lookup=None):
     jobs = state["jobs"]
     busy = set()
@@ -258,7 +297,7 @@ def schedule(state, now, owner, asset_lookup=None):
             return j["seen"] / 900
         return (
             3
-            if k == "vsix" or k == "chrome"
+            if SOURCES[j["name"]]["kind"] in ("vsix", "chrome")
             else 2
             if k.startswith("mac")
             else 1
@@ -282,7 +321,7 @@ def schedule(state, now, owner, asset_lookup=None):
             "desktop"
             if k.startswith("mac")
             else "extension"
-            if k in ("vsix", "chrome")
+            if SOURCES[j["name"]]["kind"] in ("vsix", "chrome")
             else "native"
             if k.startswith("Linux")
             else "sdk"

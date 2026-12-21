@@ -19,7 +19,15 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.error import HTTPError
 
-from feeds import SOURCES, cache, codex_asset, discover, download, prepare_release
+from feeds import (
+    SOURCES,
+    RevisionMoved,
+    cache,
+    codex_asset,
+    discover,
+    download,
+    prepare_release,
+)
 from inspect_release import Inspector, clean, database
 from publications import NOTES, TAGS, apply_signals, check_availability, early, tag_feed
 from reports import compare, validate
@@ -31,6 +39,7 @@ from state import (
     initialization,
     integrate,
     ready,
+    retire_old_extensions,
     schedule,
     transaction,
 )
@@ -201,6 +210,8 @@ def check(mode):
             cache.listed = None
             cache.document = None
             rows = discover(name, full)
+            if SOURCES[name]["kind"] == "vsix" and cache.listed:
+                incomplete[name] = cache.listed
             if name in NOTES and cache.document:
                 note_signals[name] = [
                     (
@@ -259,6 +270,7 @@ def check(mode):
                         j["status"] = "QUEUED"
         for ref, (run, result) in completed.items():
             finish(s, ref, run, result, now)
+        retire_old_extensions(s, now)
         for name, obs in observations.items():
             if not obs:
                 continue
@@ -303,7 +315,8 @@ def check(mode):
             if now - job["completed"] > 75 * 86400 and job["status"] == "COMPLETED":
                 key = ref.split("_")[0] + "_" + str(now // 86400)
                 if not any(
-                    j["lane"] == lane and j["status"] != "COMPLETED"
+                    j["lane"] == lane
+                    and j["status"] not in ("COMPLETED", "OLDER_LISTING")
                     for j in s["jobs"].values()
                 ):
                     s["jobs"][key] = {
@@ -440,7 +453,25 @@ def analyze(j, root):
     stats = Inspector(db).archive(path, name, row)
     path.unlink()
     j["stage"] = "coverage validation"
-    validate(j.get("prior"), stats)
+    try:
+        validate(j.get("prior"), stats)
+    except ValueError:
+        for metric in (
+            "records",
+            "unique",
+            "native",
+            "structured",
+            "text",
+            "model_fields",
+        ):
+            print(
+                "Coverage",
+                metric,
+                j.get("prior", {}).get(metric, 0),
+                "to",
+                stats.get(metric, 0),
+            )
+        raise
     t2 = time.monotonic()
     previous = None
     if "prior" in j:
@@ -469,6 +500,14 @@ def worker():
     try:
         j = json.loads((WORK / "request.json").read_text())
         result = analyze(j, WORK)
+    except RevisionMoved:
+        result = {"error": "published document changed during download"}
+        print(
+            "::warning::Document revision moved. Deferring comparison, keeping the previous baseline."
+        )
+        shutil.rmtree(WORK / "reports", ignore_errors=True)
+        (WORK / "result.json").write_text(json.dumps(result))
+        return 0
     except Exception as exc:  # noqa: BLE001 - isolate external inputs and keep diagnostics secret-free
         result = {"error": j.get("stage", "analysis") + " " + type(exc).__name__}
         print("::error::", result["error"])

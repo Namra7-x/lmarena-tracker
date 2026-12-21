@@ -118,6 +118,13 @@ def message(job, phase):
             if job.get("status") == "CLAIMED"
             else "🔎 Analysis queued",
         ]
+    elif phase == "older":
+        lines = [
+            "ℹ️ OLDER MARKETPLACE LISTING",
+            s["lab"].upper() + " • " + name,
+            r["version"],
+            "This build predates the validated version. The tracker kept the newer baseline.",
+        ]
     elif phase == "unavailable":
         lines += ["", "⚠ Download still unconfirmed after retries. Review required."]
     elif phase == "failed":

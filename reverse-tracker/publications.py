@@ -176,7 +176,7 @@ def probe_download(name, row):
             limits[host],
             request(
                 url,
-                timeout=25 if SOURCES[name]["kind"] == "vsix" else 8,
+                timeout=100 if SOURCES[name]["kind"] == "vsix" else 8,
                 Range="bytes=0-15",
             ) as response,
         ):
@@ -246,6 +246,9 @@ def check_availability(s, now, results):
             continue
         if kind == "chrome":
             results[ref] = Availability(False, "manifest check")
+        if kind == "vsix" and not job["row"].get("target"):
+            # A pending job from before platform-specific Marketplace discovery.
+            results[ref] = Availability(False, "Waiting for the Linux x64 listing")
         pending[ref] = job
 
     def check_one(ref):

@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import threading
+import time
 import urllib.request as http
 from collections import defaultdict
 from pathlib import Path
@@ -113,6 +114,20 @@ def release(v, url, ch=None, build="", published="", checksum="", **extra):
 
 
 def github_release(path):
+    for attempt in range(3):
+        try:
+            return _github_release(path)
+        except (OSError, subprocess.SubprocessError) as exc:
+            if (
+                getattr(exc, "code", None) in (403, 404, 429)
+                or b'"404"' in (getattr(exc, "output", b"") or b"")
+                or attempt == 2
+            ):
+                raise
+            time.sleep(1 << attempt)
+
+
+def _github_release(path):
     """Use the runner token only with GitHub's official public API."""
     if os.getenv("GH_TOKEN"):
         return json.loads(
@@ -174,6 +189,10 @@ def prepare_release(name, row):
         row["metadata"] = github_release(
             repo + "/releases/tags/" + quote(row["tag"], safe="")
         )
+
+
+def vsix_order(version):
+    return tuple(map(int, version.split(".")))
 
 
 def discover(name, full=False):
@@ -255,12 +274,31 @@ def discover(name, full=False):
             or f'"ExtensionName":"{ext}"' not in text
         ):
             raise ValueError("publisher")
-        v = re.search(r'"Version":"([\d.]+)"', text)[1]
+        # The banner can show another OS while a release is rolling out.
+        match = re.search(r'"Versions"\s*:\s*\[', text)
+        if not match:
+            raise ValueError("marketplace platform list missing")
+        entries = json.JSONDecoder().raw_decode(text[match.end() - 1 :])[0]
+        versions = {
+            i["version"]: i
+            for i in entries
+            if i.get("targetPlatform") == "linux-x64"
+            and re.fullmatch(r"\d+\.\d+\.\d+", i["version"])
+        }
+        if not versions:
+            raise ValueError("no Linux x64 Marketplace package")
+        latest = max(versions, key=vsix_order)
+        banner = re.search(r'"Version":"(\d+\.\d+\.\d+)"', text)
+        if banner and vsix_order(banner[1]) > vsix_order(latest):
+            cache.listed = banner[1]
         return [
             release(
                 v,
                 f"https://marketplace.visualstudio.com/_apis/public/gallery/publishers/{pub}/vsextensions/{ext}/{v}/vspackage?targetPlatform=linux-x64",
+                published=versions[v].get("lastUpdated", ""),
+                target="linux-x64",
             )
+            for v in sorted(versions, key=vsix_order)
         ]
     if k == "chrome":
         v = re.search(r"Version</div><div[^>]*>([\d.]+)", text)[1]
@@ -405,6 +443,10 @@ class NoRedirect(http.HTTPRedirectHandler):
         return None
 
 
+class RevisionMoved(ValueError):
+    """An unversioned document changed between checking and inspection."""
+
+
 def resolve(name, row):
     k = SOURCES[name]["kind"]
     url = row["url"]
@@ -433,10 +475,15 @@ def resolve(name, row):
             raise ValueError("release mismatch")
         return ((j["name"] or j["tag_name"]) + "\n" + (j["body"] or "")).encode()
     if k == "doc":
-        data = normalized(read(url))
-        if digest(data)[:20] != row["version"]:
-            raise ValueError("revision moved")
-        return data.encode()
+        for attempt in range(3):
+            data = normalized(
+                read(url, **({"Cache-Control": "no-cache"} if attempt else {}))
+            )
+            if digest(data)[:20] == row["version"]:
+                return data.encode()
+            if attempt < 2:
+                time.sleep(1 << attempt)
+        raise RevisionMoved("revision moved")
 
 
 def download(name, row, path):
@@ -448,7 +495,9 @@ def download(name, row, path):
             f.write(data)
             sha.update(data)
         else:
-            with request(row["url"], 60) as r:
+            with request(
+                row["url"], 150 if SOURCES[name]["kind"] == "vsix" else 60
+            ) as r:
                 while buf := r.read(1024 * 1024):
                     f.write(buf)
                     sha.update(buf)
