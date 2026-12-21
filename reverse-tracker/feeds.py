@@ -10,6 +10,7 @@ import threading
 import time
 import urllib.request as http
 from collections import defaultdict
+from http.client import IncompleteRead
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
@@ -487,6 +488,21 @@ def resolve(name, row):
 
 
 def download(name, row, path):
+    # Resolve npm metadata and moving URLs afresh on each attempt. Never
+    # retry a digest mismatch or parser/coverage failure as a network glitch.
+    for attempt in range(3):
+        try:
+            return download_once(name, dict(row), path)
+        except (TimeoutError, ConnectionError, IncompleteRead, http.URLError) as exc:
+            if attempt == 2 or (
+                isinstance(exc, HTTPError)
+                and (exc.code < 500 or (exc.headers and exc.headers.get("Retry-After")))
+            ):
+                raise
+            time.sleep(1 << attempt)
+
+
+def download_once(name, row, path):
     data = resolve(name, row)
     sha = hashlib.sha256()
     wide = hashlib.sha512()

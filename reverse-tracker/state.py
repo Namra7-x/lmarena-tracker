@@ -136,6 +136,21 @@ def integrate(state, name, rows, now, full=False):
         lane = name + "@" + ch
         ref = digest(name + "|" + ident)[:32]
         if ident in f["seen"]:
+            # A tag that previously exhausted its availability probes can ship later.
+            prior_job = state["jobs"].get(ref)
+            if (
+                k == "codex"
+                and prior_job
+                and prior_job.get("dead")
+                and not prior_job.get("live_at")
+                and prior_job.get("publication_checks")
+                and row.get("release_id")
+                and row["release_id"] != prior_job["row"].get("release_id")
+            ):
+                prior_job.update(row=row, status="QUEUED", publication_checks=0)
+                for field in ("dead", "retry", "error"):
+                    prior_job.pop(field, None)
+                state["outbox"].pop(ref, None)
             signature = row["checksum"] or row.get("integrity")
             if signature and f["seen"][ident] and f["seen"][ident] != signature:
                 alert(
@@ -310,6 +325,17 @@ def schedule(state, now, owner, asset_lookup=None):
         jobs.items(), key=lambda x: (x[1]["seen"], x[1].get("order", 0))
     ):
         if j["status"] in ("QUEUED", "RETRY_PENDING"):
+            # The first *downloadable* build owns this lane. Unpublished tags
+            # may remain visible for hours or never ship at all.
+            if (
+                j["status"] == "RETRY_PENDING"
+                and not j["initial"]
+                and not j.get("live_at")
+                and not ready(j, now)
+                and not j.get("failures")
+                and not j.get("verify_manifest")
+            ):
+                continue
             waiting.setdefault(j["lane"], (ref, j))
     for ref, j in sorted(waiting.values(), key=priority):
         if len(slots) >= 6:

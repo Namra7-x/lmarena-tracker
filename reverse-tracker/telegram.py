@@ -114,9 +114,9 @@ def message(job, phase):
     if phase == "new":
         lines += [
             "",
-            "🔎 Processing release"
+            "🔎 Analysis started. Results will follow separately."
             if job.get("status") == "CLAIMED"
-            else "🔎 Analysis queued",
+            else "🔎 Analysis requested. Results will follow separately.",
         ]
     elif phase == "older":
         lines = [

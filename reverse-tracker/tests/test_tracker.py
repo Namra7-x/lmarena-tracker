@@ -424,6 +424,24 @@ class Workflow(unittest.TestCase):
             {r["channel"] for r in rows}, {"stable", "preview", "brandnew"}
         )
 
+    def test_interrupted_download_retries_with_clean_metadata(self):
+        row = release()
+        first_url = row["url"]
+
+        def interrupted(name, copy, path):
+            self.assertEqual(copy["url"], first_url)
+            copy["url"] = "changed"
+            if download.call_count < 2:
+                raise ConnectionResetError()
+            return {"bytes": 42}
+
+        with (
+            patch("feeds.download_once", side_effect=interrupted) as download,
+            patch("feeds.time.sleep"),
+        ):
+            self.assertEqual(feeds.download(NAME, row, None)["bytes"], 42)
+            self.assertEqual(download.call_count, 2)
+
     def test_integrity(self):
         with (
             tempfile.TemporaryDirectory() as d,

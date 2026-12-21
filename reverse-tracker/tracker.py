@@ -134,9 +134,10 @@ def receipts(state):
                         raise ValueError("unsafe receipt")
                     result.update(artifact=a["id"], run=run, expires=a["expires_at"])
                     result.pop("links", None)
-                    links = confirmed(index, dict(j, result=result), ref, run)
-                    if links["ids"]:
-                        result["links"] = links
+                    if not j["initial"]:
+                        links = confirmed(index, dict(j, result=result), ref, run)
+                        if links["ids"]:
+                            result["links"] = links
                 results[ref] = (owner, result)
         except Exception as exc:  # noqa: BLE001 - isolate external inputs and keep diagnostics secret-free
             print("::warning::Cannot reconcile run", run, type(exc).__name__)
@@ -559,7 +560,7 @@ def worker():
         )
         shutil.rmtree(WORK / "reports", ignore_errors=True)
         (WORK / "result.json").write_text(json.dumps(result))
-        return 0
+        return int(j.get("failures", 0) >= 4)
     except Exception as exc:  # noqa: BLE001 - isolate external inputs and keep diagnostics secret-free
         result = {"error": j.get("stage", "analysis") + " " + type(exc).__name__}
         print("::error::", result["error"])

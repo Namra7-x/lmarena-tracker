@@ -125,6 +125,31 @@ class PublishTests(unittest.TestCase):
         check_availability(self.s, 120, {self.ref: Availability(False, "404")})
         self.assertFalse(self.s["outbox"])
 
+    def test_unpublished_tag_does_not_block_next_live_cli(self):
+        self.add()
+        check_availability(self.s, 60, {self.ref: Availability(False, "404")})
+        row = feeds.release("1.0.0-alpha.3", self.feed, tag="rust-v1.0.0-alpha.3")
+        state.integrate(self.s, self.name, [row], 61)
+        latest = next(r for r in self.s["jobs"] if r != self.ref)
+        check_availability(
+            self.s, 61, {latest: Availability(True, asset={"size": 200})}
+        )
+        self.assertEqual(state.schedule(self.s, 61, "test")[0]["ref"], latest)
+        self.assertEqual(self.job["status"], "RETRY_PENDING")
+
+    def test_late_publication_reopens_exhausted_tag_once(self):
+        self.add()
+        self.job.update(publication_checks=83)
+        check_availability(self.s, 60, {self.ref: Availability(False, "404")})
+        self.assertTrue(self.job["dead"])
+        row = dict(self.job["row"], release_id=123)
+        state.integrate(self.s, self.name, [row], 70)
+        self.assertNotIn("dead", self.job)
+        self.assertEqual(self.job["status"], "QUEUED")
+        self.job.update(dead=True, status="FAILED", publication_checks=84)
+        state.integrate(self.s, self.name, [row], 71)
+        self.assertTrue(self.job["dead"])
+
     def test_no_artificial_early_alert(self):
         self.add()
         check_availability(
