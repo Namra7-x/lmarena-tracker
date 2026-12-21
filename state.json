@@ -10429,17 +10429,16 @@
   },
   "80ab4db531ce336889177c6bebb3df43": {
    "claimed": 1797871569,
+   "dead": true,
    "error": "published document changed during download",
-   "failures": 4,
+   "failures": 5,
    "initial": false,
    "lane": "Claude MCP@stable",
-   "lease": 1797873969,
    "message": 1162,
    "name": "Claude MCP",
    "order": 0,
-   "owner": "50849795623-1",
    "previous": "4bd5e349e1c6026b5ba5",
-   "retry": 1797871511,
+   "retry": 1797873582,
    "row": {
     "build": "",
     "channel": "stable",
@@ -10450,7 +10449,7 @@
    },
    "seen": 1797869288,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "FAILED"
   },
   "820ec196cbdfc39e9c6f16adcf67a49d": {
    "claimed": 1797833580,
@@ -10626,8 +10625,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.180.0-alpha.17",
-   "publication_checks": 3,
-   "retry": 1797871614,
+   "publication_checks": 4,
+   "retry": 1797871673,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -12284,11 +12283,14 @@
    "status": "COMPLETED"
   },
   "db929e9235082bba8956766e437b0755": {
+   "claimed": 1797871628,
    "initial": false,
    "lane": "Claude MCP@stable",
+   "lease": 1797874028,
    "message": 1163,
    "name": "Claude MCP",
    "order": 0,
+   "owner": "50849995678-1",
    "previous": "01458cd4a90e0cbe1a36",
    "row": {
     "build": "",
@@ -12299,7 +12301,8 @@
     "version": "672c45cac5f13656d0bf"
    },
    "seen": 1797869355,
-   "status": "QUEUED"
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "dcb55f1d47f0944f89cf6feb6f23f5ae": {
    "claimed": 1797833042,
@@ -12658,7 +12661,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "80ab4db531ce336889177c6bebb3df43": {
+   "name": "Claude MCP",
+   "phase": "failed"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
