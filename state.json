@@ -10,7 +10,7 @@
   "Antigravity Python@stable": "33a26bb561a8e9a097020d2368034447",
   "App Server JSON@stable": "fe6c78c3ac60e9cbcb0ca6d716367303",
   "App Server Notifications@stable": "5b7dee2471bebd11094440fdbea9d657",
-  "App Server Protocol@stable": "ce8d092c17093dd019759fc872e3d985",
+  "App Server Protocol@stable": "199bece5898bf03b14fc54ac0bc94a39",
   "App Server Requests@stable": "a79b3d41d87535605e639ba8d82dede0",
   "CLI Changelog@stable": "c8e61744bc1055b9b9e2d2ff4961d499",
   "ChatGPT Classic@stable": "637246487dd03a6193815802afaf2280",
@@ -9091,14 +9091,57 @@
   },
   "199bece5898bf03b14fc54ac0bc94a39": {
    "claimed": 1797895453,
+   "completed": 1797895513,
    "initial": false,
    "lane": "App Server Protocol@stable",
-   "lease": 1797897853,
    "message": 1813,
    "name": "App Server Protocol",
    "order": 0,
-   "owner": "50924584010-1",
    "previous": "6cd3654eba916350ccc8",
+   "result": {
+    "artifact": 17491766117,
+    "bytes": 93483,
+    "counts": {
+     "ADDED": 7,
+     "SETTINGS": 1,
+     "UNCHANGED": 1230,
+     "UNKNOWN": 6
+    },
+    "download": 0.06,
+    "expires": "2027-03-21T23:24:03Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.03,
+    "integrity": "",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17490659807,
+      "COVERAGE": 17490734831,
+      "SETTINGS": 17491655767,
+      "UNKNOWN": 17491138410
+     },
+     "run": 50924584010
+    },
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "6cd3654eba916350ccc8",
+    "restored": false,
+    "run": "50924584010",
+    "seconds": 0.1,
+    "sha256": "f549b90523398923156116824528319c3ea38f77153ffeb721a5e979bb7938d3",
+    "stats": {
+     "expanded": 93483,
+     "members": 1,
+     "records": 1284,
+     "text": 1,
+     "unique": 1237
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -9109,7 +9152,7 @@
    },
    "seen": 1797895453,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "1a4ba69ad424795aba1466cd936220b2": {
    "claimed": 1797882368,
@@ -14539,8 +14582,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.180.0-alpha.19",
-   "publication_checks": 44,
-   "retry": 1797895498,
+   "publication_checks": 45,
+   "retry": 1797895558,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -14763,7 +14806,12 @@
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "199bece5898bf03b14fc54ac0bc94a39": {
+   "name": "App Server Protocol",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
