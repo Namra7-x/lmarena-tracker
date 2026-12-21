@@ -3,7 +3,7 @@
   "Agent Protocol@stable": "1f33ca6e1a5fa11a6478a74406cdcc33",
   "Anthropic Python@stable": "e63e3b2570659a6a2152add3ab93401b",
   "Anthropic TS@alpha": "b1fc8700b81764396f61f8a33deada03",
-  "Anthropic TS@stable": "29797cccc099b382cb9b23ec15aeb25e",
+  "Anthropic TS@stable": "1a4ba69ad424795aba1466cd936220b2",
   "Antigravity CLI@stable": "a258f959ddee90b8f63f4db2ec4ebbbb",
   "Antigravity Changelog@stable": "191d49f16208ddcc13cc0aa6d5dca400",
   "Antigravity Desktop@stable": "b5017bab779b241e45c6cc00c7749ba3",
@@ -8904,15 +8904,96 @@
   },
   "1a4ba69ad424795aba1466cd936220b2": {
    "claimed": 1797882368,
+   "completed": 1797882432,
    "initial": false,
    "lane": "Anthropic TS@stable",
-   "lease": 1797884768,
    "live_at": 1797882368,
    "message": 1202,
    "name": "Anthropic TS",
    "order": 1,
-   "owner": "50883995697-1",
    "previous": "1.23.0",
+   "result": {
+    "artifact": 17473284821,
+    "bytes": 3611868,
+    "counts": {
+     "ADDED": 1298,
+     "COUNT_CHANGED": 184,
+     "FEATURES": 73,
+     "MODELS": 62,
+     "MODIFIED": 5,
+     "REMOVED": 391,
+     "SETTINGS": 22,
+     "TOOLS": 11,
+     "UNCHANGED": 192861,
+     "UNKNOWN": 1710
+    },
+    "download": 0.19,
+    "expires": "2027-03-21T19:46:02Z",
+    "fingerprints": [
+     "0c8935a15484c77fc9433d9facb49af96c8f53abc3f9f885f8eb39d6aca895bc",
+     "5fedaeaf038cfd3ec04a957b2250d9d126ee869272a10436bb15d33e47ba320b",
+     "2f41eefe143d90f46a01af65f3143b6ce46985b1f85000182b21a882cb05114a",
+     "7911d447a17fafe727d368259a494881b3c7288e55aa6d2e5695267ac3c81ae9",
+     "56200e1a71bf1cc472b5fe7c10f3f8d6e94f25756099f1a4468a21ebea6727e1",
+     "a1391adcec10e5070f595b42e0469ce110fe6bb9cbb9530bbd2821351a47caac"
+    ],
+    "important": {
+     "FEATURES": 37,
+     "MODELS": 8
+    },
+    "inspection": 3.83,
+    "integrity": "16f53477eebb1c4cfb77feba0c0d74c66856e908bc92bbe556f18fbfab5d590f9164a997461ea9716030a3f79bf92c2959389a5ed7739e847d15c3c2f435882f",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17473963188,
+      "COVERAGE": 17473612431,
+      "FEATURES": 17474630318,
+      "MODELS": 17474900335,
+      "REMOVED": 17474680322,
+      "SETTINGS": 17474975113,
+      "TOOLS": 17473527691,
+      "UNKNOWN": 17473813235
+     },
+     "run": 50883995697
+    },
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "FEATURES": 1,
+     "IMPORTANT_FEATURES": 1,
+     "IMPORTANT_MODELS": 1,
+     "MODELS": 1,
+     "REMOVED": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "1.23.0",
+    "restored": false,
+    "run": "50883995697",
+    "seconds": 5.72,
+    "sha256": "cfa0082af8e4ca9d0ea1c15f30317e92b4ef6dc8c4e470a544046a97b3ad9924",
+    "stats": {
+     "expanded": 22445803,
+     "members": 4220,
+     "minified_lines": 7,
+     "records": 303067,
+     "redacted": 89,
+     "structured": 2,
+     "text": 1878,
+     "text_fallback": 1,
+     "unique": 194348,
+     "unsupported": 2340
+    },
+    "top": [
+     "Added \u00b7 FEATURES \u00b7     export type CMEKNotApprovedErrorDetails = API.CMEKNotApprovedErrorDetails;",
+     "Added \u00b7 FEATURES \u00b7 export type BetaManagedAgentsModel = 'claude-opus-5-6' | 'claude-sonnet-5-6' | 'claude-fable-5-2' | 'claude-haiku-5-5' | 'claude-sonnet-5-5' | 'claude-opus-5-5' | 'claude-fable-5-1' | 'claude-sonnet-5' | 'claude",
+     "Modified \u00b7 declaration/BetaThinkingConfigAdaptive \u00b7     display?: 'summarized' | 'omitted' | 'updates' | null; \u2192     display?: 'summarized' | 'omitted' | 'updates' | 'titles' | null;",
+     "Modified \u00b7 declaration/BetaThinkingConfigEnabled \u00b7     display?: 'summarized' | 'omitted' | 'updates' | null; \u2192     display?: 'summarized' | 'omitted' | 'updates' | 'titles' | null;",
+     "Added \u00b7 MODELS \u00b7 export type BetaStopReason = 'end_turn' | 'max_tokens' | 'stop_sequence' | 'tool_use' | 'pause_turn' | 'compaction' | 'refusal' | 'model_context_window_exceeded' | 'schema_enforcement_failed';",
+     "Added \u00b7 FEATURES \u00b7 export interface BetaAcademyEnrollment {"
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -8924,7 +9005,7 @@
    },
    "seen": 1797882368,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "1eb2ae99ba262b70ff44405d3c287935": {
    "claimed": 1797881708,
@@ -12575,8 +12656,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.180.0-alpha.18",
-   "publication_checks": 8,
-   "retry": 1797882413,
+   "publication_checks": 9,
+   "retry": 1797882477,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -14042,6 +14123,9 @@
   "0941307b8f820714822ad3f81063059433d9365e6010986b6e275a88deabf178": [
    "e63e3b2570659a6a2152add3ab93401b"
   ],
+  "0c8935a15484c77fc9433d9facb49af96c8f53abc3f9f885f8eb39d6aca895bc": [
+   "1a4ba69ad424795aba1466cd936220b2"
+  ],
   "145271ec91566ef4b47beda8b6c1f71deacef99e69429403749ae1886a951de6": [
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ],
@@ -14057,6 +14141,9 @@
   "24e15a17fd1f8bfb8c82899149a10e5985c4e60ab9080f3f0fddbf58517a7478": [
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ],
+  "2f41eefe143d90f46a01af65f3143b6ce46985b1f85000182b21a882cb05114a": [
+   "1a4ba69ad424795aba1466cd936220b2"
+  ],
   "32b4d1129d030d0209a01e8fe823143241704830d5c17b5ff4709d56755a7fc4": [
    "1eb2ae99ba262b70ff44405d3c287935"
   ],
@@ -14066,17 +14153,29 @@
   "4ff27aa696cacd3a7ddd0c158643b00fb9eb027119e8df45ae4b8ad9a311bc22": [
    "e63e3b2570659a6a2152add3ab93401b"
   ],
+  "56200e1a71bf1cc472b5fe7c10f3f8d6e94f25756099f1a4468a21ebea6727e1": [
+   "1a4ba69ad424795aba1466cd936220b2"
+  ],
   "5b4583c941c9f496f56ced3edb63609397b967c2770b644d53ae0a4f4badf2d4": [
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ],
+  "5fedaeaf038cfd3ec04a957b2250d9d126ee869272a10436bb15d33e47ba320b": [
+   "1a4ba69ad424795aba1466cd936220b2"
+  ],
   "72b07aaacf46957dd59c382975d17f9a755b6d259ecddb5ee4872a186af3a35c": [
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
+  ],
+  "7911d447a17fafe727d368259a494881b3c7288e55aa6d2e5695267ac3c81ae9": [
+   "1a4ba69ad424795aba1466cd936220b2"
   ],
   "8785f275f806044c272e56a4905ce8b1a99aa948ce72c867ff91c0ce2813a9b9": [
    "1eb2ae99ba262b70ff44405d3c287935"
   ],
   "97de5736b0502014490a68e7d5d479d7ffcc848b8a49072c6f6147de15017d6c": [
    "e63e3b2570659a6a2152add3ab93401b"
+  ],
+  "a1391adcec10e5070f595b42e0469ce110fe6bb9cbb9530bbd2821351a47caac": [
+   "1a4ba69ad424795aba1466cd936220b2"
   ],
   "a98c347e1da5a9835772e25adf2a359dbf6cf5f0dd944533f0db8b188cef6531": [
    "e63e3b2570659a6a2152add3ab93401b"
@@ -14091,7 +14190,12 @@
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "1a4ba69ad424795aba1466cd936220b2": {
+   "name": "Anthropic TS",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
