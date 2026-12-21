@@ -23,7 +23,7 @@
   "Claude Code Releases@stable": "0eb1b883dc6e879ef6ca489cadce6561",
   "Claude Code VS Code@stable": "cbfa76c9d9b7acd1eae8ef482fae44f4",
   "Claude Code npm@stable": "b76993321cb4b046e313855fa51c346d",
-  "Claude Desktop@stable": "1619da4d922e1cd1e8e9638b21ea05ed",
+  "Claude Desktop@stable": "dad3d15a38ffc3c324003edf35409ffb",
   "Claude MCP@stable": "db929e9235082bba8956766e437b0755",
   "Codex CLI@alpha": "b04159f6dfefcdf61f30f430e87e0897",
   "Codex CLI@stable": "a0b16a05e0cff73152c6a95a3607dc4a",
@@ -12293,15 +12293,91 @@
   },
   "dad3d15a38ffc3c324003edf35409ffb": {
    "claimed": 1797876188,
+   "completed": 1797876435,
    "initial": false,
    "lane": "Claude Desktop@stable",
-   "lease": 1797878588,
    "live_at": 1797876188,
    "message": 1167,
    "name": "Claude Desktop",
    "order": 0,
-   "owner": "50864673367-1",
    "previous": "19.39161.4",
+   "result": {
+    "artifact": 17465686331,
+    "bytes": 441629485,
+    "counts": {
+     "ADDED": 229623,
+     "COUNT_CHANGED": 5,
+     "DEPENDENCIES": 337,
+     "FEATURES": 1947,
+     "FLAGS": 2431,
+     "MODELS": 1315,
+     "MODIFIED": 223,
+     "REMOVED": 228645,
+     "RPC": 173,
+     "SETTINGS": 18548,
+     "TOOLS": 5363,
+     "UI": 406,
+     "UNCHANGED": 2878107,
+     "UNKNOWN": 427976
+    },
+    "download": 1.29,
+    "expires": "2027-03-21T18:03:03Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 71.24,
+    "integrity": "",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17465732335,
+      "COVERAGE": 17466580504,
+      "DEPENDENCIES": 17465103296,
+      "FEATURES": 17464974453,
+      "FLAGS": 17466520530,
+      "MODELS": 17465941804,
+      "REMOVED": 17465568083,
+      "RPC": 17466530510,
+      "SETTINGS": 17465631526,
+      "TOOLS": 17465162672,
+      "UI": 17465767275,
+      "UNKNOWN": 17465637906
+     },
+     "run": 50864673367
+    },
+    "parts": {
+     "ALL_CHANGES": 4,
+     "COVERAGE": 1,
+     "DEPENDENCIES": 1,
+     "FEATURES": 1,
+     "FLAGS": 1,
+     "MODELS": 1,
+     "REMOVED": 2,
+     "RPC": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UI": 1,
+     "UNKNOWN": 3
+    },
+    "previous": "19.39161.4",
+    "restored": false,
+    "run": "50864673367",
+    "seconds": 123.1,
+    "sha256": "5265b8b87b72ee58b4412ead3fb6dcd438b27dece71f0cb2b9d71ce5fe4a866f",
+    "stats": {
+     "expanded": 1482090699,
+     "links": 363,
+     "members": 8919,
+     "minified_lines": 8652,
+     "native": 17,
+     "oversized": 154,
+     "records": 5492637,
+     "redacted": 34479,
+     "structured": 266,
+     "text": 8346,
+     "unique": 3107958,
+     "unsupported": 2428
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -12312,7 +12388,7 @@
    },
    "seen": 1797876188,
    "slot": "desktop0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "db929e9235082bba8956766e437b0755": {
    "claimed": 1797871628,
@@ -12747,7 +12823,12 @@
   }
  },
  "matches": {},
- "outbox": {},
+ "outbox": {
+  "dad3d15a38ffc3c324003edf35409ffb": {
+   "name": "Claude Desktop",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
