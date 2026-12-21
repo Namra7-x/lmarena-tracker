@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.error import HTTPError
 
-from feeds import SOURCES, cache, discover, download
+from feeds import SOURCES, cache, discover, download, prepare_release
 from inspect_release import Inspector, clean, database
 from reports import compare, validate
 from state import (
@@ -123,7 +123,7 @@ def check(mode):
 
     def probe(name):
         f = state["feeds"].get(name, {})
-        if mode == "recover" or f.get("retry", 0) > now:
+        if mode == "recover" or (mode != "reconcile" and f.get("retry", 0) > now):
             return None
         full = mode == "reconcile" or now - f.get("reconciled", 0) > 21600
         try:
@@ -282,6 +282,7 @@ def prepare():
             artifact(prev["result"]["artifact"], WORK / "old.zip", 600000000)
         except (subprocess.SubprocessError, ValueError):
             j["restore"] = {"row": prev["row"], "sha256": prev["result"]["sha256"]}
+    prepare_release(j["name"], j["row"])
     (WORK / "request.json").write_text(json.dumps(j))
 
 

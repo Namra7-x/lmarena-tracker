@@ -3,11 +3,14 @@
 import base64
 import hashlib
 import json
+import os
 import re
+import subprocess
 import threading
 import urllib.request as http
 from collections import defaultdict
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree as ET
 
@@ -109,6 +112,28 @@ def release(v, url, ch=None, build="", published="", checksum="", **extra):
     )
 
 
+def github_release(path):
+    """Use the runner token only with GitHub's official public API."""
+    if os.getenv("GH_TOKEN"):
+        return json.loads(
+            subprocess.check_output(
+                ["gh", "api", "--hostname", "github.com", "repos/" + path],
+                timeout=25,
+                stderr=subprocess.DEVNULL,
+            )
+        )
+    return json.loads(read("https://api.github.com/repos/" + path))
+
+
+def prepare_release(name, row):
+    source = SOURCES[name]
+    if source["kind"] in ("atom", "codex"):
+        repo = source["url"].split("github.com/")[1].split("/releases")[0]
+        row["metadata"] = github_release(
+            repo + "/releases/tags/" + quote(row["tag"], safe="")
+        )
+
+
 def discover(name, full=False):
     s = SOURCES[name]
     u = s["url"]
@@ -169,7 +194,14 @@ def discover(name, full=False):
             for v in (j.get("versions") or heads)
             if not re.search(r"-(linux|darwin|win32)-(arm64|x64)$", v)
         ]
-    text = read(u)
+    try:
+        text = read(u)
+    except HTTPError as exc:
+        if k not in ("atom", "codex") or exc.code == 304:
+            raise
+        text = "<feed/>"
+        full = True
+        cache.new = None
     if k == "doc":
         return [release(digest(normalized(text))[:20], u)]
     if k == "vsix":
@@ -229,11 +261,7 @@ def discover(name, full=False):
         repo = u.split("github.com/")[1].split("/releases")[0]
         recent = {r["tag"]: r for r in rows}
         for page in (1, 2):
-            releases = json.loads(
-                read(
-                    f"https://api.github.com/repos/{repo}/releases?per_page=20&page={page}"
-                )
-            )
+            releases = github_release(f"{repo}/releases?per_page=20&page={page}")
             for item in releases:
                 tag = item["tag_name"]
                 if item["draft"] or not re.fullmatch(r"[\w.+-]+", tag):
@@ -344,15 +372,9 @@ def resolve(name, row):
             raise ValueError("integrity")
         row.update(url=safe(d["tarball"]), checksum=base64.b64decode(val).hex())
     if k in ("atom", "codex"):
-        repo = url.split("github.com/")[1].split("/releases")[0]
-        j = json.loads(
-            read(
-                "https://api.github.com/repos/"
-                + repo
-                + "/releases/tags/"
-                + quote(row["tag"], safe="")
-            )
-        )
+        if "metadata" not in row:
+            prepare_release(name, row)
+        j = row.pop("metadata")
         if j["tag_name"] != row["tag"]:
             raise ValueError("release mismatch")
         if k == "atom":
