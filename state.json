@@ -2165,14 +2165,15 @@
    }
   },
   "Claude Desktop": {
-   "etag": "\"4928a9bd2e1d53368084f1cb2d037246\"",
+   "etag": "\"df135bfc3f6b838fb5aa31e5d928df0d\"",
    "heads": {
-    "stable": "19.56994.0@"
+    "stable": "19.56994.1@"
    },
    "seen": {
     "19.39161.4@": "",
     "19.39161.7@": "",
-    "19.56994.0@": ""
+    "19.56994.0@": "",
+    "19.56994.1@": ""
    }
   },
   "Claude MCP": {
@@ -8470,6 +8471,12 @@
     "stable",
     "19.39161.7@",
     "19.56994.0@"
+   ],
+   [
+    1797963368,
+    "stable",
+    "19.56994.0@",
+    "19.56994.1@"
    ]
   ],
   "Claude MCP": [
@@ -10125,8 +10132,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.180.0-alpha.28",
-   "publication_checks": 10,
-   "retry": 1797963355,
+   "publication_checks": 11,
+   "retry": 1797963413,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -18053,6 +18060,28 @@
    "slot": "sdk0",
    "status": "COMPLETED"
   },
+  "d39caf3d8b6e661dfd31e90174c7902e": {
+   "claimed": 1797963368,
+   "initial": false,
+   "lane": "Claude Desktop@stable",
+   "lease": 1797965768,
+   "live_at": 1797963368,
+   "name": "Claude Desktop",
+   "order": 0,
+   "owner": "51133614285-1",
+   "previous": "19.56994.0",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "2026-12-22T17:20:08.662Z",
+    "url": "https://downloads.claude.ai/releases/darwin/universal/19.56994.1/Claude-2725f49e33ce3f892f8eaae5d66e86c1209260b5.zip",
+    "version": "19.56994.1"
+   },
+   "seen": 1797963368,
+   "slot": "desktop0",
+   "status": "CLAIMED"
+  },
   "d51379c910031b9af4644e969a006bcf": {
    "claimed": 1797832802,
    "completed": 1797832860,
@@ -20152,7 +20181,12 @@
    "406c92d2420e88a15e4d3bb8c80c85be"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "d39caf3d8b6e661dfd31e90174c7902e": {
+   "name": "Claude Desktop",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
