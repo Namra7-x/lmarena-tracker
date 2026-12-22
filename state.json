@@ -48,7 +48,7 @@
   "Devin Fusion@stable": "dcb55f1d47f0944f89cf6feb6f23f5ae",
   "Devin MCP@stable": "bd3a1cbee067c6cab89ed9056f803e1f",
   "Devin Models@stable": "df2d0b726e64f02359c04a9f834a7367",
-  "Devin Next@next": "a853c371838b83c3d18a9f555ccdc6d9",
+  "Devin Next@next": "787655120896650b0aed16a4968b0a65",
   "Gemini ACP@stable": "5af68688626d0c141d560f0b8f7807db",
   "Gemini CLI Core@nightly": "039dfc6bbcde97a1aa7867995a3691bc",
   "Gemini CLI Core@preview": "457a5323ab6e0a5cb325c2e4c984fee6",
@@ -11794,15 +11794,116 @@
   },
   "787655120896650b0aed16a4968b0a65": {
    "claimed": 1797917467,
+   "completed": 1797917707,
    "initial": false,
    "lane": "Devin Next@next",
-   "lease": 1797919867,
    "live_at": 1797917467,
    "message": 587,
    "name": "Devin Next",
    "order": 0,
-   "owner": "50981648682-1",
    "previous": "3.17.1027+next.42de450d5a",
+   "result": {
+    "artifact": 17514966978,
+    "bytes": 415122347,
+    "counts": {
+     "ADDED": 785036,
+     "COUNT_CHANGED": 12715,
+     "DEPENDENCIES": 160394,
+     "FEATURES": 168640,
+     "FLAGS": 4150,
+     "MODELS": 6906,
+     "MODIFIED": 297,
+     "POSSIBLE_RENAME": 5,
+     "REMOVED": 1056590,
+     "RPC": 14551,
+     "SETTINGS": 75218,
+     "TOOLS": 18191,
+     "UI": 1480,
+     "UNCHANGED": 1301434,
+     "UNKNOWN": 1405108
+    },
+    "download": 8.8,
+    "expires": "2027-03-22T05:31:03Z",
+    "fingerprints": [
+     "886d2b125cd1f3d10655affefb3907a070412344603aad54b517e15dd49d6302",
+     "c348a58354f9facdce14527b4af5c848778cb3602e39b4084ba157480957d679",
+     "ba3b3f5816480b62f714f1490e3a11b48f32d250260678601c1f1ac654c6c048",
+     "eef18ae0976dad18bc5ee2f52f641b0959fcfa0a3b419664f8494c32e9df26dc",
+     "c9e248c43cba445dd176310708cc0c1253d0262485e551d06bb05a54bfebfca2",
+     "7a29deb7a19105d032be31f120a5ba00fb0935268715a1340e0bc092c5175b62"
+    ],
+    "important": {
+     "FEATURES": 891,
+     "MODELS": 16
+    },
+    "inspection": 37.41,
+    "integrity": "",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17515675765,
+      "COVERAGE": 17515476270,
+      "DEPENDENCIES": 17514788870,
+      "FEATURES": 17513824738,
+      "FLAGS": 17515046813,
+      "HISTORY": 17515141608,
+      "MODELS": 17515267075,
+      "REMOVED": 17515705602,
+      "RPC": 17514694154,
+      "SETTINGS": 17514009379,
+      "TOOLS": 17514624243,
+      "UI": 17515476231,
+      "UNKNOWN": 17515391605
+     },
+     "run": 50981648682
+    },
+    "parts": {
+     "ALL_CHANGES": 16,
+     "COVERAGE": 1,
+     "DEPENDENCIES": 2,
+     "FEATURES": 2,
+     "FLAGS": 1,
+     "HISTORY": 1,
+     "IMPORTANT_FEATURES": 1,
+     "IMPORTANT_MODELS": 1,
+     "MODELS": 1,
+     "REMOVED": 9,
+     "RPC": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UI": 1,
+     "UNKNOWN": 12
+    },
+    "previous": "3.17.1027+next.42de450d5a",
+    "restored": false,
+    "run": "50981648682",
+    "seconds": 138.8,
+    "sha256": "5d70bbdb066263f8ff9d1845653e3de9a43d7895466118a2345d48bc77a640d3",
+    "stats": {
+     "expanded": 412195428,
+     "image_entries_unselected": 8023,
+     "links": 48,
+     "members": 8211,
+     "minified_lines": 3132,
+     "native": 1,
+     "oversized": 5,
+     "records": 3404768,
+     "redacted": 4785,
+     "selective_images": 1,
+     "structured": 606,
+     "text": 7602,
+     "text_fallback": 13,
+     "unique": 2099482,
+     "unsupported": 3014
+    },
+    "top": [
+     "Added \u00b7 FEATURES \u00b7 export class NativeAlgorithm {",
+     "Added \u00b7 FEATURES \u00b7 export function createKeygen(",
+     "Added \u00b7 FEATURES \u00b7 export function mod(a, b) {",
+     "Added \u00b7 FEATURES \u00b7 export function pow2(x, power, modulo) {",
+     "Added \u00b7 FEATURES \u00b7 export function montgomery(curveDef) {",
+     "Added \u00b7 FEATURES \u00b7 export class DecapError extends HpkeError {"
+    ]
+   },
    "row": {
     "build": "b22fc24837bd3ed25768af47d2f58185381c8a81-fa63c0a45038ba97438a008084bceab3",
     "channel": "next",
@@ -11813,7 +11914,7 @@
    },
    "seen": 1797917467,
    "slot": "desktop0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "7b1262e0cbb3b5cd545574471ea32a68": {
    "claimed": 1797869109,
@@ -15898,13 +15999,15 @@
    "1a4ba69ad424795aba1466cd936220b2"
   ],
   "7a29deb7a19105d032be31f120a5ba00fb0935268715a1340e0bc092c5175b62": [
-   "eded6a640e41c61cc9a65cb3f740bada"
+   "eded6a640e41c61cc9a65cb3f740bada",
+   "787655120896650b0aed16a4968b0a65"
   ],
   "8785f275f806044c272e56a4905ce8b1a99aa948ce72c867ff91c0ce2813a9b9": [
    "1eb2ae99ba262b70ff44405d3c287935"
   ],
   "886d2b125cd1f3d10655affefb3907a070412344603aad54b517e15dd49d6302": [
-   "eded6a640e41c61cc9a65cb3f740bada"
+   "eded6a640e41c61cc9a65cb3f740bada",
+   "787655120896650b0aed16a4968b0a65"
   ],
   "97de5736b0502014490a68e7d5d479d7ffcc848b8a49072c6f6147de15017d6c": [
    "e63e3b2570659a6a2152add3ab93401b"
@@ -15925,25 +16028,34 @@
    "0f6ac5f5b57910c83cb4056403ef068a"
   ],
   "ba3b3f5816480b62f714f1490e3a11b48f32d250260678601c1f1ac654c6c048": [
-   "eded6a640e41c61cc9a65cb3f740bada"
+   "eded6a640e41c61cc9a65cb3f740bada",
+   "787655120896650b0aed16a4968b0a65"
   ],
   "c0d7f156fb92ca621385afe7e6217e605ed3a724ac2818969adb0af53d068eab": [
    "0f6ac5f5b57910c83cb4056403ef068a"
   ],
   "c348a58354f9facdce14527b4af5c848778cb3602e39b4084ba157480957d679": [
-   "eded6a640e41c61cc9a65cb3f740bada"
+   "eded6a640e41c61cc9a65cb3f740bada",
+   "787655120896650b0aed16a4968b0a65"
   ],
   "c9e248c43cba445dd176310708cc0c1253d0262485e551d06bb05a54bfebfca2": [
-   "eded6a640e41c61cc9a65cb3f740bada"
+   "eded6a640e41c61cc9a65cb3f740bada",
+   "787655120896650b0aed16a4968b0a65"
   ],
   "d58656497125de6ce38bc281e6bfeda3c36e0fa4f4fd1e36a7b0141b8bc568e3": [
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ],
   "eef18ae0976dad18bc5ee2f52f641b0959fcfa0a3b419664f8494c32e9df26dc": [
-   "eded6a640e41c61cc9a65cb3f740bada"
+   "eded6a640e41c61cc9a65cb3f740bada",
+   "787655120896650b0aed16a4968b0a65"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "787655120896650b0aed16a4968b0a65": {
+   "name": "Devin Next",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
