@@ -73,7 +73,7 @@
   "OpenAI TS@alpha": "f4457ffbc9e3a8766fb2d23cefd5ae7a",
   "OpenAI TS@beta": "16bf1ad74dbadb8c151c52d779d830cf",
   "OpenAI TS@next": "f99da7b24c9d9b39ced73ac5310f89ca",
-  "OpenAI TS@stable": "c2e5ffdc906d9174230e210f64c22085"
+  "OpenAI TS@stable": "1cdd56526296bb6fe76b5704810dc9a8"
  },
  "early": {
   "early-07b18bc49a55548a14f977d28b678768": {
@@ -10331,16 +10331,79 @@
   },
   "1cdd56526296bb6fe76b5704810dc9a8": {
    "claimed": 1797968649,
+   "completed": 1797968714,
    "initial": false,
    "lane": "OpenAI TS@stable",
-   "lease": 1797971049,
    "live_at": 1797968649,
    "message": 1965,
    "name": "OpenAI TS",
    "order": 3,
-   "owner": "51152537242-1",
    "previous": "7.80.0",
    "publication_checks": 2,
+   "result": {
+    "artifact": 17587387634,
+    "briefs": {
+     "FEATURES": [],
+     "MODELS": []
+    },
+    "bytes": 3997392,
+    "comparison": 2.97,
+    "counts": {
+     "ADDED": 17704,
+     "API": 17112,
+     "COUNT_CHANGED": 48,
+     "FEATURES": 2,
+     "FLAGS": 2,
+     "MODELS": 335,
+     "MODIFIED": 1,
+     "REMOVED": 42,
+     "SETTINGS": 48,
+     "TOOLS": 4,
+     "UNCHANGED": 207838,
+     "UNKNOWN": 292
+    },
+    "download": 0.37,
+    "expires": "2027-03-22T19:44:04Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 8.16,
+    "integrity": "adcb678912b87f33a2161c791abf019dc99e50ec9e49d87aaf89c5fb2c863bd41226756fede4233a53e1741fecac9fbcf5cbbc5bf3b138261b42f53276c12197",
+    "menu_id": 17586934019,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "UNKNOWN",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "7.80.0",
+    "restored": false,
+    "run": "51152537242",
+    "seconds": 11.5,
+    "sha256": "6d3cd2c13aca4fac25a3a35d9c04bd08dbb05fa2464b68e66c1ca16bdab716d5",
+    "stats": {
+     "expanded": 25570015,
+     "members": 4386,
+     "minified_lines": 2,
+     "model_fields": 16,
+     "parser_baseline": 1,
+     "parser_generation": 1,
+     "records": 395367,
+     "redacted": 376,
+     "structured": 1,
+     "syntax_parsed": 1943,
+     "text": 1957,
+     "text_fallback": 1,
+     "unique": 225591,
+     "unsupported": 2428
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -10352,7 +10415,7 @@
    },
    "seen": 1797968528,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "1eb2ae99ba262b70ff44405d3c287935": {
    "claimed": 1797881708,
@@ -21947,7 +22010,12 @@
    "83c971977b7279a33adeaa50a22684c3"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "1cdd56526296bb6fe76b5704810dc9a8": {
+   "name": "OpenAI TS",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
