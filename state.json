@@ -10376,25 +10376,37 @@
    "status": "COMPLETED"
   },
   "1f3b59130080e6304b968632c211df01": {
-   "error": "Waiting for GitHub release or Linux artifact",
+   "claimed": 1797968052,
    "initial": false,
    "lane": "Codex CLI@alpha",
+   "lease": 1797970452,
+   "live_at": 1797968052,
    "name": "Codex CLI",
    "order": 9,
+   "owner": "51150440692-1",
    "previous": "0.180.0-alpha.28",
    "publication_checks": 88,
-   "retry": 1797968035,
    "row": {
+    "asset": {
+     "checksum": "fea3c194d2c541990314861840ea5244ccc54415bbc93317d82b21d3212d2a09",
+     "published": "2026-12-22T19:18:46Z",
+     "release_id": 493394994,
+     "size": 128496929,
+     "uploaded": "2026-12-22T19:33:37Z",
+     "url": "https://github.com/openai/codex/releases/download/rust-v0.180.0-alpha.29/codex-x86_64-unknown-linux-musl.tar.gz"
+    },
     "build": "",
     "channel": "alpha",
     "checksum": "",
-    "published": "2026-12-22T18:05:30Z",
+    "published": "2026-12-22T19:18:46Z",
     "tag": "rust-v0.180.0-alpha.29",
+    "uploaded": "2026-12-22T19:33:37Z",
     "url": "https://github.com/openai/codex/releases.atom",
     "version": "0.180.0-alpha.29"
    },
    "seen": 1797962774,
-   "status": "RETRY_PENDING"
+   "slot": "native0",
+   "status": "CLAIMED"
   },
   "1f8e6042366d966d0db654320ac67532": {
    "claimed": 1797919568,
@@ -12428,8 +12440,8 @@
    "name": "Codex CLI",
    "order": 0,
    "previous": "0.180.0-alpha.29",
-   "publication_checks": 63,
-   "retry": 1797968035,
+   "publication_checks": 64,
+   "retry": 1797968097,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -15008,8 +15020,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.180.0-alpha.29",
-   "publication_checks": 12,
-   "retry": 1797968035,
+   "publication_checks": 13,
+   "retry": 1797968097,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -21598,7 +21610,12 @@
    "83c971977b7279a33adeaa50a22684c3"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "1f3b59130080e6304b968632c211df01": {
+   "name": "Codex CLI",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
