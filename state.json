@@ -34,7 +34,7 @@
   "Codex TS@alpha": "834cc58319befea0a6650370836bf5e7",
   "Codex TS@stable": "cbdf847bc4b380a510ee509adbe747f9",
   "Codex VS Code@stable": "2a52643f6ef643ebd59be82032f0610d",
-  "Codex npm@alpha": "a20d782f8e65d38b0bb546fdbbd4d135",
+  "Codex npm@alpha": "444e4ad109dbfa797080b5c524f60d1f",
   "Codex npm@beta": "2d0a068318d29525b46581221563fefd",
   "Codex npm@native": "153a9d1b4c948f86bac7c019f2219029",
   "Codex npm@stable": "aa7aa02821225fb1b9c7e006b4110f4b",
@@ -10346,15 +10346,57 @@
   },
   "444e4ad109dbfa797080b5c524f60d1f": {
    "claimed": 1797903611,
+   "completed": 1797903669,
    "initial": false,
    "lane": "Codex npm@alpha",
-   "lease": 1797906011,
    "live_at": 1797903611,
    "message": 1822,
    "name": "Codex npm",
    "order": 2,
-   "owner": "50946729627-1",
    "previous": "0.180.0-alpha.19",
+   "result": {
+    "artifact": 17500901424,
+    "bytes": 4966,
+    "counts": {
+     "MODIFIED": 1,
+     "UNCHANGED": 267,
+     "UNKNOWN": 1
+    },
+    "download": 0.19,
+    "expires": "2027-03-22T01:40:03Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.01,
+    "integrity": "f14f62f1423a9e1bcdd46cb501642276f5160f5118681cbed029809e5c7b16d979717b8016b4e80343132ea7d27ce7ef1357797968a9a617eae00a266c8ba1ad",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17501055944,
+      "COVERAGE": 17500587248,
+      "UNKNOWN": 17500960586
+     },
+     "run": 50946729627
+    },
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.180.0-alpha.19",
+    "restored": false,
+    "run": "50946729627",
+    "seconds": 0.21,
+    "sha256": "b8f9a0a6056467cc00838564200392750f9d0f6a85d1817df56b78754e24208a",
+    "stats": {
+     "expanded": 13769,
+     "members": 3,
+     "records": 341,
+     "redacted": 8,
+     "structured": 1,
+     "text": 2,
+     "unique": 268
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -10366,7 +10408,7 @@
    },
    "seen": 1797903611,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "457a5323ab6e0a5cb325c2e4c984fee6": {
    "claimed": 1797833459,
@@ -15160,7 +15202,12 @@
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "444e4ad109dbfa797080b5c524f60d1f": {
+   "name": "Codex npm",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
