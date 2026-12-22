@@ -1416,11 +1416,12 @@
    }
   },
   "Claude Code Changelog": {
-   "etag": "\"d5dc95a2225bbe61a6f61cc629752285c360790edb833e508bc7d1da86e5f315\"",
+   "etag": "\"9e60ac278d8b437a30f709c950eae80d6ec0e5a9ce1f85506f1a2695f418b46d\"",
    "heads": {
-    "stable": "59152ae421eb715c6519@"
+    "stable": "51a5970d006bf4318d69@"
    },
    "seen": {
+    "51a5970d006bf4318d69@": "",
     "59152ae421eb715c6519@": "",
     "7290b4d05ae49439f498@": ""
    }
@@ -8250,6 +8251,12 @@
     "stable",
     "7290b4d05ae49439f498@",
     "59152ae421eb715c6519@"
+   ],
+   [
+    1797919089,
+    "stable",
+    "59152ae421eb715c6519@",
+    "51a5970d006bf4318d69@"
    ]
   ],
   "Claude Code Releases": [
@@ -11234,6 +11241,27 @@
    "sent_MODELS": 1789,
    "slot": "sdk1",
    "status": "COMPLETED"
+  },
+  "57c60706fe544e943781ed7a1733bb48": {
+   "claimed": 1797919089,
+   "initial": false,
+   "lane": "Claude Code Changelog@stable",
+   "lease": 1797921489,
+   "name": "Claude Code Changelog",
+   "order": 0,
+   "owner": "50985728628-1",
+   "previous": "59152ae421eb715c6519",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+    "version": "51a5970d006bf4318d69"
+   },
+   "seen": 1797919089,
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "5930e8d79a11196e35c38a842ea3ccc3": {
    "claimed": 1797832918,
@@ -16489,7 +16517,12 @@
    "787655120896650b0aed16a4968b0a65"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "57c60706fe544e943781ed7a1733bb48": {
+   "name": "Claude Code Changelog",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
@@ -16616,7 +16649,6 @@
     "2.1.355"
    ],
    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": [
-    "2.1.331",
     "2.1.332",
     "2.1.333",
     "2.1.334",
@@ -16635,7 +16667,8 @@
     "2.1.351",
     "2.1.352",
     "2.1.353",
-    "2.1.354"
+    "2.1.354",
+    "2.1.355"
    ]
   },
   "Codex CLI": {
