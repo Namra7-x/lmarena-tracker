@@ -2391,7 +2391,7 @@
   },
   "Codex TS": {
    "heads": {
-    "alpha": "0.180.0-alpha.28@",
+    "alpha": "0.180.0-alpha.29@",
     "stable": "0.179.0@"
    },
    "reconciled": 1797962652,
@@ -3339,6 +3339,7 @@
     "0.180.0-alpha.26@": "sha512-OWT6PwOKDUNGniedmmcHk3FpXj5QqbKRHq9vzdnFbRlObxWGbqYk7O2fZYMQQ80FvcTkxQNFkPwwJzRpc4/B5w==",
     "0.180.0-alpha.27@": "sha512-lBSULkmdfrs/H/V3TAOJYSS7V07korA4LIoOUTK7o3maJIxG/3kMzyZZiZuJ7vKDuZAX1jV1a9KBMDJYEVUG4g==",
     "0.180.0-alpha.28@": "sha512-nGmuQKyTLUB1gmEtMOTL/QrbgfryY/rKORgHxHYIeQj34zCieAPbrNPDGS9bgJCTuYmiCRPe/HxkKi6aBVirpw==",
+    "0.180.0-alpha.29@": "",
     "0.180.0-alpha.2@": "sha512-KjwyHijnB56PWprjLzeoVohKhtKnoyIQRLftI1qjL9gcR8Rt5v/0OzjX7GTawTwiZ3nczHYzkBLpldPz9bxYIA==",
     "0.180.0-alpha.3@": "sha512-gd05zSFDZsgPACEKum9ULjfd40fhp6r8c7hFJhjQ03earu++QqRXf3PuDKtH9zwWimqoxPckuooNnuz0cEH4LQ==",
     "0.180.0-alpha.4@": "sha512-Tk7eyQBnO7lm6Q/BgCsHdj0J6B8gjbxnx/aFc1aWRSto6VZg+V/VLd+rwYdAWZpKtRF1ruX95tLwyUQRuDXDxg==",
@@ -7803,7 +7804,7 @@
     "alpha": "5.0.0-alpha.0@",
     "beta": "5.0.0-beta.0@",
     "next": "4.0.0-beta.12@",
-    "stable": "7.80.0@"
+    "stable": "7.81.0@"
    },
    "reconciled": 1797962652,
    "removed": [],
@@ -8258,6 +8259,7 @@
     "7.79.0@": "sha512-7xnV6rv/rJjkCcC2KfMWVWAbsDP3n0nWm3z7AtJuigaCYBevxvTtQt5l/G+PC18hbG5fUVl3G/tHActX2SFpFA==",
     "7.8.0@": "sha512-/2g9JzdnXNcjX1W/UlSNu+OdSFDAaAVt0n9Onom0kPenH54o59G2WrX/xjTnr26UHNSh6hxcAf58doGYRme2rw==",
     "7.80.0@": "sha512-rC8hHxlGzmoMkXXA9W+2yGTvUev4tc4BxdFJA5y7Lv0PSP3r/4Smdok/acY2qD9W4kGMjteNaQzBIDHxLBkuUg==",
+    "7.81.0@": "",
     "7.9.0@": "sha512-Qfx4qKmPllnilbuP6NgEj5KPUxLShYxrlRPWh3ZRQgNgs5B1V52PrfAdEQbW9MTGq7MquDYFMm+K/KXxiY736w=="
    }
   }
@@ -8849,6 +8851,12 @@
     "alpha",
     "0.180.0-alpha.27@",
     "0.180.0-alpha.28@"
+   ],
+   [
+    1797968528,
+    "alpha",
+    "0.180.0-alpha.28@",
+    "0.180.0-alpha.29@"
    ]
   ],
   "Codex VS Code": [
@@ -9037,6 +9045,14 @@
     "3.74.1@",
     "3.75.0@"
    ]
+  ],
+  "OpenAI TS": [
+   [
+    1797968528,
+    "stable",
+    "7.80.0@",
+    "7.81.0@"
+   ]
   ]
  },
  "initialized": [
@@ -9046,6 +9062,29 @@
   "openai"
  ],
  "jobs": {
+  "01b6d5b00b884baecd65430d66a86699": {
+   "claimed": 1797968528,
+   "initial": false,
+   "lane": "Codex TS@alpha",
+   "lease": 1797970928,
+   "live_at": 1797968528,
+   "name": "Codex TS",
+   "order": 0,
+   "owner": "51152120555-1",
+   "previous": "0.180.0-alpha.28",
+   "row": {
+    "build": "",
+    "channel": "alpha",
+    "checksum": "",
+    "head": true,
+    "published": "",
+    "url": "https://registry.npmjs.org/@openai/codex-sdk/0.180.0-alpha.29",
+    "version": "0.180.0-alpha.29"
+   },
+   "seen": 1797968528,
+   "slot": "sdk0",
+   "status": "CLAIMED"
+  },
   "025d8d033d28955ad35511e5a731527a": {
    "claimed": 1797920177,
    "completed": 1797920293,
@@ -10233,6 +10272,27 @@
    "sent_MODELS": 1204,
    "slot": "sdk0",
    "status": "COMPLETED"
+  },
+  "1cdd56526296bb6fe76b5704810dc9a8": {
+   "error": "HTTP 404",
+   "initial": false,
+   "lane": "OpenAI TS@stable",
+   "name": "OpenAI TS",
+   "order": 3,
+   "previous": "7.80.0",
+   "publication_checks": 1,
+   "retry": 1797968573,
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "head": true,
+    "published": "",
+    "url": "https://registry.npmjs.org/openai/7.81.0",
+    "version": "7.81.0"
+   },
+   "seen": 1797968528,
+   "status": "RETRY_PENDING"
   },
   "1eb2ae99ba262b70ff44405d3c287935": {
    "claimed": 1797881708,
@@ -12580,8 +12640,8 @@
    "name": "Codex CLI",
    "order": 0,
    "previous": "0.180.0-alpha.29",
-   "publication_checks": 71,
-   "retry": 1797968516,
+   "publication_checks": 72,
+   "retry": 1797968573,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -15160,8 +15220,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.180.0-alpha.29",
-   "publication_checks": 20,
-   "retry": 1797968516,
+   "publication_checks": 21,
+   "retry": 1797968573,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -21827,7 +21887,12 @@
    "83c971977b7279a33adeaa50a22684c3"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "01b6d5b00b884baecd65430d66a86699": {
+   "name": "Codex TS",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
