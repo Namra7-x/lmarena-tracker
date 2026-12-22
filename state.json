@@ -28,7 +28,7 @@
   "Claude Code npm@stable": "b76993321cb4b046e313855fa51c346d",
   "Claude Desktop@stable": "47ddc0a5dfcb039517706b77e20dbb99",
   "Claude MCP@stable": "d1af74b855102311e2602472de659ae9",
-  "Codex CLI@alpha": "d54206a1932f49fa1181e702afe99675",
+  "Codex CLI@alpha": "76e10f59f3ee8daedd72a35c79a97b2e",
   "Codex CLI@stable": "a0b16a05e0cff73152c6a95a3607dc4a",
   "Codex Desktop@stable": "5f3aadb593e93bca4855c22d96f929f1",
   "Codex Python@stable": "e81ce0e986c61acf47699897e93380eb",
@@ -13718,16 +13718,102 @@
   },
   "76e10f59f3ee8daedd72a35c79a97b2e": {
    "claimed": 1797961869,
+   "completed": 1797961911,
    "initial": false,
    "lane": "Codex CLI@alpha",
-   "lease": 1797964269,
    "live_at": 1797961869,
    "message": 1929,
    "name": "Codex CLI",
    "order": 9,
-   "owner": "51128175862-1",
    "previous": "0.180.0-alpha.27",
    "publication_checks": 140,
+   "result": {
+    "artifact": 17576936068,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "--codex-run-as-sg",
+       "field": "",
+       "kind": "FLAGS",
+       "level": "POSSIBLE",
+       "origin": "Source text \u00b7 #000435",
+       "source": "codex-x86_64-unknown-linux-musl"
+      },
+      {
+       "change": "ADDED",
+       "detail": "--expected-outpul",
+       "field": "",
+       "kind": "FLAGS",
+       "level": "POSSIBLE",
+       "origin": "Source text \u00b7 #000436",
+       "source": "codex-x86_64-unknown-linux-musl"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 128415014,
+    "comparison": 2.56,
+    "counts": {
+     "ADDED": 1951,
+     "CAPABILITIES": 56,
+     "COMMANDS": 88,
+     "COUNT_CHANGED": 583,
+     "DEPENDENCIES": 12,
+     "EXPERIMENTS": 13,
+     "FEATURES": 33,
+     "FLAGS": 76,
+     "LIMITS": 78,
+     "MODELS": 72,
+     "PRICING": 6,
+     "REINTRODUCED": 653,
+     "REMOVED": 2709,
+     "RPC": 11,
+     "SETTINGS": 199,
+     "TOOLS": 96,
+     "UNCHANGED": 77930,
+     "UNKNOWN": 5156
+    },
+    "download": 2.52,
+    "expires": "2027-03-22T17:51:05Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 5.55,
+    "integrity": "fc75eec832b384d4f13f2aa62b6f1d516b807cea7c0966d9a3987d03057d4542",
+    "menu_id": 17576871095,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "FLAGS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "FLAGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.180.0-alpha.27",
+    "restored": false,
+    "run": "51128175862",
+    "seconds": 10.63,
+    "sha256": "fc75eec832b384d4f13f2aa62b6f1d516b807cea7c0966d9a3987d03057d4542",
+    "stats": {
+     "expanded": 321236024,
+     "members": 1,
+     "native": 1,
+     "native_headers": 1,
+     "parser_generation": 1,
+     "records": 527324,
+     "redacted": 97,
+     "unique": 81117
+    },
+    "top": []
+   },
    "row": {
     "asset": {
      "checksum": "fc75eec832b384d4f13f2aa62b6f1d516b807cea7c0966d9a3987d03057d4542",
@@ -13748,7 +13834,7 @@
    },
    "seen": 1797953474,
    "slot": "native0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "77253ae0d6433a595c7e12be522f42df": {
    "claimed": 1797924669,
@@ -19603,7 +19689,12 @@
    "406c92d2420e88a15e4d3bb8c80c85be"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "76e10f59f3ee8daedd72a35c79a97b2e": {
+   "name": "Codex CLI",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
