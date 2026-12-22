@@ -105,6 +105,31 @@ class Callbacks(unittest.TestCase):
         self.assertEqual(docs, [(-10001, 12, "Lab_Product_FLAGS.txt", "Switch on")])
         self.assertNotIn(self.token, json.dumps(ledger))
 
+    def test_failed_tap_defers_without_consuming_then_recovers(self):
+        ledger = {}
+        updates = [{"update_id": 5, "callback_query": self.q}]
+
+        def api(token, method, fields, **kwargs):
+            if method == "getWebhookInfo":
+                return {}
+            return updates
+
+        with (
+            patch("callbacks.transaction", side_effect=lambda change: change(ledger)),
+            patch("callbacks.call", side_effect=api),
+            patch(
+                "callbacks.send", side_effect=[callbacks.DeliveryError(350), None]
+            ) as sender,
+            patch("callbacks.time.time", side_effect=[1000, 1100, 1351]),
+        ):
+            callbacks.poll_one(self.token, None)
+            self.assertTrue(ledger["tap_retry"])
+            callbacks.poll_one(self.token, None)
+            self.assertEqual(sender.call_count, 1)
+            callbacks.poll_one(self.token, None)
+            self.assertEqual(sender.call_count, 2)
+            self.assertFalse(ledger["tap_retry"])
+
     def test_existing_webhook_untouched(self):
         with patch("callbacks.call", return_value={"url": "configured"}) as api:
             callbacks.poll_one(self.token, None)

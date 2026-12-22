@@ -4,7 +4,7 @@ import json
 import re
 from collections import defaultdict
 
-from briefs import LEVELS, brief_text, explain, title, wrap
+from briefs import CHANGES, LEVELS, brief_text, explain, title, wrap
 from feeds import SOURCES
 
 PAGES = (
@@ -32,7 +32,7 @@ PAGES = (
 MAX_MENU = 4_000_000
 
 
-def render(files, items, stats, counts):
+def render(files, items, stats, counts, unknown):
     rows = defaultdict(list)
     for item in items:
         kind = item["kind"]
@@ -74,6 +74,10 @@ def render(files, items, stats, counts):
                 f"{counts['UNKNOWN']:,} changes lacked reliable context. They remain in the internal comparison archive. No product claim can be made from these alone."
             )
         ]
+        rows["UNKNOWN"].extend(
+            f"{scope} · {CHANGES[change]}   {n:,}"
+            for (scope, change), n in unknown.most_common()
+        )
     if counts.get("POSSIBLE_RENAME"):
         rows["HISTORY"].append(
             wrap(

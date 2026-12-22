@@ -3,7 +3,7 @@ import json
 import re
 from collections import Counter
 
-from briefs import Briefs, explain, title
+from briefs import Briefs, explain, public_link, title
 from feeds import SOURCES, digest
 from pages import render
 
@@ -142,13 +142,12 @@ def compare(db, previous, root, name, row, stats):
             raise ValueError("missing baseline")
     version = row["version"]
     source = SOURCES[name]
-    url = source["url"]
-    if source["kind"] == "atom" and row.get("tag"):
-        url = url.removesuffix(".atom") + "/tag/" + row["tag"]
+    url = public_link(source, row)
     header = f"{name} · {version}\n{url}"
     files = Files(root, f"{source['lab']}_{name}_{version}", header=header)
     briefs = Briefs(db)
     totals = Counter()
+    unknown = Counter()
     top = []
     high = Counter()
     fingerprints = []
@@ -189,6 +188,13 @@ def compare(db, previous, root, name, row, stats):
                 totals[change] += 1
                 kind, confidence = classify(path, key, value)
                 totals[kind] += 1
+                if kind == "UNKNOWN":
+                    scope = {
+                        "line": "Text",
+                        "binary string": "Native strings",
+                        "literal": "App literals",
+                    }.get(key, "Structured fields")
+                    unknown[(scope, change)] += 1
                 detail = f"{before} → {value}" if before is not None else value
                 if before is not None:
                     old = db.execute(
@@ -248,7 +254,7 @@ def compare(db, previous, root, name, row, stats):
         presentation = Counter(
             ANNOUNCEMENTS=sum(i["kind"] == "ANNOUNCEMENTS" for i in briefs.selected)
         )
-    render(files, briefs.selected, stats, presentation)
+    render(files, briefs.selected, stats, presentation, unknown)
     for item in briefs.selected:
         if item["level"] != "STRONG_EVIDENCE":
             continue

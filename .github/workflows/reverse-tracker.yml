@@ -111,7 +111,8 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: reverse-tracker
-      - run: python3 tracker.py prepare
+      - id: prepare
+        run: python3 tracker.py prepare
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Verify the desktop archive reader
@@ -121,6 +122,7 @@ jobs:
           echo '2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e  work/reader.tar.xz' | sha256sum --check
           tar -C work -xJf work/reader.tar.xz 7zz
       - name: Install locked offline parsers
+        if: steps.prepare.outputs.install == 'true'
         run: |
           python3.12 -m pip install --retries 3 --disable-pip-version-check --only-binary=:all: --require-hashes -r requirements.txt --target work/deps
           npm ci --prefix tooling --ignore-scripts --no-audit --no-fund

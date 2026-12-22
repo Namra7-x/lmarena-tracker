@@ -12,7 +12,7 @@ import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from briefs import brief_text, explain
+from briefs import brief_text, explain, platform, public_link
 from briefs import title as brief_title
 from feeds import SOURCES
 from state import fail, ready, transaction
@@ -93,7 +93,7 @@ def message(job, phase):
     ).strftime("%d %b %Y · %H:%M IST")
     lines = [
         s["lab"].upper() + " • " + name,
-        f"{s['platform']} · {r['channel']}",
+        f"{platform(s)} · {r['channel']}",
         f"{job.get('result', {}).get('previous') or job['previous'] or 'First observation'} → {r['version']}",
     ]
     if s["kind"] in ("npm", "pypi"):
@@ -124,7 +124,7 @@ def message(job, phase):
         lines = [
             "✅ ANALYSIS COMPLETE",
             f"{s['lab'].upper()} • {name}",
-            f"{r['version']} · {r['channel']} · {s['platform']}",
+            f"{r['version']} · {r['channel']} · {platform(s)}",
         ]
         if r.get("build"):
             lines.append("Build " + str(r["build"]))
@@ -160,7 +160,9 @@ def message(job, phase):
                 lines.append(
                     "No clear model or feature change stood out in the supported files."
                 )
-            elif any(i["kind"] != "COMPONENT" for i in candidates):
+            elif any(
+                i["kind"] not in ("COMPONENT", "ANNOUNCEMENTS") for i in candidates
+            ):
                 lines.append("Availability is unconfirmed.")
         else:
             lines.extend(
@@ -548,7 +550,7 @@ def deliver(ref, item, job, artifact, save):
         )
         return
     phase = item["phase"]
-    buttons = [{"text": "Official source", "url": s["url"]}]
+    buttons = [{"text": "Official source", "url": public_link(s, job["row"])}]
     if phase in ("final", "buttons"):
         completion(
             job, artifact, save, token, chat, thread, buttons, phase == "buttons"

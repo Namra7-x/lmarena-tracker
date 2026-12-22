@@ -331,6 +331,18 @@ def title(item):
     return f"{CHANGES[item['change']]} · {label}"
 
 
+def platform(source):
+    return {"atom": "Release notes", "doc": "Documentation", "pypi": "PyPI"}.get(
+        source["platform"], source["platform"]
+    )
+
+
+def public_link(source, row):
+    if source["kind"] == "atom" and row.get("tag"):
+        return source["url"].removesuffix(".atom") + "/tag/" + row["tag"]
+    return source["url"]
+
+
 def brief_text(job, group):
     result = job["result"]
     items = result["briefs"][group]
@@ -342,12 +354,14 @@ def brief_text(job, group):
     lines = [
         f"{name}  /  {group.title()}",
         f"{previous or 'First snapshot'} → {row['version']}",
-        f"{source['platform']} · {row['channel']}",
+        f"{platform(source)} · {row['channel']}",
         "",
         "─" * 30,
     ]
     if items:
-        if all(i["kind"] == "COMPONENT" for i in items):
+        if all(i["kind"] == "ANNOUNCEMENTS" for i in items):
+            lines += ["From the publisher’s release notes", ""]
+        elif all(i["kind"] == "COMPONENT" for i in items):
             lines += [
                 wrap(
                     "The bundled software changed version. No feature rollout is confirmed."
@@ -390,6 +404,6 @@ def brief_text(job, group):
             f"{result['stats']['records']:,} records inspected. Up to eight distinct findings are shown here."
         ),
         "",
-        source["url"],
+        public_link(source, row),
     ]
     return "\n".join(lines) + "\n"

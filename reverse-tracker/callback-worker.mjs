@@ -21,6 +21,10 @@ export async function verify(query, token) {
   const [,id,category,sig] = match;
   const context = ['rt1',id,category,msg.chat.id,msg.message_thread_id || ''].join(':');
   if (equal(sig,await mac(token,context))) return {id,category,msg};
+  if (msg.chat.username) {
+    const named=['rt1',id,category,'@'+msg.chat.username,msg.message_thread_id || ''].join(':');
+    if (equal(sig,await mac(token,named))) return {id,category,msg};
+  }
 }
 async function page(env,id,category) {
   const url = 'https://api.github.com/repos/Namra7-x/lmarena-tracker/actions/artifacts/'+id+'/zip';

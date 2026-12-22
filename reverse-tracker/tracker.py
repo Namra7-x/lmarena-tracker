@@ -547,6 +547,8 @@ def prepare():
             j["restore"] = {"row": prev["row"], "sha256": prev["result"]["sha256"]}
     prepare_release(j["name"], j["row"])
     (WORK / "request.json").write_text(json.dumps(j))
+    if os.getenv("GITHUB_OUTPUT"):
+        output("install", SOURCES[j["name"]]["kind"] != "atom")
 
 
 def analyze(j, root):

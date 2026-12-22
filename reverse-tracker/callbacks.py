@@ -13,7 +13,7 @@ from pathlib import Path
 
 from feeds import SOURCES, digest
 from pages import MAX_MENU, PAGES
-from state import transaction
+from state import fail, transaction
 from telegram import DeliveryError, call, reply, route
 
 
@@ -53,7 +53,13 @@ def verify(query, token):
         return
     chat = msg["chat"]["id"]
     thread = msg.get("message_thread_id")
-    if hmac.compare_digest(data, signed(token, chat, thread, m[1], m[2])):
+    chats = [chat]
+    if msg["chat"].get("username"):
+        chats.append("@" + msg["chat"]["username"])
+    if any(
+        hmac.compare_digest(data, signed(token, target, thread, m[1], m[2]))
+        for target in chats
+    ):
         return chat, thread, msg["message_id"], m[1], m[2]
 
 
@@ -95,15 +101,16 @@ def send(token, query, request, artifact):
 def poll_one(token, artifact):
     # Never disable an existing webhook or acknowledge unrelated updates.
     if call(token, "getWebhookInfo", {}, raw=True).get("url"):
-        return
+        return "webhook"
     updates = call(token, "getUpdates", {"timeout": 0, "limit": 100}, raw=True)
     if not updates:
-        return
+        return "polled"
     offset = None
     contiguous = True
     now = int(time.time())
     done = None
     delivered = 0
+    retries = {}
     for update in updates:
         q = update.get("callback_query") or {}
         req = verify(q, token)
@@ -111,7 +118,9 @@ def poll_one(token, artifact):
             contiguous = False
             continue
         if done is None:
-            done = transaction(lambda s: s.get("taps", {}))
+            done, retries = transaction(
+                lambda s: (s.get("taps", {}), s.get("tap_retry", {}))
+            )
         key = digest(q["id"])
         cooldown = digest(q["data"])
         if not done.get(key) and done.get(cooldown, 0) < now - 30:
@@ -119,8 +128,40 @@ def poll_one(token, artifact):
                 break
             if delivered:
                 time.sleep(1.1)
-            send(token, q, req, artifact)
+            if retries.get(key, {}).get("retry", 0) > now:
+                contiguous = False
+                continue
             delivered += 1
+            try:
+                send(token, q, req, artifact)
+            except Exception as exc:  # noqa: BLE001 - avoid leaking callback fields and signed URLs
+                delay = getattr(exc, "delay", 0)
+
+                def defer(s, key=key, delay=delay):
+                    pending = s["tap_retry"] = {
+                        k: v
+                        for k, v in s.get("tap_retry", {}).items()
+                        if v.get("retry", 0) > now - 90000
+                    }
+                    item = pending.setdefault(key, {})
+                    fail(item, now, "report request failed", delay)
+                    if item.get("dead"):
+                        pending.pop(key)
+                        s.setdefault("taps", {})[key] = now
+                        return True
+                    return False
+
+                exhausted = transaction(defer)
+                print(
+                    "::warning::Report request exhausted"
+                    if exhausted
+                    else "::warning::Report request deferred",
+                    type(exc).__name__,
+                )
+                contiguous = False
+                if delay:
+                    break
+                continue
             done.update({key: now, cooldown: now})
 
             def remember(s, key=key, cooldown=cooldown):
@@ -128,6 +169,7 @@ def poll_one(token, artifact):
                     k: v for k, v in s.get("taps", {}).items() if v > now - 90000
                 }
                 s["taps"].update({key: now, cooldown: now})
+                s.get("tap_retry", {}).pop(key, None)
 
             transaction(remember)
         elif not done.get(key):
@@ -142,6 +184,8 @@ def poll_one(token, artifact):
     if len(updates) == 100 and not offset:
         print("::warning::Shared bot queue full. A dedicated listener is needed.")
 
+    return "polled"
+
 
 def poll(artifact):
     tokens = set()
@@ -151,9 +195,18 @@ def poll(artifact):
 
     def run(token):
         try:
-            poll_one(token, artifact)
+            return poll_one(token, artifact)
         except Exception as exc:  # noqa: BLE001 - never log Bot API request details
             print("::warning::Telegram button check deferred", type(exc).__name__)
 
     with ThreadPoolExecutor(4) as pool:
-        list(pool.map(run, tokens))
+        results = list(pool.map(run, tokens))
+    print(
+        "Telegram report listeners",
+        results.count("polled"),
+        "polled,",
+        results.count("webhook"),
+        "with existing webhook,",
+        results.count(None),
+        "deferred",
+    )
