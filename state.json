@@ -14,7 +14,7 @@
   "App Server Requests@stable": "a79b3d41d87535605e639ba8d82dede0",
   "CLI Changelog@stable": "406c92d2420e88a15e4d3bb8c80c85be",
   "ChatGPT Classic@stable": "637246487dd03a6193815802afaf2280",
-  "Claude Agent Python@stable": "b5f4f28e9564e7d0ebdff12e7d01c92e",
+  "Claude Agent Python@stable": "4c76ac402621def7f81d3d2a7491535c",
   "Claude Agent TS@next": "624250ea318748f68fed2d4a8fd4f3c5",
   "Claude Agent TS@stable": "b6442a52641cba1e5e11f8d14ef06d91",
   "Claude Chrome@stable": "88acd5c6fc1599b8b69a79d0cb2264e7",
@@ -871,7 +871,7 @@
    }
   },
   "Claude Agent Python": {
-   "etag": "\"YQ/AxTEu4puDaOsPTJlT/A\"",
+   "etag": "\"XlB3wsRVgJyFNslaD8kqng\"",
    "heads": {
     "stable": "0.2.202@"
    },
@@ -11236,15 +11236,87 @@
   },
   "4c76ac402621def7f81d3d2a7491535c": {
    "claimed": 1797921907,
+   "completed": 1797921972,
    "initial": false,
    "lane": "Claude Agent Python@stable",
-   "lease": 1797924307,
    "live_at": 1797921907,
    "message": 1245,
    "name": "Claude Agent Python",
    "order": 148,
-   "owner": "50993263941-1",
    "previous": "0.2.201",
+   "result": {
+    "artifact": 17518679107,
+    "bytes": 152667889,
+    "counts": {
+     "ADDED": 8628,
+     "COUNT_CHANGED": 25,
+     "DEPENDENCIES": 53,
+     "FEATURES": 20,
+     "FLAGS": 222,
+     "MODELS": 188,
+     "REINTRODUCED": 145,
+     "REMOVED": 8713,
+     "RPC": 20,
+     "SETTINGS": 284,
+     "TOOLS": 391,
+     "UNCHANGED": 229120,
+     "UNKNOWN": 16333
+    },
+    "download": 7.22,
+    "expires": "2027-03-22T06:45:03Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 7.07,
+    "integrity": "fe0d039c7688e2ffa6c8c996b16c12bbee9305b182bfb8cec71f3f64ca21c6ca",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17520325236,
+      "COVERAGE": 17518359824,
+      "DEPENDENCIES": 17518679138,
+      "FEATURES": 17520170578,
+      "FLAGS": 17518644056,
+      "HISTORY": 17518644084,
+      "MODELS": 17519825984,
+      "REMOVED": 17519761176,
+      "RPC": 17519706255,
+      "SETTINGS": 17519606595,
+      "TOOLS": 17519971156,
+      "UNKNOWN": 17518984896
+     },
+     "run": 50993263941
+    },
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "DEPENDENCIES": 1,
+     "FEATURES": 1,
+     "FLAGS": 1,
+     "HISTORY": 1,
+     "MODELS": 1,
+     "REMOVED": 1,
+     "RPC": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.2.201",
+    "restored": false,
+    "run": "50993263941",
+    "seconds": 17.47,
+    "sha256": "fe0d039c7688e2ffa6c8c996b16c12bbee9305b182bfb8cec71f3f64ca21c6ca",
+    "stats": {
+     "expanded": 318754174,
+     "members": 36,
+     "native": 1,
+     "oversized": 2,
+     "records": 523251,
+     "redacted": 269,
+     "text": 28,
+     "unique": 237918,
+     "unsupported": 7
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -11256,7 +11328,7 @@
    },
    "seen": 1797921907,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "4cbb82144fc82a2b9230c7987db299ac": {
    "claimed": 1797911707,
@@ -14892,8 +14964,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.180.0-alpha.22",
-   "publication_checks": 44,
-   "retry": 1797921952,
+   "publication_checks": 45,
+   "retry": 1797922017,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -17125,7 +17197,12 @@
    "406c92d2420e88a15e4d3bb8c80c85be"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "4c76ac402621def7f81d3d2a7491535c": {
+   "name": "Claude Agent Python",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
@@ -17212,7 +17289,6 @@
   },
   "Claude Agent Python": {
    "https://github.com/anthropics/claude-agent-sdk-python/tags.atom": [
-    "0.2.190",
     "0.2.191",
     "0.2.192",
     "0.2.194",
@@ -17221,7 +17297,8 @@
     "0.2.198",
     "0.2.199",
     "0.2.200",
-    "0.2.201"
+    "0.2.201",
+    "0.2.202"
    ]
   },
   "Claude Agent TS": {
