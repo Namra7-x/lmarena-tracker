@@ -18,7 +18,7 @@
   "Claude Agent TS@next": "624250ea318748f68fed2d4a8fd4f3c5",
   "Claude Agent TS@stable": "b6442a52641cba1e5e11f8d14ef06d91",
   "Claude Chrome@stable": "88acd5c6fc1599b8b69a79d0cb2264e7",
-  "Claude Code CLI@stable": "18d6b9269344d21083d8327e103bbf14",
+  "Claude Code CLI@stable": "29bfc28146f4b9d6c9901c535a4c20b2",
   "Claude Code Changelog@stable": "1eb2ae99ba262b70ff44405d3c287935",
   "Claude Code Headless@stable": "a35e16c6f0cebf889790f461c8ded7a2",
   "Claude Code Releases@stable": "e3eb6d6172c0d6e79a6441f1d5abb6e2",
@@ -1434,9 +1434,9 @@
    }
   },
   "Claude Code Releases": {
-   "etag": "W/\"cacf5f897788f047f4caa47a43e078c6\"",
+   "etag": "W/\"06da345d6fb68b900367e01210d01e87\"",
    "heads": {
-    "stable": "v2.1.354@"
+    "stable": "v2.1.355@"
    },
    "reconciled": 1797897789,
    "seen": {
@@ -1480,7 +1480,8 @@
     "v2.1.351@": "",
     "v2.1.352@": "",
     "v2.1.353@": "",
-    "v2.1.354@": ""
+    "v2.1.354@": "",
+    "v2.1.355@": ""
    }
   },
   "Claude Code VS Code": {
@@ -8257,6 +8258,12 @@
     "stable",
     "v2.1.353@",
     "v2.1.354@"
+   ],
+   [
+    1797918967,
+    "stable",
+    "v2.1.354@",
+    "v2.1.355@"
    ]
   ],
   "Claude Code VS Code": [
@@ -9817,15 +9824,83 @@
   },
   "29bfc28146f4b9d6c9901c535a4c20b2": {
    "claimed": 1797918907,
+   "completed": 1797918967,
    "initial": false,
    "lane": "Claude Code CLI@stable",
-   "lease": 1797921307,
    "live_at": 1797918907,
    "message": 1231,
    "name": "Claude Code CLI",
    "order": 0,
-   "owner": "50985284303-1",
    "previous": "2.1.354",
+   "result": {
+    "artifact": 17517185193,
+    "bytes": 326361776,
+    "counts": {
+     "ADDED": 7730,
+     "COUNT_CHANGED": 30,
+     "DEPENDENCIES": 31,
+     "FEATURES": 14,
+     "FLAGS": 321,
+     "MODELS": 223,
+     "REINTRODUCED": 199,
+     "REMOVED": 8101,
+     "RPC": 20,
+     "SETTINGS": 266,
+     "TOOLS": 398,
+     "UNCHANGED": 225328,
+     "UNKNOWN": 14787
+    },
+    "download": 1.21,
+    "expires": "2027-03-22T05:55:02Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 10.29,
+    "integrity": "74c5538dddbdbacc701f55ada9b49f5b28790929678fcefe7e2e0c0331e48eb2",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17517205132,
+      "COVERAGE": 17516372133,
+      "DEPENDENCIES": 17516970965,
+      "FEATURES": 17516711952,
+      "FLAGS": 17516891297,
+      "HISTORY": 17516512832,
+      "MODELS": 17516372112,
+      "REMOVED": 17515798812,
+      "RPC": 17516611519,
+      "SETTINGS": 17515989910,
+      "TOOLS": 17516238893,
+      "UNKNOWN": 17516521754
+     },
+     "run": 50985284303
+    },
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "DEPENDENCIES": 1,
+     "FEATURES": 1,
+     "FLAGS": 1,
+     "HISTORY": 1,
+     "MODELS": 1,
+     "REMOVED": 1,
+     "RPC": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "2.1.354",
+    "restored": false,
+    "run": "50985284303",
+    "seconds": 17.05,
+    "sha256": "74c5538dddbdbacc701f55ada9b49f5b28790929678fcefe7e2e0c0331e48eb2",
+    "stats": {
+     "native": 1,
+     "oversized": 1,
+     "records": 514032,
+     "redacted": 209,
+     "unique": 233287
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -9838,7 +9913,7 @@
    },
    "seen": 1797918907,
    "slot": "native0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "2a52643f6ef643ebd59be82032f0610d": {
    "claimed": 1797862569,
@@ -12159,6 +12234,28 @@
    "sent_MODELS": 1160,
    "slot": "sdk0",
    "status": "COMPLETED"
+  },
+  "7c61b6f50a3ce1d295ed5221be6b3911": {
+   "claimed": 1797918967,
+   "initial": false,
+   "lane": "Claude Code Releases@stable",
+   "lease": 1797921367,
+   "name": "Claude Code Releases",
+   "order": 9,
+   "owner": "50985434291-1",
+   "previous": "v2.1.354",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "2026-12-22T05:55:45Z",
+    "tag": "v2.1.355",
+    "url": "https://github.com/anthropics/claude-code/releases.atom",
+    "version": "v2.1.355"
+   },
+   "seen": 1797918967,
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "80ab4db531ce336889177c6bebb3df43": {
    "claimed": 1797871569,
@@ -16386,7 +16483,16 @@
    "787655120896650b0aed16a4968b0a65"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "29bfc28146f4b9d6c9901c535a4c20b2": {
+   "name": "Claude Code CLI",
+   "phase": "final"
+  },
+  "7c61b6f50a3ce1d295ed5221be6b3911": {
+   "name": "Claude Code Releases",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
@@ -16487,7 +16593,6 @@
   },
   "Claude Agent TS": {
    "https://github.com/anthropics/claude-agent-sdk-typescript/tags.atom": [
-    "0.3.345",
     "0.3.346",
     "0.3.347",
     "0.3.348",
@@ -16496,12 +16601,12 @@
     "0.3.351",
     "0.3.352",
     "0.3.353",
-    "0.3.354"
+    "0.3.354",
+    "0.3.355"
    ]
   },
   "Claude Code CLI": {
    "https://github.com/anthropics/claude-code/tags.atom": [
-    "2.1.345",
     "2.1.346",
     "2.1.347",
     "2.1.348",
@@ -16510,7 +16615,8 @@
     "2.1.351",
     "2.1.352",
     "2.1.353",
-    "2.1.354"
+    "2.1.354",
+    "2.1.355"
    ],
    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": [
     "2.1.331",
