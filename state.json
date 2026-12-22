@@ -27,7 +27,7 @@
   "Claude Code npm@stable": "b76993321cb4b046e313855fa51c346d",
   "Claude Desktop@stable": "dad3d15a38ffc3c324003edf35409ffb",
   "Claude MCP@stable": "d1af74b855102311e2602472de659ae9",
-  "Codex CLI@alpha": "bebfc22ce0432b1c78b6381119f3d335",
+  "Codex CLI@alpha": "fdb603b7bc0e26aab32b8cd297056ef2",
   "Codex CLI@stable": "a0b16a05e0cff73152c6a95a3607dc4a",
   "Codex Desktop@stable": "2fdb4c0caa8b0b91e57058e361015eb8",
   "Codex Python@stable": "e81ce0e986c61acf47699897e93380eb",
@@ -14736,16 +14736,85 @@
   },
   "fdb603b7bc0e26aab32b8cd297056ef2": {
    "claimed": 1797903249,
+   "completed": 1797903312,
    "initial": false,
    "lane": "Codex CLI@alpha",
-   "lease": 1797905649,
    "live_at": 1797903249,
    "message": 1817,
    "name": "Codex CLI",
    "order": 9,
-   "owner": "50945807159-1",
    "previous": "0.180.0-alpha.19",
    "publication_checks": 80,
+   "result": {
+    "artifact": 17499767573,
+    "bytes": 128748783,
+    "counts": {
+     "ADDED": 4386,
+     "COUNT_CHANGED": 2794,
+     "DEPENDENCIES": 15,
+     "FEATURES": 95,
+     "FLAGS": 187,
+     "MODELS": 243,
+     "REINTRODUCED": 1648,
+     "REMOVED": 6174,
+     "RPC": 32,
+     "SETTINGS": 440,
+     "TOOLS": 285,
+     "UNCHANGED": 72705,
+     "UNKNOWN": 13705
+    },
+    "download": 1.99,
+    "expires": "2027-03-22T01:34:03Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 6.47,
+    "integrity": "813a015814ba546157ba026277b133965b25e5e207185ffceb919d06e434b05d",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17499948358,
+      "COVERAGE": 17499198557,
+      "DEPENDENCIES": 17499513122,
+      "FEATURES": 17500147711,
+      "FLAGS": 17498794602,
+      "HISTORY": 17500690979,
+      "MODELS": 17499679261,
+      "REMOVED": 17499917067,
+      "RPC": 17499632738,
+      "SETTINGS": 17500395827,
+      "TOOLS": 17500800468,
+      "UNKNOWN": 17498794613
+     },
+     "run": 50945807159
+    },
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "DEPENDENCIES": 1,
+     "FEATURES": 1,
+     "FLAGS": 1,
+     "HISTORY": 1,
+     "MODELS": 1,
+     "REMOVED": 1,
+     "RPC": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.180.0-alpha.19",
+    "restored": false,
+    "run": "50945807159",
+    "seconds": 10.34,
+    "sha256": "813a015814ba546157ba026277b133965b25e5e207185ffceb919d06e434b05d",
+    "stats": {
+     "expanded": 322009784,
+     "members": 1,
+     "native": 1,
+     "records": 528176,
+     "redacted": 94,
+     "unique": 81533
+    },
+    "top": []
+   },
    "row": {
     "asset": {
      "checksum": "813a015814ba546157ba026277b133965b25e5e207185ffceb919d06e434b05d",
@@ -14763,7 +14832,7 @@
    },
    "seen": 1797892868,
    "slot": "native0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "fe1dbe3abd4260848a71fe0e0411b7d6": {
    "claimed": 1797833099,
@@ -14975,7 +15044,12 @@
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "fdb603b7bc0e26aab32b8cd297056ef2": {
+   "name": "Codex CLI",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
