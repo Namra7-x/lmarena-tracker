@@ -197,14 +197,22 @@ def probe_download(name, row):
             if not data.startswith(
                 (b"PK\x03\x04", b"\x7fELF", b"\x1f\x8b", b"xar!", b"Cr24")
             ) and not (
-                url.endswith(".dmg")
-                and data.startswith((b"\x78", b"koly", b"encrcdsa"))
+                url.endswith(".dmg") and data.startswith((b"\x78", b"koly", b"BZh"))
             ):
                 return Availability(False, "Unexpected download format")
         asset = None
         if SOURCES[name]["kind"] == "codex":
             asset = {
-                key: candidate[key] for key in ("url", "size", "checksum", "release_id")
+                key: candidate[key]
+                for key in (
+                    "url",
+                    "size",
+                    "checksum",
+                    "release_id",
+                    "published",
+                    "uploaded",
+                )
+                if key in candidate
             }
         return Availability(True, asset=asset)
     except (
@@ -297,15 +305,18 @@ def check_availability(s, now, results):
                 publication_checks=waits,
                 status="RETRY_PENDING",
                 error=reason,
-                retry=now + max(result.retry_after, 45 if waits <= 60 else 300),
+                retry=now + max(result.retry_after, 45),
             )
             print("Waiting for download", name, reason, waits)
-            if waits >= 84:
-                job.update(status="FAILED", dead=True)
+            if waits >= 180:
+                job.update(status="UNAVAILABLE", dead=True)
                 s["outbox"][ref] = {"name": name, "phase": "unavailable"}
             continue
         if src["kind"] == "codex":
             job["row"]["asset"] = result.asset
+            if result.asset and result.asset.get("published"):
+                row["published"] = result.asset["published"]
+                row["uploaded"] = result.asset.get("uploaded", "")
         job.update(live_at=now, status="QUEUED")
         job.pop("retry", None)
         job.pop("error", None)

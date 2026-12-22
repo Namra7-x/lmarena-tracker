@@ -26,6 +26,7 @@ HOSTS = {urlsplit(s["url"]).hostname for s in SOURCES.values()} | {
     "objects.githubusercontent.com",
     "clients2.googleusercontent.com",
     "api.github.com",
+    "edgedl.me.gvt1.com",
 }
 limits = defaultdict(lambda: threading.Semaphore(4))
 
@@ -35,7 +36,7 @@ def safe(url):
     if (
         p.scheme != "https"
         or p.username
-        or p.port
+        or p.port not in (None, 443)
         or not (
             p.hostname in HOSTS
             or (p.hostname or "").endswith(
@@ -174,6 +175,8 @@ def codex_asset(tag):
                 "size": item["size"],
                 "checksum": checksum,
                 "release_id": data["id"],
+                "published": data.get("published_at") or "",
+                "uploaded": item.get("updated_at") or "",
             }
     return None
 
@@ -264,6 +267,18 @@ def discover(name, full=False):
         text = "<feed/>"
         full = True
         cache.new = None
+    if k == "ide":
+        links = set(
+            re.findall(
+                r"https://edgedl\.me\.gvt1\.com/edgedl/release2/[\w-]+/antigravity/stable/[\d.]+-\d+/darwin-arm/Antigravity%20IDE\.dmg",
+                text,
+            )
+        )
+        if len(links) != 1:
+            raise ValueError("ambiguous IDE installer")
+        link = links.pop()
+        version, build = link.split("/")[-3].split("-")
+        return [release(version, link, build=build)]
     if k == "doc":
         normalized_text = normalized(text)
         cache.document = normalized_text
@@ -472,7 +487,11 @@ def resolve(name, row):
         if "metadata" not in row:
             prepare_release(name, row)
         j = row.pop("metadata")
-        if j["tag_name"] != row["tag"]:
+        if (
+            j["tag_name"] != row["tag"]
+            or j.get("draft")
+            or not (j.get("body") or "").strip()
+        ):
             raise ValueError("release mismatch")
         return ((j["name"] or j["tag_name"]) + "\n" + (j["body"] or "")).encode()
     if k == "doc":

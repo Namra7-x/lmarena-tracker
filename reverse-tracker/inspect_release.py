@@ -11,9 +11,11 @@ import tarfile
 import tempfile
 import zipfile
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 from feeds import SOURCES
+from structured import Structural, native_header
 
 TEXT = (
     ".ts",
@@ -36,15 +38,32 @@ TEXT = (
     ".css",
     ".xml",
 )
+EMAIL = re.compile(r"(?i)[\w.+-]{1,80}@[\w.-]+\.\w+")
+UNSAFE_CONTROL = re.compile(r"[\x00-\x08\u202a-\u202e\u2066-\u2069]")
 PRIVATE = re.compile(
-    r'(?i)(?:[\w.+-]{1,80}@[\w.-]+\.\w+|(?:gh[pousr]_|github_pat_|sk-|AIza|eyJ)[\w.-]{16,}|-----BEGIN .*PRIVATE|(?:password|secret|authorization|api[_-]?key|access_token)["\s]*[:=]\s*["\x27]?[^\s]{6,}|https?://\S+\?\S+=|\d{7,20}:[\w-]{30,})'
+    r'(?i)(?:(?:gh[pousr]_|github_pat_|sk-|AIza|eyJ)[\w.-]{16,}|-----BEGIN .*PRIVATE|(?:password|secret|authorization|api[_-]?key|access_token)["\s]*[:=]\s*["\x27]?[^\s]{6,}|https?://\S+\?\S+=|\d{7,20}:[\w-]{30,})'
 )
 
 
 def clean(s):
-    return not PRIVATE.search(s) and not re.search(
-        r"[\x00-\x08\u202a-\u202e\u2066-\u2069]", s
+    # Avoid the email regex's backtracking on millions of strings without @.
+    return not (
+        ("@" in s and EMAIL.search(s)) or PRIVATE.search(s) or UNSAFE_CONTROL.search(s)
     )
+
+
+@lru_cache(maxsize=4096)
+def field_info(key):
+    sensitive = not clean(key) or bool(
+        re.search(
+            r"(?i)/(password|secret|authorization|api[_-]?key|access[_-]?token)$",
+            key,
+        )
+    )
+    model = key.startswith("/") and bool(
+        re.search(r"(?i)/(models?|model[_-]?id|model[_-]?slug)(/|$)", key)
+    )
+    return sensitive, model
 
 
 def leaves(j, key=""):
@@ -61,6 +80,7 @@ def leaves(j, key=""):
 def database(path):
     db = sqlite3.connect(path)
     db.execute("pragma temp_store=file")
+    db.execute("pragma cache_size=-98304")
     db.execute(
         "create table records(path text, field text, value text, n integer, primary key(path,field,value)) without rowid"
     )
@@ -71,6 +91,7 @@ class Inspector:
     def __init__(self, db):
         self.db = db
         self.stats = Counter()
+        self.structure = Structural(self)
 
     def add(self, path, key, val):
         if not val.strip():
@@ -78,14 +99,8 @@ class Inspector:
         if len(val) > 64000 or len(key) > 2000:
             self.stats["oversized"] += 1
             return
-        if (
-            not clean(val)
-            or not clean(key)
-            or re.search(
-                r"(?i)/(password|secret|authorization|api[_-]?key|access[_-]?token)$",
-                key,
-            )
-        ):
+        sensitive, model = field_info(key)
+        if sensitive or not clean(val):
             self.stats["redacted"] += 1
             return
         self.db.execute(
@@ -93,9 +108,7 @@ class Inspector:
             (path, key, val),
         )
         self.stats["records"] += 1
-        if key.startswith("/") and re.search(
-            r"(?i)/(models?|model[_-]?id|model[_-]?slug)(/|$)", key
-        ):
+        if model:
             self.stats["model_fields"] += 1
 
     def member(self, name, size, f):
@@ -155,6 +168,7 @@ class Inspector:
                         self.add(name, key, val)
                     self.stats["structured"] += 1
                     return
+            self.structure.parse(name, text)
             header = ""
             for line in text.splitlines():
                 if name.endswith(".md") and line.startswith("#"):
@@ -186,8 +200,15 @@ class Inspector:
                     if (
                         name == "public.md"
                         and ("Changelog" in self.product or "Releases" in self.product)
-                        and len(line) > 16
-                        and line.startswith(("- ", "* ", "### "))
+                        and len(line.strip()) > 5
+                        and (
+                            line.startswith(("- ", "* ", "### "))
+                            or (
+                                "Releases" in self.product
+                                and line != text.split("\n", 1)[0]
+                                and not line.startswith("#")
+                            )
+                        )
                     ):
                         self.add(name, "release note/" + header, line)
 
@@ -209,6 +230,7 @@ class Inspector:
             self.stats["unsupported"] += 1
 
     def native(self, f, name):
+        native_header(self, f, name)
         with subprocess.Popen(
             ["strings", "-a", "-n", "7"], stdin=f, stdout=subprocess.PIPE
         ) as proc:
@@ -299,6 +321,8 @@ class Inspector:
                             self.member(item.name, item.size, f)
                     else:
                         self.stats["links"] += 1
+        self.structure.flush()
+        self.stats["parser_generation"] = 1
         if not self.stats["records"]:
             raise ValueError("empty extraction")
         self.stats["unique"] = self.db.execute(

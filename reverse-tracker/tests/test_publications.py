@@ -139,7 +139,7 @@ class PublishTests(unittest.TestCase):
 
     def test_late_publication_reopens_exhausted_tag_once(self):
         self.add()
-        self.job.update(publication_checks=83)
+        self.job.update(publication_checks=179)
         check_availability(self.s, 60, {self.ref: Availability(False, "404")})
         self.assertTrue(self.job["dead"])
         row = dict(self.job["row"], release_id=123)

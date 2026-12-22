@@ -19,6 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.error import HTTPError
 
+from briefs import validate_briefs
 from feeds import (
     SOURCES,
     RevisionMoved,
@@ -29,6 +30,7 @@ from feeds import (
     prepare_release,
 )
 from inspect_release import Inspector, clean, database
+from pages import MAX_MENU, PAGES, menu
 from publications import NOTES, TAGS, apply_signals, check_availability, early, tag_feed
 from report_links import REPORTS, confirmed, stage
 from reports import compare, validate
@@ -40,6 +42,7 @@ from state import (
     initialization,
     integrate,
     ready,
+    repair_pending,
     retire_old_extensions,
     schedule,
     transaction,
@@ -128,13 +131,31 @@ def receipts(state):
                     if not a:
                         continue
                     validate({}, result["stats"])
+                    if "briefs" in result:
+                        validate_briefs(result["briefs"], clean)
                     if not all(
                         isinstance(line, str) and clean(line) for line in result["top"]
                     ):
                         raise ValueError("unsafe receipt")
                     result.update(artifact=a["id"], run=run, expires=a["expires_at"])
                     result.pop("links", None)
-                    if not j["initial"]:
+                    result.pop("menu_id", None)
+                    if result.get("pages") and not j["initial"]:
+                        menu_file = index.get(f"menu-{suffix}.json")
+                        if (
+                            not menu_file
+                            or not 0 < menu_file["size_in_bytes"] <= MAX_MENU
+                            or not set(result["pages"]).issubset(PAGES)
+                        ):
+                            print("::warning::Waiting for verified Telegram pages", ref)
+                            if time.time() - j["claimed"] > 300:
+                                results[ref] = (
+                                    owner,
+                                    {"error": "missing report upload"},
+                                )
+                            continue
+                        result["menu_id"] = menu_file["id"]
+                    elif not j["initial"]:
                         links = confirmed(index, dict(j, result=result), ref, run)
                         if links["ids"]:
                             result["links"] = links
@@ -142,6 +163,74 @@ def receipts(state):
         except Exception as exc:  # noqa: BLE001 - isolate external inputs and keep diagnostics secret-free
             print("::warning::Cannot reconcile run", run, type(exc).__name__)
     return results
+
+
+def later_links(state, now):
+    """Optional uploads can finish after the validated result was collected."""
+    updates = {}
+    indexes = {}
+    for ref, job in state["jobs"].items():
+        result = job.get("result", {})
+        if (
+            job["status"] != "COMPLETED"
+            or job["initial"]
+            or job.get("report_buttons")
+            or result.get("menu_id")
+            or "briefs" not in result
+            or now - job["completed"] > 900
+        ):
+            continue
+        ids = result.get("links", {}).get("ids", {})
+        if set(ids) >= set(result["parts"]).intersection(REPORTS):
+            continue
+        run = result["run"]
+        if run not in indexes:
+            try:
+                items = json.loads(gh(f"runs/{run}/artifacts?per_page=100"))[
+                    "artifacts"
+                ]
+                indexes[run] = {i["name"]: i for i in items}
+            except (subprocess.SubprocessError, ValueError, KeyError):
+                print("::warning::Waiting for report index", run)
+                indexes[run] = {}
+        found = confirmed(indexes[run], job, ref, run)
+        if found["ids"].keys() > ids.keys():
+            updates[ref] = found
+    return updates
+
+
+def adopt(state, completed, updates, now):
+    for ref, (owner, result) in completed.items():
+        finish(state, ref, owner, result, now)
+    for ref, links in updates.items():
+        job = state["jobs"][ref]
+        result = job["result"]
+        existing = result.get("links", {})
+        if (
+            str(result["run"]) == str(links["run"])
+            and links["ids"].keys() > existing.get("ids", {}).keys()
+        ):
+            result["links"] = links
+    # A send can race with late uploads. Reconcile the keyboard independently,
+    # never clear an in-flight delivery or retry its two acknowledged documents.
+    for ref, job in state["jobs"].items():
+        if (
+            job.get("completion_message")
+            and not job.get("report_buttons")
+            and "briefs" in job.get("result", {})
+            and job.get("github_buttons", 0)
+            < len(job["result"].get("links", {}).get("ids", {}))
+        ):
+            state["outbox"].setdefault(ref, {"name": job["name"], "phase": "buttons"})
+
+
+def collect():
+    state = transaction(lambda s: s)
+    now = int(time.time())
+    completed = receipts(state)
+    updates = later_links(state, now)
+    transaction(lambda s: adopt(s, completed, updates, now))
+    print("Worker receipts", len(completed), "late report sets", len(updates))
 
 
 def output(key, val):
@@ -291,6 +380,7 @@ def check(mode):
 
     with ThreadPoolExecutor(20) as pool:
         pending = pool.submit(receipts, state)
+        late = pool.submit(later_links, state, now)
         primary = pool.map(probe, SOURCES)
         additional = pool.map(tag_feed, TAGS) if mode != "recover" else []
         observations = dict(zip(SOURCES, primary))
@@ -300,6 +390,7 @@ def check(mode):
         for notes in note_signals.values():
             signals.extend(notes)
         completed = pending.result()
+        updates = late.result()
     print(
         "Early version lists parsed (unchanged cached notes skipped)",
         sum(bool(versions) for _, _, versions in signals),
@@ -315,14 +406,14 @@ def check(mode):
             return None, "GitHub release metadata unavailable"
 
     def apply(s):
+        repair_pending(s)
         if mode == "recover":
             for j in [*s["jobs"].values(), *s["outbox"].values()]:
                 if j.pop("dead", False):
                     j.update(failures=0, retry=0, publication_checks=0)
                     if "status" in j:
                         j["status"] = "QUEUED"
-        for ref, (run, result) in completed.items():
-            finish(s, ref, run, result, now)
+        adopt(s, completed, updates, now)
         retire_old_extensions(s, now)
         for name, obs in observations.items():
             if not obs:
@@ -400,6 +491,13 @@ def check(mode):
         return matrix, any(ready(v, now) for v in s["outbox"].values())
 
     matrix, notify = transaction(apply)
+    output(
+        "poll",
+        any(
+            j.get("result", {}).get("menu_id") and now - j["completed"] < 90 * 86400
+            for j in state["jobs"].values()
+        ),
+    )
     output("matrix", matrix)
     output("notify", notify)
     current = transaction(lambda s: s) if mode == "reconcile" else state
@@ -488,7 +586,10 @@ def analyze(j, root):
         (out / "COVERAGE.txt").write_text(
             name
             + " • Identical SHA-256 to the preceding validated artifact.\n"
-            + json.dumps(j["prior"], indent=2)
+            + "\n".join(
+                f"{key.replace('_', ' ')}  {value:,}"
+                for key, value in j["prior"].items()
+            )
         )
         return dict(
             result,
@@ -500,14 +601,18 @@ def analyze(j, root):
             seconds=round(time.monotonic() - start, 2),
             previous=j["previous"],
             reused=True,
+            briefs={"MODELS": [], "FEATURES": []},
         )
     j["stage"] = "inspection"
     db = database(root / "index.db")
     stats = Inspector(db).archive(path, name, row)
+    if j.get("prior") and not j["prior"].get("parser_generation"):
+        stats["parser_baseline"] = 1
     path.unlink()
     j["stage"] = "coverage validation"
     try:
-        validate(j.get("prior"), stats)
+        # A GitHub release body describes one release, not a cumulative catalogue.
+        validate(None if SOURCES[name]["kind"] == "atom" else j.get("prior"), stats)
     except ValueError:
         for metric in (
             "records",
@@ -541,6 +646,7 @@ def analyze(j, root):
         seconds=round(time.monotonic() - start, 2),
         download=round(t - start, 2),
         inspection=round(t2 - t, 2),
+        comparison=round(time.monotonic() - t2, 2),
         previous=j.get("previous", "") if previous else "",
     )
     return result
@@ -553,19 +659,26 @@ def worker():
     try:
         j = json.loads((WORK / "request.json").read_text())
         result = analyze(j, WORK)
+        if not j.get("initial"):
+            j["stage"] = "prepare Telegram pages"
+            menu(WORK, j, result)
     except RevisionMoved:
         result = {"error": "published document changed during download"}
         print(
             "::warning::Document revision moved. Deferring comparison, keeping the previous baseline."
         )
         shutil.rmtree(WORK / "reports", ignore_errors=True)
-        (WORK / "result.json").write_text(json.dumps(result))
+        (WORK / "result.json").write_text(
+            json.dumps(result, ensure_ascii=False), encoding="utf-8"
+        )
         return int(j.get("failures", 0) >= 4)
     except Exception as exc:  # noqa: BLE001 - isolate external inputs and keep diagnostics secret-free
         result = {"error": j.get("stage", "analysis") + " " + type(exc).__name__}
         print("::error::", result["error"])
         shutil.rmtree(WORK / "reports", ignore_errors=True)
-    (WORK / "result.json").write_text(json.dumps(result))
+    (WORK / "result.json").write_text(
+        json.dumps(result, ensure_ascii=False), encoding="utf-8"
+    )
     return int("error" in result)
 
 
@@ -579,7 +692,9 @@ if __name__ == "__main__":
             "reconcile",
             "analyze",
             "prepare",
+            "poll",
             "notify",
+            "collect",
             "deliver",
             "links",
             "link-ready",
@@ -609,6 +724,12 @@ if __name__ == "__main__":
         ref = os.environ.get("RELEASE_REF", "")
         output("notify", transaction(lambda s: queue_delivery(s, ref)))
         output("matrix", [])
+    elif args.mode == "collect":
+        collect()
+    elif args.mode == "poll":
+        from callbacks import poll
+
+        poll(artifact)
     elif args.mode == "notify":
         from telegram import notify
 
@@ -616,17 +737,19 @@ if __name__ == "__main__":
     elif args.mode == "replay":
         rows = discover(args.name, True)
         with tempfile.TemporaryDirectory() as d:
-            last = prior = None
+            last = prior = last_version = None
             for version in args.versions:
                 root = Path(d) / version
                 row = next(r for r in rows if r["version"] == version)
                 root.mkdir()
                 j = {"name": args.name, "row": row}
                 if last:
+                    j["previous"] = last_version
                     j["prior"] = last["stats"]
                     with zipfile.ZipFile(root / "old.zip", "w") as z:
                         z.write(prior, "baseline.jsonl.gz")
                 last = analyze(j, root)
+                last_version = version
                 prior = root / "reports/baseline.jsonl.gz"
                 print(version, last["stats"], last["seconds"], last["counts"])
     else:

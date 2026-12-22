@@ -37,7 +37,13 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-          sparse-checkout: reverse-tracker
+          sparse-checkout: |
+            reverse-tracker
+            .github/workflows
+      - if: inputs.mode == 'self-test'
+        run: |
+          npm ci --prefix tooling --ignore-scripts --no-audit --no-fund
+          node --test tests/test_callback.mjs
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
@@ -51,6 +57,37 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_REF: ${{ inputs.release_ref }}
+      - name: Handle signed Telegram file requests
+        if: steps.plan.outputs.poll == 'true' && vars.REVERSE_POLL != 'off'
+        run: python3 tracker.py poll
+        env: &delivery_env
+          GH_TOKEN: ${{ github.token }}
+          REVERSE_REPORT_MODE: ${{ vars.REVERSE_REPORT_MODE || 'always' }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_REPORT_CHANNEL_ID: ${{ secrets.TELEGRAM_REPORT_CHANNEL_ID }}
+          TELEGRAM_TOKEN_ANTHROPIC: ${{ secrets.TELEGRAM_TOKEN_ANTHROPIC }}
+          TELEGRAM_TOKEN_OPENAI: ${{ secrets.TELEGRAM_TOKEN_OPENAI }}
+          TELEGRAM_TOKEN_GOOGLE: ${{ secrets.TELEGRAM_TOKEN_GOOGLE }}
+          TELEGRAM_TOKEN_DEVIN: ${{ secrets.TELEGRAM_TOKEN_DEVIN }}
+          TELEGRAM_TOKEN_CHATGPT: ${{ secrets.TELEGRAM_TOKEN_CHATGPT }}
+          TELEGRAM_TOKEN_GEMINI: ${{ secrets.TELEGRAM_TOKEN_GEMINI }}
+          TELEGRAM_TOKEN_CLAUDE: ${{ secrets.TELEGRAM_TOKEN_CLAUDE }}
+          TELEGRAM_CHAT_ID_ANTHROPIC: ${{ secrets.TELEGRAM_CHAT_ID_ANTHROPIC }}
+          TELEGRAM_CHAT_ID_OPENAI: ${{ secrets.TELEGRAM_CHAT_ID_OPENAI }}
+          TELEGRAM_CHAT_ID_GOOGLE: ${{ secrets.TELEGRAM_CHAT_ID_GOOGLE }}
+          TELEGRAM_CHAT_ID_DEVIN: ${{ secrets.TELEGRAM_CHAT_ID_DEVIN }}
+          TELEGRAM_CHAT_ID_CHATGPT: ${{ secrets.TELEGRAM_CHAT_ID_CHATGPT }}
+          TELEGRAM_CHAT_ID_GEMINI: ${{ secrets.TELEGRAM_CHAT_ID_GEMINI }}
+          TELEGRAM_CHAT_ID_CLAUDE: ${{ secrets.TELEGRAM_CHAT_ID_CLAUDE }}
+          TELEGRAM_TOPIC_ANTHROPIC: ${{ secrets.TELEGRAM_TOPIC_ANTHROPIC }}
+          TELEGRAM_TOPIC_OPENAI: ${{ secrets.TELEGRAM_TOPIC_OPENAI }}
+          TELEGRAM_TOPIC_GOOGLE: ${{ secrets.TELEGRAM_TOPIC_GOOGLE }}
+          TELEGRAM_TOPIC_DEVIN: ${{ secrets.TELEGRAM_TOPIC_DEVIN }}
+          TELEGRAM_TOPIC_CHATGPT: ${{ secrets.TELEGRAM_TOPIC_CHATGPT }}
+          TELEGRAM_TOPIC_GEMINI: ${{ secrets.TELEGRAM_TOPIC_GEMINI }}
+          TELEGRAM_TOPIC_CLAUDE: ${{ secrets.TELEGRAM_TOPIC_CLAUDE }}
   analyze:
     needs: check
     if: needs.check.outputs.matrix != '' && needs.check.outputs.matrix != '[]'
@@ -83,20 +120,32 @@ jobs:
           curl --fail --silent --show-error --location --proto '=https' --max-time 60 https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz -o work/reader.tar.xz
           echo '2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e  work/reader.tar.xz' | sha256sum --check
           tar -C work -xJf work/reader.tar.xz 7zz
+      - name: Install locked offline parsers
+        run: |
+          python3.12 -m pip install --retries 3 --disable-pip-version-check --only-binary=:all: --require-hashes -r requirements.txt --target work/deps
+          npm ci --prefix tooling --ignore-scripts --no-audit --no-fund
+          ln -s "$(command -v node)" work/node
+          if command -v llvm-readobj >/dev/null; then ln -s "$(command -v llvm-readobj)" work/llvm-readobj; fi
       - name: Inspect published materials
-        run: env -i PATH="$PWD/work:/usr/bin:/bin" LANG=C.UTF-8 timeout 1500 python3 tracker.py analyze
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        run: env -i PATH="$PWD/work:/usr/bin:/bin" PYTHONPATH="$PWD/work/deps" LANG=C.UTF-8 timeout 1500 python3.12 tracker.py analyze
+      - id: bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: hashFiles('reverse-tracker/work/reports/baseline.jsonl.gz') != ''
         with:
           name: release-${{ matrix.ref }}-${{ env.OWNER }}
           path: reverse-tracker/work/reports/
           retention-days: 90
           if-no-files-found: error
-      - name: Stage individual reports
-        if: hashFiles('reverse-tracker/work/reports/baseline.jsonl.gz') != ''
-        run: python3 tracker.py stage-links
-      - if: hashFiles('reverse-tracker/work/links/**/*.txt') != ''
-        uses: ./reverse-tracker/publish
+      - name: Stage prepared Telegram pages
+        if: hashFiles('reverse-tracker/work/menu.json') != ''
+        run: mv work/menu.json "work/menu-$REF-$OWNER.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: hashFiles('reverse-tracker/work/menu-*.json') != ''
+        with:
+          path: reverse-tracker/work/menu-*.json
+          archive: false
+          retention-days: 90
+          if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && hashFiles('reverse-tracker/work/result.json') != ''
         with:
@@ -114,37 +163,27 @@ jobs:
     concurrency:
       group: reverse-telegram
       cancel-in-progress: false
-    steps:
+    steps: &delivery
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
           sparse-checkout: reverse-tracker
-      - run: python3 tracker.py notify
+      - if: github.job == 'complete'
+        run: python3 tracker.py collect
         env:
           GH_TOKEN: ${{ github.token }}
-          REVERSE_REPORT_MODE: ${{ vars.REVERSE_REPORT_MODE || 'always' }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_REPORT_CHANNEL_ID: ${{ secrets.TELEGRAM_REPORT_CHANNEL_ID }}
-          TELEGRAM_TOKEN_ANTHROPIC: ${{ secrets.TELEGRAM_TOKEN_ANTHROPIC }}
-          TELEGRAM_TOKEN_OPENAI: ${{ secrets.TELEGRAM_TOKEN_OPENAI }}
-          TELEGRAM_TOKEN_GOOGLE: ${{ secrets.TELEGRAM_TOKEN_GOOGLE }}
-          TELEGRAM_TOKEN_DEVIN: ${{ secrets.TELEGRAM_TOKEN_DEVIN }}
-          TELEGRAM_TOKEN_CHATGPT: ${{ secrets.TELEGRAM_TOKEN_CHATGPT }}
-          TELEGRAM_TOKEN_GEMINI: ${{ secrets.TELEGRAM_TOKEN_GEMINI }}
-          TELEGRAM_TOKEN_CLAUDE: ${{ secrets.TELEGRAM_TOKEN_CLAUDE }}
-          TELEGRAM_CHAT_ID_ANTHROPIC: ${{ secrets.TELEGRAM_CHAT_ID_ANTHROPIC }}
-          TELEGRAM_CHAT_ID_OPENAI: ${{ secrets.TELEGRAM_CHAT_ID_OPENAI }}
-          TELEGRAM_CHAT_ID_GOOGLE: ${{ secrets.TELEGRAM_CHAT_ID_GOOGLE }}
-          TELEGRAM_CHAT_ID_DEVIN: ${{ secrets.TELEGRAM_CHAT_ID_DEVIN }}
-          TELEGRAM_CHAT_ID_CHATGPT: ${{ secrets.TELEGRAM_CHAT_ID_CHATGPT }}
-          TELEGRAM_CHAT_ID_GEMINI: ${{ secrets.TELEGRAM_CHAT_ID_GEMINI }}
-          TELEGRAM_CHAT_ID_CLAUDE: ${{ secrets.TELEGRAM_CHAT_ID_CLAUDE }}
-          TELEGRAM_TOPIC_ANTHROPIC: ${{ secrets.TELEGRAM_TOPIC_ANTHROPIC }}
-          TELEGRAM_TOPIC_OPENAI: ${{ secrets.TELEGRAM_TOPIC_OPENAI }}
-          TELEGRAM_TOPIC_GOOGLE: ${{ secrets.TELEGRAM_TOPIC_GOOGLE }}
-          TELEGRAM_TOPIC_DEVIN: ${{ secrets.TELEGRAM_TOPIC_DEVIN }}
-          TELEGRAM_TOPIC_CHATGPT: ${{ secrets.TELEGRAM_TOPIC_CHATGPT }}
-          TELEGRAM_TOPIC_GEMINI: ${{ secrets.TELEGRAM_TOPIC_GEMINI }}
-          TELEGRAM_TOPIC_CLAUDE: ${{ secrets.TELEGRAM_TOPIC_CLAUDE }}
+      - run: python3 tracker.py notify
+        env: *delivery_env
+
+  complete:
+    needs: [check, analyze]
+    if: always() && !cancelled() && needs.check.result == 'success' && needs.analyze.result != 'skipped'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    concurrency:
+      group: reverse-telegram
+      cancel-in-progress: false
+    steps: *delivery

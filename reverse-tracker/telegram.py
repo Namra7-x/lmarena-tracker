@@ -1,4 +1,4 @@
-"""Plain text Bot API delivery. No callbacks or chat identifiers in Git."""
+"""Plain text Bot API delivery. No chat identifiers in Git."""
 
 import contextlib
 import json
@@ -12,6 +12,8 @@ import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from briefs import brief_text, explain
+from briefs import title as brief_title
 from feeds import SOURCES
 from state import fail, ready, transaction
 
@@ -45,11 +47,19 @@ def route(lab):
     return token, chat, get("TELEGRAM_TOPIC")
 
 
-def call(token, method, fields, file=None):
+def call(token, method, fields, file=None, raw=False):
     # Pass URL over stdin, never on the command line. Data fields are literal.
     if not re.fullmatch(r"[\w:-]+", token):
         raise DeliveryError()
-    args = ["curl", "-q", "--silent", "--max-time", "80", "--config", "-"]
+    args = [
+        "curl",
+        "-q",
+        "--silent",
+        "--max-time",
+        "8" if raw else "80",
+        "--config",
+        "-",
+    ]
     for key, val in fields.items():
         if val is not None:
             args += ["--form-string", f"{key}={val}"]
@@ -71,7 +81,7 @@ def call(token, method, fields, file=None):
         ) and "message is not modified" in data.get("description", ""):
             return fields["message_id"]
         raise DeliveryError(int(data.get("parameters", {}).get("retry_after", 0)))
-    return int(data["result"]["message_id"])
+    return data["result"] if raw else int(data["result"]["message_id"])
 
 
 def message(job, phase):
@@ -108,10 +118,71 @@ def message(job, phase):
             0, "📄 RELEASE NOTES" if s["kind"] == "atom" else "📄 DOCUMENT UPDATED"
         )
     if phase == "final":
-        if job.get("live_at") or s["kind"] in ("atom", "doc"):
-            lines.pop(0)
-        lines.insert(0, "✅ ANALYSIS COMPLETE")
-    if phase == "new":
+        result = job["result"]
+        c = result["counts"]
+        stats = result["stats"]
+        lines = [
+            "✅ ANALYSIS COMPLETE",
+            f"{s['lab'].upper()} • {name}",
+            f"{r['version']} · {r['channel']} · {s['platform']}",
+        ]
+        if r.get("build"):
+            lines.append("Build " + str(r["build"]))
+        if result.get("historical"):
+            lines.append("Historical release. Check the comparison order.")
+        if result.get("restored"):
+            lines.append("Baseline rebuilt. Earlier history is limited.")
+        if result.get("recovered"):
+            lines.append("Recovered after retry.")
+        lines.append("")
+        if result.get("reused"):
+            lines.append("The package matches the previous release.")
+        elif not result.get("previous"):
+            lines.append("First validated snapshot. No earlier baseline.")
+        elif "briefs" in result:
+            groups = result["briefs"]
+            candidates = [
+                item for group in ("MODELS", "FEATURES") for item in groups[group]
+            ]
+            candidates.sort(
+                key=lambda x: (
+                    x["kind"] == "COMPONENT",
+                    x["level"] != "STRONG_EVIDENCE",
+                    x["change"] == "REMOVED",
+                )
+            )
+            for entry in candidates[:3]:
+                lead = brief_title(entry)
+                if entry["level"] != "STRONG_EVIDENCE":
+                    lead += " · unverified"
+                lines.append(f"• {lead}\n" + explain(entry))
+            if not candidates:
+                lines.append(
+                    "No clear model or feature change stood out in the supported files."
+                )
+            elif any(i["kind"] != "COMPONENT" for i in candidates):
+                lines.append("Availability is unconfirmed.")
+        else:
+            lines.extend(
+                result["top"] or ["No high-confidence highlights in supported content."]
+            )
+        if s["kind"] != "atom":
+            lines += [
+                "",
+                f"{stats['records']:,} records checked · {result['seconds']}s",
+                f"{c.get('UNKNOWN', 0):,} unclassified · {stats.get('unsupported', 0):,} unsupported",
+            ]
+        if stats.get("parser_fallback") or stats.get("parser_size_skipped"):
+            lines.append(
+                f"Text fallback · {stats.get('parser_fallback', 0) + stats.get('parser_size_skipped', 0):,} files"
+            )
+        if result.get("menu_id"):
+            lines.extend(["", "Tap a report to receive its TXT here."])
+        if stats.get("redacted") or stats.get("oversized"):
+            lines.append(
+                f"{stats.get('redacted', 0):,} redacted · {stats.get('oversized', 0):,} oversized"
+            )
+    elif phase == "new":
         lines += [
             "",
             "🔎 Analysis started. Results will follow separately."
@@ -129,43 +200,6 @@ def message(job, phase):
         lines += ["", "⚠ Download still unconfirmed after retries. Review required."]
     elif phase == "failed":
         lines += ["", "⚠ Analysis incomplete. Review required."]
-    else:
-        result = job["result"]
-        c = result["counts"]
-        stats = result["stats"]
-        if result.get("historical"):
-            lines.append(
-                "Historical recovery. Compare version order before interpreting changes."
-            )
-        if result.get("reused"):
-            lines.append("Verified identical bytes. Previous snapshot reused.")
-        if result.get("restored"):
-            lines.append(
-                "Previous baseline rebuilt from verified bytes. Earlier history limited."
-            )
-        if result.get("recovered"):
-            lines.append("Recovered after retry.")
-        lines += [
-            "",
-            f"{c.get('MODELS', 0):,} model references · {c.get('FEATURES', 0):,} feature references",
-            "Changed references may include removals and unverified strings.",
-        ]
-        lines += (
-            ["", "Strong evidence • availability unverified", *result["top"]]
-            if result["top"]
-            else [
-                "",
-                "No high-confidence highlights in supported content."
-                if result.get("previous")
-                else "First validated snapshot. No earlier baseline.",
-            ]
-        )
-        lines += [
-            "",
-            f"+{c.get('ADDED', 0)} added · −{c.get('REMOVED', 0)} removed · {c.get('MODIFIED', 0)} modified",
-            f"{c.get('UNKNOWN', 0)} unclassified · {stats['records']:,} records · {result['seconds']}s",
-            f"Coverage • {stats.get('unsupported', 0)} unsupported · {stats.get('redacted', 0)} redacted · {stats.get('oversized', 0)} oversized",
-        ]
     return "\n".join(lines).encode("utf-16-le")[:7400].decode("utf-16-le", "ignore")
 
 
@@ -218,6 +252,10 @@ def attachment(job, category, root, archive, reports, always):
     previous = r.get("previous") or job.get("previous")
     prefix = re.sub(r"[^A-Za-z0-9_.-]", "_", f"{source['lab']}_{name}_{version}")[:180]
     path = root / f"{prefix}_{category}.txt"
+    if "briefs" in r:
+        path.write_text(brief_text(job, category), encoding="utf-8")
+        return path
+    # Compatibility with receipts produced before compact summaries.
     important = "IMPORTANT_" + category
     n = r["counts"].get(category, 0)
     highlights = r["important"].get(category, 0)
@@ -346,19 +384,24 @@ def github_buttons(result):
 
 def completion(job, artifact, save, token, chat, thread, buttons, links_only=False):
     result = job["result"]
-    buttons.append(
-        {
-            "text": "GitHub reports",
-            "url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{result['run']}/artifacts/{result['artifact']}",
-        }
-    )
-    buttons.append(
-        {
-            "text": "Action logs",
-            "url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{result['run']}",
-        }
-    )
-    fallback = github_buttons(result)
+    if result.get("menu_id"):
+        from callbacks import buttons as report_buttons
+
+        fallback = report_buttons(result, token, chat, thread)
+    else:
+        buttons.append(
+            {
+                "text": "GitHub reports",
+                "url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{result['run']}/artifacts/{result['artifact']}",
+            }
+        )
+        buttons.append(
+            {
+                "text": "Action logs",
+                "url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{result['run']}",
+            }
+        )
+        fallback = github_buttons(result)
     mid = job.get("completion_message")
     if links_only:
         if not mid or not fallback:
@@ -372,7 +415,10 @@ def completion(job, artifact, save, token, chat, thread, buttons, links_only=Fal
                 "reply_markup": keyboard(fallback + buttons),
             },
         )
-        save("github_buttons", len(fallback))
+        save(
+            "report_buttons" if result.get("menu_id") else "github_buttons",
+            len(fallback),
+        )
         return
     if not mid:
         fields = {
@@ -387,7 +433,10 @@ def completion(job, artifact, save, token, chat, thread, buttons, links_only=Fal
         mid = call(token, "sendMessage", fields)
         save("completion_message", mid)
         if fallback:
-            save("github_buttons", len(fallback))
+            save(
+                "report_buttons" if result.get("menu_id") else "github_buttons",
+                len(fallback),
+            )
 
     always = os.getenv("REVERSE_REPORT_MODE", "always") != "significant"
     pending = [
@@ -405,6 +454,7 @@ def completion(job, artifact, save, token, chat, thread, buttons, links_only=Fal
     channel = os.getenv("TELEGRAM_REPORT_CHANNEL_ID", "")
     if (
         not re.fullmatch("-100[0-9]+", channel)
+        or result.get("menu_id")
         or channel == chat
         or job.get("report_buttons")
     ):
@@ -416,7 +466,7 @@ def completion(job, artifact, save, token, chat, thread, buttons, links_only=Fal
         root = Path(folder)
         archive = None
         reports = {}
-        if channel or any(
+        if "briefs" not in result and any(
             result["counts"].get(c) or result["important"].get(c) for c in pending
         ):
             path = root / "release.zip"
@@ -439,6 +489,11 @@ def completion(job, artifact, save, token, chat, thread, buttons, links_only=Fal
             )
             save("sent_" + category, doc)
         if channel:
+            if archive is None:
+                path = root / "release.zip"
+                artifact(result["artifact"], path, 600000000)
+                archive = stack.enter_context(zipfile.ZipFile(path))
+                reports = reports_in(archive, parts)
             try:
                 links = publish_reports(channel, token, job, archive, reports, save)
                 if links:

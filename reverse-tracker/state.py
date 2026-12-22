@@ -255,7 +255,10 @@ def initialization(s):
         ):
             continue
         jobs = [j for j in s["jobs"].values() if j["name"] in names and j["initial"]]
-        if not jobs or any(j["status"] not in ("COMPLETED", "FAILED") for j in jobs):
+        if not jobs or any(
+            j["status"] not in ("COMPLETED", "FAILED", "SUPERSEDED", "UNAVAILABLE")
+            for j in jobs
+        ):
             continue
         success = sum(j["status"] == "COMPLETED" for j in jobs)
         unavailable = sum(not s["feeds"][n].get("seen") for n in names)
@@ -288,6 +291,36 @@ def retire_old_extensions(state, now):
         state["outbox"].pop(ref, None)
         if j.get("message"):
             state["outbox"][ref] = {"name": j["name"], "phase": "older"}
+
+
+def repair_pending(s):
+    for ref, j in s["jobs"].items():
+        if j["status"] not in ("FAILED", "RETRY_PENDING"):
+            continue
+        k = SOURCES[j["name"]]["kind"]
+        if (
+            k == "atom"
+            and j.get("error") == "coverage validation ValueError"
+            and not j.get("note_retry")
+        ):
+            j.update(status="QUEUED", note_retry=True, failures=0, retry=0)
+            j.pop("dead", None)
+        elif (
+            k == "doc"
+            and j.get("error") == "published document changed during download"
+        ):
+            newer = s["jobs"].get(s["baselines"].get(j["lane"]), {})
+            if newer.get("seen", 0) > j["seen"]:
+                j["status"] = "SUPERSEDED"
+                j.pop("dead", None)
+                s["outbox"].pop(ref, None)
+        elif (
+            k == "codex"
+            and j.get("dead")
+            and j.get("publication_checks")
+            and not j.get("live_at")
+        ):
+            j["status"] = "UNAVAILABLE"
 
 
 def schedule(state, now, owner, asset_lookup=None):

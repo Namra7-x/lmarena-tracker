@@ -3,13 +3,20 @@ import json
 import re
 from collections import Counter
 
+from briefs import Briefs, explain, title
 from feeds import SOURCES, digest
+from pages import render
 
 RULES = [
     ("DEPENDENCIES", r"dependencies|devdependencies|node_modules/|requirements\.txt"),
+    ("PRICING", r"\bpricing\b|price[_-]?per|cost[_-]?per"),
+    ("LIMITS", r"context[_-]?window|max[_-]?(?:output|tokens)|rate[_-]?limit"),
+    ("CAPABILITIES", r"capabilit|modalities"),
+    ("EXPERIMENTS", r"experiment(?:al|s)?\b|beta[_-]?flag"),
+    ("COMMANDS", r"\bcommands?\b|^/parsed/command"),
     (
         "MODELS",
-        r"\bmodels?\b|model[_-]?(id|slug|name|alias|capabilit)|context[_-]?window|max[_-]?output|modalities",
+        r"\bmodels?\b|model[_-]?(id|slug|name|alias|capabilit|picker|catalog|list|selector|family|display)|context[_-]?window|max[_-]?output|modalities",
     ),
     ("RPC", r"\brpc\b|jsonrpc|/method\b|\.proto\b|servernotification|clientrequest"),
     ("FLAGS", r"flags?\b|experimental|(?:^|\s)--[a-z]"),
@@ -27,10 +34,20 @@ PATTERNS = [(k, re.compile(p, re.IGNORECASE)) for k, p in RULES]
 def classify(path, key, value):
     context = f"{key} {value}" if key.startswith("/") else f"{path} {key} {value}"
     kind = next((k for k, p in PATTERNS if p.search(context)), "UNKNOWN")
+    if key.startswith(("/parsed/method/", "/parsed/field/")):
+        kind = "API"
+    if key.startswith(("/parsed/choice/", "declaration/")) and re.search(
+        r"(?:Model|model)(?:Id|ID|Slug|Name|Alias)?$", key
+    ):
+        kind = "MODELS"
+    if key.startswith("/parsed/native/"):
+        return "UNKNOWN", "ROUTINE"
     if "node_modules/" in path:
         return "DEPENDENCIES", "ROUTINE"
-    if key.startswith("release note/") and kind == "UNKNOWN":
-        kind = "FEATURES"
+    if key.startswith("release note/"):
+        kind = "ANNOUNCEMENTS"
+    if key.startswith("/parsed/") and kind == "UNKNOWN":
+        kind = "API"
     if key.startswith("declaration/") and kind == "UNKNOWN":
         kind = "SETTINGS"
     if kind == "UNKNOWN":
@@ -41,7 +58,9 @@ def classify(path, key, value):
         re.IGNORECASE,
     ):
         return kind, "ROUTINE"
-    if key.startswith(("release note/", "declaration/")):
+    if key.startswith(("/parsed/property/", "/parsed/call/")):
+        return kind, "POSSIBLE"
+    if key.startswith(("release note/", "declaration/", "/parsed/")):
         return kind, "STRONG_EVIDENCE"
     if key in ("binary string", "literal"):
         return kind, "POSSIBLE"
@@ -61,6 +80,9 @@ def validate(old, new):
     if new.get("records", 0) < 1:
         raise ValueError("empty")
     if old:
+        for k in ("syntax_parsed", "python_parsed", "yaml_parsed"):
+            if old.get(k, 0) and new.get(k, 0) < old[k] * 0.5:
+                raise ValueError("parser coverage drift " + k)
         for k in ["records", "unique", "native", "structured", "text", "model_fields"]:
             if old.get(k, 0) and (
                 new.get(k, 0) == 0 or (old[k] > 20 and not 0.5 <= new[k] / old[k] <= 4)
@@ -69,7 +91,8 @@ def validate(old, new):
 
 
 class Files:
-    def __init__(self, root, prefix, limit=44000000):
+    def __init__(self, root, prefix, limit=44000000, header=""):
+        self.header = header
         self.root = root
         self.prefix = re.sub(r"[^A-Za-z0-9_.-]", "_", prefix)
         self.limit = limit
@@ -89,6 +112,16 @@ class Files:
             out = self.files[category] = (
                 self.root / f"{self.prefix}_{category}{suffix}.txt"
             ).open("wb")
+            if self.header:
+                title = (
+                    category
+                    if category in ("API", "UI", "RPC")
+                    else category.replace("_", " ").title()
+                )
+                heading = f"{title}  /  Part {self.parts[category]}\n{self.header}\n\n".encode()
+                if len(heading) + len(data) > self.limit:
+                    raise ValueError("report record too large")
+                out.write(heading)
         out.write(data)
 
     def close(self):
@@ -109,12 +142,16 @@ def compare(db, previous, root, name, row, stats):
             raise ValueError("missing baseline")
     version = row["version"]
     source = SOURCES[name]
-    files = Files(root, f"{source['lab']}_{name}_{version}")
+    url = source["url"]
+    if source["kind"] == "atom" and row.get("tag"):
+        url = url.removesuffix(".atom") + "/tag/" + row["tag"]
+    header = f"{name} · {version}\n{url}"
+    files = Files(root, f"{source['lab']}_{name}_{version}", header=header)
+    briefs = Briefs(db)
     totals = Counter()
     top = []
     high = Counter()
     fingerprints = []
-    header = f"{name} · {version}\n{source['url']}"
     if previous:
         db.execute(
             "create temp table changes as select path,field,value,records.n as n,coalesce(prior.n,0) as old,prior.first as first from records left join prior using(path,field,value) where records.n!=coalesce(prior.n,0) union all select path,field,value,0,n,first from prior where n>0 and not exists(select 1 from records where path=prior.path and field=prior.field and value=prior.value)"
@@ -131,64 +168,61 @@ def compare(db, previous, root, name, row, stats):
         for path, value, oldkey, newkey in db.execute("select * from potential"):
             if oldkey != newkey:
                 totals["POSSIBLE_RENAME"] += 1
-                files.write(
-                    "HISTORY",
-                    f"Possible rename only • {oldkey} → {newkey} shares {value}\n{path}\n{header}",
-                )
         sql = """select c.*,m.before from changes c left join mods m using(path,field) where m.before is null or c.n>0"""
-        important_seen = set()
-        for path, key, value, n, old, first, before in db.execute(sql):
-            change = (
-                "MODIFIED"
-                if before is not None
-                else "REMOVED"
-                if not n
-                else "COUNT_CHANGED"
-                if old
-                else "REINTRODUCED"
-                if first
-                else "ADDED"
-            )
-            totals[change] += 1
-            kind, confidence = classify(path, key, value)
-            totals[kind] += 1
-            detail = f"{before} → {value}" if before is not None else value
-            if before is not None:
-                old = db.execute(
-                    "select n from prior where path=? and field=? and value=?",
-                    (path, key, before),
-                ).fetchone()[0]
-                if "default" in key.lower():
-                    totals["DEFAULT_CHANGED"] += 1
-            label = f"{change} · {kind} · {confidence}"
-            evidence = f"{label}\n{detail}\n{path} • {key}\nOccurrences {old} → {n}\nFirst observed in {first or version}\n{header}"
-            files.write("ALL_CHANGES", evidence)
-            files.write(kind, evidence)
-            if change == "REINTRODUCED":
-                files.write("HISTORY", evidence)
-            if change == "REMOVED":
-                files.write("REMOVED", evidence)
-            if (
-                confidence == "STRONG_EVIDENCE"
-                and change != "COUNT_CHANGED"
-                and not (change == "REMOVED" and key.startswith("release note/"))
-                and len(detail) < 600
+        with gzip.open(
+            root / "evidence.jsonl.gz", "wt", encoding="utf8", compresslevel=1
+        ) as archive:
+            for number, (path, key, value, n, old, first, before) in enumerate(
+                db.execute(sql), 1
             ):
-                fingerprint = digest(kind + change + key + detail)
-                if fingerprint in important_seen:
-                    continue
-                important_seen.add(fingerprint)
-                group = "MODELS" if kind == "MODELS" else "FEATURES"
-                msg = f"{change.title()} {kind.lower()} reference in published material. Availability is unverified.\n{evidence}"
-                files.write("IMPORTANT_" + group, msg)
-                high[group] += 1
-                if len(top) < 6:
-                    top.append(
-                        f"{change.title()} · {key if key != 'line' else kind} · {detail}"[
-                            :230
-                        ]
+                change = (
+                    "MODIFIED"
+                    if before is not None
+                    else "REMOVED"
+                    if not n
+                    else "COUNT_CHANGED"
+                    if old
+                    else "REINTRODUCED"
+                    if first
+                    else "ADDED"
+                )
+                totals[change] += 1
+                kind, confidence = classify(path, key, value)
+                totals[kind] += 1
+                detail = f"{before} → {value}" if before is not None else value
+                if before is not None:
+                    old = db.execute(
+                        "select n from prior where path=? and field=? and value=?",
+                        (path, key, before),
+                    ).fetchone()[0]
+                    if "default" in key.lower():
+                        totals["DEFAULT_CHANGED"] += 1
+                reference = f"#{number:06d}"
+                archive.write(
+                    json.dumps(
+                        [
+                            reference,
+                            change,
+                            kind,
+                            confidence,
+                            path,
+                            key,
+                            before,
+                            value,
+                            old,
+                            n,
+                            first or version,
+                        ],
+                        ensure_ascii=False,
                     )
-                    fingerprints.append(fingerprint)
+                    + "\n"
+                )
+                if source["kind"] == "atom" and change == "REMOVED":
+                    continue
+                if key.startswith("/parsed/") and stats.get("parser_baseline"):
+                    continue
+                briefs.add(path, key, detail, kind, change, confidence, reference)
+
         totals["UNCHANGED"] = (
             prior - totals["MODIFIED"] - totals["REMOVED"] - totals["COUNT_CHANGED"]
         )
@@ -207,16 +241,27 @@ def compare(db, previous, root, name, row, stats):
             (version,),
         ):
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    files.write(
-        "COVERAGE",
-        header
-        + "\nSupported content only\n"
-        + json.dumps(stats, indent=2)
-        + "\n"
-        + json.dumps(totals, indent=2),
-    )
+    summary = briefs.finish()
+    presentation = totals
+    if source["kind"] == "atom":
+        # Previous notes describe a different release. Missing sentences are not removals.
+        presentation = Counter(
+            ANNOUNCEMENTS=sum(i["kind"] == "ANNOUNCEMENTS" for i in briefs.selected)
+        )
+    render(files, briefs.selected, stats, presentation)
+    for item in briefs.selected:
+        if item["level"] != "STRONG_EVIDENCE":
+            continue
+        group = "MODELS" if item["kind"] == "MODELS" else "FEATURES"
+        high[group] += 1
+        if len(top) < 6:
+            top.append((title(item) + " · " + explain(item))[:230])
+            fingerprints.append(
+                digest(item["kind"] + item["change"] + item["field"] + item["detail"])
+            )
     files.close()
     return {
+        "briefs": summary,
         "counts": dict(totals),
         "important": dict(high),
         "top": top,
