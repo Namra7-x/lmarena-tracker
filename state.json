@@ -26,7 +26,7 @@
   "Claude Code npm@next": "a895588c51ec3d5d869fa2241a289679",
   "Claude Code npm@stable": "b76993321cb4b046e313855fa51c346d",
   "Claude Desktop@stable": "dad3d15a38ffc3c324003edf35409ffb",
-  "Claude MCP@stable": "cfb56d537c42b8977e7555d76472933f",
+  "Claude MCP@stable": "d1af74b855102311e2602472de659ae9",
   "Codex CLI@alpha": "bebfc22ce0432b1c78b6381119f3d335",
   "Codex CLI@stable": "a0b16a05e0cff73152c6a95a3607dc4a",
   "Codex Desktop@stable": "2fdb4c0caa8b0b91e57058e361015eb8",
@@ -13833,14 +13833,55 @@
   },
   "d1af74b855102311e2602472de659ae9": {
    "claimed": 1797898628,
+   "completed": 1797898687,
    "initial": false,
    "lane": "Claude MCP@stable",
-   "lease": 1797901028,
    "message": 1219,
    "name": "Claude MCP",
    "order": 0,
-   "owner": "50933438513-1",
    "previous": "c32637e5cfcc41e6be62",
+   "result": {
+    "artifact": 17494063364,
+    "bytes": 195998,
+    "counts": {
+     "ADDED": 1,
+     "TOOLS": 1,
+     "UNCHANGED": 1201
+    },
+    "download": 0.09,
+    "expires": "2027-03-22T00:17:03Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.04,
+    "integrity": "",
+    "links": {
+     "ids": {
+      "ALL_CHANGES": 17495760079,
+      "COVERAGE": 17494429313,
+      "TOOLS": 17495225735
+     },
+     "run": 50933438513
+    },
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "TOOLS": 1
+    },
+    "previous": "c32637e5cfcc41e6be62",
+    "restored": false,
+    "run": "50933438513",
+    "seconds": 0.15,
+    "sha256": "b8a6bc7471fabb511acc000f827baa3b07257a93c520bbb71310ca4a44d583d8",
+    "stats": {
+     "expanded": 195998,
+     "members": 1,
+     "records": 1543,
+     "redacted": 19,
+     "text": 1,
+     "unique": 1202
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -13851,7 +13892,7 @@
    },
    "seen": 1797898628,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "d51379c910031b9af4644e969a006bcf": {
    "claimed": 1797832802,
@@ -14920,7 +14961,12 @@
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "d1af74b855102311e2602472de659ae9": {
+   "name": "Claude MCP",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
