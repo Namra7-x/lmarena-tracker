@@ -31,7 +31,7 @@
   "Codex CLI@alpha": "c285702112b7c1f6260d8a6e155da353",
   "Codex CLI@stable": "da7e4dc78ed9d501bfe5986134db7be9",
   "Codex Desktop@stable": "5f3aadb593e93bca4855c22d96f929f1",
-  "Codex Python@stable": "e81ce0e986c61acf47699897e93380eb",
+  "Codex Python@stable": "d7b839b6d5df19a1655b13c03ba82b02",
   "Codex TS@alpha": "e63a78bb5651b861f276f211b5534a05",
   "Codex TS@stable": "5dc7c99bc21de03692cb5f9bff88724d",
   "Codex VS Code@stable": "f5b0e8e14a56913133f6f1ca0c1c12c1",
@@ -21951,15 +21951,80 @@
   },
   "d7b839b6d5df19a1655b13c03ba82b02": {
    "claimed": 1797991209,
+   "completed": 1797991260,
    "initial": false,
    "lane": "Codex Python@stable",
-   "lease": 1797993609,
    "live_at": 1797991209,
    "message": 2044,
    "name": "Codex Python",
    "order": 41,
-   "owner": "51223710133-1",
    "previous": "0.179.0",
+   "result": {
+    "artifact": 17615294684,
+    "briefs": {
+     "FEATURES": [],
+     "MODELS": []
+    },
+    "bytes": 112118,
+    "comparison": 0.28,
+    "counts": {
+     "ADDED": 6097,
+     "API": 5574,
+     "CAPABILITIES": 3,
+     "COMMANDS": 12,
+     "COUNT_CHANGED": 16,
+     "FEATURES": 6,
+     "FLAGS": 15,
+     "LIMITS": 6,
+     "MODELS": 8,
+     "REMOVED": 2,
+     "RPC": 373,
+     "SETTINGS": 47,
+     "TOOLS": 15,
+     "UI": 1,
+     "UNCHANGED": 9915,
+     "UNKNOWN": 55
+    },
+    "download": 0.1,
+    "expires": "2027-03-23T02:00:02Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.3,
+    "integrity": "df0e2134390305689a99fc3abbfbe7a1692510612f070a9cf2a95a70ace90aa4",
+    "menu_id": 17617460844,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "UNKNOWN",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.179.0",
+    "restored": false,
+    "run": "51223710133",
+    "seconds": 0.67,
+    "sha256": "df0e2134390305689a99fc3abbfbe7a1692510612f070a9cf2a95a70ace90aa4",
+    "stats": {
+     "expanded": 661169,
+     "links": 3,
+     "members": 25,
+     "model_fields": 20,
+     "parser_baseline": 1,
+     "parser_generation": 1,
+     "python_parsed": 21,
+     "records": 25363,
+     "redacted": 10,
+     "text": 21,
+     "unique": 16028,
+     "unsupported": 4
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -21971,7 +22036,7 @@
    },
    "seen": 1797991209,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "da7e4dc78ed9d501bfe5986134db7be9": {
    "claimed": 1797990427,
@@ -24617,7 +24682,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "d7b839b6d5df19a1655b13c03ba82b02": {
+   "name": "Codex Python",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
