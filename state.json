@@ -69,7 +69,7 @@
   "Google GenAI TS@stable": "2269f3cde95b0e2486f817fb84428209",
   "Model Proto@stable": "51921c2dfea3aa45a1a919701d12e4aa",
   "Model Service@stable": "cc7bd8486c5b5686df8560da41343454",
-  "OpenAI Python@stable": "06846fd3963155a63635577a3071e729",
+  "OpenAI Python@stable": "d4618a3071b180917a95515e8505538e",
   "OpenAI TS@alpha": "f4457ffbc9e3a8766fb2d23cefd5ae7a",
   "OpenAI TS@beta": "16bf1ad74dbadb8c151c52d779d830cf",
   "OpenAI TS@next": "f99da7b24c9d9b39ced73ac5310f89ca",
@@ -21109,15 +21109,150 @@
   },
   "d4618a3071b180917a95515e8505538e": {
    "claimed": 1797986348,
+   "completed": 1797986388,
    "initial": false,
    "lane": "OpenAI Python@stable",
-   "lease": 1797988748,
    "live_at": 1797986348,
    "message": 2022,
    "name": "OpenAI Python",
    "order": 499,
-   "owner": "51210324476-1",
    "previous": "3.75.0",
+   "result": {
+    "artifact": 17610977485,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "source",
+       "field": "/parsed/field/RateLimitUpdateRateLimitParams",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000030",
+       "source": "openai/types/admin/organization/projects/rate_limit_update_rate_limit_params.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "sources",
+       "field": "/parsed/field/ProjectRateLimit",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000020",
+       "source": "openai/types/admin/organization/projects/project_rate_limit.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "project_override",
+       "field": "/parsed/choice/ProjectRateLimitSource",
+       "kind": "LIMITS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000025",
+       "source": "openai/types/admin/organization/projects/project_rate_limit_source.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "project_override",
+       "field": "/parsed/choice/sources",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000019",
+       "source": "openai/types/admin/organization/projects/project_rate_limit.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "organization_default",
+       "field": "/parsed/choice/ProjectRateLimitSource",
+       "kind": "LIMITS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000024",
+       "source": "openai/types/admin/organization/projects/project_rate_limit_source.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "organization_default",
+       "field": "/parsed/choice/sources",
+       "kind": "SETTINGS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000018",
+       "source": "openai/types/admin/organization/projects/project_rate_limit.py"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 2813509,
+    "comparison": 2.09,
+    "counts": {
+     "ADDED": 35,
+     "API": 3,
+     "COUNT_CHANGED": 1,
+     "LIMITS": 33,
+     "REMOVED": 3,
+     "SETTINGS": 1,
+     "UNCHANGED": 175183,
+     "UNKNOWN": 2
+    },
+    "download": 0.08,
+    "expires": "2027-03-23T00:39:03Z",
+    "fingerprints": [
+     "4be197fe6c674ded810ec05a8c3c7c2aaaa0df5a4656c0553e8a913022204316",
+     "48b1fd1131557516923902de0ee35ea1f6b43b7fcceac028c95104a2731c3b3e",
+     "31e09250b2068bcef2236e6470dfd3c99164cd08b9c17748743ee322f69a433b",
+     "4b2794e2fd5598aff6949ea3b12de65bf07208aa4c211dc80b2123adc4a6e574",
+     "c5566e4ee449001303acea15b1d552b67f006aa4a3a8d512d290f1c5a5e28c7a",
+     "44a92232cc767fa462a91768d3cf65562b90b093d73b98e7cc05130134a51242"
+    ],
+    "important": {
+     "FEATURES": 6
+    },
+    "inspection": 4.35,
+    "integrity": "f5033f2a1b96336c588a2ff50c121f64a25720a911055cd26fe1b6ac74fbe8b7",
+    "menu_id": 17611271751,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "API",
+     "LIMITS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "API": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "LIMITS": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "3.75.0",
+    "restored": false,
+    "run": "51210324476",
+    "seconds": 6.53,
+    "sha256": "f5033f2a1b96336c588a2ff50c121f64a25720a911055cd26fe1b6ac74fbe8b7",
+    "stats": {
+     "expanded": 10954482,
+     "members": 2386,
+     "model_fields": 1172,
+     "parser_generation": 1,
+     "python_parsed": 2370,
+     "records": 259094,
+     "redacted": 261,
+     "text": 2379,
+     "unique": 175219,
+     "unsupported": 7
+    },
+    "top": [
+     "Added \u00b7 public interface \u00b7 RateLimitUpdateRateLimitParams lists the field source.",
+     "Added \u00b7 public interface \u00b7 ProjectRateLimit lists the field sources.",
+     "Added \u00b7 limit \u00b7 ProjectRateLimitSource lists the option project_override.",
+     "Added \u00b7 public interface \u00b7 sources lists the option project_override.",
+     "Added \u00b7 limit \u00b7 ProjectRateLimitSource lists the option organization_default.",
+     "Added \u00b7 setting \u00b7 sources lists the option organization_default."
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -21129,7 +21264,7 @@
    },
    "seen": 1797986348,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "d51379c910031b9af4644e969a006bcf": {
    "claimed": 1797832802,
@@ -23469,6 +23604,9 @@
   "2f41eefe143d90f46a01af65f3143b6ce46985b1f85000182b21a882cb05114a": [
    "1a4ba69ad424795aba1466cd936220b2"
   ],
+  "31e09250b2068bcef2236e6470dfd3c99164cd08b9c17748743ee322f69a433b": [
+   "d4618a3071b180917a95515e8505538e"
+  ],
   "32b4d1129d030d0209a01e8fe823143241704830d5c17b5ff4709d56755a7fc4": [
    "1eb2ae99ba262b70ff44405d3c287935"
   ],
@@ -23497,11 +23635,23 @@
   "421c5b5bb3397fd31bb0a379f9f2ac9c81f828e0242c283d1aa5a0348b548f25": [
    "406c92d2420e88a15e4d3bb8c80c85be"
   ],
+  "44a92232cc767fa462a91768d3cf65562b90b093d73b98e7cc05130134a51242": [
+   "d4618a3071b180917a95515e8505538e"
+  ],
   "47efd8ffcafb0115e90cb70bfcfc4b3ace5d5a32516e21e0f5b9b662f1d8880f": [
    "0f6ac5f5b57910c83cb4056403ef068a"
   ],
+  "48b1fd1131557516923902de0ee35ea1f6b43b7fcceac028c95104a2731c3b3e": [
+   "d4618a3071b180917a95515e8505538e"
+  ],
   "4af7936eb34372e09b8f99b98cbf8c997100b0b782e9c4365cc78d8662a149ae": [
    "57c60706fe544e943781ed7a1733bb48"
+  ],
+  "4b2794e2fd5598aff6949ea3b12de65bf07208aa4c211dc80b2123adc4a6e574": [
+   "d4618a3071b180917a95515e8505538e"
+  ],
+  "4be197fe6c674ded810ec05a8c3c7c2aaaa0df5a4656c0553e8a913022204316": [
+   "d4618a3071b180917a95515e8505538e"
   ],
   "4d5964d7a40f5d8cba3355c7a7565e53b754a4e94e12c019d131b513ea596b0f": [
    "7c61b6f50a3ce1d295ed5221be6b3911"
@@ -23600,6 +23750,9 @@
    "eded6a640e41c61cc9a65cb3f740bada",
    "787655120896650b0aed16a4968b0a65"
   ],
+  "c5566e4ee449001303acea15b1d552b67f006aa4a3a8d512d290f1c5a5e28c7a": [
+   "d4618a3071b180917a95515e8505538e"
+  ],
   "c9e248c43cba445dd176310708cc0c1253d0262485e551d06bb05a54bfebfca2": [
    "eded6a640e41c61cc9a65cb3f740bada",
    "787655120896650b0aed16a4968b0a65"
@@ -23639,7 +23792,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "d4618a3071b180917a95515e8505538e": {
+   "name": "OpenAI Python",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
