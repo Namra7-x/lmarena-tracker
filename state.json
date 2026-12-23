@@ -30,7 +30,7 @@
   "Claude MCP@stable": "d1af74b855102311e2602472de659ae9",
   "Codex CLI@alpha": "c285702112b7c1f6260d8a6e155da353",
   "Codex CLI@stable": "da7e4dc78ed9d501bfe5986134db7be9",
-  "Codex Desktop@stable": "5f3aadb593e93bca4855c22d96f929f1",
+  "Codex Desktop@stable": "ff0f4819e0f7fc0b39b128847e8dc10b",
   "Codex Python@stable": "d7b839b6d5df19a1655b13c03ba82b02",
   "Codex TS@alpha": "e63a78bb5651b861f276f211b5534a05",
   "Codex TS@stable": "5dc7c99bc21de03692cb5f9bff88724d",
@@ -12077,8 +12077,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.181.0-alpha.3",
-   "publication_checks": 20,
-   "retry": 1797992393,
+   "publication_checks": 21,
+   "retry": 1797992453,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -24435,15 +24435,115 @@
   },
   "ff0f4819e0f7fc0b39b128847e8dc10b": {
    "claimed": 1797992108,
+   "completed": 1797992408,
    "initial": false,
    "lane": "Codex Desktop@stable",
-   "lease": 1797994508,
    "live_at": 1797992108,
    "message": 2048,
    "name": "Codex Desktop",
    "order": 9,
-   "owner": "51226166001-1",
    "previous": "26.1218.42203",
+   "result": {
+    "artifact": 17617288854,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "MODIFIED",
+       "detail": "0.180.0-alpha.5 \u2192 0.180.0-alpha.5.1",
+       "field": "/version",
+       "kind": "COMPONENT",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Published field \u00b7 #032829",
+       "source": "ChatGPT.app/Contents/Resources/codex-cli/codex-package.json"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 746947955,
+    "comparison": 102.22,
+    "counts": {
+     "ADDED": 256793,
+     "API": 36,
+     "CAPABILITIES": 1040,
+     "COMMANDS": 1237,
+     "COUNT_CHANGED": 576,
+     "DEPENDENCIES": 1022,
+     "EXPERIMENTS": 114,
+     "FEATURES": 1795,
+     "FLAGS": 1500,
+     "LIMITS": 788,
+     "MODELS": 2622,
+     "MODIFIED": 64,
+     "POSSIBLE_RENAME": 11,
+     "PRICING": 108,
+     "REINTRODUCED": 1803,
+     "REMOVED": 258394,
+     "RPC": 434,
+     "SETTINGS": 16054,
+     "TOOLS": 2628,
+     "UI": 802,
+     "UNCHANGED": 3745222,
+     "UNKNOWN": 487450
+    },
+    "download": 29.01,
+    "expires": "2027-03-23T02:15:03Z",
+    "fingerprints": [
+     "2e20f501c5ba48db55ca012f23de7454fe93c051c5307389959c341179fafaf9"
+    ],
+    "important": {
+     "FEATURES": 1
+    },
+    "inspection": 122.59,
+    "integrity": "",
+    "menu_id": 17617118957,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "HISTORY",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "FEATURES": 1,
+     "HISTORY": 1,
+     "IMPORTANT_FEATURES": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "26.1218.42203",
+    "restored": false,
+    "run": "51226166001",
+    "seconds": 253.82,
+    "sha256": "c8dac12ed4fc2bfb8cb8c4cffde6069229f1a1e70ec3d6f550afd621dc13299b",
+    "stats": {
+     "expanded": 1926306086,
+     "links": 1118,
+     "members": 14471,
+     "minified_lines": 8023,
+     "model_fields": 40,
+     "native": 23,
+     "native_headers": 23,
+     "oversized": 81,
+     "parser_generation": 1,
+     "parser_size_skipped": 4,
+     "python_parsed": 49,
+     "records": 6187575,
+     "redacted": 3862,
+     "structured": 387,
+     "syntax_parsed": 9561,
+     "text": 12762,
+     "unique": 4004458,
+     "unsupported": 6222,
+     "yaml_parsed": 5
+    },
+    "top": [
+     "Changed \u00b7 bundled version \u00b7 0.180.0-alpha.5 \u2192 0.180.0-alpha.5.1"
+    ]
+   },
    "row": {
     "build": "48034",
     "channel": "stable",
@@ -24455,7 +24555,7 @@
    },
    "seen": 1797992108,
    "slot": "desktop0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   }
  },
  "matches": {
@@ -24512,6 +24612,9 @@
   ],
   "2c7017bb037de58e4e9776529e17e8a459ebdd5520130de9b8f6608dde298dc9": [
    "406c92d2420e88a15e4d3bb8c80c85be"
+  ],
+  "2e20f501c5ba48db55ca012f23de7454fe93c051c5307389959c341179fafaf9": [
+   "ff0f4819e0f7fc0b39b128847e8dc10b"
   ],
   "2f41eefe143d90f46a01af65f3143b6ce46985b1f85000182b21a882cb05114a": [
    "1a4ba69ad424795aba1466cd936220b2"
@@ -24729,7 +24832,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "ff0f4819e0f7fc0b39b128847e8dc10b": {
+   "name": "Codex Desktop",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
