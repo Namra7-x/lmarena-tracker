@@ -73,7 +73,7 @@
   "OpenAI TS@alpha": "f4457ffbc9e3a8766fb2d23cefd5ae7a",
   "OpenAI TS@beta": "16bf1ad74dbadb8c151c52d779d830cf",
   "OpenAI TS@next": "f99da7b24c9d9b39ced73ac5310f89ca",
-  "OpenAI TS@stable": "55abd9d72557baa5685c26e86f990bab"
+  "OpenAI TS@stable": "95aa90a239841eb55cd41626b233c8f5"
  },
  "early": {
   "early-07b18bc49a55548a14f977d28b678768": {
@@ -18719,16 +18719,133 @@
   },
   "95aa90a239841eb55cd41626b233c8f5": {
    "claimed": 1797995893,
+   "completed": 1797995937,
    "initial": false,
    "lane": "OpenAI TS@stable",
-   "lease": 1797998293,
    "live_at": 1797995893,
    "message": 2067,
    "name": "OpenAI TS",
    "order": 3,
-   "owner": "51236276681-1",
    "previous": "7.82.0",
    "publication_checks": 5,
+   "result": {
+    "artifact": 17623035899,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "REMOVED",
+       "detail": "source",
+       "field": "/parsed/field/RateLimitUpdateRateLimitParams",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000031",
+       "source": "resources/admin/organization/projects/rate-limits.d.ts"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "sources",
+       "field": "/parsed/field/ProjectRateLimit",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000030",
+       "source": "resources/admin/organization/projects/rate-limits.d.ts"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "project_override",
+       "field": "/parsed/choice/ProjectRateLimitSource",
+       "kind": "LIMITS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000029",
+       "source": "resources/admin/organization/projects/rate-limits.d.ts"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "organization_default",
+       "field": "/parsed/choice/ProjectRateLimitSource",
+       "kind": "LIMITS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000028",
+       "source": "resources/admin/organization/projects/rate-limits.d.ts"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 3998279,
+    "comparison": 2.13,
+    "counts": {
+     "ADDED": 6,
+     "API": 4,
+     "COUNT_CHANGED": 5,
+     "LIMITS": 88,
+     "MODIFIED": 1,
+     "REINTRODUCED": 12,
+     "REMOVED": 80,
+     "UNCHANGED": 225597,
+     "UNKNOWN": 12
+    },
+    "download": 0.13,
+    "expires": "2027-03-23T03:18:03Z",
+    "fingerprints": [
+     "93454e652dbba5bb2fef1faea26d2d22074eb71e01bc23e646c7acf3730d7ac4",
+     "cddfae037f917356da85d85199b5b831ebf89d55e70c809d227aae20c15ea086",
+     "1454ddf6ba6336bf651f963c4f51374fbfd75d923c1d8bfbb96eaf5ed723b8ec",
+     "95b19f5f5f8514ae9ad8251171d64b558a51a580a444294b100c8aa5477f3ab5"
+    ],
+    "important": {
+     "FEATURES": 4
+    },
+    "inspection": 7.18,
+    "integrity": "c29f2252b378160ad3e7dd5f881d4b44127c0c0df447770ed827c2a41a0045e3d8b5bb55cf8bb78d34ea63bab9151742db0fd92bc7e944f0c19f66618df384b4",
+    "menu_id": 17621458990,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "API",
+     "LIMITS",
+     "REMOVED",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "API": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "LIMITS": 1,
+     "REMOVED": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "7.82.0",
+    "restored": false,
+    "run": "51236276681",
+    "seconds": 9.43,
+    "sha256": "f8a5e81ce40c3135928ffe20afd7a54a95a7ca5c871e0b0f1e5cd7738f01b754",
+    "stats": {
+     "expanded": 25573058,
+     "members": 4386,
+     "minified_lines": 2,
+     "model_fields": 16,
+     "parser_generation": 1,
+     "records": 395403,
+     "redacted": 376,
+     "structured": 1,
+     "syntax_parsed": 1943,
+     "text": 1957,
+     "text_fallback": 1,
+     "unique": 225621,
+     "unsupported": 2428
+    },
+    "top": [
+     "Removed \u00b7 public interface \u00b7 RateLimitUpdateRateLimitParams no longer lists the field source.",
+     "Removed \u00b7 public interface \u00b7 ProjectRateLimit no longer lists the field sources.",
+     "Removed \u00b7 limit \u00b7 ProjectRateLimitSource no longer lists the option project_override.",
+     "Removed \u00b7 limit \u00b7 ProjectRateLimitSource no longer lists the option organization_default."
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -18740,7 +18857,7 @@
    },
    "seen": 1797995592,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "9b52bfd2db183dbc17632718025403b6": {
    "claimed": 1797832860,
@@ -25562,7 +25679,8 @@
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ],
   "1454ddf6ba6336bf651f963c4f51374fbfd75d923c1d8bfbb96eaf5ed723b8ec": [
-   "7b9012c64ea0f2acce0d460bcaaa8363"
+   "7b9012c64ea0f2acce0d460bcaaa8363",
+   "95aa90a239841eb55cd41626b233c8f5"
   ],
   "1bc9c849db7802228edb79899257a644764378caf55bb8fef7823bfd336908b4": [
    "6ad476c2fa77e0a729be3eb57a67b445"
@@ -25713,13 +25831,15 @@
    "787655120896650b0aed16a4968b0a65"
   ],
   "93454e652dbba5bb2fef1faea26d2d22074eb71e01bc23e646c7acf3730d7ac4": [
-   "7b9012c64ea0f2acce0d460bcaaa8363"
+   "7b9012c64ea0f2acce0d460bcaaa8363",
+   "95aa90a239841eb55cd41626b233c8f5"
   ],
   "9389b3f65aaa36bdb686686c5f0b73663a59ca3d9608e6339aad3c5e23e19fdc": [
    "47ddc0a5dfcb039517706b77e20dbb99"
   ],
   "95b19f5f5f8514ae9ad8251171d64b558a51a580a444294b100c8aa5477f3ab5": [
-   "7b9012c64ea0f2acce0d460bcaaa8363"
+   "7b9012c64ea0f2acce0d460bcaaa8363",
+   "95aa90a239841eb55cd41626b233c8f5"
   ],
   "97de5736b0502014490a68e7d5d479d7ffcc848b8a49072c6f6147de15017d6c": [
    "e63e3b2570659a6a2152add3ab93401b"
@@ -25795,7 +25915,8 @@
    "b66d1fa5290ff3cf983565a833258313"
   ],
   "cddfae037f917356da85d85199b5b831ebf89d55e70c809d227aae20c15ea086": [
-   "7b9012c64ea0f2acce0d460bcaaa8363"
+   "7b9012c64ea0f2acce0d460bcaaa8363",
+   "95aa90a239841eb55cd41626b233c8f5"
   ],
   "d2998b6d37b7daeca7b8d5c61ed5b0ea23df29ba1ee2c3ef8b3ab5e5a8de2d8f": [
    "47ddc0a5dfcb039517706b77e20dbb99"
@@ -25829,7 +25950,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "95aa90a239841eb55cd41626b233c8f5": {
+   "name": "OpenAI TS",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
