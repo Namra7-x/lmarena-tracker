@@ -19,7 +19,7 @@
   "Claude Agent TS@next": "6226c93cc41cc64093375befab341e78",
   "Claude Agent TS@stable": "b6442a52641cba1e5e11f8d14ef06d91",
   "Claude Chrome@stable": "88acd5c6fc1599b8b69a79d0cb2264e7",
-  "Claude Code CLI@stable": "bfd9a4014272897f09a458f56f0faa06",
+  "Claude Code CLI@stable": "304a2e40c9fda5287417da3428b4a1ce",
   "Claude Code Changelog@stable": "b66d1fa5290ff3cf983565a833258313",
   "Claude Code Headless@stable": "a35e16c6f0cebf889790f461c8ded7a2",
   "Claude Code Releases@stable": "6a230c4f152aae72a44ad3c741b4d86d",
@@ -11940,15 +11940,91 @@
   },
   "304a2e40c9fda5287417da3428b4a1ce": {
    "claimed": 1797995108,
+   "completed": 1797995156,
    "initial": false,
    "lane": "Claude Code CLI@stable",
-   "lease": 1797997508,
    "live_at": 1797995108,
    "message": 1313,
    "name": "Claude Code CLI",
    "order": 0,
-   "owner": "51234190885-1",
    "previous": "2.1.356",
+   "result": {
+    "artifact": 17621097523,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "--list-extensions",
+       "field": "",
+       "kind": "FLAGS",
+       "level": "POSSIBLE",
+       "origin": "Source text \u00b7 #002542",
+       "source": "cli"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 326443696,
+    "comparison": 5.74,
+    "counts": {
+     "ADDED": 9911,
+     "CAPABILITIES": 114,
+     "COMMANDS": 492,
+     "COUNT_CHANGED": 382,
+     "DEPENDENCIES": 82,
+     "EXPERIMENTS": 29,
+     "FEATURES": 27,
+     "FLAGS": 244,
+     "LIMITS": 145,
+     "MODELS": 164,
+     "PRICING": 2,
+     "REINTRODUCED": 703,
+     "REMOVED": 10408,
+     "RPC": 9,
+     "SETTINGS": 493,
+     "TOOLS": 340,
+     "UNCHANGED": 222581,
+     "UNKNOWN": 19263
+    },
+    "download": 1.06,
+    "expires": "2027-03-23T03:05:02Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 5.03,
+    "integrity": "13a0a73b1ffac5dd027d6ae91715fe2d23f5c64d6a48ddf70b7012f9ece5dc62",
+    "menu_id": 17620628913,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "FLAGS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "FLAGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "2.1.356",
+    "restored": false,
+    "run": "51234190885",
+    "seconds": 11.83,
+    "sha256": "13a0a73b1ffac5dd027d6ae91715fe2d23f5c64d6a48ddf70b7012f9ece5dc62",
+    "stats": {
+     "native": 1,
+     "native_headers": 1,
+     "oversized": 1,
+     "parser_generation": 1,
+     "records": 514317,
+     "redacted": 211,
+     "unique": 233577
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -11961,7 +12037,7 @@
    },
    "seen": 1797995108,
    "slot": "native0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "31149315b8d242c7e4d4e937982940d3": {
    "claimed": 1797887409,
@@ -23949,14 +24025,15 @@
   },
   "f34309fb30acb7ebb5eb137a8433e709": {
    "claimed": 1797995108,
+   "error": "published document changed during download",
+   "failures": 1,
    "initial": false,
    "lane": "Claude Code Changelog@stable",
-   "lease": 1797997508,
    "message": 1314,
    "name": "Claude Code Changelog",
    "order": 0,
-   "owner": "51234190885-1",
    "previous": "707bd4493e8361637ee0",
+   "retry": 1797995297,
    "row": {
     "build": "",
     "channel": "stable",
@@ -23967,7 +24044,7 @@
    },
    "seen": 1797995108,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "RETRY_PENDING"
   },
   "f4457ffbc9e3a8766fb2d23cefd5ae7a": {
    "claimed": 1797833218,
@@ -25123,7 +25200,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "304a2e40c9fda5287417da3428b4a1ce": {
+   "name": "Claude Code CLI",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
