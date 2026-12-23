@@ -18,7 +18,7 @@
   "Claude Agent Python@stable": "43a99160347aab07842f8b61095245ea",
   "Claude Agent TS@next": "6226c93cc41cc64093375befab341e78",
   "Claude Agent TS@stable": "b6442a52641cba1e5e11f8d14ef06d91",
-  "Claude Chrome@stable": "88acd5c6fc1599b8b69a79d0cb2264e7",
+  "Claude Chrome@stable": "af29ae7ed2562ec7ca6e31c3174dd8d9",
   "Claude Code CLI@stable": "304a2e40c9fda5287417da3428b4a1ce",
   "Claude Code Changelog@stable": "f34309fb30acb7ebb5eb137a8433e709",
   "Claude Code Headless@stable": "a35e16c6f0cebf889790f461c8ded7a2",
@@ -20615,13 +20615,125 @@
   },
   "af29ae7ed2562ec7ca6e31c3174dd8d9": {
    "claimed": 1798007647,
+   "completed": 1798007694,
    "initial": false,
    "lane": "Claude Chrome@stable",
-   "lease": 1798010047,
+   "live_at": 1798007694,
    "name": "Claude Chrome",
    "order": 0,
-   "owner": "51267052061-1",
    "previous": "1.0.121",
+   "result": {
+    "artifact": 17634801694,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "A browser setting is keeping Claude from checking whether you\u2019re signed in.",
+       "field": "/MjB8gxnl4K",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Published field \u00b7 #087335",
+       "source": "i18n/en-US.json"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Uma configura\u00e7\u00e3o do navegador impede o Claude de verificar se voc\u00ea fez login.",
+       "field": "/MjB8gxnl4K",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Published field \u00b7 #087380",
+       "source": "i18n/pt-BR.json"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Una configuraci\u00f3n del navegador impide que Claude compruebe si iniciaste sesi\u00f3n.",
+       "field": "/MjB8gxnl4K",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Published field \u00b7 #087340",
+       "source": "i18n/es-419.json"
+      },
+      {
+       "change": "ADDED",
+       "detail": "systemsettings.exe",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "POSSIBLE",
+       "origin": "App text \u00b7 #027859",
+       "source": "assets/chatWindowHandover-B9tX8bv3.js"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 7796609,
+    "comparison": 11.39,
+    "counts": {
+     "ADDED": 87426,
+     "API": 4,
+     "CAPABILITIES": 18,
+     "COMMANDS": 231,
+     "DEPENDENCIES": 12,
+     "EXPERIMENTS": 14,
+     "FEATURES": 674,
+     "FLAGS": 309,
+     "LIMITS": 74,
+     "MODELS": 240,
+     "MODIFIED": 1,
+     "REMOVED": 87209,
+     "RPC": 14,
+     "SETTINGS": 3835,
+     "TOOLS": 370,
+     "UI": 300,
+     "UNCHANGED": 64572,
+     "UNKNOWN": 168541
+    },
+    "download": 0.16,
+    "expires": "2027-03-23T06:34:03Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 6.83,
+    "integrity": "",
+    "menu_id": 17633973410,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "1.0.121",
+    "restored": false,
+    "run": "51267052061",
+    "seconds": 18.37,
+    "sha256": "212029ce7543268870bec99c28e13bba482e9ea6226157c3356b27ffa6f4519a",
+    "stats": {
+     "expanded": 22976334,
+     "links": 1,
+     "members": 489,
+     "minified_lines": 332,
+     "model_fields": 5,
+     "oversized": 2,
+     "parser_baseline": 1,
+     "parser_generation": 1,
+     "records": 380745,
+     "redacted": 141,
+     "structured": 14,
+     "syntax_parsed": 401,
+     "text": 416,
+     "unique": 151999,
+     "unsupported": 59
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -20632,7 +20744,7 @@
    },
    "seen": 1798007647,
    "slot": "extension0",
-   "status": "CLAIMED",
+   "status": "COMPLETED",
    "verify_manifest": true
   },
   "b04159f6dfefcdf61f30f430e87e0897": {
@@ -26967,7 +27079,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "af29ae7ed2562ec7ca6e31c3174dd8d9": {
+   "name": "Claude Chrome",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
