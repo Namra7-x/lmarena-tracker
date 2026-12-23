@@ -2295,7 +2295,7 @@
   },
   "Codex CLI": {
    "heads": {
-    "alpha": "0.181.0-alpha.3@",
+    "alpha": "0.181.0-alpha.4@",
     "stable": "0.180.0@"
    },
    "reconciled": 1797984308,
@@ -2363,7 +2363,8 @@
     "0.180.0@": "",
     "0.181.0-alpha.1@": "",
     "0.181.0-alpha.2@": "",
-    "0.181.0-alpha.3@": ""
+    "0.181.0-alpha.3@": "",
+    "0.181.0-alpha.4@": ""
    }
   },
   "Codex Desktop": {
@@ -2387,11 +2388,11 @@
    }
   },
   "Codex Python": {
-   "etag": "\"ntplBznjr96ZpCXSVrAF2w\"",
+   "etag": "\"/czDuCq6qI+mrIgfQDzXeQ\"",
    "heads": {
-    "stable": "0.179.0@"
+    "stable": "0.180.0@"
    },
-   "reconciled": 1797832876,
+   "reconciled": 1797991209,
    "removed": [],
    "seen": {
     "0.1.0b1@": "986b72fe816754f66374940ec7bce52bfbcac97d80dcc125db55cb47c201ab0a",
@@ -2434,7 +2435,8 @@
     "0.177.3@": "e2ae4f7b073a427991428bb9ffa8cb1c2fdac39e24fe10670696470a1f784155",
     "0.177.4@": "b5c20a5a71e783e1548c32e391f284179b227aea5c42c2fb1491dd5bce46abb8",
     "0.178.0@": "12041e114b0230e6912fa20359b57ae6e4b8ca69d7a4a9a0157161da8297c670",
-    "0.179.0@": "484171bdb5110e9ddf2d4df6ed1c7ea56722e03abacf56cadf8b802d3c73af43"
+    "0.179.0@": "484171bdb5110e9ddf2d4df6ed1c7ea56722e03abacf56cadf8b802d3c73af43",
+    "0.180.0@": "df0e2134390305689a99fc3abbfbe7a1692510612f070a9cf2a95a70ace90aa4"
    }
   },
   "Codex TS": {
@@ -8869,6 +8871,12 @@
     "stable",
     "0.179.0@",
     "0.180.0@"
+   ],
+   [
+    1797991209,
+    "alpha",
+    "0.181.0-alpha.3@",
+    "0.181.0-alpha.4@"
    ]
   ],
   "Codex Desktop": [
@@ -8883,6 +8891,14 @@
     "stable",
     "26.1215.61830@46709",
     "26.1218.42203@47485"
+   ]
+  ],
+  "Codex Python": [
+   [
+    1797991209,
+    "stable",
+    "0.179.0@",
+    "0.180.0@"
    ]
   ],
   "Codex TS": [
@@ -12034,6 +12050,27 @@
    "seen": 1797832802,
    "slot": "native0",
    "status": "COMPLETED"
+  },
+  "3acd8d1522d1f3253df3b2ff20f99d5b": {
+   "error": "Waiting for GitHub release or Linux artifact",
+   "initial": false,
+   "lane": "Codex CLI@alpha",
+   "name": "Codex CLI",
+   "order": 9,
+   "previous": "0.181.0-alpha.3",
+   "publication_checks": 1,
+   "retry": 1797991254,
+   "row": {
+    "build": "",
+    "channel": "alpha",
+    "checksum": "",
+    "published": "2026-12-23T01:58:18Z",
+    "tag": "rust-v0.181.0-alpha.4",
+    "url": "https://github.com/openai/codex/releases.atom",
+    "version": "0.181.0-alpha.4"
+   },
+   "seen": 1797991209,
+   "status": "RETRY_PENDING"
   },
   "3bd6a23bd05ea9183ee4f5f18f322abc": {
    "claimed": 1797832860,
@@ -21912,6 +21949,29 @@
    "slot": "sdk1",
    "status": "COMPLETED"
   },
+  "d7b839b6d5df19a1655b13c03ba82b02": {
+   "claimed": 1797991209,
+   "initial": false,
+   "lane": "Codex Python@stable",
+   "lease": 1797993609,
+   "live_at": 1797991209,
+   "name": "Codex Python",
+   "order": 41,
+   "owner": "51223710133-1",
+   "previous": "0.179.0",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "df0e2134390305689a99fc3abbfbe7a1692510612f070a9cf2a95a70ace90aa4",
+    "published": "2026-12-23T01:59:06.137235Z",
+    "size": 112118,
+    "url": "https://files.pythonhosted.org/packages/96/23/3202e30a73040844f7c06fc7e0449d69f086abdea87482b9f7ea379fc05c/openai_codex-0.180.0-py3-none-any.whl",
+    "version": "0.180.0"
+   },
+   "seen": 1797991209,
+   "slot": "sdk0",
+   "status": "CLAIMED"
+  },
   "da7e4dc78ed9d501bfe5986134db7be9": {
    "claimed": 1797990427,
    "completed": 1797990478,
@@ -24556,7 +24616,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "d7b839b6d5df19a1655b13c03ba82b02": {
+   "name": "Codex Python",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
