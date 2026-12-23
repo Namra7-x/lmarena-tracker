@@ -20,7 +20,7 @@
   "Claude Agent TS@stable": "b6442a52641cba1e5e11f8d14ef06d91",
   "Claude Chrome@stable": "88acd5c6fc1599b8b69a79d0cb2264e7",
   "Claude Code CLI@stable": "304a2e40c9fda5287417da3428b4a1ce",
-  "Claude Code Changelog@stable": "b66d1fa5290ff3cf983565a833258313",
+  "Claude Code Changelog@stable": "f34309fb30acb7ebb5eb137a8433e709",
   "Claude Code Headless@stable": "a35e16c6f0cebf889790f461c8ded7a2",
   "Claude Code Releases@stable": "0fda9d21ac62f61d3e46dca65694bd1b",
   "Claude Code VS Code@stable": "76ff1ed76c9f0d388eb70d60e48c957c",
@@ -24120,17 +24120,85 @@
   },
   "f34309fb30acb7ebb5eb137a8433e709": {
    "claimed": 1797995349,
-   "error": "published document changed during download",
+   "completed": 1797995387,
    "failures": 1,
    "initial": false,
    "lane": "Claude Code Changelog@stable",
-   "lease": 1797997749,
    "message": 1314,
    "name": "Claude Code Changelog",
    "order": 0,
-   "owner": "51234837168-1",
    "previous": "707bd4493e8361637ee0",
-   "retry": 1797995297,
+   "result": {
+    "artifact": 17620958513,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "Bug fixes and reliability improvements",
+       "field": "release note/2.1.357",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000003",
+       "source": "public.md"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 1731499,
+    "comparison": 0.4,
+    "counts": {
+     "ADDED": 2,
+     "ANNOUNCEMENTS": 1,
+     "COUNT_CHANGED": 1,
+     "UNCHANGED": 25988,
+     "UNKNOWN": 2
+    },
+    "download": 0.06,
+    "expires": "2027-03-23T03:09:03Z",
+    "fingerprints": [
+     "46b3722fa2e210c0cf7c2cf117dc50b7bd85a6e265b8ca4f337ac07483d7b401"
+    ],
+    "important": {
+     "FEATURES": 1
+    },
+    "inspection": 0.56,
+    "integrity": "",
+    "menu_id": 17622340988,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "ANNOUNCEMENTS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "ANNOUNCEMENTS": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "707bd4493e8361637ee0",
+    "recovered": true,
+    "restored": false,
+    "run": "51234837168",
+    "seconds": 1.03,
+    "sha256": "633a33ed3f5a04988607192bec001340bfd414e92d5924b65e4eaeb63993971d",
+    "stats": {
+     "expanded": 1731499,
+     "members": 1,
+     "parser_generation": 1,
+     "records": 26020,
+     "text": 1,
+     "unique": 25991
+    },
+    "top": [
+     "Added \u00b7 release note \u00b7 Bug fixes and reliability improvements"
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -24141,7 +24209,7 @@
    },
    "seen": 1797995108,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "f4457ffbc9e3a8766fb2d23cefd5ae7a": {
    "claimed": 1797833218,
@@ -25119,6 +25187,9 @@
   "44a92232cc767fa462a91768d3cf65562b90b093d73b98e7cc05130134a51242": [
    "d4618a3071b180917a95515e8505538e"
   ],
+  "46b3722fa2e210c0cf7c2cf117dc50b7bd85a6e265b8ca4f337ac07483d7b401": [
+   "f34309fb30acb7ebb5eb137a8433e709"
+  ],
   "47efd8ffcafb0115e90cb70bfcfc4b3ace5d5a32516e21e0f5b9b662f1d8880f": [
    "0f6ac5f5b57910c83cb4056403ef068a"
   ],
@@ -25297,7 +25368,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "f34309fb30acb7ebb5eb137a8433e709": {
+   "name": "Claude Code Changelog",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
