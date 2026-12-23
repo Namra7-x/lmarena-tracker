@@ -11,7 +11,7 @@
   "Antigravity Python@stable": "33a26bb561a8e9a097020d2368034447",
   "App Server JSON@stable": "fe6c78c3ac60e9cbcb0ca6d716367303",
   "App Server Notifications@stable": "5b7dee2471bebd11094440fdbea9d657",
-  "App Server Protocol@stable": "199bece5898bf03b14fc54ac0bc94a39",
+  "App Server Protocol@stable": "74ccad0ca2afd6ee898b73d3c294f079",
   "App Server Requests@stable": "a79b3d41d87535605e639ba8d82dede0",
   "CLI Changelog@stable": "406c92d2420e88a15e4d3bb8c80c85be",
   "ChatGPT Classic@stable": "637246487dd03a6193815802afaf2280",
@@ -18153,14 +18153,110 @@
   },
   "74ccad0ca2afd6ee898b73d3c294f079": {
    "claimed": 1798065846,
+   "completed": 1798065876,
    "initial": false,
    "lane": "App Server Protocol@stable",
-   "lease": 1798068246,
    "message": 2184,
    "name": "App Server Protocol",
    "order": 0,
-   "owner": "51456112178-1",
    "previous": "f549b905233989231561",
+   "result": {
+    "artifact": 17714576874,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "configured. For multiple sign-ins, it is true only when exactly one sign-in",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000004",
+       "source": "public.md"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "device authorization endpoint is configured. Older servers omit this field.",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000046",
+       "source": "public.md"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "or ChatGPT login for usage, alongside any configured gateway OAuth credentials.",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000049",
+       "source": "public.md"
+      }
+     ],
+     "MODELS": [
+      {
+       "change": "ADDED",
+       "detail": "Only configure a gateway trusted to receive both access tokens. Model discovery",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000013",
+       "source": "public.md"
+      }
+     ]
+    },
+    "bytes": 95401,
+    "comparison": 0.02,
+    "counts": {
+     "ADDED": 39,
+     "COUNT_CHANGED": 3,
+     "MODELS": 2,
+     "REMOVED": 7,
+     "SETTINGS": 4,
+     "UNCHANGED": 1227,
+     "UNKNOWN": 43
+    },
+    "download": 0.07,
+    "expires": "2027-03-23T22:43:58Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.03,
+    "integrity": "",
+    "menu_id": 17714772807,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "REMOVED",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "MODELS": 1,
+     "REMOVED": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "f549b905233989231561",
+    "restored": false,
+    "run": "51456112178",
+    "seconds": 0.12,
+    "sha256": "27b344c27da635890484c18fecf2cc478343137d165dd5a00daf0ee191dd16cd",
+    "stats": {
+     "expanded": 95401,
+     "members": 1,
+     "parser_baseline": 1,
+     "parser_generation": 1,
+     "records": 1319,
+     "text": 1,
+     "unique": 1269
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -18171,7 +18267,7 @@
    },
    "seen": 1798065846,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "76e10f59f3ee8daedd72a35c79a97b2e": {
    "claimed": 1797961869,
@@ -29345,7 +29441,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "74ccad0ca2afd6ee898b73d3c294f079": {
+   "name": "App Server Protocol",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
