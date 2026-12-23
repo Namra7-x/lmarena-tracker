@@ -69,7 +69,7 @@
   "Google GenAI TS@stable": "2269f3cde95b0e2486f817fb84428209",
   "Model Proto@stable": "51921c2dfea3aa45a1a919701d12e4aa",
   "Model Service@stable": "cc7bd8486c5b5686df8560da41343454",
-  "OpenAI Python@stable": "d4618a3071b180917a95515e8505538e",
+  "OpenAI Python@stable": "7b9012c64ea0f2acce0d460bcaaa8363",
   "OpenAI TS@alpha": "f4457ffbc9e3a8766fb2d23cefd5ae7a",
   "OpenAI TS@beta": "16bf1ad74dbadb8c151c52d779d830cf",
   "OpenAI TS@next": "f99da7b24c9d9b39ced73ac5310f89ca",
@@ -16983,15 +16983,153 @@
   },
   "7b9012c64ea0f2acce0d460bcaaa8363": {
    "claimed": 1797995648,
+   "completed": 1797995681,
    "initial": false,
    "lane": "OpenAI Python@stable",
-   "lease": 1797998048,
    "live_at": 1797995648,
    "message": 2063,
    "name": "OpenAI Python",
    "order": 500,
-   "owner": "51235638088-1",
    "previous": "3.76.0",
+   "result": {
+    "artifact": 17622196141,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "REMOVED",
+       "detail": "source",
+       "field": "/parsed/field/RateLimitUpdateRateLimitParams",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000033",
+       "source": "openai/types/admin/organization/projects/rate_limit_update_rate_limit_params.py"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "sources",
+       "field": "/parsed/field/ProjectRateLimit",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000023",
+       "source": "openai/types/admin/organization/projects/project_rate_limit.py"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "project_override",
+       "field": "/parsed/choice/ProjectRateLimitSource",
+       "kind": "LIMITS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000028",
+       "source": "openai/types/admin/organization/projects/project_rate_limit_source.py"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "project_override",
+       "field": "/parsed/choice/sources",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000022",
+       "source": "openai/types/admin/organization/projects/project_rate_limit.py"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "organization_default",
+       "field": "/parsed/choice/ProjectRateLimitSource",
+       "kind": "LIMITS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000027",
+       "source": "openai/types/admin/organization/projects/project_rate_limit_source.py"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "organization_default",
+       "field": "/parsed/choice/sources",
+       "kind": "SETTINGS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000021",
+       "source": "openai/types/admin/organization/projects/project_rate_limit.py"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 2812457,
+    "comparison": 1.21,
+    "counts": {
+     "ADDED": 1,
+     "API": 3,
+     "COUNT_CHANGED": 1,
+     "LIMITS": 33,
+     "REINTRODUCED": 2,
+     "REMOVED": 35,
+     "SETTINGS": 1,
+     "UNCHANGED": 175183,
+     "UNKNOWN": 2
+    },
+    "download": 0.09,
+    "expires": "2027-03-23T03:14:03Z",
+    "fingerprints": [
+     "93454e652dbba5bb2fef1faea26d2d22074eb71e01bc23e646c7acf3730d7ac4",
+     "cddfae037f917356da85d85199b5b831ebf89d55e70c809d227aae20c15ea086",
+     "1454ddf6ba6336bf651f963c4f51374fbfd75d923c1d8bfbb96eaf5ed723b8ec",
+     "ba758cae61e922e1c498d16d6b9b5f8d57ca192cf7a8a7be546b741fab7057b5",
+     "95b19f5f5f8514ae9ad8251171d64b558a51a580a444294b100c8aa5477f3ab5",
+     "01283bbbb26afc8bdd6a496e7a63183f31ba76a1052d2b593464bc333d1f52c5"
+    ],
+    "important": {
+     "FEATURES": 6
+    },
+    "inspection": 2.32,
+    "integrity": "7f19d5b371e35f9b95d78b1c2102ce50081dae78ff322d920bdc5b1a9de25eb8",
+    "menu_id": 17622705132,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "API",
+     "LIMITS",
+     "REMOVED",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "API": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "LIMITS": 1,
+     "REMOVED": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "3.76.0",
+    "restored": false,
+    "run": "51235638088",
+    "seconds": 3.62,
+    "sha256": "7f19d5b371e35f9b95d78b1c2102ce50081dae78ff322d920bdc5b1a9de25eb8",
+    "stats": {
+     "expanded": 10951785,
+     "members": 2385,
+     "model_fields": 1172,
+     "parser_generation": 1,
+     "python_parsed": 2369,
+     "records": 259053,
+     "redacted": 261,
+     "text": 2378,
+     "unique": 175187,
+     "unsupported": 7
+    },
+    "top": [
+     "Removed \u00b7 public interface \u00b7 RateLimitUpdateRateLimitParams no longer lists the field source.",
+     "Removed \u00b7 public interface \u00b7 ProjectRateLimit no longer lists the field sources.",
+     "Removed \u00b7 limit \u00b7 ProjectRateLimitSource no longer lists the option project_override.",
+     "Removed \u00b7 public interface \u00b7 sources no longer lists the option project_override.",
+     "Removed \u00b7 limit \u00b7 ProjectRateLimitSource no longer lists the option organization_default.",
+     "Removed \u00b7 setting \u00b7 sources no longer lists the option organization_default."
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -17003,7 +17141,7 @@
    },
    "seen": 1797995648,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "7c61b6f50a3ce1d295ed5221be6b3911": {
    "claimed": 1797932048,
@@ -25391,6 +25529,9 @@
   "008a062c6df6c31c513f85cd71c0a93437ba587ee86d57152dd776f9caec1512": [
    "83c971977b7279a33adeaa50a22684c3"
   ],
+  "01283bbbb26afc8bdd6a496e7a63183f31ba76a1052d2b593464bc333d1f52c5": [
+   "7b9012c64ea0f2acce0d460bcaaa8363"
+  ],
   "01b315efd00acd434ddf6317ee40526902d55d7c705bb2c7123a2626889448a4": [
    "1eb2ae99ba262b70ff44405d3c287935"
   ],
@@ -25411,6 +25552,9 @@
   ],
   "145271ec91566ef4b47beda8b6c1f71deacef99e69429403749ae1886a951de6": [
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
+  ],
+  "1454ddf6ba6336bf651f963c4f51374fbfd75d923c1d8bfbb96eaf5ed723b8ec": [
+   "7b9012c64ea0f2acce0d460bcaaa8363"
   ],
   "1bc9c849db7802228edb79899257a644764378caf55bb8fef7823bfd336908b4": [
    "6ad476c2fa77e0a729be3eb57a67b445"
@@ -25560,8 +25704,14 @@
    "eded6a640e41c61cc9a65cb3f740bada",
    "787655120896650b0aed16a4968b0a65"
   ],
+  "93454e652dbba5bb2fef1faea26d2d22074eb71e01bc23e646c7acf3730d7ac4": [
+   "7b9012c64ea0f2acce0d460bcaaa8363"
+  ],
   "9389b3f65aaa36bdb686686c5f0b73663a59ca3d9608e6339aad3c5e23e19fdc": [
    "47ddc0a5dfcb039517706b77e20dbb99"
+  ],
+  "95b19f5f5f8514ae9ad8251171d64b558a51a580a444294b100c8aa5477f3ab5": [
+   "7b9012c64ea0f2acce0d460bcaaa8363"
   ],
   "97de5736b0502014490a68e7d5d479d7ffcc848b8a49072c6f6147de15017d6c": [
    "e63e3b2570659a6a2152add3ab93401b"
@@ -25609,6 +25759,9 @@
    "eded6a640e41c61cc9a65cb3f740bada",
    "787655120896650b0aed16a4968b0a65"
   ],
+  "ba758cae61e922e1c498d16d6b9b5f8d57ca192cf7a8a7be546b741fab7057b5": [
+   "7b9012c64ea0f2acce0d460bcaaa8363"
+  ],
   "bdfc35be40c95139fc32dd75441b7b01ac9fe012d9da903384773e9e05b077fa": [
    "b66d1fa5290ff3cf983565a833258313"
   ],
@@ -25632,6 +25785,9 @@
   ],
   "cb2661b56f581879fbfc197021d211dd3c504f8250e2aebaa293c95e5a858e22": [
    "b66d1fa5290ff3cf983565a833258313"
+  ],
+  "cddfae037f917356da85d85199b5b831ebf89d55e70c809d227aae20c15ea086": [
+   "7b9012c64ea0f2acce0d460bcaaa8363"
   ],
   "d2998b6d37b7daeca7b8d5c61ed5b0ea23df29ba1ee2c3ef8b3ab5e5a8de2d8f": [
    "47ddc0a5dfcb039517706b77e20dbb99"
@@ -25665,7 +25821,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "7b9012c64ea0f2acce0d460bcaaa8363": {
+   "name": "OpenAI Python",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
