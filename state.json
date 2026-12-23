@@ -1066,12 +1066,13 @@
    }
   },
   "App Server Protocol": {
-   "etag": "\"1c2fb481749d7675246a39af7ba98b9c8ed30ec9b2d94b72dfebc716e5c5af0a\"",
+   "etag": "\"94243c884ff51e5381e6a694e7e572cc55792715c0124fe03f00deb5abab4998\"",
    "heads": {
-    "stable": "f549b905233989231561@"
+    "stable": "27b344c27da635890484@"
    },
    "seen": {
     "033c3e056a9b1d5e9f72@": "",
+    "27b344c27da635890484@": "",
     "6cd3654eba916350ccc8@": "",
     "f549b905233989231561@": ""
    }
@@ -8586,6 +8587,12 @@
     "stable",
     "6cd3654eba916350ccc8@",
     "f549b905233989231561@"
+   ],
+   [
+    1798065846,
+    "stable",
+    "f549b905233989231561@",
+    "27b344c27da635890484@"
    ]
   ],
   "CLI Changelog": [
@@ -18144,6 +18151,27 @@
    "slot": "native0",
    "status": "COMPLETED"
   },
+  "74ccad0ca2afd6ee898b73d3c294f079": {
+   "claimed": 1798065846,
+   "initial": false,
+   "lane": "App Server Protocol@stable",
+   "lease": 1798068246,
+   "name": "App Server Protocol",
+   "order": 0,
+   "owner": "51456112178-1",
+   "previous": "f549b905233989231561",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/app-server/README.md",
+    "version": "27b344c27da635890484"
+   },
+   "seen": 1798065846,
+   "slot": "sdk0",
+   "status": "CLAIMED"
+  },
   "76e10f59f3ee8daedd72a35c79a97b2e": {
    "claimed": 1797961869,
    "completed": 1797961911,
@@ -24461,8 +24489,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.181.0-alpha.12",
-   "publication_checks": 9,
-   "retry": 1798065829,
+   "publication_checks": 10,
+   "retry": 1798065891,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -29316,7 +29344,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "74ccad0ca2afd6ee898b73d3c294f079": {
+   "name": "App Server Protocol",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
