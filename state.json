@@ -32,7 +32,7 @@
   "Codex CLI@stable": "da7e4dc78ed9d501bfe5986134db7be9",
   "Codex Desktop@stable": "ff0f4819e0f7fc0b39b128847e8dc10b",
   "Codex Python@stable": "d7b839b6d5df19a1655b13c03ba82b02",
-  "Codex TS@alpha": "a99e3b458fdaa59ab28a07e0260bd192",
+  "Codex TS@alpha": "d5a5b1cbfa449618e1dc4337236de7c7",
   "Codex TS@stable": "5dc7c99bc21de03692cb5f9bff88724d",
   "Codex VS Code@stable": "e4ba288e3a48d4d1958e19c812bba2d4",
   "Codex npm@alpha": "0545e7ee50c5d09afcd6643815ea4582",
@@ -24185,15 +24185,123 @@
   },
   "d5a5b1cbfa449618e1dc4337236de7c7": {
    "claimed": 1798024809,
+   "completed": 1798024843,
    "initial": false,
    "lane": "Codex TS@alpha",
-   "lease": 1798027209,
    "live_at": 1798024809,
    "message": 2123,
    "name": "Codex TS",
    "order": 0,
-   "owner": "51319405169-1",
    "previous": "0.181.0-alpha.7",
+   "result": {
+    "artifact": 17657067153,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "receives a generic tool failure and can continue the turn.",
+       "field": "",
+       "kind": "TOOLS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000068",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "App Server saves the tool names, descriptions and schemas with the thread. Start a new thread to",
+       "field": "",
+       "kind": "TOOLS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000033",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "0",
+       "field": "/parsed/property/reasoning_output_tokens",
+       "kind": "SETTINGS",
+       "level": "POSSIBLE",
+       "origin": "Declaration \u00b7 #000104",
+       "source": "dist/index.js"
+      }
+     ],
+     "MODELS": [
+      {
+       "change": "ADDED",
+       "detail": "omitted tool to the model, but a call to that tool fails without running a previous callback.",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000067",
+       "source": "README.md"
+      }
+     ]
+    },
+    "bytes": 51471,
+    "comparison": 0.07,
+    "counts": {
+     "ADDED": 967,
+     "CAPABILITIES": 1,
+     "COMMANDS": 2,
+     "COUNT_CHANGED": 31,
+     "DEPENDENCIES": 2,
+     "EXPERIMENTS": 3,
+     "FLAGS": 15,
+     "MODELS": 11,
+     "MODIFIED": 2,
+     "REMOVED": 183,
+     "RPC": 2,
+     "SETTINGS": 71,
+     "TOOLS": 62,
+     "UI": 5,
+     "UNCHANGED": 626,
+     "UNKNOWN": 1009
+    },
+    "download": 0.33,
+    "expires": "2027-03-23T11:20:03Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.6,
+    "integrity": "de25de09aecaa21033da692b4bceb4f1ae953b4703c8c555f6c3fb3b1b59a27608bded011102c9a3354071ac1750666e6f86129c939101bf08626e3a486ec52c",
+    "menu_id": 17656234484,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "TOOLS",
+     "SETTINGS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "MODELS": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.7",
+    "restored": false,
+    "run": "51319405169",
+    "seconds": 0.99,
+    "sha256": "d231a79d8f8b60340633a3852de3369bb125993ab0f008119bb71b28219f9880",
+    "stats": {
+     "expanded": 183914,
+     "members": 6,
+     "parser_generation": 1,
+     "records": 2059,
+     "redacted": 2,
+     "structured": 1,
+     "syntax_parsed": 2,
+     "text": 3,
+     "unique": 1626,
+     "unsupported": 2
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -24205,7 +24313,7 @@
    },
    "seen": 1798024809,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "d60e490d9ef203a602f94e36b38dc014": {
    "claimed": 1797832802,
@@ -27730,7 +27838,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "d5a5b1cbfa449618e1dc4337236de7c7": {
+   "name": "Codex TS",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
