@@ -1104,15 +1104,16 @@
    }
   },
   "App Server JSON": {
-   "etag": "\"2ba9fd1eaf58a6e340135a3352da01eec75a199c452ef33ff43736410756ecc8\"",
+   "etag": "\"d4bed3b258af46bed5d84920b41940f8254884231782a495f620892268b5b864\"",
    "heads": {
-    "stable": "164789b1e8413f3ba52e@"
+    "stable": "e7ba7a5b937464961efa@"
    },
    "seen": {
     "102d2a4218a24bf49bcb@": "",
     "164789b1e8413f3ba52e@": "",
     "60467931bfae85974aad@": "",
-    "a1643aca0d06a1e63e00@": ""
+    "a1643aca0d06a1e63e00@": "",
+    "e7ba7a5b937464961efa@": ""
    }
   },
   "App Server Notifications": {
@@ -1126,13 +1127,14 @@
    }
   },
   "App Server Protocol": {
-   "etag": "\"94243c884ff51e5381e6a694e7e572cc55792715c0124fe03f00deb5abab4998\"",
+   "etag": "\"9cfe6cb1d3c32fa783ac70fab271985f1798e824756b33b07b7457936ef90058\"",
    "heads": {
-    "stable": "27b344c27da635890484@"
+    "stable": "6cc2ded16998e30d1005@"
    },
    "seen": {
     "033c3e056a9b1d5e9f72@": "",
     "27b344c27da635890484@": "",
+    "6cc2ded16998e30d1005@": "",
     "6cd3654eba916350ccc8@": "",
     "f549b905233989231561@": ""
    }
@@ -8680,6 +8682,12 @@
     "stable",
     "102d2a4218a24bf49bcb@",
     "164789b1e8413f3ba52e@"
+   ],
+   [
+    1798150804,
+    "stable",
+    "164789b1e8413f3ba52e@",
+    "e7ba7a5b937464961efa@"
    ]
   ],
   "App Server Notifications": [
@@ -8720,6 +8728,12 @@
     "stable",
     "f549b905233989231561@",
     "27b344c27da635890484@"
+   ],
+   [
+    1798150804,
+    "stable",
+    "27b344c27da635890484@",
+    "6cc2ded16998e30d1005@"
    ]
   ],
   "CLI Changelog": [
@@ -24447,8 +24461,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.181.0-alpha.18",
-   "publication_checks": 73,
-   "retry": 1798150789,
+   "publication_checks": 74,
+   "retry": 1798150849,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -25884,6 +25898,27 @@
    "sent_MODELS": 2229,
    "slot": "native0",
    "status": "COMPLETED"
+  },
+  "b2f1b24d3ddae317ad3b18c466369309": {
+   "claimed": 1798150804,
+   "initial": false,
+   "lane": "App Server JSON@stable",
+   "lease": 1798153204,
+   "name": "App Server JSON",
+   "order": 0,
+   "owner": "51677263062-1",
+   "previous": "164789b1e8413f3ba52e",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/app-server-protocol/schema/json/codex_app_server_protocol.schemas.json",
+    "version": "e7ba7a5b937464961efa"
+   },
+   "seen": 1798150804,
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "b32659644c306713650e252855877491": {
    "claimed": 1797833400,
@@ -28196,6 +28231,27 @@
    "seen": 1797832802,
    "slot": "sdk0",
    "status": "COMPLETED"
+  },
+  "cbf6e5d28ca4f091b247f7ab8d36e42b": {
+   "claimed": 1798150804,
+   "initial": false,
+   "lane": "App Server Protocol@stable",
+   "lease": 1798153204,
+   "name": "App Server Protocol",
+   "order": 0,
+   "owner": "51677263062-1",
+   "previous": "27b344c27da635890484",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/app-server/README.md",
+    "version": "6cc2ded16998e30d1005"
+   },
+   "seen": 1798150804,
+   "slot": "sdk1",
+   "status": "CLAIMED"
   },
   "cbfa76c9d9b7acd1eae8ef482fae44f4": {
    "claimed": 1797832802,
@@ -33615,7 +33671,16 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "b2f1b24d3ddae317ad3b18c466369309": {
+   "name": "App Server JSON",
+   "phase": "new"
+  },
+  "cbf6e5d28ca4f091b247f7ab8d36e42b": {
+   "name": "App Server Protocol",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
