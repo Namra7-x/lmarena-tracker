@@ -24779,25 +24779,37 @@
    "status": "COMPLETED"
   },
   "b2e4270350d32a2d429be70fa836ac40": {
-   "error": "Waiting for GitHub release or Linux artifact",
+   "claimed": 1798124162,
    "initial": false,
    "lane": "Codex CLI@alpha",
+   "lease": 1798126562,
+   "live_at": 1798124162,
    "name": "Codex CLI",
    "order": 9,
+   "owner": "51609361515-1",
    "previous": "0.181.0-alpha.15",
    "publication_checks": 80,
-   "retry": 1798124147,
    "row": {
+    "asset": {
+     "checksum": "56a51c7e5d06faa442d10a3ab58d5b63ffe1ebf4869fbb5d2f47f5ecb9821937",
+     "published": "2026-12-24T14:46:33Z",
+     "release_id": 496240739,
+     "size": 129087980,
+     "uploaded": "2026-12-24T14:55:35Z",
+     "url": "https://github.com/openai/codex/releases/download/rust-v0.181.0-alpha.16/codex-x86_64-unknown-linux-musl.tar.gz"
+    },
     "build": "",
     "channel": "alpha",
     "checksum": "",
-    "published": "2026-12-24T13:34:39Z",
+    "published": "2026-12-24T14:46:33Z",
     "tag": "rust-v0.181.0-alpha.16",
+    "uploaded": "2026-12-24T14:55:35Z",
     "url": "https://github.com/openai/codex/releases.atom",
     "version": "0.181.0-alpha.16"
    },
    "seen": 1798119363,
-   "status": "RETRY_PENDING"
+   "slot": "native0",
+   "status": "CLAIMED"
   },
   "b32659644c306713650e252855877491": {
    "claimed": 1797833400,
@@ -31884,7 +31896,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "b2e4270350d32a2d429be70fa836ac40": {
+   "name": "Codex CLI",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
