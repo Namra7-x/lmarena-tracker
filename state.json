@@ -11,7 +11,7 @@
   "Antigravity Python@stable": "33a26bb561a8e9a097020d2368034447",
   "App Server JSON@stable": "b2f1b24d3ddae317ad3b18c466369309",
   "App Server Notifications@stable": "62c64e328893dcdbca90e6b1a442991f",
-  "App Server Protocol@stable": "cbf6e5d28ca4f091b247f7ab8d36e42b",
+  "App Server Protocol@stable": "c1e04328378487654071a95c51ce4339",
   "App Server Requests@stable": "a79b3d41d87535605e639ba8d82dede0",
   "CLI Changelog@stable": "406c92d2420e88a15e4d3bb8c80c85be",
   "ChatGPT Classic@stable": "637246487dd03a6193815802afaf2280",
@@ -27763,14 +27763,94 @@
   },
   "c1e04328378487654071a95c51ce4339": {
    "claimed": 1798151525,
+   "completed": 1798151569,
    "initial": false,
    "lane": "App Server Protocol@stable",
-   "lease": 1798153925,
    "message": 2294,
    "name": "App Server Protocol",
    "order": 0,
-   "owner": "51678897845-1",
    "previous": "6cc2ded16998e30d1005",
+   "result": {
+    "artifact": 17806620904,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "for the default list and any list for that provider, starting from the first page",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000005",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "opt out. It sends the notification when the default provider changes or a refresh",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000007",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "from the provider or cache changes the list, including reasoning levels and speeds.",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000006",
+       "source": "public.md"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 96200,
+    "comparison": 0.02,
+    "counts": {
+     "ADDED": 8,
+     "MODELS": 3,
+     "SETTINGS": 3,
+     "UNCHANGED": 1272,
+     "UNKNOWN": 2
+    },
+    "download": 0.11,
+    "expires": "2027-03-24T22:31:59Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.01,
+    "integrity": "",
+    "menu_id": 17806381805,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "6cc2ded16998e30d1005",
+    "restored": false,
+    "run": "51678897845",
+    "seconds": 0.14,
+    "sha256": "8ea86618870032a1a118815092d553f54f8d5b10306efcccd1d2e80b1df67138",
+    "stats": {
+     "expanded": 96200,
+     "members": 1,
+     "parser_generation": 1,
+     "records": 1330,
+     "text": 1,
+     "unique": 1280
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -27781,7 +27861,7 @@
    },
    "seen": 1798151525,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "c285702112b7c1f6260d8a6e155da353": {
    "claimed": 1797984488,
@@ -34079,7 +34159,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "c1e04328378487654071a95c51ce4339": {
+   "name": "App Server Protocol",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
