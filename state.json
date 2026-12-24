@@ -427,10 +427,13 @@
  },
  "feeds": {
   "Agent Protocol": {
+   "error": "HTTPError",
    "etag": "\"3c010df4ed65958d8e8057636477291a1a6e9ce9344b42248d41b3a6355a6dba\"",
+   "failures": 1,
    "heads": {
     "stable": "7a6f31d69e131dc6aee5@"
    },
+   "retry": 1798145921,
    "seen": {
     "7a6f31d69e131dc6aee5@": "",
     "d7b0925c6336c14f4dc5@": ""
@@ -1098,23 +1101,25 @@
    }
   },
   "App Server JSON": {
-   "etag": "\"8624581c2a9aee6a9ff04d89b4f8d3390acc9a0c651b7cbff322ac871f96f06c\"",
+   "etag": "\"2ba9fd1eaf58a6e340135a3352da01eec75a199c452ef33ff43736410756ecc8\"",
    "heads": {
-    "stable": "102d2a4218a24bf49bcb@"
+    "stable": "164789b1e8413f3ba52e@"
    },
    "seen": {
     "102d2a4218a24bf49bcb@": "",
+    "164789b1e8413f3ba52e@": "",
     "60467931bfae85974aad@": "",
     "a1643aca0d06a1e63e00@": ""
    }
   },
   "App Server Notifications": {
-   "etag": "\"23cecd2d715db5c41d648f05cfad8b2181b53d05bdb2dd7fdb38d83d812be142\"",
+   "etag": "\"ca811fea302ca4052ae0744b6b6283c0e4768f2b7ee4db17b8e90265d7ee6599\"",
    "heads": {
-    "stable": "75a8bdf98c88d41013c4@"
+    "stable": "be33063f1d526fa82ade@"
    },
    "seen": {
-    "75a8bdf98c88d41013c4@": ""
+    "75a8bdf98c88d41013c4@": "",
+    "be33063f1d526fa82ade@": ""
    }
   },
   "App Server Protocol": {
@@ -1130,10 +1135,13 @@
    }
   },
   "App Server Requests": {
+   "error": "HTTPError",
    "etag": "\"3533cfa9fe7c0918d6c18d5cad10ed9ea5cd25f0251cd6c8bf8a8e928d49f2f7\"",
+   "failures": 1,
    "heads": {
     "stable": "8378ce49a81e4ea73309@"
    },
+   "retry": 1798145915,
    "seen": {
     "8378ce49a81e4ea73309@": ""
    }
@@ -1727,10 +1735,13 @@
    }
   },
   "Claude Code Changelog": {
+   "error": "HTTPError",
    "etag": "\"1bbe318bc300cddb9b8c0684a43c561b3315131c4c9551a2edfe4e61b8830e6a\"",
+   "failures": 1,
    "heads": {
     "stable": "b62804f9ddb944b5b153@"
    },
+   "retry": 1798145902,
    "seen": {
     "51a5970d006bf4318d69@": "",
     "59152ae421eb715c6519@": "",
@@ -5415,10 +5426,13 @@
    }
   },
   "Gemini ACP": {
+   "error": "HTTPError",
    "etag": "\"27ceb1959de6c68b877458b684c4ee8b4e759260fd60eefd6868d00a0c88ed4a\"",
+   "failures": 1,
    "heads": {
     "stable": "cb5635135362433c2485@"
    },
+   "retry": 1798145926,
    "seen": {
     "cb5635135362433c2485@": ""
    }
@@ -7546,10 +7560,13 @@
    }
   },
   "Model Service": {
+   "error": "HTTPError",
    "etag": "\"a177cfe9f0139d724d9f7ce4e74fdfb9a0801ef0472ca6631d46c0d179272db4\"",
+   "failures": 1,
    "heads": {
     "stable": "0502107d81035ee54ff6@"
    },
+   "retry": 1798145932,
    "seen": {
     "0502107d81035ee54ff6@": ""
    }
@@ -8665,6 +8682,20 @@
     "stable",
     "60467931bfae85974aad@",
     "102d2a4218a24bf49bcb@"
+   ],
+   [
+    1798145763,
+    "stable",
+    "102d2a4218a24bf49bcb@",
+    "164789b1e8413f3ba52e@"
+   ]
+  ],
+  "App Server Notifications": [
+   [
+    1798145763,
+    "stable",
+    "75a8bdf98c88d41013c4@",
+    "be33063f1d526fa82ade@"
    ]
   ],
   "App Server Protocol": [
@@ -18643,6 +18674,27 @@
    "slot": "sdk0",
    "status": "COMPLETED"
   },
+  "62c64e328893dcdbca90e6b1a442991f": {
+   "claimed": 1798145763,
+   "initial": false,
+   "lane": "App Server Notifications@stable",
+   "lease": 1798148163,
+   "name": "App Server Notifications",
+   "order": 0,
+   "owner": "51665536559-1",
+   "previous": "75a8bdf98c88d41013c4",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/app-server-protocol/schema/typescript/ServerNotification.ts",
+    "version": "be33063f1d526fa82ade"
+   },
+   "seen": 1798145763,
+   "slot": "sdk1",
+   "status": "CLAIMED"
+  },
   "637246487dd03a6193815802afaf2280": {
    "claimed": 1797833459,
    "completed": 1797833518,
@@ -26442,6 +26494,27 @@
    "slot": "sdk2",
    "status": "COMPLETED"
   },
+  "be0644dc8536fb005dce5007133eb075": {
+   "claimed": 1798145763,
+   "initial": false,
+   "lane": "App Server JSON@stable",
+   "lease": 1798148163,
+   "name": "App Server JSON",
+   "order": 0,
+   "owner": "51665536559-1",
+   "previous": "102d2a4218a24bf49bcb",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://raw.githubusercontent.com/openai/codex/main/codex-rs/app-server-protocol/schema/json/codex_app_server_protocol.schemas.json",
+    "version": "164789b1e8413f3ba52e"
+   },
+   "seen": 1798145763,
+   "slot": "sdk0",
+   "status": "CLAIMED"
+  },
   "bebfc22ce0432b1c78b6381119f3d335": {
    "claimed": 1797886869,
    "completed": 1797886932,
@@ -33311,7 +33384,16 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "62c64e328893dcdbca90e6b1a442991f": {
+   "name": "App Server Notifications",
+   "phase": "new"
+  },
+  "be0644dc8536fb005dce5007133eb075": {
+   "name": "App Server JSON",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
