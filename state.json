@@ -20,7 +20,7 @@
   "Claude Agent TS@stable": "b6442a52641cba1e5e11f8d14ef06d91",
   "Claude Chrome@stable": "af29ae7ed2562ec7ca6e31c3174dd8d9",
   "Claude Code CLI@stable": "ed6e181def72a3e955cd286a7ce03bb9",
-  "Claude Code Changelog@stable": "f34309fb30acb7ebb5eb137a8433e709",
+  "Claude Code Changelog@stable": "687c81574f171738d423761a1a1c7d8b",
   "Claude Code Headless@stable": "a098d773f32966a0262840dd989ac037",
   "Claude Code Releases@stable": "7016ec03d4929597aefa8b94f12ec073",
   "Claude Code VS Code@stable": "5a599b0d5be00e64cf1824a5c3422fcb",
@@ -17600,17 +17600,84 @@
   },
   "687c81574f171738d423761a1a1c7d8b": {
    "claimed": 1798084803,
-   "error": "published document changed during download",
+   "completed": 1798084853,
    "failures": 1,
    "initial": false,
    "lane": "Claude Code Changelog@stable",
-   "lease": 1798087203,
    "message": 1355,
    "name": "Claude Code Changelog",
    "order": 0,
-   "owner": "51505166058-1",
    "previous": "633a33ed3f5a04988607",
-   "retry": 1798084760,
+   "result": {
+    "artifact": 17735745128,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing",
+       "field": "release note/2.1.358",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000003",
+       "source": "public.md"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 1731661,
+    "comparison": 0.29,
+    "counts": {
+     "ADDED": 3,
+     "ANNOUNCEMENTS": 1,
+     "UNCHANGED": 25991,
+     "UNKNOWN": 2
+    },
+    "download": 0.12,
+    "expires": "2027-03-24T03:59:58Z",
+    "fingerprints": [
+     "7780358e5ee454e408c3a4c45b89dc663784db45c24cec5a951c3d54eec6be28"
+    ],
+    "important": {
+     "FEATURES": 1
+    },
+    "inspection": 0.38,
+    "integrity": "",
+    "menu_id": 17735256155,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "ANNOUNCEMENTS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "ANNOUNCEMENTS": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "633a33ed3f5a04988607",
+    "recovered": true,
+    "restored": false,
+    "run": "51505166058",
+    "seconds": 0.79,
+    "sha256": "b62804f9ddb944b5b153a53f22ff6caf04859d21953433711049995f3f3faf0e",
+    "stats": {
+     "expanded": 1731661,
+     "members": 1,
+     "parser_generation": 1,
+     "records": 26023,
+     "text": 1,
+     "unique": 25994
+    },
+    "top": [
+     "Added \u00b7 release note \u00b7 Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -17621,7 +17688,7 @@
    },
    "seen": 1798084562,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "68b804380c32356189ff8d98ae5013ab": {
    "claimed": 1797833341,
@@ -30871,6 +30938,9 @@
   "72b07aaacf46957dd59c382975d17f9a755b6d259ecddb5ee4872a186af3a35c": [
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ],
+  "7780358e5ee454e408c3a4c45b89dc663784db45c24cec5a951c3d54eec6be28": [
+   "687c81574f171738d423761a1a1c7d8b"
+  ],
   "7911d447a17fafe727d368259a494881b3c7288e55aa6d2e5695267ac3c81ae9": [
    "1a4ba69ad424795aba1466cd936220b2"
   ],
@@ -31020,7 +31090,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "687c81574f171738d423761a1a1c7d8b": {
+   "name": "Claude Code Changelog",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
