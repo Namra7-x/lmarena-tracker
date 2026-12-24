@@ -9,7 +9,7 @@
   "Antigravity Desktop@stable": "78a860077e458799e49b18dc5825ab99",
   "Antigravity IDE@stable": "527b094426bc8773748b80499db58611",
   "Antigravity Python@stable": "33a26bb561a8e9a097020d2368034447",
-  "App Server JSON@stable": "fe6c78c3ac60e9cbcb0ca6d716367303",
+  "App Server JSON@stable": "be0644dc8536fb005dce5007133eb075",
   "App Server Notifications@stable": "5b7dee2471bebd11094440fdbea9d657",
   "App Server Protocol@stable": "74ccad0ca2afd6ee898b73d3c294f079",
   "App Server Requests@stable": "a79b3d41d87535605e639ba8d82dede0",
@@ -18676,14 +18676,15 @@
   },
   "62c64e328893dcdbca90e6b1a442991f": {
    "claimed": 1798145763,
+   "error": "published document changed during download",
+   "failures": 1,
    "initial": false,
    "lane": "App Server Notifications@stable",
-   "lease": 1798148163,
    "message": 2265,
    "name": "App Server Notifications",
    "order": 0,
-   "owner": "51665536559-1",
    "previous": "75a8bdf98c88d41013c4",
+   "retry": 1798145961,
    "row": {
     "build": "",
     "channel": "stable",
@@ -18694,7 +18695,7 @@
    },
    "seen": 1798145763,
    "slot": "sdk1",
-   "status": "CLAIMED"
+   "status": "RETRY_PENDING"
   },
   "637246487dd03a6193815802afaf2280": {
    "claimed": 1797833459,
@@ -26497,14 +26498,148 @@
   },
   "be0644dc8536fb005dce5007133eb075": {
    "claimed": 1798145763,
+   "completed": 1798145797,
    "initial": false,
    "lane": "App Server JSON@stable",
-   "lease": 1798148163,
    "message": 2266,
    "name": "App Server JSON",
    "order": 0,
-   "owner": "51665536559-1",
    "previous": "102d2a4218a24bf49bcb",
+   "result": {
+    "artifact": 17799663374,
+    "briefs": {
+     "FEATURES": [],
+     "MODELS": [
+      {
+       "change": "ADDED",
+       "detail": "model/list/changed",
+       "field": "/definitions/ServerNotification/oneOf/[]/properties/method/enum/[]",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Published field \u00b7 #000001",
+       "source": "public.json"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Model/list/changedNotificationMethod",
+       "field": "/definitions/ServerNotification/oneOf/[]/properties/method/title",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Published field \u00b7 #000002",
+       "source": "public.json"
+      },
+      {
+       "change": "ADDED",
+       "detail": "string",
+       "field": "/definitions/v2/ModelListChangedNotification/properties/modelProvider/type",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Published field \u00b7 #000011",
+       "source": "public.json"
+      },
+      {
+       "change": "ADDED",
+       "detail": "object",
+       "field": "/definitions/v2/ModelListChangedNotification/type",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Published field \u00b7 #000014",
+       "source": "public.json"
+      },
+      {
+       "change": "ADDED",
+       "detail": "modelProvider",
+       "field": "/definitions/v2/ModelListChangedNotification/required/[]",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Published field \u00b7 #000012",
+       "source": "public.json"
+      },
+      {
+       "change": "ADDED",
+       "detail": "ModelListChangedNotification",
+       "field": "/definitions/v2/ModelListChangedNotification/title",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Published field \u00b7 #000013",
+       "source": "public.json"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Model/list/changedNotification",
+       "field": "/definitions/ServerNotification/oneOf/[]/title",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Published field \u00b7 #000007",
+       "source": "public.json"
+      },
+      {
+       "change": "ADDED",
+       "detail": "#/definitions/v2/ModelListChangedNotification",
+       "field": "/definitions/ServerNotification/oneOf/[]/properties/params/$ref",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Published field \u00b7 #000004",
+       "source": "public.json"
+      }
+     ]
+    },
+    "bytes": 862917,
+    "comparison": 0.11,
+    "counts": {
+     "ADDED": 10,
+     "COUNT_CHANGED": 4,
+     "MODELS": 10,
+     "RPC": 4,
+     "UNCHANGED": 10321
+    },
+    "download": 0.17,
+    "expires": "2027-03-24T20:55:58Z",
+    "fingerprints": [
+     "8cd6dd975eacefbf83966efde6ae49615d0911e1b863bd532047a8b1a18069f7",
+     "df3ace64bcaa0da9a54c3fc4062a9872afdcd28a813eba2f76ad523c3d586fb1"
+    ],
+    "important": {
+     "MODELS": 2
+    },
+    "inspection": 0.23,
+    "integrity": "",
+    "menu_id": 17799438987,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_MODELS": 1,
+     "MODELS": 1
+    },
+    "previous": "102d2a4218a24bf49bcb",
+    "restored": false,
+    "run": "51665536559",
+    "seconds": 0.51,
+    "sha256": "164789b1e8413f3ba52e106d67fa08415d0deb8746d62fd3c27f0e912519fff1",
+    "stats": {
+     "expanded": 862917,
+     "members": 1,
+     "model_fields": 93,
+     "parser_baseline": 1,
+     "parser_generation": 1,
+     "records": 12360,
+     "redacted": 1,
+     "structured": 1,
+     "unique": 10335
+    },
+    "top": [
+     "Added \u00b7 model reference \u00b7 definitions \u203a ServerNotification \u203a oneOf \u203a properties \u203a method \u203a enum\nmodel/list/changed",
+     "Added \u00b7 model reference \u00b7 definitions \u203a ServerNotification \u203a oneOf \u203a properties \u203a method \u203a title\nModel/list/changedNotificationMethod"
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -26515,7 +26650,7 @@
    },
    "seen": 1798145763,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "bebfc22ce0432b1c78b6381119f3d335": {
    "claimed": 1797886869,
@@ -33254,6 +33389,9 @@
    "eded6a640e41c61cc9a65cb3f740bada",
    "787655120896650b0aed16a4968b0a65"
   ],
+  "8cd6dd975eacefbf83966efde6ae49615d0911e1b863bd532047a8b1a18069f7": [
+   "be0644dc8536fb005dce5007133eb075"
+  ],
   "93454e652dbba5bb2fef1faea26d2d22074eb71e01bc23e646c7acf3730d7ac4": [
    "7b9012c64ea0f2acce0d460bcaaa8363",
    "95aa90a239841eb55cd41626b233c8f5"
@@ -33360,6 +33498,9 @@
   "dd892a6e3c68c6075d86fd492e11bcc623c02060e403a4c6391bf0f53f54cb22": [
    "a8b5cfce2da69261b5a59af260899875"
   ],
+  "df3ace64bcaa0da9a54c3fc4062a9872afdcd28a813eba2f76ad523c3d586fb1": [
+   "be0644dc8536fb005dce5007133eb075"
+  ],
   "e0b121502eb8b332d9b4b165f4da42b7f6521b8ba919ed5c8bc6023645456bbd": [
    "5f3aadb593e93bca4855c22d96f929f1"
   ],
@@ -33386,7 +33527,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "be0644dc8536fb005dce5007133eb075": {
+   "name": "App Server JSON",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
