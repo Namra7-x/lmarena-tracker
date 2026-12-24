@@ -22,7 +22,7 @@
   "Claude Code CLI@stable": "ed6e181def72a3e955cd286a7ce03bb9",
   "Claude Code Changelog@stable": "f34309fb30acb7ebb5eb137a8433e709",
   "Claude Code Headless@stable": "a098d773f32966a0262840dd989ac037",
-  "Claude Code Releases@stable": "0fda9d21ac62f61d3e46dca65694bd1b",
+  "Claude Code Releases@stable": "7016ec03d4929597aefa8b94f12ec073",
   "Claude Code VS Code@stable": "5a599b0d5be00e64cf1824a5c3422fcb",
   "Claude Code npm@next": "9b653241e5f182ba14582d60f0ac57af",
   "Claude Code npm@stable": "b76993321cb4b046e313855fa51c346d",
@@ -17588,14 +17588,15 @@
   },
   "687c81574f171738d423761a1a1c7d8b": {
    "claimed": 1798084562,
+   "error": "published document changed during download",
+   "failures": 1,
    "initial": false,
    "lane": "Claude Code Changelog@stable",
-   "lease": 1798086962,
    "message": 1355,
    "name": "Claude Code Changelog",
    "order": 0,
-   "owner": "51504629268-1",
    "previous": "633a33ed3f5a04988607",
+   "retry": 1798084760,
    "row": {
     "build": "",
     "channel": "stable",
@@ -17606,7 +17607,7 @@
    },
    "seen": 1798084562,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "RETRY_PENDING"
   },
   "68b804380c32356189ff8d98ae5013ab": {
    "claimed": 1797833341,
@@ -18318,14 +18319,82 @@
   },
   "7016ec03d4929597aefa8b94f12ec073": {
    "claimed": 1798084562,
+   "completed": 1798084602,
    "initial": false,
    "lane": "Claude Code Releases@stable",
-   "lease": 1798086962,
    "message": 1356,
    "name": "Claude Code Releases",
    "order": 9,
-   "owner": "51504629268-1",
    "previous": "v2.1.357",
+   "result": {
+    "artifact": 17735081028,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "MODIFIED",
+       "detail": "Bug fixes and reliability improvements \u2192 - Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing",
+       "field": "release note/What's changed",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000003",
+       "source": "public.md"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 179,
+    "comparison": 0.01,
+    "counts": {
+     "ADDED": 2,
+     "ANNOUNCEMENTS": 1,
+     "MODIFIED": 1,
+     "REMOVED": 2,
+     "UNCHANGED": 1,
+     "UNKNOWN": 4
+    },
+    "download": 0.0,
+    "expires": "2027-03-24T03:55:57Z",
+    "fingerprints": [
+     "a73f7c3dd29a7b259962081667c7baac63adc8c5a958d362868113c4d5580536"
+    ],
+    "important": {
+     "FEATURES": 1
+    },
+    "inspection": 0.0,
+    "integrity": "",
+    "menu_id": 17734307588,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "ANNOUNCEMENTS",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "ANNOUNCEMENTS": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1
+    },
+    "previous": "v2.1.357",
+    "restored": false,
+    "run": "51504629268",
+    "seconds": 0.01,
+    "sha256": "a6172d84ef28abc4e1cc2e9ef4b690e6a40a3b09049413297f3287113520a75c",
+    "stats": {
+     "expanded": 179,
+     "members": 1,
+     "parser_generation": 1,
+     "records": 4,
+     "text": 1,
+     "unique": 4
+    },
+    "top": [
+     "Changed \u00b7 release note \u00b7 Bug fixes and reliability improvements \u2192 - Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -18337,7 +18406,7 @@
    },
    "seen": 1798084562,
    "slot": "sdk1",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "7223c434e478a4121099166550fca8dc": {
    "claimed": 1797952929,
@@ -30839,6 +30908,9 @@
   "a63efb9ae7075f4df93cc27f955c1c7f8b475e38d1f48428deaf2d5acc64add4": [
    "83c971977b7279a33adeaa50a22684c3"
   ],
+  "a73f7c3dd29a7b259962081667c7baac63adc8c5a958d362868113c4d5580536": [
+   "7016ec03d4929597aefa8b94f12ec073"
+  ],
   "a7daa9b5478b2ea6cfcb036f4cad14c371468ec37b229579bc35077d25ae0e4e": [
    "83c971977b7279a33adeaa50a22684c3"
   ],
@@ -30930,7 +31002,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "7016ec03d4929597aefa8b94f12ec073": {
+   "name": "Claude Code Releases",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
