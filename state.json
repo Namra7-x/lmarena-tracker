@@ -1693,16 +1693,17 @@
    }
   },
   "Claude Code Changelog": {
-   "etag": "\"de8d0f98369f4ea259f667cd335d7403a65d19a99e128115745a2f2128c43e96\"",
+   "etag": "\"1bbe318bc300cddb9b8c0684a43c561b3315131c4c9551a2edfe4e61b8830e6a\"",
    "heads": {
-    "stable": "633a33ed3f5a04988607@"
+    "stable": "b62804f9ddb944b5b153@"
    },
    "seen": {
     "51a5970d006bf4318d69@": "",
     "59152ae421eb715c6519@": "",
     "633a33ed3f5a04988607@": "",
     "707bd4493e8361637ee0@": "",
-    "7290b4d05ae49439f498@": ""
+    "7290b4d05ae49439f498@": "",
+    "b62804f9ddb944b5b153@": ""
    }
   },
   "Claude Code Headless": {
@@ -1715,9 +1716,9 @@
    }
   },
   "Claude Code Releases": {
-   "etag": "W/\"a9e06c8af1ba69d1b51798e364b43bda\"",
+   "etag": "W/\"34367b96abcfd7e28945f3246d961b2e\"",
    "heads": {
-    "stable": "v2.1.357@"
+    "stable": "v2.1.358@"
    },
    "reconciled": 1798070949,
    "seen": {
@@ -1764,7 +1765,8 @@
     "v2.1.354@": "",
     "v2.1.355@": "",
     "v2.1.356@": "",
-    "v2.1.357@": ""
+    "v2.1.357@": "",
+    "v2.1.358@": ""
    }
   },
   "Claude Code VS Code": {
@@ -8840,6 +8842,12 @@
     "stable",
     "707bd4493e8361637ee0@",
     "633a33ed3f5a04988607@"
+   ],
+   [
+    1798084562,
+    "stable",
+    "633a33ed3f5a04988607@",
+    "b62804f9ddb944b5b153@"
    ]
   ],
   "Claude Code Headless": [
@@ -8874,6 +8882,12 @@
     "stable",
     "v2.1.356@",
     "v2.1.357@"
+   ],
+   [
+    1798084562,
+    "stable",
+    "v2.1.357@",
+    "v2.1.358@"
    ]
   ],
   "Claude Code VS Code": [
@@ -17572,6 +17586,27 @@
    "slot": "sdk0",
    "status": "COMPLETED"
   },
+  "687c81574f171738d423761a1a1c7d8b": {
+   "claimed": 1798084562,
+   "initial": false,
+   "lane": "Claude Code Changelog@stable",
+   "lease": 1798086962,
+   "name": "Claude Code Changelog",
+   "order": 0,
+   "owner": "51504629268-1",
+   "previous": "633a33ed3f5a04988607",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+    "version": "b62804f9ddb944b5b153"
+   },
+   "seen": 1798084562,
+   "slot": "sdk0",
+   "status": "CLAIMED"
+  },
   "68b804380c32356189ff8d98ae5013ab": {
    "claimed": 1797833341,
    "completed": 1797833400,
@@ -18279,6 +18314,28 @@
    "sent_MODELS": 1770,
    "slot": "sdk0",
    "status": "COMPLETED"
+  },
+  "7016ec03d4929597aefa8b94f12ec073": {
+   "claimed": 1798084562,
+   "initial": false,
+   "lane": "Claude Code Releases@stable",
+   "lease": 1798086962,
+   "name": "Claude Code Releases",
+   "order": 9,
+   "owner": "51504629268-1",
+   "previous": "v2.1.357",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "2026-12-24T03:55:01Z",
+    "tag": "v2.1.358",
+    "url": "https://github.com/anthropics/claude-code/releases.atom",
+    "version": "v2.1.358"
+   },
+   "seen": 1798084562,
+   "slot": "sdk1",
+   "status": "CLAIMED"
   },
   "7223c434e478a4121099166550fca8dc": {
    "claimed": 1797952929,
@@ -30871,7 +30928,16 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "687c81574f171738d423761a1a1c7d8b": {
+   "name": "Claude Code Changelog",
+   "phase": "new"
+  },
+  "7016ec03d4929597aefa8b94f12ec073": {
+   "name": "Claude Code Releases",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
@@ -30973,7 +31039,6 @@
   },
   "Claude Agent TS": {
    "https://github.com/anthropics/claude-agent-sdk-typescript/tags.atom": [
-    "0.3.348",
     "0.3.349",
     "0.3.350",
     "0.3.351",
@@ -30982,7 +31047,8 @@
     "0.3.354",
     "0.3.355",
     "0.3.356",
-    "0.3.357"
+    "0.3.357",
+    "0.3.358"
    ]
   },
   "Claude Code CLI": {
@@ -30999,7 +31065,6 @@
     "2.1.358"
    ],
    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": [
-    "2.1.334",
     "2.1.335",
     "2.1.336",
     "2.1.337",
@@ -31018,7 +31083,8 @@
     "2.1.354",
     "2.1.355",
     "2.1.356",
-    "2.1.357"
+    "2.1.357",
+    "2.1.358"
    ]
   },
   "Codex CLI": {
