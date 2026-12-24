@@ -1681,14 +1681,15 @@
   },
   "Claude Code CLI": {
    "heads": {
-    "stable": "2.1.357@"
+    "stable": "2.1.358@"
    },
    "seen": {
     "2.1.353@": "6c8bbf41f69362e84ab62bfc261cd6d191de8c8c004fe4c4a93774e4c08df399",
     "2.1.354@": "90de4f327e39b750d9592f5c5254b398f43b5dbc6faa91dc688b7006966ed7e5",
     "2.1.355@": "74c5538dddbdbacc701f55ada9b49f5b28790929678fcefe7e2e0c0331e48eb2",
     "2.1.356@": "556830751c7013615cc6a1effdffc6fa8b6f7e851ac618426c58cc319fff68bc",
-    "2.1.357@": "13a0a73b1ffac5dd027d6ae91715fe2d23f5c64d6a48ddf70b7012f9ece5dc62"
+    "2.1.357@": "13a0a73b1ffac5dd027d6ae91715fe2d23f5c64d6a48ddf70b7012f9ece5dc62",
+    "2.1.358@": "b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5"
    }
   },
   "Claude Code Changelog": {
@@ -8771,6 +8772,12 @@
     "stable",
     "2.1.356@",
     "2.1.357@"
+   ],
+   [
+    1798084442,
+    "stable",
+    "2.1.357@",
+    "2.1.358@"
    ]
   ],
   "Claude Code Changelog": [
@@ -21010,14 +21017,16 @@
    "status": "COMPLETED"
   },
   "85047010051bad683b029d8760e5d18e": {
-   "error": "HTTP 404",
+   "claimed": 1798084442,
    "initial": false,
    "lane": "Claude Agent TS@next",
+   "lease": 1798086842,
+   "live_at": 1798084442,
    "name": "Claude Agent TS",
    "order": 0,
+   "owner": "51504348111-1",
    "previous": "0.3.357",
    "publication_checks": 5,
-   "retry": 1798084429,
    "row": {
     "build": "",
     "channel": "next",
@@ -21028,7 +21037,8 @@
     "version": "0.3.358"
    },
    "seen": 1798084142,
-   "status": "RETRY_PENDING"
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "8689234bfe08c6f6f21915c4687a884b": {
    "claimed": 1797832918,
@@ -29076,6 +29086,30 @@
    "slot": "native0",
    "status": "COMPLETED"
   },
+  "ed6e181def72a3e955cd286a7ce03bb9": {
+   "claimed": 1798084442,
+   "initial": false,
+   "lane": "Claude Code CLI@stable",
+   "lease": 1798086842,
+   "live_at": 1798084442,
+   "name": "Claude Code CLI",
+   "order": 0,
+   "owner": "51504348111-1",
+   "previous": "2.1.357",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5",
+    "commit": "f6d7097ae9a8616c0119112997c410bb12a086dc",
+    "published": "2026-12-24T02:07:36Z",
+    "size": 326460080,
+    "url": "https://downloads.claude.ai/claude-code-releases/2.1.358/linux-x64/claude",
+    "version": "2.1.358"
+   },
+   "seen": 1798084442,
+   "slot": "native0",
+   "status": "CLAIMED"
+  },
   "eded6a640e41c61cc9a65cb3f740bada": {
    "claimed": 1797917231,
    "completed": 1797917467,
@@ -30686,7 +30720,16 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "85047010051bad683b029d8760e5d18e": {
+   "name": "Claude Agent TS",
+   "phase": "new"
+  },
+  "ed6e181def72a3e955cd286a7ce03bb9": {
+   "name": "Claude Code CLI",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
