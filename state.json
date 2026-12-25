@@ -5395,10 +5395,11 @@
   },
   "Devin CLI": {
    "heads": {
-    "stable": "3000.18.2@"
+    "stable": "3000.18.13@"
    },
    "seen": {
     "3000.17.27@": "bd0167ec46273de70bd95596b0afaee2b18cb695879529ec3de2702cc0715dc9",
+    "3000.18.13@": "1edcb419fd3b1327624c2458d7d08db653a7619a6b57831076a7fe6c89f3589d",
     "3000.18.2@": "62ce560074330aee1276a6823c1793660f040e91ecd3b289fbf70f8bcc8fe8a4"
    }
   },
@@ -10058,6 +10059,12 @@
     "stable",
     "3000.17.27@",
     "3000.18.2@"
+   ],
+   [
+    1798171383,
+    "stable",
+    "3000.18.2@",
+    "3000.18.13@"
    ]
   ],
   "Devin Commands": [
@@ -28943,6 +28950,28 @@
    "slot": "sdk0",
    "status": "COMPLETED"
   },
+  "c533013800ad06606c75a2ee276a631f": {
+   "claimed": 1798171383,
+   "initial": false,
+   "lane": "Devin CLI@stable",
+   "lease": 1798173783,
+   "live_at": 1798171383,
+   "name": "Devin CLI",
+   "order": 0,
+   "owner": "51721388995-1",
+   "previous": "3000.18.2",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "1edcb419fd3b1327624c2458d7d08db653a7619a6b57831076a7fe6c89f3589d",
+    "published": "",
+    "url": "https://static.devin.ai/cli/3000.18.13/devin-3000.18.13-x86_64-unknown-linux.tar.gz",
+    "version": "3000.18.13"
+   },
+   "seen": 1798171383,
+   "slot": "native0",
+   "status": "CLAIMED"
+  },
   "c8e61744bc1055b9b9e2d2ff4961d499": {
    "claimed": 1797832978,
    "completed": 1797833042,
@@ -29165,8 +29194,8 @@
    "name": "Codex CLI",
    "order": 9,
    "previous": "0.181.0-alpha.21",
-   "publication_checks": 37,
-   "retry": 1798171368,
+   "publication_checks": 38,
+   "retry": 1798171428,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -35169,7 +35198,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "c533013800ad06606c75a2ee276a631f": {
+   "name": "Devin CLI",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
