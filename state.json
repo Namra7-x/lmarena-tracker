@@ -44,7 +44,7 @@
   "Devin API v3@stable": "8689234bfe08c6f6f21915c4687a884b",
   "Devin Adaptive@stable": "d626a6fe7e578b3ffc2013469c27aba8",
   "Devin CLI@stable": "a75f2def4b3f432638a84106e31c5086",
-  "Devin Commands@stable": "1f8e6042366d966d0db654320ac67532",
+  "Devin Commands@stable": "136e8baad8032da45dc3fa2234e92ee9",
   "Devin Desktop@stable": "eded6a640e41c61cc9a65cb3f740bada",
   "Devin Fusion@stable": "dcb55f1d47f0944f89cf6feb6f23f5ae",
   "Devin MCP@stable": "bd3a1cbee067c6cab89ed9056f803e1f",
@@ -11151,14 +11151,81 @@
   },
   "136e8baad8032da45dc3fa2234e92ee9": {
    "claimed": 1798160344,
+   "completed": 1798160388,
    "initial": false,
    "lane": "Devin Commands@stable",
-   "lease": 1798162744,
    "message": 614,
    "name": "Devin Commands",
    "order": 0,
-   "owner": "51698036972-1",
    "previous": "9ecd1a5a30d4bd0d9f87",
+   "result": {
+    "artifact": 17813074136,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "Collect a local diagnostics report for air-gapped environments. The report contains only local configuration and statistics, never prompts, code, file contents, or secret values.",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000014",
+       "source": "public.md"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 34028,
+    "comparison": 0.01,
+    "counts": {
+     "ADDED": 21,
+     "COUNT_CHANGED": 4,
+     "FLAGS": 1,
+     "MODELS": 3,
+     "REMOVED": 1,
+     "SETTINGS": 3,
+     "UNCHANGED": 374,
+     "UNKNOWN": 19
+    },
+    "download": 0.11,
+    "expires": "2027-03-25T00:58:57Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.01,
+    "integrity": "",
+    "menu_id": 17814027356,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "9ecd1a5a30d4bd0d9f87",
+    "restored": false,
+    "run": "51698036972",
+    "seconds": 0.13,
+    "sha256": "7368d72c474e57c915d77d420f6aea2a0a7df06a5119008efa24cafe06debcc5",
+    "stats": {
+     "expanded": 34028,
+     "members": 1,
+     "parser_baseline": 1,
+     "parser_generation": 1,
+     "records": 513,
+     "redacted": 1,
+     "text": 1,
+     "unique": 399
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -11169,7 +11236,7 @@
    },
    "seen": 1798160344,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "139a256f8692b4dacb3bbeadda149a63": {
    "claimed": 1798061223,
@@ -34538,7 +34605,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "136e8baad8032da45dc3fa2234e92ee9": {
+   "name": "Devin Commands",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
