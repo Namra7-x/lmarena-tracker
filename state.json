@@ -49,7 +49,7 @@
   "Devin Fusion@stable": "dcb55f1d47f0944f89cf6feb6f23f5ae",
   "Devin MCP@stable": "bd3a1cbee067c6cab89ed9056f803e1f",
   "Devin Models@stable": "df2d0b726e64f02359c04a9f834a7367",
-  "Devin Next@next": "787655120896650b0aed16a4968b0a65",
+  "Devin Next@next": "1e0a95e9bd90cbff71566a278f63c6ea",
   "Gemini ACP@stable": "5af68688626d0c141d560f0b8f7807db",
   "Gemini CLI Core@nightly": "039dfc6bbcde97a1aa7867995a3691bc",
   "Gemini CLI Core@preview": "457a5323ab6e0a5cb325c2e4c984fee6",
@@ -12577,15 +12577,111 @@
   },
   "1e0a95e9bd90cbff71566a278f63c6ea": {
    "claimed": 1798170963,
+   "completed": 1798171123,
    "initial": false,
    "lane": "Devin Next@next",
-   "lease": 1798173363,
    "live_at": 1798170963,
    "message": 619,
    "name": "Devin Next",
    "order": 0,
-   "owner": "51720543825-1",
    "previous": "3.18.1002+next.b22fc24837",
+   "result": {
+    "artifact": 17822279935,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "Messages from other people, Slack, and other connections will be paused. Sharing settings will not change.",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "POSSIBLE",
+       "origin": "App text \u00b7 #036229",
+       "source": "\u2026/chunk-entry-host-standalone-CMIJLImT.js"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 415465127,
+    "comparison": 64.05,
+    "counts": {
+     "ADDED": 93966,
+     "API": 40,
+     "CAPABILITIES": 653,
+     "COMMANDS": 1762,
+     "COUNT_CHANGED": 68,
+     "DEPENDENCIES": 10334,
+     "EXPERIMENTS": 62,
+     "FEATURES": 7242,
+     "FLAGS": 322,
+     "LIMITS": 140,
+     "MODELS": 2154,
+     "MODIFIED": 19,
+     "PRICING": 54,
+     "REINTRODUCED": 39,
+     "REMOVED": 93848,
+     "RPC": 52,
+     "SETTINGS": 11070,
+     "TOOLS": 2275,
+     "UI": 341,
+     "UNCHANGED": 2005547,
+     "UNKNOWN": 151439
+    },
+    "download": 6.05,
+    "expires": "2027-03-25T03:55:57Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 54.33,
+    "integrity": "",
+    "menu_id": 17822889443,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "3.18.1002+next.b22fc24837",
+    "restored": false,
+    "run": "51720543825",
+    "seconds": 124.43,
+    "sha256": "d07cee2a0023c9b05c947f208f3d96efc0958ad0738920a41078e4832587942a",
+    "stats": {
+     "expanded": 412204407,
+     "image_entries_unselected": 8075,
+     "links": 48,
+     "members": 8211,
+     "minified_lines": 3132,
+     "model_fields": 12,
+     "native": 1,
+     "native_headers": 1,
+     "oversized": 5,
+     "parser_baseline": 1,
+     "parser_fallback": 61,
+     "parser_generation": 1,
+     "parser_size_skipped": 12,
+     "python_parsed": 5,
+     "records": 3405008,
+     "redacted": 4785,
+     "selective_images": 1,
+     "structured": 606,
+     "syntax_parsed": 5371,
+     "text": 7602,
+     "text_fallback": 13,
+     "unique": 2099639,
+     "unsupported": 3014,
+     "yaml_parsed": 1
+    },
+    "top": []
+   },
    "row": {
     "build": "ff4183aacc5a3ecc18c8e9f9a1e94136878b822a-6dc3a81fdb01c1850a965dea44a8f4aa",
     "channel": "next",
@@ -12596,7 +12692,7 @@
    },
    "seen": 1798170963,
    "slot": "desktop1",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "1e47eb117fa28f63532877d33b77365f": {
    "claimed": 1798136465,
@@ -35069,7 +35165,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "1e0a95e9bd90cbff71566a278f63c6ea": {
+   "name": "Devin Next",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
