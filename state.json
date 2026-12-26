@@ -1140,10 +1140,13 @@
    }
   },
   "App Server JSON": {
+   "error": "HTTPError",
    "etag": "\"d4bed3b258af46bed5d84920b41940f8254884231782a495f620892268b5b864\"",
+   "failures": 1,
    "heads": {
     "stable": "e7ba7a5b937464961efa@"
    },
+   "retry": 1798284826,
    "seen": {
     "102d2a4218a24bf49bcb@": "",
     "164789b1e8413f3ba52e@": "",
@@ -1153,10 +1156,13 @@
    }
   },
   "App Server Notifications": {
+   "error": "HTTPError",
    "etag": "\"ca811fea302ca4052ae0744b6b6283c0e4768f2b7ee4db17b8e90265d7ee6599\"",
+   "failures": 1,
    "heads": {
     "stable": "be33063f1d526fa82ade@"
    },
+   "retry": 1798284815,
    "seen": {
     "75a8bdf98c88d41013c4@": "",
     "be33063f1d526fa82ade@": ""
@@ -1177,10 +1183,13 @@
    }
   },
   "App Server Requests": {
+   "error": "HTTPError",
    "etag": "\"3533cfa9fe7c0918d6c18d5cad10ed9ea5cd25f0251cd6c8bf8a8e928d49f2f7\"",
+   "failures": 1,
    "heads": {
     "stable": "8378ce49a81e4ea73309@"
    },
+   "retry": 1798284811,
    "seen": {
     "8378ce49a81e4ea73309@": ""
    }
@@ -7614,10 +7623,13 @@
    }
   },
   "Model Service": {
+   "error": "HTTPError",
    "etag": "\"a177cfe9f0139d724d9f7ce4e74fdfb9a0801ef0472ca6631d46c0d179272db4\"",
+   "failures": 1,
    "heads": {
     "stable": "0502107d81035ee54ff6@"
    },
+   "retry": 1798284801,
    "seen": {
     "0502107d81035ee54ff6@": ""
    }
@@ -18070,25 +18082,37 @@
    "status": "COMPLETED"
   },
   "587060018903ec5b2a83c84a9cd04325": {
-   "error": "Waiting for GitHub release or Linux artifact",
+   "claimed": 1798284663,
    "initial": false,
    "lane": "Codex CLI@alpha",
+   "lease": 1798287063,
+   "live_at": 1798284663,
    "name": "Codex CLI",
    "order": 9,
+   "owner": "51941462961-1",
    "previous": "0.181.0-alpha.22",
    "publication_checks": 70,
-   "retry": 1798284646,
    "row": {
+    "asset": {
+     "checksum": "b90b938cbb12c96e8c8bef87829c21ec7d453f7ddb66c0aad3e9ed1f353959e4",
+     "published": "2026-12-26T11:25:31Z",
+     "release_id": 498336837,
+     "size": 129028704,
+     "uploaded": "2026-12-26T11:30:43Z",
+     "url": "https://github.com/openai/codex/releases/download/rust-v0.181.0-alpha.23/codex-x86_64-unknown-linux-musl.tar.gz"
+    },
     "build": "",
     "channel": "alpha",
     "checksum": "",
-    "published": "2026-12-26T10:20:26Z",
+    "published": "2026-12-26T11:25:31Z",
     "tag": "rust-v0.181.0-alpha.23",
+    "uploaded": "2026-12-26T11:30:43Z",
     "url": "https://github.com/openai/codex/releases.atom",
     "version": "0.181.0-alpha.23"
    },
    "seen": 1798280463,
-   "status": "RETRY_PENDING"
+   "slot": "native0",
+   "status": "CLAIMED"
   },
   "5930e8d79a11196e35c38a842ea3ccc3": {
    "claimed": 1797832918,
@@ -36215,7 +36239,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "587060018903ec5b2a83c84a9cd04325": {
+   "name": "Codex CLI",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
