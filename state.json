@@ -32,7 +32,7 @@
   "Codex CLI@stable": "da7e4dc78ed9d501bfe5986134db7be9",
   "Codex Desktop@stable": "ff0f4819e0f7fc0b39b128847e8dc10b",
   "Codex Python@stable": "d7b839b6d5df19a1655b13c03ba82b02",
-  "Codex TS@alpha": "975e1e03fa86c84ff7e8b4be5312033e",
+  "Codex TS@alpha": "0bfd0b71fc489b788f3cd75208bcce43",
   "Codex TS@stable": "5dc7c99bc21de03692cb5f9bff88724d",
   "Codex VS Code@stable": "e4ba288e3a48d4d1958e19c812bba2d4",
   "Codex npm@alpha": "5fe449763b0d8420b5d1e4ff7a58c61c",
@@ -11235,15 +11235,142 @@
   },
   "0bfd0b71fc489b788f3cd75208bcce43": {
    "claimed": 1798334404,
+   "completed": 1798334436,
    "initial": false,
    "lane": "Codex TS@alpha",
-   "lease": 1798336804,
    "live_at": 1798334404,
    "message": 2359,
    "name": "Codex TS",
    "order": 0,
-   "owner": "52037204736-1",
    "previous": "0.181.0-alpha.23",
+   "result": {
+    "artifact": 17946821909,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "command and hook output, and tool arguments. Only send them to trusted destinations.",
+       "field": "",
+       "kind": "COMMANDS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000037",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "keeps its custom provider even if you switch the default to OpenAI. If you switch from",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000041",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Shell commands can read keys in the CLI environment. The CLI can also save them in shell",
+       "field": "",
+       "kind": "COMMANDS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000023",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "write permissions. If the link and its target load different project settings or different",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000055",
+       "source": "README.md"
+      }
+     ],
+     "MODELS": [
+      {
+       "change": "ADDED",
+       "detail": "turn ID, including hooks that run outside a turn. Raw model responses and account events stay",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000052",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "The callback reports token usage, goal updates, hooks, approval reviews, and model changes for",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000025",
+       "source": "README.md"
+      }
+     ]
+    },
+    "bytes": 82889,
+    "comparison": 0.16,
+    "counts": {
+     "ADDED": 2370,
+     "COMMANDS": 32,
+     "COUNT_CHANGED": 66,
+     "DEPENDENCIES": 1,
+     "EXPERIMENTS": 17,
+     "FEATURES": 1,
+     "FLAGS": 16,
+     "LIMITS": 17,
+     "MODELS": 36,
+     "MODIFIED": 3,
+     "REMOVED": 108,
+     "RPC": 175,
+     "SETTINGS": 423,
+     "TOOLS": 62,
+     "UI": 6,
+     "UNCHANGED": 1449,
+     "UNKNOWN": 1761
+    },
+    "download": 0.21,
+    "expires": "2027-03-27T01:19:57Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.68,
+    "integrity": "7590a6ffe7be8aed32cc2160d1609c20a15a716701b21c01b57a57893bac9f0453ae45c5461e7280b4578bdd261cd4f607ee413a3248c49b1a1cefe51c314d12",
+    "menu_id": 17946574052,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "COMMANDS",
+     "SETTINGS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COMMANDS": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "MODELS": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.23",
+    "restored": false,
+    "run": "52037204736",
+    "seconds": 1.05,
+    "sha256": "0bb69af59d6c2695055d22bd522e09c95e873319cb34b49e8ce2072b59fbff6b",
+    "stats": {
+     "expanded": 314780,
+     "members": 6,
+     "parser_generation": 1,
+     "records": 5636,
+     "redacted": 9,
+     "structured": 1,
+     "syntax_parsed": 2,
+     "text": 3,
+     "unique": 3888,
+     "unsupported": 2
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -11255,7 +11382,7 @@
    },
    "seen": 1798334404,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "0c12c451cfd5720b0db8b9f5e0e76fb5": {
    "claimed": 1798333981,
@@ -36720,7 +36847,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "0bfd0b71fc489b788f3cd75208bcce43": {
+   "name": "Codex TS",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
