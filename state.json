@@ -32,10 +32,10 @@
   "Codex CLI@stable": "da7e4dc78ed9d501bfe5986134db7be9",
   "Codex Desktop@stable": "ff0f4819e0f7fc0b39b128847e8dc10b",
   "Codex Python@stable": "d7b839b6d5df19a1655b13c03ba82b02",
-  "Codex TS@alpha": "b8030860878ee3d6430da1276dca1c8c",
+  "Codex TS@alpha": "ce90e78261201c7d64e5945fd5f5c208",
   "Codex TS@stable": "5dc7c99bc21de03692cb5f9bff88724d",
   "Codex VS Code@stable": "e4ba288e3a48d4d1958e19c812bba2d4",
-  "Codex npm@alpha": "d9b04e88f91254cfafa6995a437cdd05",
+  "Codex npm@alpha": "bffa9048b53c1565db73af558e0f1f6f",
   "Codex npm@beta": "2d0a068318d29525b46581221563fefd",
   "Codex npm@native": "153a9d1b4c948f86bac7c019f2219029",
   "Codex npm@stable": "ccf4f29c04f85839b8fe996359f555d4",
@@ -523,10 +523,13 @@
  },
  "feeds": {
   "Agent Protocol": {
+   "error": "HTTPError",
    "etag": "\"3c010df4ed65958d8e8057636477291a1a6e9ce9344b42248d41b3a6355a6dba\"",
+   "failures": 1,
    "heads": {
     "stable": "7a6f31d69e131dc6aee5@"
    },
+   "retry": 1798360360,
    "seen": {
     "7a6f31d69e131dc6aee5@": "",
     "d7b0925c6336c14f4dc5@": ""
@@ -1207,20 +1210,26 @@
    }
   },
   "App Server Notifications": {
+   "error": "HTTPError",
    "etag": "\"ca811fea302ca4052ae0744b6b6283c0e4768f2b7ee4db17b8e90265d7ee6599\"",
+   "failures": 1,
    "heads": {
     "stable": "be33063f1d526fa82ade@"
    },
+   "retry": 1798360346,
    "seen": {
     "75a8bdf98c88d41013c4@": "",
     "be33063f1d526fa82ade@": ""
    }
   },
   "App Server Protocol": {
+   "error": "HTTPError",
    "etag": "\"d69e1801ff9afd39fc8545c17560b4aca2ae8853f1184b5d15e1bdcf5709ca28\"",
+   "failures": 1,
    "heads": {
     "stable": "8ea86618870032a1a118@"
    },
+   "retry": 1798360323,
    "seen": {
     "033c3e056a9b1d5e9f72@": "",
     "27b344c27da635890484@": "",
@@ -1231,10 +1240,13 @@
    }
   },
   "App Server Requests": {
+   "error": "HTTPError",
    "etag": "\"3533cfa9fe7c0918d6c18d5cad10ed9ea5cd25f0251cd6c8bf8a8e928d49f2f7\"",
+   "failures": 1,
    "heads": {
     "stable": "8378ce49a81e4ea73309@"
    },
+   "retry": 1798360348,
    "seen": {
     "8378ce49a81e4ea73309@": ""
    }
@@ -7385,10 +7397,13 @@
    }
   },
   "Generative Service": {
+   "error": "HTTPError",
    "etag": "\"a69bb1db13bbe32e37a5cf9f7c514c5c25b9260d983e4eed53e3bd657aa7ee5e\"",
+   "failures": 1,
    "heads": {
     "stable": "cf426d25d5e98d6b3733@"
    },
+   "retry": 1798360349,
    "seen": {
     "cf426d25d5e98d6b3733@": ""
    }
@@ -30601,15 +30616,64 @@
   },
   "bffa9048b53c1565db73af558e0f1f6f": {
    "claimed": 1798360147,
+   "completed": 1798360203,
    "initial": false,
    "lane": "Codex npm@alpha",
-   "lease": 1798362547,
    "live_at": 1798360147,
    "message": 2407,
    "name": "Codex npm",
    "order": 2,
-   "owner": "52081545479-1",
    "previous": "0.181.0-alpha.27",
+   "result": {
+    "artifact": 17964836885,
+    "briefs": {
+     "FEATURES": [],
+     "MODELS": []
+    },
+    "bytes": 4967,
+    "comparison": 0.01,
+    "counts": {
+     "MODIFIED": 1,
+     "UNCHANGED": 267,
+     "UNKNOWN": 1
+    },
+    "download": 0.22,
+    "expires": "2027-03-27T08:28:57Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.53,
+    "integrity": "fc0019ad9818df9d2ebe650b072ae72eb2d46b8bdf968055c371e74992769fa1bb2f08999b4e2f99c7fea808799db46c615e5603c1a7be123435f774b5d6f6fd",
+    "menu_id": 17965046165,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "UNKNOWN",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.27",
+    "restored": false,
+    "run": "52081545479",
+    "seconds": 0.76,
+    "sha256": "e6a7421a721cdd759451fd51a62bbfe43148da59e11447a32d4d8bf3f09c922e",
+    "stats": {
+     "expanded": 13769,
+     "members": 3,
+     "parser_generation": 1,
+     "records": 341,
+     "redacted": 8,
+     "structured": 1,
+     "syntax_parsed": 1,
+     "text": 2,
+     "unique": 268
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -30621,7 +30685,7 @@
    },
    "seen": 1798360147,
    "slot": "sdk1",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "c0c155aef20e3dd03f0d93fc97017a4f": {
    "claimed": 1797924608,
@@ -32706,14 +32770,149 @@
   },
   "ce90e78261201c7d64e5945fd5f5c208": {
    "claimed": 1798360147,
+   "completed": 1798360203,
    "initial": false,
    "lane": "Codex TS@alpha",
-   "lease": 1798362547,
    "live_at": 1798360147,
    "name": "Codex TS",
    "order": 0,
-   "owner": "52081545479-1",
    "previous": "0.181.0-alpha.27",
+   "result": {
+    "artifact": 17965075999,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "update",
+       "field": "/parsed/method/SubagentTracker",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000048",
+       "source": "dist/index.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Resuming a thread keeps its original provider even if you change the default.",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000022",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "To resume from a directory with a broken project configuration, pass the saved",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000027",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "command rules. Relative image paths still resolve from the caller's directory.",
+       "field": "",
+       "kind": "COMMANDS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000034",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "If App Server cannot load its configuration, the SDK stops before sending your prompt.",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000018",
+       "source": "README.md"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "keeps its custom provider even if you switch the default to OpenAI. If you switch from",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000434",
+       "source": "README.md"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 156126,
+    "comparison": 0.07,
+    "counts": {
+     "ADDED": 380,
+     "API": 1,
+     "COMMANDS": 5,
+     "COUNT_CHANGED": 40,
+     "DEPENDENCIES": 1,
+     "EXPERIMENTS": 4,
+     "FEATURES": 1,
+     "FLAGS": 31,
+     "MODELS": 1,
+     "MODIFIED": 3,
+     "REINTRODUCED": 4,
+     "REMOVED": 74,
+     "SETTINGS": 47,
+     "TOOLS": 13,
+     "UNCHANGED": 5300,
+     "UNKNOWN": 397
+    },
+    "download": 0.25,
+    "expires": "2027-03-27T08:28:57Z",
+    "fingerprints": [
+     "c2f9dee486faae3a3b87bb5bb92dd967b9dd6acfd8897027d1fea636e41aa744"
+    ],
+    "important": {
+     "FEATURES": 1
+    },
+    "inspection": 0.46,
+    "integrity": "a79cf1b5fde5544abc5dff30c5a43c7f17c4a90458f79aa438c24fa583878604d88964f11caf23c3062906c7faef64249e9b976803e5fcc17b01abedd88c32be",
+    "menu_id": 17964453463,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "COMMANDS",
+     "SETTINGS",
+     "API",
+     "REMOVED",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "API": 1,
+     "COMMANDS": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "REMOVED": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.27",
+    "restored": false,
+    "run": "52081545479",
+    "seconds": 0.78,
+    "sha256": "7524134186252fecaa80f1d24730ceb948757b580351f81e3377ccea987fecb1",
+    "stats": {
+     "expanded": 594633,
+     "members": 6,
+     "parser_generation": 1,
+     "records": 7905,
+     "redacted": 8,
+     "structured": 1,
+     "syntax_parsed": 2,
+     "text": 3,
+     "unique": 5727,
+     "unsupported": 2
+    },
+    "top": [
+     "Added \u00b7 public interface \u00b7 SubagentTracker lists the method update."
+    ]
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -32725,7 +32924,7 @@
    },
    "seen": 1798360147,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "cfb56d537c42b8977e7555d76472933f": {
    "claimed": 1797897248,
@@ -38149,6 +38348,9 @@
   "c2de0e1a65e59ba0bed335c22b2ad8c584456466b1426c8b97577503087ae39d": [
    "a8b5cfce2da69261b5a59af260899875"
   ],
+  "c2f9dee486faae3a3b87bb5bb92dd967b9dd6acfd8897027d1fea636e41aa744": [
+   "ce90e78261201c7d64e5945fd5f5c208"
+  ],
   "c348a58354f9facdce14527b4af5c848778cb3602e39b4084ba157480957d679": [
    "eded6a640e41c61cc9a65cb3f740bada",
    "787655120896650b0aed16a4968b0a65"
@@ -38225,11 +38427,11 @@
   },
   "bffa9048b53c1565db73af558e0f1f6f": {
    "name": "Codex npm",
-   "phase": "new"
+   "phase": "final"
   },
   "ce90e78261201c7d64e5945fd5f5c208": {
    "name": "Codex TS",
-   "phase": "new"
+   "phase": "final"
   }
  },
  "signal_history": {
