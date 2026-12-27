@@ -32,10 +32,10 @@
   "Codex CLI@stable": "da7e4dc78ed9d501bfe5986134db7be9",
   "Codex Desktop@stable": "ff0f4819e0f7fc0b39b128847e8dc10b",
   "Codex Python@stable": "d7b839b6d5df19a1655b13c03ba82b02",
-  "Codex TS@alpha": "176659154b174c29b6ace92a33ae4dc2",
+  "Codex TS@alpha": "806486b7e1290192c5c3ba3a418f9d97",
   "Codex TS@stable": "5dc7c99bc21de03692cb5f9bff88724d",
   "Codex VS Code@stable": "e4ba288e3a48d4d1958e19c812bba2d4",
-  "Codex npm@alpha": "6c023d8b7e767050b3d377753b9b5c35",
+  "Codex npm@alpha": "24ffbe2a73370f7ebddb88a94489a34c",
   "Codex npm@beta": "2d0a068318d29525b46581221563fefd",
   "Codex npm@native": "153a9d1b4c948f86bac7c019f2219029",
   "Codex npm@stable": "ccf4f29c04f85839b8fe996359f555d4",
@@ -14532,16 +14532,65 @@
   },
   "24ffbe2a73370f7ebddb88a94489a34c": {
    "claimed": 1798347963,
+   "completed": 1798348005,
    "initial": false,
    "lane": "Codex npm@alpha",
-   "lease": 1798350363,
    "live_at": 1798347963,
    "message": 2384,
    "name": "Codex npm",
    "order": 2,
-   "owner": "52060567796-1",
    "previous": "0.181.0-alpha.25",
    "publication_checks": 4,
+   "result": {
+    "artifact": 17955548630,
+    "briefs": {
+     "FEATURES": [],
+     "MODELS": []
+    },
+    "bytes": 4967,
+    "comparison": 0.01,
+    "counts": {
+     "MODIFIED": 1,
+     "UNCHANGED": 267,
+     "UNKNOWN": 1
+    },
+    "download": 0.2,
+    "expires": "2027-03-27T05:05:57Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.52,
+    "integrity": "1d5478ba7eadd4e994a670e854480253c27890d4353f7a8d8f0b1d684b816b93228d2bea06aca9a5c7544a920b75c00b91ff73e785eac841a837bf3e204f308b",
+    "menu_id": 17955683123,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "UNKNOWN",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.25",
+    "restored": false,
+    "run": "52060567796",
+    "seconds": 0.73,
+    "sha256": "c03bcc26790f07dc8a39e231fb49c1c5f62e537e78bdd710f5d280bd51f5522f",
+    "stats": {
+     "expanded": 13769,
+     "members": 3,
+     "parser_generation": 1,
+     "records": 341,
+     "redacted": 8,
+     "structured": 1,
+     "syntax_parsed": 1,
+     "text": 2,
+     "unique": 268
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -14553,7 +14602,7 @@
    },
    "seen": 1798347723,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "263048031bbc007126338e8b93623f8e": {
    "claimed": 1797832860,
@@ -24068,16 +24117,141 @@
   },
   "806486b7e1290192c5c3ba3a418f9d97": {
    "claimed": 1798347963,
+   "completed": 1798348005,
    "initial": false,
    "lane": "Codex TS@alpha",
-   "lease": 1798350363,
    "live_at": 1798347963,
    "message": 2385,
    "name": "Codex TS",
    "order": 0,
-   "owner": "52060567796-1",
    "previous": "0.181.0-alpha.25",
    "publication_checks": 3,
+   "result": {
+    "artifact": 17956227751,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "queueContext",
+       "field": "/parsed/method/Thread",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000023",
+       "source": "dist/index.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "stops remaining commands and releases the server even if the command has already exited.",
+       "field": "",
+       "kind": "COMMANDS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000019",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "log would have the same authority as the user's question. Return that content from a tool instead.",
+       "field": "",
+       "kind": "TOOLS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000018",
+       "source": "README.md"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "while the client is alive. Closing the handle stops remaining commands and releases the",
+       "field": "",
+       "kind": "COMMANDS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000371",
+       "source": "README.md"
+      },
+      {
+       "change": "REMOVED",
+       "detail": "server even if the command has already exited. You can still resume the saved conversation.",
+       "field": "",
+       "kind": "COMMANDS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000370",
+       "source": "README.md"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 118664,
+    "comparison": 0.06,
+    "counts": {
+     "ADDED": 335,
+     "API": 1,
+     "COMMANDS": 8,
+     "COUNT_CHANGED": 29,
+     "DEPENDENCIES": 1,
+     "FEATURES": 7,
+     "FLAGS": 2,
+     "MODELS": 14,
+     "MODIFIED": 2,
+     "REINTRODUCED": 2,
+     "REMOVED": 75,
+     "SETTINGS": 41,
+     "TOOLS": 21,
+     "UNCHANGED": 4412,
+     "UNKNOWN": 348
+    },
+    "download": 0.14,
+    "expires": "2027-03-27T05:05:57Z",
+    "fingerprints": [
+     "a5e2400b205696dc11b58b0da2084b445393e24dbd64827def9b4d3bdda3468e"
+    ],
+    "important": {
+     "FEATURES": 1
+    },
+    "inspection": 0.5,
+    "integrity": "e4b44c52ef3d57abbc871b8647ec39fc666ce4b1334a1e0c82774d6bba5eb9d8fc2cf15f62de73344ecd54fd2931232fe50545fa71ed78f02beba1e3009c46c7",
+    "menu_id": 17956695702,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "TOOLS",
+     "COMMANDS",
+     "API",
+     "REMOVED",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "API": 1,
+     "COMMANDS": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "REMOVED": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.25",
+    "restored": false,
+    "run": "52060567796",
+    "seconds": 0.69,
+    "sha256": "f0ad1e64528a0181f39bc0b3f6a20ad19cf75cdca8cf11d2cec24e8948504a53",
+    "stats": {
+     "expanded": 453636,
+     "members": 6,
+     "parser_generation": 1,
+     "records": 6730,
+     "redacted": 9,
+     "structured": 1,
+     "syntax_parsed": 2,
+     "text": 3,
+     "unique": 4780,
+     "unsupported": 2
+    },
+    "top": [
+     "Added \u00b7 public interface \u00b7 Thread lists the method queueContext."
+    ]
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -24089,7 +24263,7 @@
    },
    "seen": 1798347781,
    "slot": "sdk1",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "8076b48bb02d0d984de6df046dc38f4b": {
    "claimed": 1797984308,
@@ -37333,6 +37507,9 @@
   "a4576f805910b6fa46a75b7e515af8bdee74eacab6f5fe0218b583081316b7e9": [
    "47ddc0a5dfcb039517706b77e20dbb99"
   ],
+  "a5e2400b205696dc11b58b0da2084b445393e24dbd64827def9b4d3bdda3468e": [
+   "806486b7e1290192c5c3ba3a418f9d97"
+  ],
   "a63efb9ae7075f4df93cc27f955c1c7f8b475e38d1f48428deaf2d5acc64add4": [
    "83c971977b7279a33adeaa50a22684c3"
   ],
@@ -37451,7 +37628,16 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "24ffbe2a73370f7ebddb88a94489a34c": {
+   "name": "Codex npm",
+   "phase": "final"
+  },
+  "806486b7e1290192c5c3ba3a418f9d97": {
+   "name": "Codex TS",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
