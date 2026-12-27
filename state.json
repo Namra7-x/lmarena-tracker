@@ -1223,13 +1223,10 @@
    }
   },
   "App Server Protocol": {
-   "error": "HTTPError",
    "etag": "\"d69e1801ff9afd39fc8545c17560b4aca2ae8853f1184b5d15e1bdcf5709ca28\"",
-   "failures": 1,
    "heads": {
     "stable": "8ea86618870032a1a118@"
    },
-   "retry": 1798366105,
    "seen": {
     "033c3e056a9b1d5e9f72@": "",
     "27b344c27da635890484@": "",
@@ -1839,13 +1836,10 @@
    }
   },
   "Claude Code Changelog": {
-   "error": "HTTPError",
    "etag": "\"1bbe318bc300cddb9b8c0684a43c561b3315131c4c9551a2edfe4e61b8830e6a\"",
-   "failures": 1,
    "heads": {
     "stable": "b62804f9ddb944b5b153@"
    },
-   "retry": 1798366086,
    "seen": {
     "51a5970d006bf4318d69@": "",
     "59152ae421eb715c6519@": "",
@@ -2740,7 +2734,7 @@
   },
   "Codex TS": {
    "heads": {
-    "alpha": "0.181.0-alpha.28@",
+    "alpha": "0.181.0-alpha.29@",
     "stable": "0.180.0@"
    },
    "reconciled": 1798352282,
@@ -3717,6 +3711,7 @@
     "0.181.0-alpha.26@": "sha512-5LRMUu89V6u8hxuGR+w5/GZs5LEzSh4MgndNa7peudj8LPFfYt5zNE7NVP0pMSMv5QVF+nHtePAr66HjAJxGxw==",
     "0.181.0-alpha.27@": "",
     "0.181.0-alpha.28@": "",
+    "0.181.0-alpha.29@": "",
     "0.181.0-alpha.2@": "sha512-hoGDjbzatYVzVRTj3OEDNoOsLdptg6NLWUiJsxnXrfzxwQwW/gYMHAkTvvrREIlpftFwRT41/ZH9kPTtorTQbg==",
     "0.181.0-alpha.3@": "sha512-VOKiSaIl21Ur4mDQxF5VnLiI2FypTGJSm8Uv9yeDE/O2q55QOqeNfqizKE3Y2CuAe/ZgzQMz1a69Z2pPvgsrvQ==",
     "0.181.0-alpha.4@": "sha512-xZfBiR5AFS/RZLtNgYxuBV2bp5/RZysn2lF+e48b/7SGFQJ42PY/AiOL1LyPlnRPoKsAkLBbogpORPWACprR0g==",
@@ -5568,13 +5563,10 @@
    }
   },
   "Gemini ACP": {
-   "error": "HTTPError",
    "etag": "\"27ceb1959de6c68b877458b684c4ee8b4e759260fd60eefd6868d00a0c88ed4a\"",
-   "failures": 1,
    "heads": {
     "stable": "cb5635135362433c2485@"
    },
-   "retry": 1798366084,
    "seen": {
     "cb5635135362433c2485@": ""
    }
@@ -10011,6 +10003,12 @@
     "alpha",
     "0.181.0-alpha.27@",
     "0.181.0-alpha.28@"
+   ],
+   [
+    1798366141,
+    "alpha",
+    "0.181.0-alpha.28@",
+    "0.181.0-alpha.29@"
    ]
   ],
   "Codex VS Code": [
@@ -36903,6 +36901,29 @@
    "slot": "sdk1",
    "status": "COMPLETED"
   },
+  "f07369f97e271373f752a6a40c5ef693": {
+   "claimed": 1798366141,
+   "initial": false,
+   "lane": "Codex TS@alpha",
+   "lease": 1798368541,
+   "live_at": 1798366141,
+   "name": "Codex TS",
+   "order": 0,
+   "owner": "52092722121-1",
+   "previous": "0.181.0-alpha.28",
+   "row": {
+    "build": "",
+    "channel": "alpha",
+    "checksum": "",
+    "head": true,
+    "published": "",
+    "url": "https://registry.npmjs.org/@openai/codex-sdk/0.181.0-alpha.29",
+    "version": "0.181.0-alpha.29"
+   },
+   "seen": 1798366141,
+   "slot": "sdk0",
+   "status": "CLAIMED"
+  },
   "f123991b700ae4217717c80a87653836": {
    "claimed": 1797911767,
    "completed": 1797911826,
@@ -38652,7 +38673,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "f07369f97e271373f752a6a40c5ef693": {
+   "name": "Codex TS",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
