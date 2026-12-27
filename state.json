@@ -17325,14 +17325,16 @@
    "status": "COMPLETED"
   },
   "4454f2f78e1adc590be643a81994783c": {
-   "error": "HTTP 404",
+   "claimed": 1798397822,
    "initial": false,
    "lane": "Codex TS@alpha",
+   "lease": 1798400222,
+   "live_at": 1798397822,
    "name": "Codex TS",
    "order": 0,
+   "owner": "52155941609-1",
    "previous": "0.181.0-alpha.30",
    "publication_checks": 4,
-   "retry": 1798397806,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -17343,7 +17345,8 @@
     "version": "0.181.0-alpha.31"
    },
    "seen": 1798397588,
-   "status": "RETRY_PENDING"
+   "slot": "sdk1",
+   "status": "CLAIMED"
   },
   "457a5323ab6e0a5cb325c2e4c984fee6": {
    "claimed": 1797833459,
@@ -17897,14 +17900,16 @@
    "status": "COMPLETED"
   },
   "4c8dc6fd9b09a826376b60256789da4b": {
-   "error": "HTTP 404",
+   "claimed": 1798397822,
    "initial": false,
    "lane": "Codex npm@alpha",
+   "lease": 1798400222,
+   "live_at": 1798397822,
    "name": "Codex npm",
    "order": 2,
+   "owner": "52155941609-1",
    "previous": "0.181.0-alpha.30",
    "publication_checks": 5,
-   "retry": 1798397806,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -17915,7 +17920,8 @@
     "version": "0.181.0-alpha.31"
    },
    "seen": 1798397522,
-   "status": "RETRY_PENDING"
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "4cbb82144fc82a2b9230c7987db299ac": {
    "claimed": 1797911707,
@@ -39497,7 +39503,16 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "4454f2f78e1adc590be643a81994783c": {
+   "name": "Codex TS",
+   "phase": "new"
+  },
+  "4c8dc6fd9b09a826376b60256789da4b": {
+   "name": "Codex npm",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
