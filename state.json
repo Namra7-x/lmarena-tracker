@@ -21253,14 +21253,16 @@
    "status": "COMPLETED"
   },
   "6c023d8b7e767050b3d377753b9b5c35": {
-   "error": "HTTP 404",
+   "claimed": 1798340945,
    "initial": false,
    "lane": "Codex npm@alpha",
+   "lease": 1798343345,
+   "live_at": 1798340945,
    "name": "Codex npm",
    "order": 2,
+   "owner": "52048652536-1",
    "previous": "0.181.0-alpha.24",
    "publication_checks": 5,
-   "retry": 1798340931,
    "row": {
     "build": "",
     "channel": "alpha",
@@ -21271,7 +21273,8 @@
     "version": "0.181.0-alpha.25"
    },
    "seen": 1798340647,
-   "status": "RETRY_PENDING"
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "6ce1eadf0061033e095417e42ff15dd2": {
    "claimed": 1798136166,
@@ -37192,7 +37195,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "6c023d8b7e767050b3d377753b9b5c35": {
+   "name": "Codex npm",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
