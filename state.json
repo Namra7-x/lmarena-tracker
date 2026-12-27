@@ -32,7 +32,7 @@
   "Codex CLI@stable": "da7e4dc78ed9d501bfe5986134db7be9",
   "Codex Desktop@stable": "ff0f4819e0f7fc0b39b128847e8dc10b",
   "Codex Python@stable": "d7b839b6d5df19a1655b13c03ba82b02",
-  "Codex TS@alpha": "0bfd0b71fc489b788f3cd75208bcce43",
+  "Codex TS@alpha": "176659154b174c29b6ace92a33ae4dc2",
   "Codex TS@stable": "5dc7c99bc21de03692cb5f9bff88724d",
   "Codex VS Code@stable": "e4ba288e3a48d4d1958e19c812bba2d4",
   "Codex npm@alpha": "5fe449763b0d8420b5d1e4ff7a58c61c",
@@ -12616,15 +12616,158 @@
   },
   "176659154b174c29b6ace92a33ae4dc2": {
    "claimed": 1798340705,
+   "completed": 1798340735,
    "initial": false,
    "lane": "Codex TS@alpha",
-   "lease": 1798343105,
    "live_at": 1798340705,
    "message": 2369,
    "name": "Codex TS",
    "order": 0,
-   "owner": "52048229656-1",
    "previous": "0.181.0-alpha.24",
+   "result": {
+    "artifact": 17950568608,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "close",
+       "field": "/parsed/method/Thread",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000048",
+       "source": "dist/index.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "If a command keeps running after it returns a session ID, the SDK can keep its server",
+       "field": "",
+       "kind": "COMMANDS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000011",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "After a resume, App Server can ask for a tool on behalf of a cell from an earlier turn.",
+       "field": "",
+       "kind": "TOOLS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000008",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "while the client is alive. Closing the handle stops remaining commands and releases the",
+       "field": "",
+       "kind": "COMMANDS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000044",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "The SDK uses the current callback only if you enabled that tool on both turns and both ran",
+       "field": "",
+       "kind": "TOOLS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000013",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "the thread started without tools. It never saves callbacks. A new client cannot read saved",
+       "field": "",
+       "kind": "TOOLS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000040",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "server even if the command has already exited. You can still resume the saved conversation.",
+       "field": "",
+       "kind": "COMMANDS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000037",
+       "source": "README.md"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 108756,
+    "comparison": 0.12,
+    "counts": {
+     "ADDED": 799,
+     "API": 1,
+     "COMMANDS": 21,
+     "COUNT_CHANGED": 47,
+     "DEPENDENCIES": 1,
+     "FEATURES": 4,
+     "FLAGS": 5,
+     "LIMITS": 2,
+     "MODELS": 6,
+     "MODIFIED": 2,
+     "REINTRODUCED": 2,
+     "REMOVED": 171,
+     "RPC": 2,
+     "SETTINGS": 61,
+     "TOOLS": 53,
+     "UNCHANGED": 3668,
+     "UNKNOWN": 865
+    },
+    "download": 0.21,
+    "expires": "2027-03-27T03:04:57Z",
+    "fingerprints": [
+     "e4cde0f050986e25b8840c044b1bf1303eac9c32e339985e0a54a1612055dac8"
+    ],
+    "important": {
+     "FEATURES": 1
+    },
+    "inspection": 0.7,
+    "integrity": "f5769a3c40f6236513a9cfce5957c297ea7b70d87d1bf7753642af29610548f19be14dda0e8d268bf3a530a46ed7fbb3cb6a6430c521ab9b68c5f7e3320c0e76",
+    "menu_id": 17950444073,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "TOOLS",
+     "COMMANDS",
+     "API",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "API": 1,
+     "COMMANDS": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.24",
+    "restored": false,
+    "run": "52048229656",
+    "seconds": 1.03,
+    "sha256": "b74df9811994ee752e9c733eaa9550d127a4795fcd8adb54abc29e26e834d0d9",
+    "stats": {
+     "expanded": 417143,
+     "members": 6,
+     "parser_generation": 1,
+     "records": 6417,
+     "redacted": 9,
+     "structured": 1,
+     "syntax_parsed": 2,
+     "text": 3,
+     "unique": 4518,
+     "unsupported": 2
+    },
+    "top": [
+     "Added \u00b7 public interface \u00b7 Thread lists the method close."
+    ]
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -12636,7 +12779,7 @@
    },
    "seen": 1798340705,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "18d6b9269344d21083d8327e103bbf14": {
    "claimed": 1797881708,
@@ -37016,6 +37159,9 @@
   "e0b121502eb8b332d9b4b165f4da42b7f6521b8ba919ed5c8bc6023645456bbd": [
    "5f3aadb593e93bca4855c22d96f929f1"
   ],
+  "e4cde0f050986e25b8840c044b1bf1303eac9c32e339985e0a54a1612055dac8": [
+   "176659154b174c29b6ace92a33ae4dc2"
+  ],
   "e58b56b7a088125a1c0da3033f9dc522600ef21591244a862e41008b9ed420d8": [
    "6ad476c2fa77e0a729be3eb57a67b445"
   ],
@@ -37042,7 +37188,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "176659154b174c29b6ace92a33ae4dc2": {
+   "name": "Codex TS",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
