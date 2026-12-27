@@ -32,10 +32,10 @@
   "Codex CLI@stable": "da7e4dc78ed9d501bfe5986134db7be9",
   "Codex Desktop@stable": "ff0f4819e0f7fc0b39b128847e8dc10b",
   "Codex Python@stable": "d7b839b6d5df19a1655b13c03ba82b02",
-  "Codex TS@alpha": "4454f2f78e1adc590be643a81994783c",
+  "Codex TS@alpha": "f37c13021868105f7c4042707d5baef5",
   "Codex TS@stable": "5dc7c99bc21de03692cb5f9bff88724d",
   "Codex VS Code@stable": "e4ba288e3a48d4d1958e19c812bba2d4",
-  "Codex npm@alpha": "4c8dc6fd9b09a826376b60256789da4b",
+  "Codex npm@alpha": "52e348e34d447da7b7e73f092f3785ac",
   "Codex npm@beta": "2d0a068318d29525b46581221563fefd",
   "Codex npm@native": "153a9d1b4c948f86bac7c019f2219029",
   "Codex npm@stable": "ccf4f29c04f85839b8fe996359f555d4",
@@ -18895,15 +18895,64 @@
   },
   "52e348e34d447da7b7e73f092f3785ac": {
    "claimed": 1798403582,
+   "completed": 1798403609,
    "initial": false,
    "lane": "Codex npm@alpha",
-   "lease": 1798405982,
    "live_at": 1798403582,
    "message": 2463,
    "name": "Codex npm",
    "order": 2,
-   "owner": "52167513379-1",
    "previous": "0.181.0-alpha.31",
+   "result": {
+    "artifact": 17998188517,
+    "briefs": {
+     "FEATURES": [],
+     "MODELS": []
+    },
+    "bytes": 4967,
+    "comparison": 0.01,
+    "counts": {
+     "MODIFIED": 1,
+     "UNCHANGED": 267,
+     "UNKNOWN": 1
+    },
+    "download": 0.23,
+    "expires": "2027-03-27T20:32:57Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.52,
+    "integrity": "cc7d90039ae907f5400014aafa554b2ce7bc1b3feebb3f68c16bb3c15eeb690d7fb9c68be0c0c1884df5f6f145296e77a1996772434e57cf8b0dec1f5890ca0c",
+    "menu_id": 17998328104,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "UNKNOWN",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.31",
+    "restored": false,
+    "run": "52167513379",
+    "seconds": 0.77,
+    "sha256": "cb168845e633e70c3f43d1ded427f986f18ce7d7bd99083abce233d544a6af9c",
+    "stats": {
+     "expanded": 13769,
+     "members": 3,
+     "parser_generation": 1,
+     "records": 341,
+     "redacted": 8,
+     "structured": 1,
+     "syntax_parsed": 1,
+     "text": 2,
+     "unique": 268
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -18915,7 +18964,7 @@
    },
    "seen": 1798403582,
    "slot": "sdk1",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "5459c11b4d16764cb2445fe3b4caf15f": {
    "claimed": 1798094282,
@@ -38195,15 +38244,128 @@
   },
   "f37c13021868105f7c4042707d5baef5": {
    "claimed": 1798403582,
+   "completed": 1798403609,
    "initial": false,
    "lane": "Codex TS@alpha",
-   "lease": 1798405982,
    "live_at": 1798403582,
    "message": 2464,
    "name": "Codex TS",
    "order": 0,
-   "owner": "52167513379-1",
    "previous": "0.181.0-alpha.31",
+   "result": {
+    "artifact": 17998917202,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "deleteThread",
+       "field": "/parsed/method/Codex",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000085",
+       "source": "dist/index.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "falls back to default settings because it cannot load the configuration, deletion stops.",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000059",
+       "source": "README.md"
+      }
+     ],
+     "MODELS": [
+      {
+       "change": "ADDED",
+       "detail": "secrets out of instructions. Codex sends them to the model and can save them in session history.",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000074",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "they work across resumed handles and never reach the CLI or model. Store them in your app's database",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000079",
+       "source": "README.md"
+      }
+     ]
+    },
+    "bytes": 238782,
+    "comparison": 0.08,
+    "counts": {
+     "ADDED": 305,
+     "API": 1,
+     "COMMANDS": 5,
+     "COUNT_CHANGED": 46,
+     "DEPENDENCIES": 1,
+     "FEATURES": 8,
+     "MODELS": 6,
+     "MODIFIED": 2,
+     "REMOVED": 68,
+     "RPC": 5,
+     "SETTINGS": 13,
+     "TOOLS": 8,
+     "UNCHANGED": 7796,
+     "UNKNOWN": 374
+    },
+    "download": 0.23,
+    "expires": "2027-03-27T20:32:57Z",
+    "fingerprints": [
+     "0f6ea7000f50f230431848384b098e6c4e927cc6643aee0daaf6e98a7c4d8a3b"
+    ],
+    "important": {
+     "FEATURES": 1
+    },
+    "inspection": 0.45,
+    "integrity": "6b1759a207560ea24cb6e7e9823de02770a1af18a5b583449031ccc4fddc6193b2032b2391201d1c6eee37bf263d4ab335897a74f2bc7b74568fc4baf49d2a6f",
+    "menu_id": 17999495686,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "API",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "API": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "MODELS": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.31",
+    "restored": false,
+    "run": "52167513379",
+    "seconds": 0.76,
+    "sha256": "39ccccbf5c4b01bc9464c0ddb47c32cf41beb15fba3a890d64a1c93e250a9a42",
+    "stats": {
+     "expanded": 906501,
+     "members": 12,
+     "parser_generation": 1,
+     "records": 11142,
+     "redacted": 14,
+     "structured": 1,
+     "syntax_parsed": 6,
+     "text": 7,
+     "unique": 8149,
+     "unsupported": 4
+    },
+    "top": [
+     "Added \u00b7 public interface \u00b7 Codex lists the method deleteThread."
+    ]
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -38215,7 +38377,7 @@
    },
    "seen": 1798403582,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "f4457ffbc9e3a8766fb2d23cefd5ae7a": {
    "claimed": 1797833218,
@@ -39455,6 +39617,9 @@
   "0f4cf1d560c92d5a44558c6ad1431d62aa9fe604a7877ba675f120d4b2e55ce1": [
    "a8b5cfce2da69261b5a59af260899875"
   ],
+  "0f6ea7000f50f230431848384b098e6c4e927cc6643aee0daaf6e98a7c4d8a3b": [
+   "f37c13021868105f7c4042707d5baef5"
+  ],
   "145271ec91566ef4b47beda8b6c1f71deacef99e69429403749ae1886a951de6": [
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ],
@@ -39829,7 +39994,16 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "52e348e34d447da7b7e73f092f3785ac": {
+   "name": "Codex npm",
+   "phase": "final"
+  },
+  "f37c13021868105f7c4042707d5baef5": {
+   "name": "Codex TS",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
