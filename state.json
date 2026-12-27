@@ -32,10 +32,10 @@
   "Codex CLI@stable": "da7e4dc78ed9d501bfe5986134db7be9",
   "Codex Desktop@stable": "ff0f4819e0f7fc0b39b128847e8dc10b",
   "Codex Python@stable": "d7b839b6d5df19a1655b13c03ba82b02",
-  "Codex TS@alpha": "806486b7e1290192c5c3ba3a418f9d97",
+  "Codex TS@alpha": "b8030860878ee3d6430da1276dca1c8c",
   "Codex TS@stable": "5dc7c99bc21de03692cb5f9bff88724d",
   "Codex VS Code@stable": "e4ba288e3a48d4d1958e19c812bba2d4",
-  "Codex npm@alpha": "24ffbe2a73370f7ebddb88a94489a34c",
+  "Codex npm@alpha": "d9b04e88f91254cfafa6995a437cdd05",
   "Codex npm@beta": "2d0a068318d29525b46581221563fefd",
   "Codex npm@native": "153a9d1b4c948f86bac7c019f2219029",
   "Codex npm@stable": "ccf4f29c04f85839b8fe996359f555d4",
@@ -29379,15 +29379,183 @@
   },
   "b8030860878ee3d6430da1276dca1c8c": {
    "claimed": 1798353901,
+   "completed": 1798353942,
    "initial": false,
    "lane": "Codex TS@alpha",
-   "lease": 1798356301,
    "live_at": 1798353901,
    "message": 2398,
    "name": "Codex TS",
    "order": 0,
-   "owner": "52070660062-1",
    "previous": "0.181.0-alpha.26",
+   "result": {
+    "artifact": 17960273282,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "that check and requires direct tool discovery before sending the prompt.",
+       "field": "",
+       "kind": "TOOLS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000161",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "home, configuration, state database and their parent directories from untrusted writers,",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000129",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "including processes left running by earlier tools. File permissions alone cannot isolate",
+       "field": "",
+       "kind": "TOOLS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000133",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "processes running under the same account. Keep the configuration stable across launches.",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000150",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "invalid answer, cancellation or timeout blocks the call. The default and maximum callback",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000136",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "interactive terminals, unknown execution options and commands it cannot match. Interactive",
+       "field": "",
+       "kind": "COMMANDS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000135",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "The SDK registers a private, app-only MCP tool on loopback for this run. A refusal, exception,",
+       "field": "",
+       "kind": "TOOLS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000083",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "when the thread started without tools. It never saves callbacks. A new client cannot read saved",
+       "field": "",
+       "kind": "TOOLS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000169",
+       "source": "README.md"
+      }
+     ],
+     "MODELS": [
+      {
+       "change": "ADDED",
+       "detail": "and model text as untrusted and dismiss the prompt when the signal aborts.",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000114",
+       "source": "README.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "built-in tools and MCP servers don't share this queue. The model decides which calls to make",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000116",
+       "source": "README.md"
+      }
+     ]
+    },
+    "bytes": 143420,
+    "comparison": 0.08,
+    "counts": {
+     "ADDED": 721,
+     "CAPABILITIES": 1,
+     "COMMANDS": 15,
+     "COUNT_CHANGED": 65,
+     "DEPENDENCIES": 1,
+     "EXPERIMENTS": 4,
+     "FEATURES": 4,
+     "FLAGS": 3,
+     "LIMITS": 1,
+     "MODELS": 8,
+     "MODIFIED": 2,
+     "REINTRODUCED": 2,
+     "REMOVED": 86,
+     "RPC": 3,
+     "SETTINGS": 62,
+     "TOOLS": 65,
+     "UNCHANGED": 4627,
+     "UNKNOWN": 709
+    },
+    "download": 0.2,
+    "expires": "2027-03-27T06:44:57Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.61,
+    "integrity": "d55946e2406d8dc084dcb74375529ccb557c73b16bce1cd4b7e41acc3204389322f3a4e737394f250bc3f5733af89edb7073624434f4f27cfe2b4766182f5323",
+    "menu_id": 17959914861,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "TOOLS",
+     "COMMANDS",
+     "SETTINGS",
+     "REMOVED",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COMMANDS": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "MODELS": 1,
+     "REMOVED": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.26",
+    "restored": false,
+    "run": "52070660062",
+    "seconds": 0.89,
+    "sha256": "0fdbadd1dde0ddc7ce0cf406f16aeea739d631de6637598505a713a21b270410",
+    "stats": {
+     "expanded": 546195,
+     "members": 6,
+     "parser_generation": 1,
+     "records": 7532,
+     "redacted": 9,
+     "structured": 1,
+     "syntax_parsed": 2,
+     "text": 3,
+     "unique": 5417,
+     "unsupported": 2
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -29399,7 +29567,7 @@
    },
    "seen": 1798353901,
    "slot": "sdk1",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "ba2ba5a93de228b07ba7ddde8b6a107c": {
    "claimed": 1798347308,
@@ -33558,16 +33726,65 @@
   },
   "d9b04e88f91254cfafa6995a437cdd05": {
    "claimed": 1798353901,
+   "completed": 1798353942,
    "initial": false,
    "lane": "Codex npm@alpha",
-   "lease": 1798356301,
    "live_at": 1798353901,
    "message": 2399,
    "name": "Codex npm",
    "order": 2,
-   "owner": "52070660062-1",
    "previous": "0.181.0-alpha.26",
    "publication_checks": 1,
+   "result": {
+    "artifact": 17960845140,
+    "briefs": {
+     "FEATURES": [],
+     "MODELS": []
+    },
+    "bytes": 4967,
+    "comparison": 0.01,
+    "counts": {
+     "MODIFIED": 1,
+     "UNCHANGED": 267,
+     "UNKNOWN": 1
+    },
+    "download": 0.19,
+    "expires": "2027-03-27T06:44:57Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 0.37,
+    "integrity": "5b2435429d57f78db37cfa57a5ee6f642630b3c66750ba4bc1a5cb6416635f1bcf421bb3771e80666ee22509401e8e6e98489599665542dd6c8013e35f534c1f",
+    "menu_id": 17960273312,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "UNKNOWN",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "0.181.0-alpha.26",
+    "restored": false,
+    "run": "52070660062",
+    "seconds": 0.57,
+    "sha256": "86577205118d53a565af482d072f3ae1a9213296de2fbb12d361b933c95a489a",
+    "stats": {
+     "expanded": 13769,
+     "members": 3,
+     "parser_generation": 1,
+     "records": 341,
+     "redacted": 8,
+     "structured": 1,
+     "syntax_parsed": 1,
+     "text": 2,
+     "unique": 268
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "alpha",
@@ -33579,7 +33796,7 @@
    },
    "seen": 1798353842,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "da7e4dc78ed9d501bfe5986134db7be9": {
    "claimed": 1797990427,
@@ -37807,7 +38024,16 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "b8030860878ee3d6430da1276dca1c8c": {
+   "name": "Codex TS",
+   "phase": "final"
+  },
+  "d9b04e88f91254cfafa6995a437cdd05": {
+   "name": "Codex npm",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
