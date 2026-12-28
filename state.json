@@ -1887,9 +1887,10 @@
   },
   "Claude Code Headless": {
    "heads": {
-    "stable": "ee3c9abc9c3064428d3c@"
+    "stable": "2e6c52524bb9d17c5b62@"
    },
    "seen": {
+    "2e6c52524bb9d17c5b62@": "",
     "422424da4acc2a6dc81b@": "",
     "ee3c9abc9c3064428d3c@": ""
    }
@@ -2585,7 +2586,7 @@
   },
   "Claude MCP": {
    "heads": {
-    "stable": "a0193066f0a954570a7a@"
+    "stable": "ee542aaf196cb4e18f3c@"
    },
    "seen": {
     "01458cd4a90e0cbe1a36@": "",
@@ -2596,7 +2597,8 @@
     "672c45cac5f13656d0bf@": "",
     "a0193066f0a954570a7a@": "",
     "b8a6bc7471fabb511acc@": "",
-    "c32637e5cfcc41e6be62@": ""
+    "c32637e5cfcc41e6be62@": "",
+    "ee542aaf196cb4e18f3c@": ""
    }
   },
   "Codex CLI": {
@@ -9200,6 +9202,12 @@
     "stable",
     "422424da4acc2a6dc81b@",
     "ee3c9abc9c3064428d3c@"
+   ],
+   [
+    1798473242,
+    "stable",
+    "ee3c9abc9c3064428d3c@",
+    "2e6c52524bb9d17c5b62@"
    ]
   ],
   "Claude Code Releases": [
@@ -9434,6 +9442,12 @@
     "stable",
     "648cc37b9c80ae319370@",
     "a0193066f0a954570a7a@"
+   ],
+   [
+    1798473242,
+    "stable",
+    "a0193066f0a954570a7a@",
+    "ee542aaf196cb4e18f3c@"
    ]
   ],
   "Codex CLI": [
@@ -22522,6 +22536,27 @@
    "slot": "native0",
    "status": "COMPLETED"
   },
+  "6defe692d202f207f5bad61cb818609c": {
+   "claimed": 1798473242,
+   "initial": false,
+   "lane": "Claude MCP@stable",
+   "lease": 1798475642,
+   "name": "Claude MCP",
+   "order": 0,
+   "owner": "52330707506-1",
+   "previous": "a0193066f0a954570a7a",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://code.claude.com/docs/en/mcp.md",
+    "version": "ee542aaf196cb4e18f3c"
+   },
+   "seen": 1798473242,
+   "slot": "sdk1",
+   "status": "CLAIMED"
+  },
   "6f1e072e3bcd5d3ef7bc03a7b8b67cc5": {
    "claimed": 1797929408,
    "completed": 1797929473,
@@ -26780,6 +26815,27 @@
    "sent_MODELS": 1174,
    "slot": "sdk0",
    "status": "COMPLETED"
+  },
+  "8dc2fce271209f9e1eba99d524e867f5": {
+   "claimed": 1798473242,
+   "initial": false,
+   "lane": "Claude Code Headless@stable",
+   "lease": 1798475642,
+   "name": "Claude Code Headless",
+   "order": 0,
+   "owner": "52330707506-1",
+   "previous": "ee3c9abc9c3064428d3c",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://code.claude.com/docs/en/headless.md",
+    "version": "2e6c52524bb9d17c5b62"
+   },
+   "seen": 1798473242,
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "8df1ef524a4c7497b2c715dc6c14c985": {
    "claimed": 1798001469,
@@ -40867,7 +40923,16 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "6defe692d202f207f5bad61cb818609c": {
+   "name": "Claude MCP",
+   "phase": "new"
+  },
+  "8dc2fce271209f9e1eba99d524e867f5": {
+   "name": "Claude Code Headless",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
