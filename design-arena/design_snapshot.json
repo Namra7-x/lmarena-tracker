@@ -11093,6 +11093,50 @@
         ]
       }
     },
+    "kimi-k3.2-flash": {
+      "displayName": "Kimi K3.2 Flash",
+      "provider": "moonshot",
+      "active": true,
+      "openSource": false,
+      "router": false,
+      "vision": true,
+      "inputModalities": [
+        "image",
+        "text",
+        "video"
+      ],
+      "arenas": {
+        "models": [
+          "3d",
+          "dataviz",
+          "gamedev",
+          "svg",
+          "uicomponent",
+          "website"
+        ],
+        "agents": [
+          "agentic_3d",
+          "agentic_gamedev",
+          "agon_blender",
+          "agon_code_art",
+          "agon_code_video",
+          "agon_dataviz",
+          "agon_godot",
+          "agon_html",
+          "agon_pdf",
+          "agon_slides",
+          "agon_slides_html",
+          "agon_video_edit",
+          "agon_webapps",
+          "fullstack",
+          "fullstack_gamedev",
+          "general_fallback",
+          "mobileapps",
+          "nativeapps",
+          "spreadsheet"
+        ]
+      }
+    },
     "gpt-6.1-terra": {
       "displayName": "GPT-6.1 Terra",
       "provider": "openai",
@@ -11146,6 +11190,23 @@
       "arenas": {
         "models": [
           "imagetovideo",
+          "multitovideo",
+          "video"
+        ]
+      }
+    },
+    "magi-2": {
+      "displayName": "MAGI-2",
+      "provider": "sandai",
+      "active": true,
+      "openSource": true,
+      "router": false,
+      "vision": false,
+      "inputModalities": [],
+      "arenas": {
+        "models": [
+          "imagetovideo",
+          "multimodaltovideo",
           "multitovideo",
           "video"
         ]
@@ -13175,7 +13236,8 @@
     "fjord": "fjord",
     "inlet": "inlet",
     "alaska": "alaska",
-    "lychee-fo4721": "lychee-fo4721"
+    "lychee-fo4721": "lychee-fo4721",
+    "sandai": "Sand AI"
   },
   "pricing": {
     "qwen3-coder-480b-a35b-instruct": {
@@ -15018,6 +15080,11 @@
       "text.input": 2,
       "text.output": 10
     },
+    "kimi-k3.2-flash": {
+      "text.input": 0.3,
+      "text.output": 1.2,
+      "text.cachedInput": 0.006
+    },
     "gpt-6.1-terra": {
       "text.input": 1,
       "text.output": 5,
@@ -15029,6 +15096,9 @@
     },
     "mischief-2": {
       "video.perSecond": 0.02
+    },
+    "magi-2": {
+      "video.perSecond": 0.1
     },
     "alder": {
       "text.input": 5,
@@ -15678,6 +15748,7 @@
     "kimi-k2.7-code",
     "kimi-k3",
     "kimi-k3.1-pro",
+    "kimi-k3.2-flash",
     "kling-o1-edit",
     "kling-o1-ref",
     "kling-o3-pro",
@@ -15713,6 +15784,7 @@
     "macaly",
     "macaly-app-08-19",
     "macaroni",
+    "magi-2",
     "magic-patterns",
     "magistral-medium-2507",
     "magistral-medium-2509",
