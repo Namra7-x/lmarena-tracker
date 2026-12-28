@@ -1261,13 +1261,10 @@
    }
   },
   "App Server Notifications": {
-   "error": "HTTPError",
    "etag": "\"ca811fea302ca4052ae0744b6b6283c0e4768f2b7ee4db17b8e90265d7ee6599\"",
-   "failures": 1,
    "heads": {
     "stable": "be33063f1d526fa82ade@"
    },
-   "retry": 1798481210,
    "seen": {
     "75a8bdf98c88d41013c4@": "",
     "be33063f1d526fa82ade@": ""
@@ -2796,7 +2793,7 @@
   },
   "Codex TS": {
    "heads": {
-    "alpha": "0.181.0-alpha.33@",
+    "alpha": "0.181.0-alpha.34@",
     "stable": "0.180.0@"
    },
    "reconciled": 1798460522,
@@ -3779,6 +3776,7 @@
     "0.181.0-alpha.31@": "sha512-EYeFM5lda7cadL5+ZsW/PziDoacFh7n9wVyQ0Hm0Xm2BtgYZQhZxSBpYn2aNLghtfOFDNluDOPZziJlyVDyjvQ==",
     "0.181.0-alpha.32@": "sha512-axdZogdWDqJMtufpgj3gJ3ChrxiltYNEkDHMxP3cYZOyAysjkSAdHG7uN78mPUqzNYl6dPK8e3RWj8S69J0qbw==",
     "0.181.0-alpha.33@": "sha512-esmLod3pZPBGHjK9VcdPSuvrS1rysMzd26Dlcz3LVh+zQfUFXvYtbcc2huuflxEXH5gmABgVcsZHwrtz1TgLqQ==",
+    "0.181.0-alpha.34@": "",
     "0.181.0-alpha.3@": "sha512-VOKiSaIl21Ur4mDQxF5VnLiI2FypTGJSm8Uv9yeDE/O2q55QOqeNfqizKE3Y2CuAe/ZgzQMz1a69Z2pPvgsrvQ==",
     "0.181.0-alpha.4@": "sha512-xZfBiR5AFS/RZLtNgYxuBV2bp5/RZysn2lF+e48b/7SGFQJ42PY/AiOL1LyPlnRPoKsAkLBbogpORPWACprR0g==",
     "0.181.0-alpha.5@": "sha512-Xb56RXb3hu08HBT16REcUEbUEqP3kduQ8ko6Ns9h2tkxLqs5/fFZOIszF1knJewWqokuev8kxYuKx2SzhpoDEw==",
@@ -10170,6 +10168,12 @@
     "alpha",
     "0.181.0-alpha.32@",
     "0.181.0-alpha.33@"
+   ],
+   [
+    1798481223,
+    "alpha",
+    "0.181.0-alpha.33@",
+    "0.181.0-alpha.34@"
    ]
   ],
   "Codex VS Code": [
@@ -10687,6 +10691,29 @@
   "openai"
  ],
  "jobs": {
+  "00f81d81965a857c0b7c6c683581ea57": {
+   "claimed": 1798481223,
+   "initial": false,
+   "lane": "Codex TS@alpha",
+   "lease": 1798483623,
+   "live_at": 1798481223,
+   "name": "Codex TS",
+   "order": 0,
+   "owner": "52354447483-1",
+   "previous": "0.181.0-alpha.33",
+   "row": {
+    "build": "",
+    "channel": "alpha",
+    "checksum": "",
+    "head": true,
+    "published": "",
+    "url": "https://registry.npmjs.org/@openai/codex-sdk/0.181.0-alpha.34",
+    "version": "0.181.0-alpha.34"
+   },
+   "seen": 1798481223,
+   "slot": "sdk0",
+   "status": "CLAIMED"
+  },
   "01b6d5b00b884baecd65430d66a86699": {
    "claimed": 1797968528,
    "completed": 1797968573,
@@ -41385,7 +41412,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "00f81d81965a857c0b7c6c683581ea57": {
+   "name": "Codex TS",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
