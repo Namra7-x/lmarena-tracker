@@ -559,10 +559,13 @@
  },
  "feeds": {
   "Agent Protocol": {
+   "error": "HTTPError",
    "etag": "\"3c010df4ed65958d8e8057636477291a1a6e9ce9344b42248d41b3a6355a6dba\"",
+   "failures": 1,
    "heads": {
     "stable": "7a6f31d69e131dc6aee5@"
    },
+   "retry": 1798427787,
    "seen": {
     "7a6f31d69e131dc6aee5@": "",
     "d7b0925c6336c14f4dc5@": ""
@@ -1267,10 +1270,13 @@
    }
   },
   "App Server Requests": {
+   "error": "HTTPError",
    "etag": "\"3533cfa9fe7c0918d6c18d5cad10ed9ea5cd25f0251cd6c8bf8a8e928d49f2f7\"",
+   "failures": 1,
    "heads": {
     "stable": "8378ce49a81e4ea73309@"
    },
+   "retry": 1798427780,
    "seen": {
     "8378ce49a81e4ea73309@": ""
    }
@@ -2562,13 +2568,14 @@
    }
   },
   "Claude Desktop": {
-   "etag": "\"01c435344d1e62d01e2e3c8de030a7f9\"",
+   "etag": "\"ea14a1f4d93e0603b1ef8597d449027b\"",
    "heads": {
-    "stable": "20.3155.2@"
+    "stable": "19.39161.8@"
    },
    "seen": {
     "19.39161.4@": "",
     "19.39161.7@": "",
+    "19.39161.8@": "",
     "19.56994.0@": "",
     "19.56994.1@": "",
     "20.3155.0@": "",
@@ -2578,7 +2585,7 @@
   },
   "Claude MCP": {
    "heads": {
-    "stable": "648cc37b9c80ae319370@"
+    "stable": "a0193066f0a954570a7a@"
    },
    "seen": {
     "01458cd4a90e0cbe1a36@": "",
@@ -2587,6 +2594,7 @@
     "4bd5e349e1c6026b5ba5@": "",
     "648cc37b9c80ae319370@": "",
     "672c45cac5f13656d0bf@": "",
+    "a0193066f0a954570a7a@": "",
     "b8a6bc7471fabb511acc@": "",
     "c32637e5cfcc41e6be62@": ""
    }
@@ -5603,10 +5611,13 @@
    }
   },
   "Gemini ACP": {
+   "error": "HTTPError",
    "etag": "\"27ceb1959de6c68b877458b684c4ee8b4e759260fd60eefd6868d00a0c88ed4a\"",
+   "failures": 1,
    "heads": {
     "stable": "cb5635135362433c2485@"
    },
+   "retry": 1798427805,
    "seen": {
     "cb5635135362433c2485@": ""
    }
@@ -7374,10 +7385,13 @@
    }
   },
   "Gemini MCP": {
+   "error": "HTTPError",
    "etag": "\"6955bfaa8d2ac0ed8fa40c0c02ca538ae99f94277b38270d7df5a6e1b2ab9998\"",
+   "failures": 1,
    "heads": {
     "stable": "13b76553d49654c98692@"
    },
+   "retry": 1798427809,
    "seen": {
     "13b76553d49654c98692@": ""
    }
@@ -9367,6 +9381,12 @@
     "stable",
     "20.3155.1@",
     "20.3155.2@"
+   ],
+   [
+    1798427644,
+    "stable",
+    "20.3155.2@",
+    "19.39161.8@"
    ]
   ],
   "Claude MCP": [
@@ -9411,6 +9431,12 @@
     "stable",
     "b8a6bc7471fabb511acc@",
     "648cc37b9c80ae319370@"
+   ],
+   [
+    1798427644,
+    "stable",
+    "648cc37b9c80ae319370@",
+    "a0193066f0a954570a7a@"
    ]
   ],
   "Codex CLI": [
@@ -15989,6 +16015,27 @@
    "sent_MODELS": 1996,
    "slot": "sdk0",
    "status": "COMPLETED"
+  },
+  "33466fb4e0602a29431cd2cc0df8a5b6": {
+   "claimed": 1798427644,
+   "initial": false,
+   "lane": "Claude MCP@stable",
+   "lease": 1798430044,
+   "name": "Claude MCP",
+   "order": 0,
+   "owner": "52215284297-1",
+   "previous": "648cc37b9c80ae319370",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "",
+    "url": "https://code.claude.com/docs/en/mcp.md",
+    "version": "a0193066f0a954570a7a"
+   },
+   "seen": 1798427644,
+   "slot": "sdk0",
+   "status": "CLAIMED"
   },
   "33a26bb561a8e9a097020d2368034447": {
    "claimed": 1797833099,
@@ -28775,6 +28822,28 @@
    "slot": "sdk1",
    "status": "COMPLETED"
   },
+  "a847232c61eeb2db8466e2c2a934a3a3": {
+   "claimed": 1798427644,
+   "initial": false,
+   "lane": "Claude Desktop@stable",
+   "lease": 1798430044,
+   "live_at": 1798427644,
+   "name": "Claude Desktop",
+   "order": 0,
+   "owner": "52215284297-1",
+   "previous": "20.3155.2",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "2026-12-28T02:34:51.042Z",
+    "url": "https://downloads.claude.ai/releases/darwin/universal/19.39161.8/Claude-12f85a5da9cdb4a74c9007de217bc50cf2858d31.zip",
+    "version": "19.39161.8"
+   },
+   "seen": 1798427644,
+   "slot": "desktop0",
+   "status": "CLAIMED"
+  },
   "a853c371838b83c3d18a9f555ccdc6d9": {
    "claimed": 1797833518,
    "completed": 1797833638,
@@ -40157,7 +40226,16 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "33466fb4e0602a29431cd2cc0df8a5b6": {
+   "name": "Claude MCP",
+   "phase": "new"
+  },
+  "a847232c61eeb2db8466e2c2a934a3a3": {
+   "name": "Claude Desktop",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
