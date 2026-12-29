@@ -1,7 +1,7 @@
 {
   "totalGroups": 91,
   "totalModels": 202,
-  "lastUpdated": "2026-12-29T12:27:12.978Z",
+  "lastUpdated": "2026-12-29T12:28:19.092Z",
   "models": {
     "qwen4-max": {
       "modelId": "qwen4-max",
@@ -132,9 +132,25 @@
         "needApply": false,
         "category": "Flagship"
       },
-      "pricing": {},
-      "limits": {},
-      "_mdError": "fetch failed"
+      "pricing": {
+        "Input": "$1.5Per 1M tokens",
+        "Output": "$4.5Per 1M tokens",
+        "Input(Implicit Cache)": "$0.075Per 1M tokens",
+        "5-Minute Explicit Cache Creation": "$1.875Per 1M tokens",
+        "1-Hour Explicit Cache Creation": "$3Per 1M tokens",
+        "Explicit Cache Read": "$0.075Per 1M tokens"
+      },
+      "limits": {
+        "Max Input": "991K",
+        "Max Output": "128K",
+        "Max Input (Thinking)": "983K",
+        "Max Output (Thinking)": "256K",
+        "Context": "1M",
+        "Max Reasoning": "256K",
+        "TPMTokens Per Minute [Learn how dynamic rate limits work](https://docs.qwencloud.com/developer-guides/administration/dynamic-rate-limits)[Dynamic rate limits enabled](https://docs.qwencloud.com/developer-guides/administration/dynamic-rate-limits)": "5000000"
+      },
+      "markdownOverview": "general-text-and-codenon-real-time-image-understandingnon-real-time-video-understanding\n\ngeneral-text-and-codenon-real-time-image-understandingnon-real-time-video-understanding\n\n2+\n\nQwen4-Max is the next-generation flagship multimodal model in the Qwen family, combining text generation, image and video understanding, and deep reasoning. It is designed for coding, office productivity, frontend design, and complex agentic tasks. With support for web search, tool calling, and structured outputs, along with compatibility with the OpenAI and Anthropic APIs, it enables developers to build intelligent applications capable of multimodal understanding and task execution.",
+      "overview": "general-text-and-codenon-real-time-image-understandingnon-real-time-video-understanding\n\ngeneral-text-and-codenon-real-time-image-understandingnon-real-time-video-understanding\n\n2+\n\nQwen4-Max is the next-generation flagship multimodal model in the Qwen family, combining text generation, image and video understanding, and deep reasoning. It is designed for coding, office productivity, frontend design, and complex agentic tasks. With support for web search, tool calling, and structured outputs, along with compatibility with the OpenAI and Anthropic APIs, it enables developers to build intelligent applications capable of multimodal understanding and task execution."
     },
     "qwen4-35b-a3b": {
       "modelId": "qwen4-35b-a3b",
@@ -8376,9 +8392,22 @@
         "needApply": false,
         "category": "Third-party"
       },
-      "pricing": {},
-      "limits": {},
-      "_mdError": "fetch failed"
+      "pricing": {
+        "Input": "$0.15Per 1M tokens",
+        "Output": "$0.6Per 1M tokens",
+        "Input(Implicit Cache)": "$0.003Per 1M tokens"
+      },
+      "limits": {
+        "Max Input": "1M",
+        "Max Output": "384K",
+        "Max Input (Thinking)": "1M",
+        "Max Output (Thinking)": "384K",
+        "Context": "1M",
+        "Max Reasoning": "384K",
+        "TPMTokens Per Minute [Learn how dynamic rate limits work](https://docs.qwencloud.com/developer-guides/administration/dynamic-rate-limits)[Dynamic rate limits enabled](https://docs.qwencloud.com/developer-guides/administration/dynamic-rate-limits)": "1200000"
+      },
+      "markdownOverview": "DeepSeek-V4.1-Flash-1017 is the latest iteration of V4.1-Flash, trained with self-feedback-based reinforcement learning to deliver substantial gains over its predecessor across benchmarks such as Terminal-Bench 4.0, DeepSWE v1.1, and ProgramBench, while shortening task runtime and output length to reach a new performance–cost Pareto optimum across multiple harnesses. Its ability to build complete projects from scratch is further strengthened, enabling \"wish-based\" programming tasks such as game development and 3D modeling, while retaining the same 552B-parameter MoE, native multimodal visual understanding, 1M-token context window, and 384K-token maximum output.",
+      "overview": "DeepSeek-V4.1-Flash-1017 is the latest iteration of V4.1-Flash, trained with self-feedback-based reinforcement learning to deliver substantial gains over its predecessor across benchmarks such as Terminal-Bench 4.0, DeepSWE v1.1, and ProgramBench, while shortening task runtime and output length to reach a new performance–cost Pareto optimum across multiple harnesses. Its ability to build complete projects from scratch is further strengthened, enabling \"wish-based\" programming tasks such as game development and 3D modeling, while retaining the same 552B-parameter MoE, native multimodal visual understanding, 1M-token context window, and 384K-token maximum output."
     },
     "deepseek-v4-pro-0813": {
       "modelId": "deepseek-v4-pro-0813",
@@ -8512,9 +8541,7 @@
         "Context": "1M",
         "Max Reasoning": "384K",
         "TPMTokens Per Minute [Learn how dynamic rate limits work](https://docs.qwencloud.com/developer-guides/administration/dynamic-rate-limits)[Dynamic rate limits enabled](https://docs.qwencloud.com/developer-guides/administration/dynamic-rate-limits)": "1200000"
-      },
-      "markdownOverview": "general-text-and-code\n\ngeneral-text-and-code\n\n1+\n\nA flagship Mixture-of-Experts (MoE) large language model with 1.6 trillion total parameters and 49 billion activated parameters. It natively supports context windows of up to 1 million tokens. Trained on extensive high-quality data, the model delivers strong performance in mathematical and logical reasoning, complex reasoning, professional code generation, and in-depth long-document analysis, and is suitable for demanding scenarios such as advanced scientific research, complex enterprise workflows, and sophisticated agentic applications.",
-      "overview": "general-text-and-code\n\ngeneral-text-and-code\n\n1+\n\nA flagship Mixture-of-Experts (MoE) large language model with 1.6 trillion total parameters and 49 billion activated parameters. It natively supports context windows of up to 1 million tokens. Trained on extensive high-quality data, the model delivers strong performance in mathematical and logical reasoning, complex reasoning, professional code generation, and in-depth long-document analysis, and is suitable for demanding scenarios such as advanced scientific research, complex enterprise workflows, and sophisticated agentic applications."
+      }
     },
     "deepseek-v4.1-flash": {
       "modelId": "deepseek-v4.1-flash",
