@@ -2590,9 +2590,9 @@
    }
   },
   "Claude Desktop": {
-   "etag": "\"ea14a1f4d93e0603b1ef8597d449027b\"",
+   "etag": "\"1a652d0f10e61b8c20b16c85bb9665d4\"",
    "heads": {
-    "stable": "19.39161.8@"
+    "stable": "20.10192.0@"
    },
    "seen": {
     "19.39161.4@": "",
@@ -2600,6 +2600,7 @@
     "19.39161.8@": "",
     "19.56994.0@": "",
     "19.56994.1@": "",
+    "20.10192.0@": "",
     "20.3155.0@": "",
     "20.3155.1@": "",
     "20.3155.2@": ""
@@ -9437,6 +9438,12 @@
     "stable",
     "20.3155.2@",
     "19.39161.8@"
+   ],
+   [
+    1798573028,
+    "stable",
+    "19.39161.8@",
+    "20.10192.0@"
    ]
   ],
   "Claude MCP": [
@@ -32320,6 +32327,28 @@
    "slot": "sdk1",
    "status": "COMPLETED"
   },
+  "bb2ef386cd099591333f9b5cb26f3701": {
+   "claimed": 1798573028,
+   "initial": false,
+   "lane": "Claude Desktop@stable",
+   "lease": 1798575428,
+   "live_at": 1798573028,
+   "name": "Claude Desktop",
+   "order": 0,
+   "owner": "52598145906-1",
+   "previous": "19.39161.8",
+   "row": {
+    "build": "",
+    "channel": "stable",
+    "checksum": "",
+    "published": "2026-12-29T07:15:18.093Z",
+    "url": "https://downloads.claude.ai/releases/darwin/universal/20.10192.0/Claude-35bae62d8dfb7e99f3f7794e6d95be862c94a78d.zip",
+    "version": "20.10192.0"
+   },
+   "seen": 1798573028,
+   "slot": "desktop0",
+   "status": "CLAIMED"
+  },
   "bd3a1cbee067c6cab89ed9056f803e1f": {
    "claimed": 1797832978,
    "completed": 1797833042,
@@ -42090,7 +42119,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "bb2ef386cd099591333f9b5cb26f3701": {
+   "name": "Claude Desktop",
+   "phase": "new"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
