@@ -69,7 +69,7 @@
   "Google GenAI TS@stable": "2269f3cde95b0e2486f817fb84428209",
   "Model Proto@stable": "51921c2dfea3aa45a1a919701d12e4aa",
   "Model Service@stable": "cc7bd8486c5b5686df8560da41343454",
-  "OpenAI Python@stable": "7b9012c64ea0f2acce0d460bcaaa8363",
+  "OpenAI Python@stable": "0cfa201781b06bafc1a5a517a925e5f3",
   "OpenAI TS@alpha": "f4457ffbc9e3a8766fb2d23cefd5ae7a",
   "OpenAI TS@beta": "16bf1ad74dbadb8c151c52d779d830cf",
   "OpenAI TS@next": "f99da7b24c9d9b39ced73ac5310f89ca",
@@ -12120,15 +12120,245 @@
   },
   "0cfa201781b06bafc1a5a517a925e5f3": {
    "claimed": 1798664163,
+   "completed": 1798664199,
    "initial": false,
    "lane": "OpenAI Python@stable",
-   "lease": 1798666563,
    "live_at": 1798664163,
    "message": 2508,
    "name": "OpenAI Python",
    "order": 501,
-   "owner": "52838276499-1",
    "previous": "3.76.1",
+   "result": {
+    "artifact": 18277975030,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "o3",
+       "field": "/parsed/choice/model_families",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001149",
+       "source": "openai/types/admin/organization/usage_costs_params.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "id",
+       "field": "/parsed/field/AgentSessionAsyncActionRequestedWebhookEvent",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001997",
+       "source": "openai/types/webhooks/agent_session_async_action_requested_webhook_event.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "id",
+       "field": "/parsed/field/Data",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #002000",
+       "source": "openai/types/webhooks/agent_session_async_action_requested_webhook_event.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "id",
+       "field": "/parsed/field/OrganizationProfile",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001174",
+       "source": "openai/types/admin/organization_profile.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "all",
+       "field": "/parsed/choice/enabled_tiers",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001038",
+       "source": "openai/types/admin/organization/organization_service_tier_settings.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "asc",
+       "field": "/parsed/choice/order",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001775",
+       "source": "openai/types/model_list_params.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "app",
+       "field": "/parsed/field/Data",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #002049",
+       "source": "openai/types/webhooks/live_transport_connected_webhook_event.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "desc",
+       "field": "/parsed/choice/order",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001776",
+       "source": "openai/types/model_list_params.py"
+      }
+     ],
+     "MODELS": [
+      {
+       "change": "ADDED",
+       "detail": "o3",
+       "field": "/parsed/choice/CostModelFamilyParam",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000990",
+       "source": "openai/types/admin/organization/cost_model_family_param.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-5",
+       "field": "/parsed/choice/CostModelFamilyParam",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000985",
+       "source": "openai/types/admin/organization/cost_model_family_param.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-4o",
+       "field": "/parsed/choice/CostModelFamilyParam",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000984",
+       "source": "openai/types/admin/organization/cost_model_family_param.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-4.1",
+       "field": "/parsed/choice/CostModelFamilyParam",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000983",
+       "source": "openai/types/admin/organization/cost_model_family_param.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-5.1",
+       "field": "/parsed/choice/CostModelFamilyParam",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000986",
+       "source": "openai/types/admin/organization/cost_model_family_param.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-5.2",
+       "field": "/parsed/choice/CostModelFamilyParam",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000987",
+       "source": "openai/types/admin/organization/cost_model_family_param.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-5.4",
+       "field": "/parsed/choice/CostModelFamilyParam",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000988",
+       "source": "openai/types/admin/organization/cost_model_family_param.py"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-5.5",
+       "field": "/parsed/choice/CostModelFamilyParam",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000989",
+       "source": "openai/types/admin/organization/cost_model_family_param.py"
+      }
+     ]
+    },
+    "bytes": 2842708,
+    "comparison": 1.77,
+    "counts": {
+     "ADDED": 1983,
+     "API": 212,
+     "COUNT_CHANGED": 77,
+     "FEATURES": 76,
+     "LIMITS": 6,
+     "MODELS": 399,
+     "REMOVED": 377,
+     "SETTINGS": 667,
+     "TOOLS": 11,
+     "UNCHANGED": 174733,
+     "UNKNOWN": 1066
+    },
+    "download": 0.08,
+    "expires": "2027-03-30T20:55:59Z",
+    "fingerprints": [
+     "e4590d738b3edaf978b93e8bc6c0faad7cd4c7336cc34317e726d314cbcf7eaf",
+     "1945749855f32e5e04f176af96089f781b8cc8d29792fd5ecc36a2cab5673156",
+     "436fb81f514b8e16cffc59a4b36920c6439a62fd171ac08823fe01b3a1de9651",
+     "b5c11358e028c9dbee4c56207acbc6f43287e4730da3908afb8c9906795f172b",
+     "3fff9b53d7c4232a0af81f51bae96a1914be5537da59ba1e310dfb5d3814611a",
+     "a434f43cc14cc8ecb9a112589648ab99dd1b3022696c86ac87ce8f40482ca6f1"
+    ],
+    "important": {
+     "FEATURES": 62,
+     "MODELS": 10
+    },
+    "inspection": 3.46,
+    "integrity": "c3681a5d0a06f008d4f7e739305813d51a860b6344aa8271846315f1fab8929d",
+    "menu_id": 18277635321,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "API",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "API": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "IMPORTANT_MODELS": 1,
+     "MODELS": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "3.76.1",
+    "restored": false,
+    "run": "52838276499",
+    "seconds": 5.31,
+    "sha256": "c3681a5d0a06f008d4f7e739305813d51a860b6344aa8271846315f1fab8929d",
+    "stats": {
+     "expanded": 11092011,
+     "members": 2401,
+     "model_fields": 1178,
+     "parser_generation": 1,
+     "python_parsed": 2385,
+     "records": 261771,
+     "redacted": 263,
+     "text": 2394,
+     "unique": 176793,
+     "unsupported": 7
+    },
+    "top": [
+     "Added \u00b7 model reference \u00b7 CostModelFamilyParam lists the option o3.",
+     "Added \u00b7 model reference \u00b7 CostModelFamilyParam lists the option gpt-5.",
+     "Added \u00b7 model reference \u00b7 CostModelFamilyParam lists the option gpt-4o.",
+     "Added \u00b7 model reference \u00b7 CostModelFamilyParam lists the option gpt-4.1.",
+     "Added \u00b7 model reference \u00b7 CostModelFamilyParam lists the option gpt-5.1.",
+     "Added \u00b7 model reference \u00b7 CostModelFamilyParam lists the option gpt-5.2."
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -12140,7 +12370,7 @@
    },
    "seen": 1798664163,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "0e4f4c78fd47408ef46756d1f544b31a": {
    "claimed": 1798474867,
@@ -42733,6 +42963,9 @@
   "17378fdc5cefa96923e06bf74916d45c0650e2c767c7b07463f7ce1b3738f76c": [
    "79ea0e431f20fe0d2e1ea921f4c14f40"
   ],
+  "1945749855f32e5e04f176af96089f781b8cc8d29792fd5ecc36a2cab5673156": [
+   "0cfa201781b06bafc1a5a517a925e5f3"
+  ],
   "1bc9c849db7802228edb79899257a644764378caf55bb8fef7823bfd336908b4": [
    "6ad476c2fa77e0a729be3eb57a67b445"
   ],
@@ -42809,6 +43042,9 @@
    "47ddc0a5dfcb039517706b77e20dbb99",
    "bb2ef386cd099591333f9b5cb26f3701"
   ],
+  "3fff9b53d7c4232a0af81f51bae96a1914be5537da59ba1e310dfb5d3814611a": [
+   "0cfa201781b06bafc1a5a517a925e5f3"
+  ],
   "408801012823e7497b076df003cfd84e55179d371f670f0cc1603cb3e2d7dc76": [
    "406c92d2420e88a15e4d3bb8c80c85be"
   ],
@@ -42820,6 +43056,9 @@
   ],
   "421c5b5bb3397fd31bb0a379f9f2ac9c81f828e0242c283d1aa5a0348b548f25": [
    "406c92d2420e88a15e4d3bb8c80c85be"
+  ],
+  "436fb81f514b8e16cffc59a4b36920c6439a62fd171ac08823fe01b3a1de9651": [
+   "0cfa201781b06bafc1a5a517a925e5f3"
   ],
   "44a92232cc767fa462a91768d3cf65562b90b093d73b98e7cc05130134a51242": [
    "d4618a3071b180917a95515e8505538e"
@@ -42988,6 +43227,9 @@
   "a1391adcec10e5070f595b42e0469ce110fe6bb9cbb9530bbd2821351a47caac": [
    "1a4ba69ad424795aba1466cd936220b2"
   ],
+  "a434f43cc14cc8ecb9a112589648ab99dd1b3022696c86ac87ce8f40482ca6f1": [
+   "0cfa201781b06bafc1a5a517a925e5f3"
+  ],
   "a4576f805910b6fa46a75b7e515af8bdee74eacab6f5fe0218b583081316b7e9": [
    "47ddc0a5dfcb039517706b77e20dbb99"
   ],
@@ -43023,6 +43265,9 @@
   ],
   "ae0efcada1654406eaa998529224cdf857c870f17cc2007e67af3df6baac9400": [
    "1eb2ae99ba262b70ff44405d3c287935"
+  ],
+  "b5c11358e028c9dbee4c56207acbc6f43287e4730da3908afb8c9906795f172b": [
+   "0cfa201781b06bafc1a5a517a925e5f3"
   ],
   "b5e205cfab0a574347c853bb27e0491fa1abcbe49f843eb3d1d7d5c68100b40e": [
    "e71d0f1b0f0fd1165c011b40eca36330"
@@ -43105,6 +43350,9 @@
   "e0b121502eb8b332d9b4b165f4da42b7f6521b8ba919ed5c8bc6023645456bbd": [
    "5f3aadb593e93bca4855c22d96f929f1"
   ],
+  "e4590d738b3edaf978b93e8bc6c0faad7cd4c7336cc34317e726d314cbcf7eaf": [
+   "0cfa201781b06bafc1a5a517a925e5f3"
+  ],
   "e4cde0f050986e25b8840c044b1bf1303eac9c32e339985e0a54a1612055dac8": [
    "176659154b174c29b6ace92a33ae4dc2"
   ],
@@ -43147,7 +43395,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "0cfa201781b06bafc1a5a517a925e5f3": {
+   "name": "OpenAI Python",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
