@@ -5,7 +5,7 @@
   "Anthropic TS@alpha": "b1fc8700b81764396f61f8a33deada03",
   "Anthropic TS@stable": "83c971977b7279a33adeaa50a22684c3",
   "Antigravity CLI@stable": "595359fbddc8e59dfeb1294158efcea6",
-  "Antigravity Changelog@stable": "f05113831024bd957be14dc0cafad15a",
+  "Antigravity Changelog@stable": "c93feb06353f89e8a96fe6310b2ec8d9",
   "Antigravity Desktop@stable": "78a860077e458799e49b18dc5825ab99",
   "Antigravity IDE@stable": "527b094426bc8773748b80499db58611",
   "Antigravity Python@stable": "33a26bb561a8e9a097020d2368034447",
@@ -34981,14 +34981,221 @@
   },
   "c93feb06353f89e8a96fe6310b2ec8d9": {
    "claimed": 1798662489,
+   "completed": 1798662531,
    "initial": false,
    "lane": "Antigravity Changelog@stable",
-   "lease": 1798664889,
    "message": 1469,
    "name": "Antigravity Changelog",
    "order": 0,
-   "owner": "52833671741-1",
    "previous": "2d5b7010b696c0f22bde",
+   "result": {
+    "artifact": 18275276370,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "Fixed the resume hint being printed twice when you leave the CLI.",
+       "field": "release note/Remote rewind, parallel tool execution, plugin hook reviews, and broad CLI stability fixes",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000931",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Fixed cloud conversation lists going stale after a temporary server timeout.",
+       "field": "release note/Remote rewind, parallel tool execution, plugin hook reviews, and broad CLI stability fixes",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000891",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Fixed /resume erasing filter text typed while conversations are still loading.",
+       "field": "release note/Remote rewind, parallel tool execution, plugin hook reviews, and broad CLI stability fixes",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000876",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Improved /hooks to list hooks from Agent Plugins 1.1 plugins, marked read-only.",
+       "field": "release note/Remote rewind, parallel tool execution, plugin hook reviews, and broad CLI stability fixes",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000938",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Fixed archived conversations and their subagents being resumed in the background.",
+       "field": "release note/Remote rewind, parallel tool execution, plugin hook reviews, and broad CLI stability fixes",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000888",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "ACP /usage, default reasoning effort, security hardening, and Remote Control fixes",
+       "field": "release note/ACP /usage, default reasoning effort, security hardening, and Remote Control fixes",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000520",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Fixed global MCP tools becoming unavailable when many global skills are installed.",
+       "field": "release note/Remote rewind, parallel tool execution, plugin hook reviews, and broad CLI stability fixes",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000898",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Agent View, shared local CLI server, Web UI hub, custom themes, and reliability fixes",
+       "field": "release note/Agent View, shared local CLI server, Web UI hub, custom themes, and reliability fixes",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000608",
+       "source": "public.md"
+      }
+     ],
+     "MODELS": [
+      {
+       "change": "ADDED",
+       "detail": "Changed the default model when using a Gemini API key to the top recommended Gemini model.",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000054",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Fixed stalled post-sleep model-selection saves blocking subsequent Settings writes in the Web UI by applying a 15-second write timeout.",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000356",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Improved error messages when a Google Cloud organization policy blocks the requested model or a model requires a paid billing account in a supported region.",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000464",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Fixed PDF token estimation overcounting large PDFs and triggering premature context compaction by capping fallback page estimates at 50 pages and using model-aware per-page token rates.",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000082",
+       "source": "public.md"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Added support for subagents to run on any Gemini model enabled in your model picker, in addition to the built-in model tiers, when the main conversation uses a Gemini model on a personal Google Account.",
+       "field": "",
+       "kind": "MODELS",
+       "level": "PROBABLE",
+       "origin": "Source text \u00b7 #000032",
+       "source": "public.md"
+      }
+     ]
+    },
+    "bytes": 975460,
+    "comparison": 0.35,
+    "counts": {
+     "ADDED": 1010,
+     "ANNOUNCEMENTS": 498,
+     "CAPABILITIES": 1,
+     "COMMANDS": 58,
+     "COUNT_CHANGED": 7,
+     "FEATURES": 1,
+     "FLAGS": 14,
+     "LIMITS": 2,
+     "MODELS": 54,
+     "RPC": 2,
+     "SETTINGS": 59,
+     "TOOLS": 44,
+     "UNCHANGED": 8498,
+     "UNKNOWN": 284
+    },
+    "download": 0.31,
+    "expires": "2027-03-30T20:28:00Z",
+    "fingerprints": [
+     "6ecc8f4eec8a0c5fd16148fbf212dcc5d040bc4bee097cdc16e22bba49fd6655",
+     "0126b55a793ac5d9ba5adaf70640f3967721efb497cd57273a6ea13b65447583",
+     "76454f9d380534fd22ee3dadf2f70bcf42961eeeaf7a889cc9ef0ab79e561df9",
+     "1e57b17928a09c6f0c87d34ce558dc6561caf6d256bcfc703db44061fae2d474",
+     "d342a8c1e5a9837afa98edf01ddad47fb4c73747e20650b246a45460807fa75f",
+     "faa07fdccf571f2ef7371bd83a5af92044520c4f2b3a1e85382c3840b2846c84"
+    ],
+    "important": {
+     "FEATURES": 60
+    },
+    "inspection": 0.3,
+    "integrity": "",
+    "menu_id": 18275780548,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "ANNOUNCEMENTS",
+     "TOOLS",
+     "COMMANDS",
+     "SETTINGS",
+     "LIMITS",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "ANNOUNCEMENTS": 1,
+     "COMMANDS": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "LIMITS": 1,
+     "MODELS": 1,
+     "SETTINGS": 1,
+     "TOOLS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "2d5b7010b696c0f22bde",
+    "restored": false,
+    "run": "52833671741",
+    "seconds": 0.97,
+    "sha256": "d8d3832327037f1a7aded935e7c563241faa9919cba5081525130bd0e86fc441",
+    "stats": {
+     "expanded": 975460,
+     "members": 1,
+     "parser_generation": 1,
+     "records": 11494,
+     "redacted": 8,
+     "text": 1,
+     "unique": 9515
+    },
+    "top": [
+     "Added \u00b7 release note \u00b7 Fixed the resume hint being printed twice when you leave the CLI.",
+     "Added \u00b7 release note \u00b7 Fixed cloud conversation lists going stale after a temporary server timeout.",
+     "Added \u00b7 release note \u00b7 Fixed /resume erasing filter text typed while conversations are still loading.",
+     "Added \u00b7 release note \u00b7 Improved /hooks to list hooks from Agent Plugins 1.1 plugins, marked read-only.",
+     "Added \u00b7 release note \u00b7 Fixed archived conversations and their subagents being resumed in the background.",
+     "Added \u00b7 release note \u00b7 ACP /usage, default reasoning effort, security hardening, and Remote Control fixes"
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -34999,7 +35206,7 @@
    },
    "seen": 1798662489,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "cab364410b3af120c98f43a4130afc63": {
    "claimed": 1798173427,
@@ -42427,6 +42634,9 @@
   "008a062c6df6c31c513f85cd71c0a93437ba587ee86d57152dd776f9caec1512": [
    "83c971977b7279a33adeaa50a22684c3"
   ],
+  "0126b55a793ac5d9ba5adaf70640f3967721efb497cd57273a6ea13b65447583": [
+   "c93feb06353f89e8a96fe6310b2ec8d9"
+  ],
   "01283bbbb26afc8bdd6a496e7a63183f31ba76a1052d2b593464bc333d1f52c5": [
    "7b9012c64ea0f2acce0d460bcaaa8363"
   ],
@@ -42487,6 +42697,9 @@
   ],
   "1ced1113ac53921b36bdf357069f7f292fe8ccb778b35b269aaea5d3a42ba8ec": [
    "1eb2ae99ba262b70ff44405d3c287935"
+  ],
+  "1e57b17928a09c6f0c87d34ce558dc6561caf6d256bcfc703db44061fae2d474": [
+   "c93feb06353f89e8a96fe6310b2ec8d9"
   ],
   "212e7bc70a088773aa5e3efd2ff382c56994e6bb1f6e12a9826bab1011ddc77d": [
    "e63e3b2570659a6a2152add3ab93401b"
@@ -42632,6 +42845,9 @@
   "6ce495cd7a5dc7f9d3e45cc1650d2a780431659132bb7aa4b0a8731259467eb4": [
    "0f6ac5f5b57910c83cb4056403ef068a"
   ],
+  "6ecc8f4eec8a0c5fd16148fbf212dcc5d040bc4bee097cdc16e22bba49fd6655": [
+   "c93feb06353f89e8a96fe6310b2ec8d9"
+  ],
   "6f25620b8965c7717d3cd152330906851c2480af69e6cdc86386d347b1dae4e0": [
    "f05113831024bd957be14dc0cafad15a"
   ],
@@ -42643,6 +42859,9 @@
   ],
   "759b451add2ca5f5149bca839c46a7be5f5b6f9dfc4f3f153402fa6efb3cecd2": [
    "f05113831024bd957be14dc0cafad15a"
+  ],
+  "76454f9d380534fd22ee3dadf2f70bcf42961eeeaf7a889cc9ef0ab79e561df9": [
+   "c93feb06353f89e8a96fe6310b2ec8d9"
   ],
   "7780358e5ee454e408c3a4c45b89dc663784db45c24cec5a951c3d54eec6be28": [
    "687c81574f171738d423761a1a1c7d8b"
@@ -42815,6 +43034,9 @@
    "47ddc0a5dfcb039517706b77e20dbb99",
    "bb2ef386cd099591333f9b5cb26f3701"
   ],
+  "d342a8c1e5a9837afa98edf01ddad47fb4c73747e20650b246a45460807fa75f": [
+   "c93feb06353f89e8a96fe6310b2ec8d9"
+  ],
   "d58656497125de6ce38bc281e6bfeda3c36e0fa4f4fd1e36a7b0141b8bc568e3": [
    "e3eb6d6172c0d6e79a6441f1d5abb6e2"
   ],
@@ -42871,11 +43093,19 @@
   "f9847b3aca38346501e326797e5e75b6abc827fb35d08078438f284d19639667": [
    "79ea0e431f20fe0d2e1ea921f4c14f40"
   ],
+  "faa07fdccf571f2ef7371bd83a5af92044520c4f2b3a1e85382c3840b2846c84": [
+   "c93feb06353f89e8a96fe6310b2ec8d9"
+  ],
   "fca9bcb6e9d1a21550b6654c58a476413307880d575c230f9f81045c249d8bc1": [
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "c93feb06353f89e8a96fe6310b2ec8d9": {
+   "name": "Antigravity Changelog",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
