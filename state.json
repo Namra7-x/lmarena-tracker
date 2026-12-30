@@ -73,7 +73,7 @@
   "OpenAI TS@alpha": "f4457ffbc9e3a8766fb2d23cefd5ae7a",
   "OpenAI TS@beta": "16bf1ad74dbadb8c151c52d779d830cf",
   "OpenAI TS@next": "f99da7b24c9d9b39ced73ac5310f89ca",
-  "OpenAI TS@stable": "95aa90a239841eb55cd41626b233c8f5"
+  "OpenAI TS@stable": "5396b2ebd38af48a49cfa43c9ba360d3"
  },
  "early": {
   "early-07b18bc49a55548a14f977d28b678768": {
@@ -20197,15 +20197,249 @@
   },
   "5396b2ebd38af48a49cfa43c9ba360d3": {
    "claimed": 1798665243,
+   "completed": 1798665281,
    "initial": false,
    "lane": "OpenAI TS@stable",
-   "lease": 1798667643,
    "live_at": 1798665243,
    "message": 2512,
    "name": "OpenAI TS",
    "order": 3,
-   "owner": "52841238615-1",
    "previous": "7.82.1",
+   "result": {
+    "artifact": 18278442618,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "id",
+       "field": "/parsed/field/AgentSessionAsyncActionRequestedWebhookEvent",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001586",
+       "source": "resources/webhooks/webhooks.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "data",
+       "field": "/parsed/field/AgentSessionAsyncActionRequestedWebhookEvent",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001585",
+       "source": "resources/webhooks/webhooks.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "type",
+       "field": "/parsed/field/AgentSessionAsyncActionRequestedWebhookEvent",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001588",
+       "source": "resources/webhooks/webhooks.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "order",
+       "field": "/parsed/field/ModelListParams",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001125",
+       "source": "resources/models.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "object",
+       "field": "/parsed/field/AgentSessionAsyncActionRequestedWebhookEvent",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #001587",
+       "source": "resources/webhooks/webhooks.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "object",
+       "field": "/parsed/field/OrganizationAPIKeyExpiryPolicy",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000536",
+       "source": "resources/admin/organization/api-key-expiry-policy.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "object",
+       "field": "/parsed/field/ProjectAPIKeyExpiryPolicy",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000648",
+       "source": "resources/admin/organization/projects/api-key-expiry-policy.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "retrieve",
+       "field": "/parsed/method/APIKeyExpiryPolicy",
+       "kind": "API",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000537",
+       "source": "resources/admin/organization/api-key-expiry-policy.d.ts"
+      }
+     ],
+     "MODELS": [
+      {
+       "change": "ADDED",
+       "detail": "o3",
+       "field": "/parsed/choice/CostModelFamily",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000797",
+       "source": "resources/admin/organization/usage.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-5",
+       "field": "/parsed/choice/CostModelFamily",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000792",
+       "source": "resources/admin/organization/usage.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-4o",
+       "field": "/parsed/choice/CostModelFamily",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000791",
+       "source": "resources/admin/organization/usage.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-4.1",
+       "field": "/parsed/choice/CostModelFamily",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000790",
+       "source": "resources/admin/organization/usage.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-5.1",
+       "field": "/parsed/choice/CostModelFamily",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000793",
+       "source": "resources/admin/organization/usage.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-5.2",
+       "field": "/parsed/choice/CostModelFamily",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000794",
+       "source": "resources/admin/organization/usage.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-5.4",
+       "field": "/parsed/choice/CostModelFamily",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000795",
+       "source": "resources/admin/organization/usage.d.ts"
+      },
+      {
+       "change": "ADDED",
+       "detail": "gpt-5.5",
+       "field": "/parsed/choice/CostModelFamily",
+       "kind": "MODELS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Declaration \u00b7 #000796",
+       "source": "resources/admin/organization/usage.d.ts"
+      }
+     ]
+    },
+    "bytes": 4041801,
+    "comparison": 2.58,
+    "counts": {
+     "ADDED": 2614,
+     "API": 58,
+     "COUNT_CHANGED": 275,
+     "FEATURES": 51,
+     "LIMITS": 8,
+     "MODELS": 952,
+     "MODIFIED": 1,
+     "REMOVED": 592,
+     "SETTINGS": 262,
+     "TOOLS": 219,
+     "UNCHANGED": 224753,
+     "UNKNOWN": 1932
+    },
+    "download": 0.45,
+    "expires": "2027-03-30T21:13:59Z",
+    "fingerprints": [
+     "6e5ace0f374ff86d7b2d6eaccfa8ce6200e91f8bf18b5c9e2320d8b41876f5c6",
+     "814fc5442559df4fd2137501e9f77f242880fd3639d13e5a530d17dd433279a7",
+     "05b16765dd47312b02c78046156ac0178ffea67ace34224c8a66be3b46c59aa2",
+     "f9777dbedc5aba0f27522b1109fa37ad5a0d1b668c4b519d61463cea2e914e9f",
+     "b9fd679a7cbcb1ca96aef6294836699bce0e71ab364b85d27f2cc474ba95094f",
+     "319f91d2391c6c2abb4d8a637ffbd2a552a94cbb3a7a4478bbe8a243fd7abe4b"
+    ],
+    "important": {
+     "FEATURES": 26,
+     "MODELS": 32
+    },
+    "inspection": 8.02,
+    "integrity": "c8d85cc0aadc57f8a5f791a2a2dabe797655cbd5261f0fdea1c7dadd18865d8d59a29ce3c9fdcee19640761c62e46f1138123b24e4570bd8665c252d0bc9030c",
+    "menu_id": 18278622037,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "API",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "API": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1,
+     "IMPORTANT_MODELS": 1,
+     "MODELS": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "7.82.1",
+    "restored": false,
+    "run": "52841238615",
+    "seconds": 11.05,
+    "sha256": "63d6ecf06d94e78964a268760a55d9118ae2ff24f001ada470f43965e3ce4b97",
+    "stats": {
+     "expanded": 25788220,
+     "members": 4404,
+     "minified_lines": 2,
+     "model_fields": 19,
+     "parser_generation": 1,
+     "records": 398258,
+     "redacted": 380,
+     "structured": 1,
+     "syntax_parsed": 1951,
+     "text": 1965,
+     "text_fallback": 1,
+     "unique": 227643,
+     "unsupported": 2438
+    },
+    "top": [
+     "Added \u00b7 model reference \u00b7 CostModelFamily lists the option o3.",
+     "Added \u00b7 model reference \u00b7 CostModelFamily lists the option gpt-5.",
+     "Added \u00b7 model reference \u00b7 CostModelFamily lists the option gpt-4o.",
+     "Added \u00b7 model reference \u00b7 CostModelFamily lists the option gpt-4.1.",
+     "Added \u00b7 model reference \u00b7 CostModelFamily lists the option gpt-5.1.",
+     "Added \u00b7 model reference \u00b7 CostModelFamily lists the option gpt-5.2."
+    ]
+   },
    "row": {
     "build": "",
     "channel": "stable",
@@ -20217,7 +20451,7 @@
    },
    "seen": 1798665243,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "5459c11b4d16764cb2445fe3b4caf15f": {
    "claimed": 1798094282,
@@ -42955,6 +43189,9 @@
   "01b315efd00acd434ddf6317ee40526902d55d7c705bb2c7123a2626889448a4": [
    "1eb2ae99ba262b70ff44405d3c287935"
   ],
+  "05b16765dd47312b02c78046156ac0178ffea67ace34224c8a66be3b46c59aa2": [
+   "5396b2ebd38af48a49cfa43c9ba360d3"
+  ],
   "066430f02b20287bad2422e1f9eb8465d7d090d8a40a2f4ceaecf52bd038e336": [
    "79ea0e431f20fe0d2e1ea921f4c14f40"
   ],
@@ -43043,6 +43280,9 @@
   ],
   "2f41eefe143d90f46a01af65f3143b6ce46985b1f85000182b21a882cb05114a": [
    "1a4ba69ad424795aba1466cd936220b2"
+  ],
+  "319f91d2391c6c2abb4d8a637ffbd2a552a94cbb3a7a4478bbe8a243fd7abe4b": [
+   "5396b2ebd38af48a49cfa43c9ba360d3"
   ],
   "31e09250b2068bcef2236e6470dfd3c99164cd08b9c17748743ee322f69a433b": [
    "d4618a3071b180917a95515e8505538e",
@@ -43166,6 +43406,9 @@
   "6ce495cd7a5dc7f9d3e45cc1650d2a780431659132bb7aa4b0a8731259467eb4": [
    "0f6ac5f5b57910c83cb4056403ef068a"
   ],
+  "6e5ace0f374ff86d7b2d6eaccfa8ce6200e91f8bf18b5c9e2320d8b41876f5c6": [
+   "5396b2ebd38af48a49cfa43c9ba360d3"
+  ],
   "6ecc8f4eec8a0c5fd16148fbf212dcc5d040bc4bee097cdc16e22bba49fd6655": [
    "c93feb06353f89e8a96fe6310b2ec8d9"
   ],
@@ -43205,6 +43448,9 @@
   ],
   "813883e61eee80f7c0e549abd0bed641b9af8c61b43f4c27feb2140fd0f5d33f": [
    "e71d0f1b0f0fd1165c011b40eca36330"
+  ],
+  "814fc5442559df4fd2137501e9f77f242880fd3639d13e5a530d17dd433279a7": [
+   "5396b2ebd38af48a49cfa43c9ba360d3"
   ],
   "83a5a741675a2bb97dbe272b3121da061db4363ef5e306a7f983f278abdbc3ba": [
    "e71d0f1b0f0fd1165c011b40eca36330"
@@ -43306,6 +43552,9 @@
   ],
   "b5e205cfab0a574347c853bb27e0491fa1abcbe49f843eb3d1d7d5c68100b40e": [
    "e71d0f1b0f0fd1165c011b40eca36330"
+  ],
+  "b9fd679a7cbcb1ca96aef6294836699bce0e71ab364b85d27f2cc474ba95094f": [
+   "5396b2ebd38af48a49cfa43c9ba360d3"
   ],
   "b9ffd3e892659c40cdef4d04fd85061c20b4bbfb24daa3ccbaaf163f3faff65b": [
    "0f6ac5f5b57910c83cb4056403ef068a"
@@ -43420,6 +43669,9 @@
   "f8229e0b833dff26748e4bb4616dd97aba286f27d8a1058af416daf67bf7c8fe": [
    "83c971977b7279a33adeaa50a22684c3"
   ],
+  "f9777dbedc5aba0f27522b1109fa37ad5a0d1b668c4b519d61463cea2e914e9f": [
+   "5396b2ebd38af48a49cfa43c9ba360d3"
+  ],
   "f9847b3aca38346501e326797e5e75b6abc827fb35d08078438f284d19639667": [
    "79ea0e431f20fe0d2e1ea921f4c14f40"
   ],
@@ -43430,7 +43682,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "5396b2ebd38af48a49cfa43c9ba360d3": {
+   "name": "OpenAI TS",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
