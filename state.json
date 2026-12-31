@@ -60,7 +60,7 @@
   "Gemini CLI@preview": "bb0004325a004d78e6da0c4ff62c1eda",
   "Gemini CLI@stable": "fb343630726a8f68b93461c5bebc8543",
   "Gemini MCP@stable": "416328361056f36021be0a553b6380a7",
-  "Gemini Releases@nightly": "6bab6ad886e41c2b4e4e5c865d8f3163",
+  "Gemini Releases@nightly": "078f23598ad9cdecc5ccf2f5fbfd79b1",
   "Gemini Releases@preview": "820ec196cbdfc39e9c6f16adcf67a49d",
   "Gemini Releases@stable": "9579372e97f1709cd60d1264fe88cf39",
   "Generative Service@stable": "4af48113534b40ed0558b256134ea1ab",
@@ -11558,14 +11558,84 @@
   },
   "078f23598ad9cdecc5ccf2f5fbfd79b1": {
    "claimed": 1798676163,
+   "completed": 1798676200,
    "initial": false,
    "lane": "Gemini Releases@nightly",
-   "lease": 1798678563,
    "message": 1475,
    "name": "Gemini Releases",
    "order": 9,
-   "owner": "52868891403-1",
    "previous": "v0.76.0-nightly.20261218.gd2cc59adf",
+   "result": {
+    "artifact": 18289801433,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "Full Changelog:",
+       "field": "release note/New Contributors",
+       "kind": "ANNOUNCEMENTS",
+       "level": "STRONG_EVIDENCE",
+       "origin": "Release note \u00b7 #000017",
+       "source": "public.md"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 1761,
+    "comparison": 0.01,
+    "counts": {
+     "ADDED": 26,
+     "ANNOUNCEMENTS": 16,
+     "REMOVED": 10,
+     "SETTINGS": 2,
+     "TOOLS": 1,
+     "UNCHANGED": 1,
+     "UNKNOWN": 17
+    },
+    "download": 0.0,
+    "expires": "2027-03-31T00:15:59Z",
+    "fingerprints": [
+     "f0cb03b04da1f26b583e2846f0acc50d3ddd90e214c2918704667ef39b3b70c2"
+    ],
+    "important": {
+     "FEATURES": 1
+    },
+    "inspection": 0.0,
+    "integrity": "",
+    "menu_id": 18288454071,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "ANNOUNCEMENTS",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "ANNOUNCEMENTS": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "IMPORTANT_FEATURES": 1
+    },
+    "previous": "v0.76.0-nightly.20261218.gd2cc59adf",
+    "restored": false,
+    "run": "52868891403",
+    "seconds": 0.02,
+    "sha256": "22706ceb70fcf35d776cc2e401684ba88aceb3ef1e4affc05fa732ef6e180b5c",
+    "stats": {
+     "expanded": 1761,
+     "members": 1,
+     "parser_baseline": 1,
+     "parser_generation": 1,
+     "records": 27,
+     "text": 1,
+     "unique": 27
+    },
+    "top": [
+     "Added \u00b7 release note \u00b7 Full Changelog:"
+    ]
+   },
    "row": {
     "build": "",
     "channel": "nightly",
@@ -11577,7 +11647,7 @@
    },
    "seen": 1798676163,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "07c54e196be31898f883d5f0192f6b54": {
    "claimed": 1797936550,
@@ -43848,6 +43918,9 @@
    "eded6a640e41c61cc9a65cb3f740bada",
    "787655120896650b0aed16a4968b0a65"
   ],
+  "f0cb03b04da1f26b583e2846f0acc50d3ddd90e214c2918704667ef39b3b70c2": [
+   "078f23598ad9cdecc5ccf2f5fbfd79b1"
+  ],
   "f0fe15419f4e2d357ef1750dacaceee631f4851d0e0c85328c077c1056a2675c": [
    "a847232c61eeb2db8466e2c2a934a3a3"
   ],
@@ -43870,7 +43943,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "078f23598ad9cdecc5ccf2f5fbfd79b1": {
+   "name": "Gemini Releases",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
