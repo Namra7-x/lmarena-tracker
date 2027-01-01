@@ -27232,18 +27232,17 @@
   },
   "7dcddf904c0109ba7467fa1108a153c5": {
    "claimed": 1798769944,
+   "dead": true,
    "error": "coverage validation ValueError",
-   "failures": 4,
+   "failures": 5,
    "initial": false,
    "lane": "Gemini CLI Core@staging-tmp",
-   "lease": 1798772344,
    "live_at": 1798767782,
    "message": 1488,
    "name": "Gemini CLI Core",
    "order": 0,
-   "owner": "53074908468-1",
    "previous": "0.76.0-nightly.20261231.g4b0312ccb",
-   "retry": 1798769916,
+   "retry": 1798771955,
    "row": {
     "build": "",
     "channel": "staging-tmp",
@@ -27255,7 +27254,7 @@
    },
    "seen": 1798767782,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "FAILED"
   },
   "7e035c883ffe3462cd945353d0a608ce": {
    "claimed": 1798481283,
@@ -44870,7 +44869,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "7dcddf904c0109ba7467fa1108a153c5": {
+   "name": "Gemini CLI Core",
+   "phase": "failed"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
