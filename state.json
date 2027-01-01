@@ -30,7 +30,7 @@
   "Claude MCP@stable": "b49e6cb48a6bd7df3086e39c970413ad",
   "Codex CLI@alpha": "a7edca107d80862c85f747459a65eb42",
   "Codex CLI@stable": "da7e4dc78ed9d501bfe5986134db7be9",
-  "Codex Desktop@stable": "0e4f4c78fd47408ef46756d1f544b31a",
+  "Codex Desktop@stable": "8a07759b9daab9a27f2d8e446382a1d5",
   "Codex Python@stable": "d7b839b6d5df19a1655b13c03ba82b02",
   "Codex TS@alpha": "00f81d81965a857c0b7c6c683581ea57",
   "Codex TS@stable": "5dc7c99bc21de03692cb5f9bff88724d",
@@ -29140,15 +29140,118 @@
   },
   "8a07759b9daab9a27f2d8e446382a1d5": {
    "claimed": 1798843750,
+   "completed": 1798843982,
    "initial": false,
    "lane": "Codex Desktop@stable",
-   "lease": 1798846150,
    "live_at": 1798843750,
    "message": 2516,
    "name": "Codex Desktop",
    "order": 9,
-   "owner": "53211830002-1",
    "previous": "26.1218.102019",
+   "result": {
+    "artifact": 18430363084,
+    "briefs": {
+     "FEATURES": [
+      {
+       "change": "ADDED",
+       "detail": "Invalid worktree shell environment config",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "POSSIBLE",
+       "origin": "App text \u00b7 #032328",
+       "source": "asar/.vite/build/worker.js"
+      },
+      {
+       "change": "ADDED",
+       "detail": "Failed to read worktree shell environment config",
+       "field": "",
+       "kind": "SETTINGS",
+       "level": "POSSIBLE",
+       "origin": "App text \u00b7 #032325",
+       "source": "asar/.vite/build/worker.js"
+      }
+     ],
+     "MODELS": []
+    },
+    "bytes": 746941524,
+    "comparison": 72.91,
+    "counts": {
+     "ADDED": 122488,
+     "API": 8,
+     "CAPABILITIES": 273,
+     "COMMANDS": 483,
+     "COUNT_CHANGED": 79,
+     "DEPENDENCIES": 143,
+     "EXPERIMENTS": 40,
+     "FEATURES": 1364,
+     "FLAGS": 1055,
+     "LIMITS": 278,
+     "MODELS": 802,
+     "MODIFIED": 23,
+     "POSSIBLE_RENAME": 11,
+     "PRICING": 62,
+     "REINTRODUCED": 26,
+     "REMOVED": 122683,
+     "RPC": 194,
+     "SETTINGS": 5717,
+     "TOOLS": 1164,
+     "UI": 548,
+     "UNCHANGED": 3881679,
+     "UNKNOWN": 233168
+    },
+    "download": 1.99,
+    "expires": "2027-04-01T22:49:06Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 106.23,
+    "integrity": "",
+    "menu_id": 18430049238,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "SETTINGS",
+     "HISTORY",
+     "UNKNOWN",
+     "EVIDENCE",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1,
+     "EVIDENCE": 1,
+     "HISTORY": 1,
+     "SETTINGS": 1,
+     "UNKNOWN": 1
+    },
+    "previous": "26.1218.102019",
+    "restored": false,
+    "run": "53211830002",
+    "seconds": 181.13,
+    "sha256": "ca37ef76582607f1d90ee4e5d01a9c190f764894a37cd8474b3563d07c7137ee",
+    "stats": {
+     "expanded": 1926262253,
+     "links": 1118,
+     "members": 14471,
+     "minified_lines": 8018,
+     "model_fields": 40,
+     "native": 23,
+     "native_headers": 23,
+     "oversized": 81,
+     "parser_generation": 1,
+     "parser_size_skipped": 4,
+     "python_parsed": 49,
+     "records": 6187379,
+     "redacted": 3862,
+     "structured": 387,
+     "syntax_parsed": 9561,
+     "text": 12762,
+     "unique": 4004295,
+     "unsupported": 6222,
+     "yaml_parsed": 5
+    },
+    "top": []
+   },
    "row": {
     "build": "49946",
     "channel": "stable",
@@ -29160,7 +29263,7 @@
    },
    "seen": 1798843750,
    "slot": "desktop0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "8a3c1f5fe6c4b816cd8b40dad228069e": {
    "claimed": 1797876614,
@@ -45094,7 +45197,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "8a07759b9daab9a27f2d8e446382a1d5": {
+   "name": "Codex Desktop",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
