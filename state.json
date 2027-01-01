@@ -59,6 +59,7 @@
   "Gemini CLI@nightly": "74315cdaf5c9d8b1564d0136c1b6d389",
   "Gemini CLI@preview": "bb0004325a004d78e6da0c4ff62c1eda",
   "Gemini CLI@stable": "fb343630726a8f68b93461c5bebc8543",
+  "Gemini CLI@staging-tmp": "06b6bf4816ff24407bf899f29b5465ce",
   "Gemini MCP@stable": "416328361056f36021be0a553b6380a7",
   "Gemini Releases@nightly": "078f23598ad9cdecc5ccf2f5fbfd79b1",
   "Gemini Releases@preview": "820ec196cbdfc39e9c6f16adcf67a49d",
@@ -11608,15 +11609,62 @@
   },
   "06b6bf4816ff24407bf899f29b5465ce": {
    "claimed": 1798768746,
+   "completed": 1798768799,
    "initial": false,
    "lane": "Gemini CLI@staging-tmp",
-   "lease": 1798771146,
    "live_at": 1798768746,
    "message": 1489,
    "name": "Gemini CLI",
    "order": 1,
-   "owner": "53072659948-1",
    "previous": "",
+   "result": {
+    "artifact": 18374043944,
+    "briefs": {
+     "FEATURES": [],
+     "MODELS": []
+    },
+    "bytes": 12555981,
+    "comparison": 2.65,
+    "counts": {},
+    "download": 0.2,
+    "expires": "2027-04-01T01:58:58Z",
+    "fingerprints": [],
+    "important": {},
+    "inspection": 10.37,
+    "integrity": "a2f775bbe26075783c7f23922cdebec052326acc96b0429703f626400de8d44c46f449193c92df73a5f2eebc7b73e56beda56c043b45af9a39a1120de3654390",
+    "menu_id": 18373879386,
+    "pages": [
+     "MODELS",
+     "FEATURES",
+     "COVERAGE",
+     "ALL_CHANGES"
+    ],
+    "parts": {
+     "ALL_CHANGES": 1,
+     "COVERAGE": 1
+    },
+    "previous": "",
+    "restored": false,
+    "run": "53072659948",
+    "seconds": 13.22,
+    "sha256": "cf2fbeacd86b411534be9e33b5ae72683f4871a0cc5f3522709765dabff4b682",
+    "stats": {
+     "expanded": 52021091,
+     "members": 419,
+     "minified_lines": 253,
+     "model_fields": 4,
+     "parser_generation": 1,
+     "parser_size_skipped": 3,
+     "records": 1108571,
+     "redacted": 434,
+     "structured": 13,
+     "syntax_parsed": 47,
+     "text": 370,
+     "unique": 601848,
+     "unsupported": 36
+    },
+    "top": []
+   },
    "row": {
     "build": "",
     "channel": "staging-tmp",
@@ -11628,7 +11676,7 @@
    },
    "seen": 1798768746,
    "slot": "sdk0",
-   "status": "CLAIMED"
+   "status": "COMPLETED"
   },
   "078f23598ad9cdecc5ccf2f5fbfd79b1": {
    "claimed": 1798676163,
@@ -44700,7 +44748,12 @@
    "6ad476c2fa77e0a729be3eb57a67b445"
   ]
  },
- "outbox": {},
+ "outbox": {
+  "06b6bf4816ff24407bf899f29b5465ce": {
+   "name": "Gemini CLI",
+   "phase": "final"
+  }
+ },
  "signal_history": {
   "Anthropic Python": {
    "https://github.com/anthropics/anthropic-sdk-python/tags.atom": [
